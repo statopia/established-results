@@ -2,6 +2,8 @@
 
 Some selected Lean 4 formalization results verified using [Statopia Prover](https://prover.statopia.ai/).
 
+Technical report: Ziyuan Chen, Tong Gan, Wei Zhang, Ruofei Fang, Boyue Tang, Zhenhua Lin and Fang Yao (2026). [*Statopia: A Prover–Library Ecosystem for Automated Formalization and Proof Discovery in Statistics*](https://arxiv.org/abs/2611.11110). arXiv:2611.11110.
+
 - [Statopia Prover](https://prover.statopia.ai/)
 - [Statlib](https://statlib.statopia.ai/)
 
@@ -13,6 +15,8 @@ The collection contains 83 statistics problems, six guided IMO results, sixteen 
 - [Neural-network approximation](statlib-contributions/neural-network-approximation/SUMMARY.md)
 
 Every paper, benchmark task and IMO task has `input/`, `proof/` and a result summary. `proof/` contains Lean sources, the required Statlib cache, exact targets and pinned build configuration. Source line counts include supporting modules. Results are checked under their stated hypotheses and the external citations actually used by their proofs.
+
+The archived proofs depend on our internal Statlib library. The dependency caches contain only compiled `.olean` files, provided so that the accompanying Lean proof sources can be compiled and verified with the pinned Lean/Mathlib toolchain. The full internal Statlib library source tree is not distributed in this repository.
 
 | Paper | Lean files | Lean lines | Cached modules | Used external references | Passed / tasks (main + supporting) |
 | --- | ---: | ---: | ---: | ---: | ---: |
