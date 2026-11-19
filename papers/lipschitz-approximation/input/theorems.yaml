@@ -1,0 +1,13 @@
+paper:
+  title: Optimal Deep Nonparametric Regression with Uniformly Bounded Lipschitz Constants
+  authors:
+  - Jiaxin Shi
+  - Ziyuan Chen
+  - Jian Huang
+  - Hansheng Wang
+  arxiv: 2611.23979v1
+  url: https://arxiv.org/abs/2611.23979v1
+theorem:
+  name: Theorem 4.1
+  pdf_page: 9
+  summary: For d >= 1 and s > d/2 + 1, constants C, Wapp and Gapp depend only on d and s. Uniformly over B0 >= 0, functions in the s-Holder ball of radius B0 on [0,1]^d and integer D >= 1, there is a represented ReLU network with ceil(C D log_2(2D)) hidden layers, width at most Wapp, SSNP at most max(1,B0) Gapp, and uniform approximation error at most C B0 D^(-s/d).
