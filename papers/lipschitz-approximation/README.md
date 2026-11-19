@@ -16,7 +16,7 @@ The retained [main paper](input/main.pdf) is the official 22-page arXiv v1 PDF; 
 | Basic statistic | Value |
 | --- | ---: |
 | Lean source files | 914 |
-| Physical Lean lines | 281,542 |
+| Physical Lean lines | 280,059 |
 | Passed / selected tasks (main + supporting) | 19/19 (1+18) |
 | Used external references (main result) | 1 |
 | Cached Statlib modules | 243 |
@@ -37,7 +37,7 @@ The retained [main paper](input/main.pdf) is the official 22-page arXiv v1 PDF; 
 | Proposition 4.2: order-zero component | `PaperProofTasks.job_paper_2a10a4b6c0e543228f8b96c35c324207.Statlib.Imported.paper_2a10a4b6c0e543228f8b96c35c324207` | [Main.lean:18](proof/src/ProverJobs/job_paper_2a10a4b6c0e543228f8b96c35c324207/Main.lean#L18) |
 | Proposition 4.3: intermediate-order components | `PaperProofTasks.job_paper_65d8fbb029ad4463a86415def759b52e.Statlib.Imported.paper_65d8fbb029ad4463a86415def759b52e` | [Main.lean:18](proof/src/ProverJobs/job_paper_65d8fbb029ad4463a86415def759b52e/Main.lean#L18) |
 | Proposition 4.4: high-order components | `PaperProofTasks.job_paper_9d36a24ba0204bbdb87808c7b65712b0.Statlib.Imported.paper_9d36a24ba0204bbdb87808c7b65712b0` | [Main.lean:21](proof/src/ProverJobs/job_paper_9d36a24ba0204bbdb87808c7b65712b0/Main.lean#L21) |
-| Monomial construction (`lem:xk`) | `PaperProofTasks.job_paper_d74d92e956af485fba4679cc0a460516.Statlib.Imported.paper_d74d92e956af485fba4679cc0a460516` | [Main.lean:26](proof/src/ProverJobs/job_paper_d74d92e956af485fba4679cc0a460516/Main.lean#L26) |
+| k-fold product construction (`lem:xk`) | `PaperProofTasks.job_paper_d74d92e956af485fba4679cc0a460516.Statlib.Imported.paper_d74d92e956af485fba4679cc0a460516` | [Main.lean:26](proof/src/ProverJobs/job_paper_d74d92e956af485fba4679cc0a460516/Main.lean#L26) |
 | Network splitting operations | `PaperProofTasks.job_paper_33e631f4510547698aa6a79a62f1e3ce.Statlib.Imported.paper_33e631f4510547698aa6a79a62f1e3ce` | [Main.lean:18](proof/src/ProverJobs/job_paper_33e631f4510547698aa6a79a62f1e3ce/Main.lean#L18) |
 | Order-zero construction: Case 2, Step 5 | `PaperProofTasks.job_paper_f367a057f4a44a01b64864a6cf587ded.Statlib.Imported.paper_f367a057f4a44a01b64864a6cf587ded` | [Main.lean:19](proof/src/ProverJobs/job_paper_f367a057f4a44a01b64864a6cf587ded/Main.lean#L19) |
 | Order-zero construction: two-layer max update | `PaperProofTasks.job_paper_1bc45251575e4383b5ee278a9443401b.Statlib.Imported.paper_1bc45251575e4383b5ee278a9443401b` | [Main.lean:17](proof/src/ProverJobs/job_paper_1bc45251575e4383b5ee278a9443401b/Main.lean#L17) |
@@ -53,6 +53,18 @@ The retained [main paper](input/main.pdf) is the official 22-page arXiv v1 PDF; 
 | Sawtooth interpolation identity | `PaperProofTasks.job_paper_fa835b70b2ff4a0ea67643c5379a4f0c.Statlib.Imported.paper_fa835b70b2ff4a0ea67643c5379a4f0c` | [Main.lean:16](proof/src/ProverJobs/job_paper_fa835b70b2ff4a0ea67643c5379a4f0c/Main.lean#L16) |
 
 The 18 supporting tasks are separately selected proof targets. Internal helper modules are included in file and line counts, rather than counted as additional tasks. The build lists all 19 entry declarations and checks each recursive axiom dependency set.
+
+## Proof structure and supporting-result use
+
+Theorem 4.1 combines a Taylor quasi-interpolation error bound with the order-zero, intermediate-order and high-order constructions (Propositions 4.2–4.4), then uses parallel summation, depth padding and scaling by the Hölder radius.
+
+| Consumer | Supporting result | Use location |
+| --- | --- | --- |
+| Order-zero construction | Two-layer max-update task | [Direct theorem call](proof/src/ProverJobs/job_paper_2a10a4b6c0e543228f8b96c35c324207/ProvedNodes/Node_3846820891_2285537d_a06646ea.lean#L39) |
+| Multiplication construction | Square-approximation task | [Square-network adapter](proof/src/ProverJobs/job_paper_9f402fdfb62b4a96b06ca2cc3eb488cc/SquareBridge.lean#L11) and [construction entry](proof/src/ProverJobs/job_paper_9f402fdfb62b4a96b06ca2cc3eb488cc/ProvedNodes/Node_2783067670_1a5aea03_ce4f0c1f.lean#L44) |
+| High-order localized terms | k-fold product task | [Product-network bridge](proof/src/ProverJobs/job_paper_9d36a24ba0204bbdb87808c7b65712b0/ProvedNodes/Node_537712323_9792991f_5300c29b.lean#L49) |
+
+The square adapter preserves network depth, layer dimensions, evaluation and SSNP while translating between the two network representations. Proposition 4.1 (monomial approximation) is retained as an independently verified corollary of the product construction. Localized terms use the product result directly to retain its output-range and exact-zero properties when multiplying local windows and coordinate factors. Selected-task totals count separately verified targets, rather than the number of supporting entry declarations called by the main theorem.
 
 ## External reference used and use location
 
