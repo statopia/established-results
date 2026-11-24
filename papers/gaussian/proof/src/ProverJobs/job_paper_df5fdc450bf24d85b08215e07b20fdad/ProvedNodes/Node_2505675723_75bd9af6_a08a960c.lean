@@ -60,7 +60,9 @@ theorem statopia_math_node_2505675723_75bd9af6 : ∀ (alpha : ℝ) (halpha : 0 <
   /- @proof-region region.target-node.session.8f2a725f9530f40b begin -/
   intro alpha halpha tau n0 hn0 hP c0 hc0
   obtain ⟨cR, hcR, hRos⟩ := ExternalRevision_b6071945cf90850933f075b907c86da3bc0900ed9d0e2c5e428f11284eee47a4.citation
-  obtain ⟨C2, hC2, hM2⟩ := ext_model_2
+  obtain ⟨Cabs, hCabs, hM2⟩ := ext_model_2
+  let C2 : ℝ := Cabs * (2 * c0)
+  have hC2 : 0 < C2 := mul_pos hCabs (mul_pos (by norm_num) hc0)
   refine ⟨max (cR * (1 + 3 * C2)) 1, lt_of_lt_of_le zero_lt_one (le_max_right _ _), ?_⟩
   intro Ω _ muP hmuP p Sigma hSigma SigmaHalf hSigmaHalf hsigma mu Z X hX_model
     hZ_meas hZ_indep hZ_mem hZ_mean hZ_cov hZ_psi n hn q hq2 hqle j
@@ -72,7 +74,6 @@ theorem statopia_math_node_2505675723_75bd9af6 : ∀ (alpha : ℝ) (halpha : 0 <
   have hZ_L2 : ∀ (n : ℕ) (i : Fin n), MemLp (Z n i) 2 (μP n) := hZ_mem
   haveI : IsProbabilityMeasure (μP n) := hμP n
   have hRosPin := hRos (1 : ℝ) 1 Ω (μP n) le_rfl le_rfl (hμP n)
-  have hM2Pin := hM2 Ω (μP n) (fun _ => (0 : ℝ)) measurable_const
   let s : ℝ := sigmaOf p Sigma n j
   have hs : 0 < s := Real.sqrt_pos.2 (hsigma_pos n j)
   let u : Fin (p n) → ℝ := fun l => s⁻¹ * SigmaHalf n j l
@@ -186,7 +187,7 @@ theorem statopia_math_node_2505675723_75bd9af6 : ∀ (alpha : ℝ) (halpha : 0 <
   have hmom : ∀ i, ∀ r : ℝ, 1 ≤ r → LqNorm (ξ i) r (μP n) ≤ ENNReal.ofReal (C2 * r) := by
     intro i r hr
     obtain ⟨K2, -, hK2C, hK2bound⟩ :=
-      (hM2 Ω (μP n) (ξ i) (hξmeas i)).2.2.2.2.2.2.2.2.2.1 ⟨2 * c0, by linarith, hexp i⟩
+      (hM2 Ω (μP n) (ξ i) (hξmeas i)).2.2.2.2.2.2.2.2.2.1 (2 * c0) (by linarith) (hexp i)
     exact le_trans (hK2bound r hr)
       (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right hK2C (by linarith)))
   have hξmean : ∀ i, ∫ ω, ξ i ω ∂(μP n) = 0 := by

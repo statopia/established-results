@@ -21,7 +21,7 @@ The archived proofs depend on our internal Statlib library. The dependency cache
 | Paper | Lean files | Lean lines | Cached modules | Used external references | Passed / tasks (main + supporting) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [CCK — Theorem 2 (covariance-only bound)](papers/cck/README.md) | 78 | 12,223 | 122 | 1 | 6/6 (1+5) |
-| [Gaussian approximation — Theorem 3.1](papers/gaussian/README.md) | 88 | 15,047 | 90 | 3 | 6/6 (1+5) |
+| [Gaussian approximation — Theorem 3.1](papers/gaussian/README.md) | 88 | 15,056 | 90 | 3 | 6/6 (1+5) |
 | [DP clustering — Theorem 1](papers/dp-clustering/README.md) | 218 | 34,932 | 4 | 0 | 16/16 (1+15) |
 | [Dynamic Matrix Recovery — Theorem 1](papers/dynamic-matrix/README.md) | 28 | 4,827 | 307 | 0 | 2/2 (1+1) |
 | [Residual spectral matching — first main theorem (Theorem 4.1)](papers/residual-matching/README.md) | 329 | 71,973 | 348 | 5 | 5/5 (1+4) |

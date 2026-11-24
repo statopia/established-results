@@ -100,8 +100,9 @@ theorem statopia_math_node_2137929089_5f7d7f94 : ∃ K : ℝ, 0 < K ∧
       _ = 2 := by simp
   obtain ⟨_, _, _, _, _, _, _, _, _, h10, _, _, _⟩ :=
     hC ℝ (ProbabilityTheory.gaussianReal 0 (1 : NNReal)) (fun x : ℝ => x) measurable_id
-  obtain ⟨K2, hK2ge, _, hK2⟩ := h10 hd
-  exact ⟨K2, lt_of_lt_of_le zero_lt_one hK2ge, hK2⟩
+  obtain ⟨K4, hK4, hExp⟩ := hd
+  obtain ⟨K2, hK2pos, _, hK2⟩ := h10 K4 hK4 hExp
+  exact ⟨K2, hK2pos, hK2⟩
   /- @proof-region region.target-node.session.45c6a303ed7de277 end -/
 
 end Statlib.Imported
