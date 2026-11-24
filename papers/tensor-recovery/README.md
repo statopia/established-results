@@ -4,18 +4,18 @@ Zhixin Huang, Ziyuan Chen, Fang Yao and Ying Yang (2026). [*Tensor Recovery with
 
 The selected results concern the population-quadratic tensor estimator with low-rank, group-sparse, graph-Laplacian and autoregressive penalties. Write `Δ = M̃ − M*`, let `μ > 0` be the population-curvature constant, and put `η = ξ + 2Ψ`. Theorem 1 proves the two simultaneous Frobenius oracle bounds
 
-$$
+```math
 \|\Delta\|_F\leq\min\left\{
 \frac{\eta+\sqrt{\eta^2+4\mu Q(M^*)}}{4\mu},
 \frac{\xi}{2\mu}+\sqrt{\frac{\xi^2}{4\mu^2}+\frac{2R(M^*)+Q(M^*)}{\mu}}
 \right\},
-$$
+```
 
 and the quadratic structural-error bound
 
-$$
+```math
 Q(\Delta)\leq Q(M^*)+\frac{\eta^2}{8\mu}.
-$$
+```
 
 Theorem 2 applies these inequalities simultaneously with probability at least `1 − 2 exp(−t)`, for `t ≥ 1`, using the statistical tuning parameters. As in the public theorem, the score radii are assumed to satisfy the common-event probability bound in equation (4.4). The two concentration results below are separately checked supporting targets; their entry declarations are not used by the selected Theorem 2 proof.
 
