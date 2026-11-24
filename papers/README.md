@@ -11,6 +11,7 @@ One directory per paper. Each contains only input materials, Lean sources, requi
 | [Residual spectral matching — first main theorem (Theorem 4.1)](residual-matching/README.md) | 329 | 71,973 | 348 | 5 | 5/5 (1+4) |
 | [DCF — Theorem 1](dcf/README.md) | 164 | 41,336 | 91 | 1 | 5/5 (1+4) |
 | [Lipschitz-controlled approximation — Theorem 4.1](lipschitz-approximation/README.md) | 914 | 280,059 | 243 | 1 | 19/19 (1+18) |
+| [Tensor recovery — Theorems 1–2](tensor-recovery/README.md) | 102 | 20,130 | 307 | 0 | 5/5 (2+3) |
 | [ProTrans — Theorem 1 (corrected model-shift bound)](protrans/README.md) | 88 | 11,643 | 44 | 0 | 10/10 (1+9) |
 | [Deep Regression for Repeated Measurements — Theorem 2.1](repeated-deep-regression/README.md) | 44 | 8,774 | 17 | 2 | 4/4 (1+3) |
 | [Nonparametric Prior Learning — Theorems 2.4 and 3.3 (specified formulations)](nonparametric-prior-learning/README.md) | 154 | 34,200 | 31 | 1 | 2/2 (2+0) |
@@ -22,7 +23,7 @@ One directory per paper. Each contains only input materials, Lean sources, requi
 | [Dobriban — BH/FDR counterexample](dobriban/README.md) | 6 | 1,789 | 1 | 0 | 1/1 (1+0) |
 | [Lei — BH/FDR interfaces](lei/README.md) | 17 | 2,786 | 1 | 0 | 3/3 (1+2) |
 
-Lines count the current Lean source files, including supporting modules. Used external references count distinct citation axioms in the actual recursive proof dependencies of the selected main theorem(s), counted once per paper. Citations used only by independent supporting tasks, unused declarations, library imports and explicit theorem hypotheses are excluded. Passed/tasks counts selected main and supporting tasks under their permitted external assumptions, excluding internal helper modules and fixed seed modules. Total: **97/97 tasks (19 main + 78 supporting), 15 used external references**.
+Lines count the current Lean source files, including supporting modules. Used external references count distinct citation axioms in the actual recursive proof dependencies of the selected main theorem(s), counted once per paper. Citations used only by independent supporting tasks, unused declarations, library imports and explicit theorem hypotheses are excluded. Passed/tasks counts selected main and supporting tasks under their permitted external assumptions, excluding internal helper modules and fixed seed modules. Total: **102/102 tasks (21 main + 81 supporting), 15 used external references**.
 
 DP counts selected task instances under the contracts stated in its summary; its two denom1 instances correspond to one source lemma.
 
@@ -50,6 +51,8 @@ DP counts selected task instances under the contracts stated in its summary; its
 - **DCF** — Kaijie Xue and Fang Yao (2020). [*Distribution and correlation-free two-sample test of high-dimensional means*](https://doi.org/10.1214/19-AOS1848). *The Annals of Statistics, 48(3), 1304–1328*. Related preprint: [arXiv:1904.07416v1](https://arxiv.org/abs/1904.07416v1). [Archived result](dcf/README.md).
 
 - **Lipschitz-controlled approximation** — Jiaxin Shi, Ziyuan Chen, Jian Huang and Hansheng Wang (2026). [*Optimal Deep Nonparametric Regression with Uniformly Bounded Lipschitz Constants*](https://arxiv.org/abs/2611.23979v1). arXiv:2611.23979v1. [Archived result](lipschitz-approximation/README.md).
+
+- **Tensor recovery** — Zhixin Huang, Ziyuan Chen, Fang Yao and Ying Yang (2026). [*Tensor Recovery with Heterogeneous Mode Structures*](https://arxiv.org/abs/2611.30435v1). arXiv:2611.30435v1. [Archived results](tensor-recovery/README.md).
 
 ## License and permitted use
 

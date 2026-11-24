@@ -1,0 +1,30 @@
+paper:
+  title: Tensor Recovery with Heterogeneous Mode Structures
+  authors:
+  - Zhixin Huang
+  - Ziyuan Chen
+  - Fang Yao
+  - Ying Yang
+  arxiv: 2611.30435v1
+  url: https://arxiv.org/abs/2611.30435v1
+  input: main.pdf
+  pdf_pages: 35
+selected_main_results:
+- name: Theorem 1
+  label: thm:heterogeneous_deterministic_bound
+  pdf_pages: [16, 17]
+  summary: Deterministic Frobenius oracle bounds and quadratic structural-error control for the population-quadratic estimator under positive population curvature, score-domination tuning and the stated structural penalty conditions.
+- name: Theorem 2
+  label: thm:independent_trace_recovery
+  pdf_pages: [19]
+  summary: For score radii satisfying the common-event probability bound in equation (4.4), the deterministic bounds hold simultaneously with probability at least 1 - 2 exp(-t), for t >= 1, with the statistical tuning parameters.
+supporting_results:
+- name: Independent-score concentration
+  label: prop:independent_score_concentration
+  note: Separately verified supporting result; not a proof dependency of the selected Theorem 2 declaration.
+- name: Deterministic-bound interface
+  label: thm:heterogeneous_deterministic_bound
+  note: Supporting instance used by Theorem 2; based on the retained Theorem 1 proof.
+- name: Weighted Orlicz-Bernstein lemma
+  label: lem:weighted_orlicz_bernstein
+  note: Separately verified under the retained external matrix-Bernstein theta-form; no public-main PDF page is assigned to this supporting statement.

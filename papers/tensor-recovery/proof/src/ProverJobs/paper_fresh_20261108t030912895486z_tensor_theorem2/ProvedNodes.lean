@@ -1,0 +1,7 @@
+import Lean
+-- Server-owned append-only imports for verified Math nodes.
+import ProverJobs.paper_fresh_20261108t030912895486z_tensor_theorem2.ProvedNodes.Node_1019889822_9ad9f386_6c972103
+import ProverJobs.paper_fresh_20261108t030912895486z_tensor_theorem2.ProvedNodes.Node_3615329251_5882032b_5d7ac0c7
+
+namespace PaperProofTasks.paper_fresh_20261108t030912895486z_tensor_theorem2
+

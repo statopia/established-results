@@ -1,0 +1,5 @@
+import Lean
+import ProverJobs.paper_fresh_20261108t030912895486z_tensor_theorem2.PaperProofInterfaces.Result_r1_04e65f148fe94348a842b310ecd7f6b3
+
+namespace PaperProofTasks.paper_fresh_20261108t030912895486z_tensor_theorem2
+
