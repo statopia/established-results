@@ -65,21 +65,21 @@ theorem statopia_math_node_3319749998_a1fe21ec : ∀ (d1 d2 m : ℕ) (hd1 : 0 < 
         (∀ i, ∫ omega, X i omega ∂nu = 0) →
         (∀ i, Integrable (fun omega (a b : Fin (D1 + D2)) =>
           ∑ k : Fin (D1 + D2), X i omega a k * X i omega k b) nu) →
-        ∀ (v U : ℝ), 0 < v → 0 < U →
-          wobMatOpNorm (fun (a b : Fin (D1 + D2)) =>
-            ∑ i, ∫ omega, ∑ k : Fin (D1 + D2),
-              X i omega a k * X i omega k b ∂nu) ≤ v ^ 2 →
+        ∀ (coeff : Fin Mm → ℝ) (K0 sigma0 : ℝ), 0 < K0 → 0 < sigma0 →
+          (∀ i, wobMatOpNorm (fun (a b : Fin (D1 + D2)) =>
+            ∫ omega, ∑ k : Fin (D1 + D2),
+              X i omega a k * X i omega k b ∂nu) ≤ sigma0 ^ 2 * (coeff i) ^ 2) →
           (∀ i, wobPsi1Norm (fun omega =>
-            wobMatOpNorm (X i omega)) nu ≤ ENNReal.ofReal U) →
+            wobMatOpNorm (X i omega)) nu ≤ ENNReal.ofReal (K0 * |coeff i|)) →
           ∀ (x theta : ℝ), 0 < x → 0 < theta →
-            theta ≤ 1 / (Ceng * U * wobEll C1eng U v) →
+            theta ≤ 1 / (Ceng * K0 * wobEll C1eng K0 sigma0 * wobCoeffLinf coeff) →
             nu {omega | x < ⨆ (w : Fin (D1 + D2) → ℝ),
                 if (∑ a : Fin (D1 + D2), w a ^ 2) = 1
                   then ∑ a : Fin (D1 + D2), ∑ b : Fin (D1 + D2),
                     w a * (∑ i, X i omega a b) * w b
                   else 0}
               ≤ ENNReal.ofReal (((D1 : ℝ) + (D2 : ℝ)) *
-                  Real.exp (-(theta * x) + Ceng * theta ^ 2 * v ^ 2)))
+                  Real.exp (-(theta * x) + Ceng * theta ^ 2 * (sigma0 * wobCoeffL2 coeff) ^ 2)))
     (hC1ge : C1eng ≤ C1) (hCsq : 4 * Ceng ≤ C ^ 2) (hCge : 4 * Ceng ≤ C),
     ∀ (uu : ℝ), 1 ≤ uu →
       mu {omega | C * (sigma * wobCoeffL2 c * Real.sqrt uu
@@ -221,7 +221,7 @@ theorem statopia_math_node_3319749998_a1fe21ec : ∀ (d1 d2 m : ℕ) (hd1 : 0 < 
     filter_upwards with ω
     ring
   set xstar := C * (v * Real.sqrt u + K * wobEll C1 K σ * wobCoeffLinf c * u) with hxdef
-  let W : ℝ := U * wobEll C1eng U v
+  let W : ℝ := K * wobEll C1eng K σ * wobCoeffLinf c
   let θ : ℝ := min (xstar / (2 * Ceng * v ^ 2)) (1 / (2 * Ceng * W))
   have hxpos : 0 < xstar := by
     rw [hxdef]
@@ -243,32 +243,31 @@ theorem statopia_math_node_3319749998_a1fe21ec : ∀ (d1 d2 m : ℕ) (hd1 : 0 < 
         linarith
       exact mul_nonneg (mul_nonneg (mul_nonneg (le_of_lt hK) (le_of_lt hell)) hcLinf_nonneg)
         (by linarith)
-  have helleng : 0 < wobEll C1eng U v := by
+  have helleng : 0 < wobEll C1eng K σ := by
     classical
-    have h : wobEll C1eng U v = 1 + wobLogPlus (C1eng * U / v) := by
+    have h : wobEll C1eng K σ = 1 + wobLogPlus (C1eng * K / σ) := by
       unfold wobEll
-      rw [if_neg (ne_of_gt hXv)]
+      rw [if_neg (ne_of_gt hσ)]
     rw [h]
-    have h2 : 0 ≤ wobLogPlus (C1eng * U / v) := by
+    have h2 : 0 ≤ wobLogPlus (C1eng * K / σ) := by
       unfold wobLogPlus
       exact le_max_right _ _
     linarith
   have hWpos : 0 < W := by
-    show (0 : ℝ) < U * wobEll C1eng U v
-    exact mul_pos hXU helleng
+    exact mul_pos (mul_pos hK helleng) hUpos
   have hθpos : 0 < θ := by
     have hden1 : 0 < 2 * Ceng * v ^ 2 :=
       mul_pos (mul_pos (by norm_num : (0 : ℝ) < 2) hCeng) (pow_pos hXv 2)
     have hden2 : 0 < 2 * Ceng * W :=
       mul_pos (mul_pos (by norm_num : (0 : ℝ) < 2) hCeng) hWpos
     exact lt_min (div_pos hxpos hden1) (one_div_pos.mpr hden2)
-  have hθbound : θ ≤ 1 / (Ceng * U * wobEll C1eng U v) := by
+  have hθbound : θ ≤ 1 / (Ceng * K * wobEll C1eng K σ * wobCoeffLinf c) := by
     have hCW : 0 < Ceng * W := mul_pos hCeng hWpos
-    have hCWU : Ceng * U * wobEll C1eng U v = Ceng * W := by
-      rw [show W = U * wobEll C1eng U v from rfl]
+    have hCWU : Ceng * K * wobEll C1eng K σ * wobCoeffLinf c = Ceng * W := by
+      rw [show W = K * wobEll C1eng K σ * wobCoeffLinf c from rfl]
       ring
     show min (xstar / (2 * Ceng * v ^ 2)) (1 / (2 * Ceng * W))
-      ≤ 1 / (Ceng * U * wobEll C1eng U v)
+      ≤ 1 / (Ceng * K * wobEll C1eng K σ * wobCoeffLinf c)
     rw [hCWU]
     calc min (xstar / (2 * Ceng * v ^ 2)) (1 / (2 * Ceng * W))
         ≤ 1 / (2 * Ceng * W) := min_le_right _ _
@@ -306,31 +305,17 @@ theorem statopia_math_node_3319749998_a1fe21ec : ∀ (d1 d2 m : ℕ) (hd1 : 0 < 
           rwa [Real.log_one] at h
         rw [max_eq_left hl]
         exact le_trans (Real.log_le_log hx hxy) (le_max_left _ _)
-    have hell_le : wobEll C1eng U v ≤ wobEll C1 K σ := by
-      have hvne : v ≠ 0 := ne_of_gt hXv
-      have hApos : 0 < C1eng * U / v := div_pos (mul_pos hC1eng hXU) hXv
-      have hUv : U / v ≤ K / σ := by
-        rw [div_le_iff₀ hXv, hvdef]
-        have hr : (K / σ) * (σ * wobCoeffL2 c) = K * wobCoeffL2 c := by field_simp
-        rw [hr]
-        show K * wobCoeffLinf c ≤ K * wobCoeffL2 c
-        exact mul_le_mul_of_nonneg_left hcl2 (le_of_lt hK)
-      have hAle : C1eng * U / v ≤ C1 * K / σ := by
-        calc C1eng * U / v = C1eng * (U / v) := by ring
-          _ ≤ C1eng * (K / σ) := mul_le_mul_of_nonneg_left hUv (le_of_lt hC1eng)
-          _ ≤ C1 * (K / σ) := by
-              apply mul_le_mul_of_nonneg_right hC1ge
-              exact div_nonneg (le_of_lt hK) (le_of_lt hσ)
-          _ = C1 * K / σ := by ring
+    have hell_le : wobEll C1eng K σ ≤ wobEll C1 K σ := by
+      have hApos : 0 < C1eng * K / σ := div_pos (mul_pos hC1eng hK) hσ
+      have hAle : C1eng * K / σ ≤ C1 * K / σ := by
+        exact div_le_div_of_nonneg_right
+          (mul_le_mul_of_nonneg_right hC1ge hK.le) hσ.le
       have hlog := hmono hApos hAle
-      rw [show wobEll C1eng U v = 1 + wobLogPlus (C1eng * U / v) from by
-            unfold wobEll; rw [if_neg hvne],
-          show wobEll C1 K σ = 1 + wobLogPlus (C1 * K / σ) from by
-            unfold wobEll; rw [if_neg hσne]]
+      simp only [wobEll, if_neg hσne] at *
       linarith
     have hWle : W ≤ K * wobEll C1 K σ * wobCoeffLinf c := by
-      rw [show W = U * wobEll C1eng U v from rfl, show U = K * wobCoeffLinf c from rfl]
-      nlinarith [mul_le_mul_of_nonneg_left hell_le (mul_nonneg (le_of_lt hK) (le_of_lt hUpos))]
+      exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hell_le hK.le) hUpos.le
     have hx1 : C * (v * Real.sqrt u) ≤ xstar := by
       rw [hxdef]
       have hnn : 0 ≤ C * (K * wobEll C1 K σ * wobCoeffLinf c * u) :=
@@ -401,18 +386,54 @@ theorem statopia_math_node_3319749998_a1fe21ec : ∀ (d1 d2 m : ℕ) (hd1 : 0 < 
       _ ≤ -u := by linarith [hB]
   obtain ⟨hXvar', hXpsi', hXexit'⟩ :=
     statopia_math_node_879436075_0ea64926 d1 d2 m hd1 hd2 hm Ω μ c hc K σ hK hσ Z hZmeas hZindep hZint hZ2 hZcenter hZpsi hZgramL hZgramR hZsecond
-  have hXvar : wobMatOpNorm (fun a b => ∑ i, ∫ ω, ∑ k, Xs i ω a k * Xs i ω k b ∂μ) ≤ v ^ 2 := by
-    rw [hvdef]
-    exact hXvar'
-  have hXpsi : ∀ i, wobPsi1Norm (fun ω => wobMatOpNorm (Xs i ω)) μ ≤ ENNReal.ofReal U := by
+  -- Preserve the individual second-moment and Orlicz scales of the dilated
+  -- summands. A total-variance bound alone does not justify the logarithm.
+  have hsingle : ∀ i,
+      wobMatOpNorm (fun a b => ∫ ω, ∑ k, Xs i ω a k * Xs i ω k b ∂μ)
+          ≤ σ ^ 2 * (c i) ^ 2 ∧
+      wobPsi1Norm (fun ω => wobMatOpNorm (Xs i ω)) μ
+          ≤ ENNReal.ofReal (K * |c i|) := by
     intro i
-    exact hXpsi' i
+    by_cases hci : c i = 0
+    · have hzero : Xs i = fun _ => 0 := by
+        funext ω a b
+        dsimp only [Xs]
+        cases finSumFinEquiv.symm a <;> cases finSumFinEquiv.symm b <;> simp [hci]
+      have hop : wobMatOpNorm (0 : Fin (d1 + d2) → Fin (d1 + d2) → ℝ) = 0 := by
+        rw [wobMatOpNorm, Statlib.HighDim.MatrixAnalysis.opNorm_eq_l2]
+        exact norm_zero
+      rw [hzero]
+      simp only [Pi.zero_apply, mul_zero, Finset.sum_const_zero, integral_zero, hci,
+        zero_pow (by norm_num : (2 : ℕ) ≠ 0), mul_zero, abs_zero, ENNReal.ofReal_zero]
+      constructor
+      · exact le_of_eq hop
+      · simp only [hop]
+        simpa only [zero_mul, ENNReal.ofReal_zero] using
+          (statopia_math_node_3919153483_19d29008 Ω μ 0 (by norm_num) (fun _ => (0 : ℝ)))
+    · let cs : Fin 1 → ℝ := fun _ => c i
+      have hcs : cs ≠ 0 := by
+        intro heq
+        have := congrFun heq (0 : Fin 1)
+        exact hci this
+      have hind : iIndepFun (fun _ : Fin 1 => Z i) μ := iIndepFun.of_subsingleton
+      have h := statopia_math_node_879436075_0ea64926 d1 d2 1 hd1 hd2 (by norm_num)
+        Ω μ cs hcs K σ hK hσ (fun _ => Z i) (fun _ => hZmeas i) hind
+        (fun _ => hZint i) (fun _ => hZ2 i) (fun _ => hZcenter i)
+        (fun _ => hZpsi i) (fun _ => hZgramL i) (fun _ => hZgramR i) (fun _ => hZsecond i)
+      have hL2 : (σ * wobCoeffL2 cs) ^ 2 = σ ^ 2 * (c i) ^ 2 := by
+        rw [mul_pow, wobCoeffL2, Real.sq_sqrt (Finset.sum_nonneg (fun j _ => sq_nonneg (cs j)))]
+        simp [cs]
+      have hLinf : wobCoeffLinf cs = |c i| := by simp [wobCoeffLinf, cs]
+      constructor
+      · simpa only [cs, Fin.sum_univ_one, hL2] using h.1
+      · simpa only [cs, hLinf] using h.2.1 (0 : Fin 1)
   have hXexit : ∀ ω, wobMatOpNorm (fun a b => ∑ i, c i * Z i ω a b) =
       ⨆ (w : Fin (d1 + d2) → ℝ),
         if (∑ a, w a ^ 2) = 1 then ∑ a, ∑ b, w a * (∑ i, Xs i ω a b) * w b else 0 :=
     hXexit'
   have hmain := heng d1 d2 m hd1 hd2 hm Ω μ Xs hXmeas hXindep hX2 hXself hXcenter hXsq
-    v U hXv hXU hXvar hXpsi xstar θ hxpos hθpos hθbound
+    c K σ hK hσ (fun i => (hsingle i).1) (fun i => (hsingle i).2)
+    xstar θ hxpos hθpos hθbound
   have hset : {ω | xstar < wobMatOpNorm (fun a b => ∑ i, c i * Z i ω a b)}
       = {ω | xstar < ⨆ (w : Fin (d1 + d2) → ℝ),
               if (∑ a, w a ^ 2) = 1 then ∑ a, ∑ b, w a * (∑ i, Xs i ω a b) * w b else 0} := by

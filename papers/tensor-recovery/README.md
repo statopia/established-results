@@ -26,7 +26,7 @@ The retained [main paper](input/main.pdf) is the official 35-page arXiv v1 PDF. 
 | Basic statistic | Value |
 | --- | ---: |
 | Lean source files | 102 |
-| Physical Lean lines | 20,130 |
+| Physical Lean lines | 20,157 |
 | Passed / selected tasks (main + supporting) | 5/5 (2+3) |
 | Used external references (main results) | 0 |
 | Used external references (all selected targets) | 1 |
@@ -67,9 +67,11 @@ Used external references count distinct citation axioms in the actual recursive 
 
 | Reference | Declaration and source | Direct use |
 | --- | --- | --- |
-| Koltchinskii (2011), cited matrix-Bernstein θ-form | `PaperProofTasks.job_paper_4c6ff5aa99574cfb8a4a99693cfbc6c8.ext_model_2` — [citation:28](proof/src/ProverJobs/job_paper_4c6ff5aa99574cfb8a4a99693cfbc6c8/ExternalNodes/Node_4e38c0b212aeaf238af1.lean#L28) | [Weighted Bernstein proof:68](proof/src/ProverJobs/job_paper_4c6ff5aa99574cfb8a4a99693cfbc6c8/Main.lean#L68) |
+| Tropp (2012), derived single-summand Orlicz–Bernstein θ-form | `PaperProofTasks.job_paper_4c6ff5aa99574cfb8a4a99693cfbc6c8.ext_model_2` — [citation:33](proof/src/ProverJobs/job_paper_4c6ff5aa99574cfb8a4a99693cfbc6c8/ExternalNodes/Node_4e38c0b212aeaf238af1.lean#L33) | [Weighted Bernstein proof:68](proof/src/ProverJobs/job_paper_4c6ff5aa99574cfb8a4a99693cfbc6c8/Main.lean#L68) |
 
-Vladimir Koltchinskii (2011). [*Von Neumann Entropy Penalization and Low Rank Matrix Estimation*](https://arxiv.org/abs/1009.2439), Proposition 2. The retained interface assumes an independent, possibly nonidentically distributed matrix Bernstein θ-form with aggregate variance. Its reduction to the cited iid Proposition 2 is not formalized; this exact interface remains an external assumption. It is not a dependency of either main result.
+Joel A. Tropp (2012). [*User-Friendly Tail Bounds for Sums of Random Matrices*](https://doi.org/10.1007/s10208-011-9099-z). *Foundations of Computational Mathematics, 12, 389–434*, Theorem 6.2 and its matrix-MGF proof (Lemma 6.8). [Author's preprint](https://tropp.caltech.edu/papers/Tro11-User-Friendly-preprint.pdf).
+
+The retained external interface is a derived Orlicz–Bernstein θ-form. For each symmetric summand `X_i`, it requires both `‖E[X_i²]‖op ≤ σ² c_i²` and `‖‖X_i‖op‖ψ₁ ≤ K |c_i|`. Its logarithmic factor uses the single-summand ratio `K/σ`; the sum scale `σ ‖c‖₂` appears only in the variance term. The consumer proves these individual bounds from the original assumptions using singleton dilation instances, then chooses θ to obtain the weighted bound. The single-summand Orlicz-to-moment interpolation and its reduction to Tropp's matrix-MGF argument remain part of this explicit external citation assumption, rather than a separately formalized proof or a verbatim statement of Theorem 6.2. It is not a dependency of either main result.
 
 ## Verification
 
