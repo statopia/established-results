@@ -1,81 +1,147 @@
 {
   "cases": [
     {
-      "key": "papers/repeated-deep-regression/main",
+      "key": "papers/repeated-deep-regression/theorem-1",
       "source": "src",
       "modules": [
-        "ProverJobs.job_paper_1574fdcfec814d558ee3dee791a61f4b.Base",
-        "ProverJobs.job_paper_1574fdcfec814d558ee3dee791a61f4b.ProvedNodes",
-        "ProverJobs.job_paper_1574fdcfec814d558ee3dee791a61f4b.ProvedNodes.Node_3858600833_70f35759_66c6f24d",
-        "ProverJobs.job_paper_1574fdcfec814d558ee3dee791a61f4b.Vocabulary",
-        "ProverJobs.job_paper_383d12cb48d74c8f98648c6beef78bb3.Base",
-        "ProverJobs.job_paper_383d12cb48d74c8f98648c6beef78bb3.ExternalNodes.Node_94432b52633046d7cf21",
-        "ProverJobs.job_paper_383d12cb48d74c8f98648c6beef78bb3.Vocabulary",
-        "ProverJobs.job_paper_8d614b8e54384bdaa316eb81207fecf6.Base",
-        "ProverJobs.job_paper_8d614b8e54384bdaa316eb81207fecf6.ExternalNodes.Node_6515c10a3b2a6920f75d",
-        "ProverJobs.job_paper_8d614b8e54384bdaa316eb81207fecf6.ExternalNodes.Node_c0ecbd1554064cc7a262",
-        "ProverJobs.job_paper_8d614b8e54384bdaa316eb81207fecf6.ProvedNodes",
-        "ProverJobs.job_paper_8d614b8e54384bdaa316eb81207fecf6.ProvedNodes.Node_1156518618_e13ca37b_de059a44",
-        "ProverJobs.job_paper_8d614b8e54384bdaa316eb81207fecf6.ProvedNodes.Node_1212119070_62aa6ec1_e6a3cc8a",
-        "ProverJobs.job_paper_8d614b8e54384bdaa316eb81207fecf6.ProvedNodes.Node_1390765457_210d1e15_5d8f5653",
-        "ProverJobs.job_paper_8d614b8e54384bdaa316eb81207fecf6.ProvedNodes.Node_1903948443_c79ced3a_9da0958a",
-        "ProverJobs.job_paper_8d614b8e54384bdaa316eb81207fecf6.ProvedNodes.Node_2130039367_ac22ae17_25b6ec44",
-        "ProverJobs.job_paper_8d614b8e54384bdaa316eb81207fecf6.ProvedNodes.Node_2210185272_b87383a3_4849efda",
-        "ProverJobs.job_paper_8d614b8e54384bdaa316eb81207fecf6.ProvedNodes.Node_2785853616_1d52636d_2cae0d02",
-        "ProverJobs.job_paper_8d614b8e54384bdaa316eb81207fecf6.ProvedNodes.Node_2829917225_53cae5d1_9b597699",
-        "ProverJobs.job_paper_8d614b8e54384bdaa316eb81207fecf6.ProvedNodes.Node_2912637286_53196a25_075e65c7",
-        "ProverJobs.job_paper_8d614b8e54384bdaa316eb81207fecf6.ProvedNodes.Node_3098222659_8397580a_5211a45a",
-        "ProverJobs.job_paper_8d614b8e54384bdaa316eb81207fecf6.Vocabulary",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.Base",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.ExternalNodes.Node_31d1bfda1f2c4bccb0b1",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.PaperProofInterfaces.Result_r1_8e140b0ad7e34b6cbff6d58f43cd4e1d",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.PaperProofInterfaces.Result_r4_ca83ae08893c497f9e70940ee4dba991",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.PaperProofInterfaces.Result_r7_27863536a81849878cf4d6dc79d21dbe",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.PaperProofInterfaces.Result_r8_e343c8253c2e4ab7a3769d098ab27284",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.ProofSupport.ExpectedSupRestriction",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.ProofSupport.PointwiseSeparability",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.ProvedNodes",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.ProvedNodes.Node_1164508671_4013cd2b_07488e9f",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.ProvedNodes.Node_1194647586_08143ca6_5fc8e5eb",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.ProvedNodes.Node_1928020627_7c479ed8_83bfa194",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.ProvedNodes.Node_1985255396_d777e722_08557e48",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.ProvedNodes.Node_2933192278_9a0e3317_3c979d9d",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.ProvedNodes.Node_294699487_224d6cfa_622fabe3",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.ProvedNodes.Node_3070932353_56484c4e_bbffe77f",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.ProvedNodes.Node_346034670_5d73780e_9324d444",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.ProvedNodes.Node_3805701343_fc432acd_09cfcc2b",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.ProvedNodes.Node_388877899_e269fd78_7b6b480c",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.ProvedNodes.Node_4168644478_42c29445_54dc375b",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.ProvedNodes.Node_705087346_cfee792d_2f3f98bd",
-        "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.Vocabulary"
+        "ProverJobs.e2e_r6_drep1_20261207.Base",
+        "ProverJobs.e2e_r6_drep1_20261207.ExternalNodes.Node_103826e30030eda123b2",
+        "ProverJobs.e2e_r6_drep1_20261207.ExternalNodes.Node_3af2af7736d446499f65",
+        "ProverJobs.e2e_r6_drep1_20261207.ExternalNodes.Node_6969372125f7458d8aaa",
+        "ProverJobs.e2e_r6_drep1_20261207.ExternalNodes.Node_db4d645b77957b8d955d",
+        "ProverJobs.e2e_r6_drep1_20261207.Main",
+        "ProverJobs.e2e_r6_drep1_20261207.PaperProofInterfaces.Result_r1_925fdcda8a7c426e9c9fb3a00c487e10",
+        "ProverJobs.e2e_r6_drep1_20261207.PaperProofInterfaces.Result_r3_7177dac17a9f48e187c5502606dcb7ff",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_1028807887_e9c1174b_63be8a85",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_117693495_24596a49_4ec6c798",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_1255532641_98230217_916a10fa",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_1331615604_23f8117c_7d7d6275",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_1359906686_f4a4a7a5_248663aa",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_1434212044_5e35fae7_1c7a1c1b",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_1488104644_9e55f2d9_640856f7",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_1611395685_d4ad9fe9_2a3fda2e",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_1692328963_d4d34168_bfad7988",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_1789624192_3789012b_45ff9227",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_2078023492_2474b344_e130c0da",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_2087767098_7695330e_460d7da6",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_2266953861_93cc9521_3f423a4a",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_2371947732_63985020_3d89e0ef",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_2403299591_8c593ac4_3e50a9fc",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_2526508110_7f5c8d23_d3c13751",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_2688691659_5b61b32a_f05dcee1",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_2858052862_09137651_042c8fa5",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_2986333853_bce48d30_9a0cd7a5",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_3049548689_1856158b_b4fb4c1f",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_3065369570_1a5d2098_b601b122",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_3181724952_991bed4e_bceccb36",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_3267877767_c1abf523_4027ba21",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_3637666432_57f47d35_5451e183",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_3651338586_e6a81343_66e79461",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_3708348416_22a1dd71_cacdabf5",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_394686952_30c8121a_0b4e5e9f",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_4092618801_e69d8edc_39f6e58a",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_4175484744_b6d35fb5_0632a169",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_4208409860_8aeb55c6_721c3f8c",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_4261890760_cab409cb_dd8998b8",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_554151898_2e3674fd_2817ee52",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_614886114_352f1d3e_4f07b354",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_656693970_1ad2cd17_24eaac32",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_826022766_b7f29e90_df470e78",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_846548078_94df54f4_91e3614c",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_890507745_2140b4eb_0e5c115c",
+        "ProverJobs.e2e_r6_drep1_20261207.ProvedNodes.Node_974231129_40190ae0_8e1ef794",
+        "ProverJobs.e2e_r6_drep1_20261207.Vocabulary",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.Base",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ExternalNodes.Node_6515c10a3b2a6920f75d",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ExternalNodes.Node_b2cc1bfc444053ead1cb",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.Main",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ProvedNodes",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ProvedNodes.Node_1095226092_2a41b8a4_a5ec3583",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ProvedNodes.Node_1132324037_3204cfb6_5f1e9d5d",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ProvedNodes.Node_1935500225_d82177ab_6e660071",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ProvedNodes.Node_1960230693_571483dc_ab206acd",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ProvedNodes.Node_2067302113_50cc03ce_bc676376",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ProvedNodes.Node_3021961334_5dddade9_61dd96b1",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ProvedNodes.Node_3039109636_0658e54a_527f4838",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ProvedNodes.Node_3151990935_ee482c0e_c67e727c",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ProvedNodes.Node_3259048506_01911e13_1f8fcfcc",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ProvedNodes.Node_3586376209_0a0d3e42_0d507b53",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ProvedNodes.Node_4110840354_27b06e4f_0455dfd4",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ProvedNodes.Node_567435740_a4e462dc_c7f2f1aa",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ProvedNodes.Node_916710997_cdd72b3e_fefaed6c",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ProvedNodes.Node_938525780_9f6fd2b0_d4ff3517",
+        "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.Vocabulary",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.Base",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ExternalNodes.Node_4e38c0b212aeaf238af1",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ExternalNodes.Node_6515c10a3b2a6920f75d",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.Main",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_1171935665_b7696a4f_7e6c75b3",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_1211320015_71339aca_067b2592",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_1281580006_43b541b0_8ec7ef8c",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_1418987098_4c6d064c_cf533aad",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_143161106_e82222d5_49199125",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_1493640170_60b3e6e2_745680dd",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_1617437353_ae1b4218_d3ee69ab",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_1654158370_8dbb5c2c_bc1dbf1a",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_1755520958_44b5abda_49e0c252",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_1888739706_99755842_0e969a67",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_1956770211_9175275d_2cc4624f",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_1980288874_66bbae27_9d26602d",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_201262148_99113c52_a0e5f92f",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_223169480_64077207_1e780802",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_2238248273_4f106428_aeee9e15",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_2332931932_aacd5f8b_53264da9",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_2354896801_34dc8176_fb3637cd",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_2773126744_31a7edbd_1db2546d",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_2826286112_d80fd4e9_e566df16",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_2999280617_3e56af24_4f839929",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_3009055916_2b9d53bd_f8eaaf78",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_3077031921_baac2304_8487507e",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_3110335803_0202e91a_a74fa437",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_3259072478_b50e312f_5881ae95",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_3609712553_7674ebda_522f3ccb",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_3619813609_0502b41d_d862fe07",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_3650864021_8a6639cb_fea16a43",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_3764955129_a13e48fb_a77f9827",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_3931315607_b0270587_15dba1f7",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_3946401163_c16b7c13_5ed9ebe1",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_404086532_6fa07654_77b2d894",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_4132921974_a3a12156_80ef8cde",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_4221259829_ccea972b_93401dfc",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_4265748286_76280a65_9796713b",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_435110320_3712a3eb_2e909349",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_508169132_0126fbb9_fd9a00ad",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_547437943_24ab678f_f9680648",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_555403360_8ea85f86_61722d98",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_568977205_9904abdd_4f06005a",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_804772025_13389ac2_7e656caa",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ProvedNodes.Node_979885596_59f2b758_2b3a0484",
+        "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.Vocabulary"
       ],
       "targets": [
         {
-          "module": "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.PaperProofInterfaces.Result_r7_27863536a81849878cf4d6dc79d21dbe",
-          "declaration": "PaperProofTasks.paper_fresh_20261030t103504286z_deep_regression.Statlib.Imported.Theorem_2_1_first_main_theorem_thm_thm1_non_asymptotic_prediction_error_bound_for_repeated_measurements_regression",
+          "module": "ProverJobs.e2e_r6_drep1_20261207.Main",
+          "declaration": "PaperProofTasks.e2e_r6_drep1_20261207.Statlib.Imported.Theorem_1_thm_thm1_Deep_Regression_for_Repeated_Measurements",
           "allowedAxioms": [
-            "PaperProofTasks.job_paper_383d12cb48d74c8f98648c6beef78bb3.massart_countable_average_tail",
-            "PaperProofTasks.job_paper_8d614b8e54384bdaa316eb81207fecf6.ext_model_1"
+            "PaperProofTasks.e2e_r6_drep1_20261207.ext_model_4",
+            "PaperProofTasks.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ExternalRevision_c4dc75bc954da59b692294af14480d897fd899669225620c9ca307a80cdcacba.citation",
+            "PaperProofTasks.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ext_model_2"
           ]
         },
         {
-          "module": "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.PaperProofInterfaces.Result_r8_e343c8253c2e4ab7a3769d098ab27284",
-          "declaration": "PaperProofTasks.job_paper_8d614b8e54384bdaa316eb81207fecf6.Statlib.Imported.paper_8d614b8e54384bdaa316eb81207fecf6",
+          "module": "ProverJobs.job_paper_01c6a64047f34ddc8571c7c136ef6dab.Main",
+          "declaration": "PaperProofTasks.job_paper_01c6a64047f34ddc8571c7c136ef6dab.Statlib.Imported.paper_01c6a64047f34ddc8571c7c136ef6dab",
           "allowedAxioms": [
-            "PaperProofTasks.job_paper_383d12cb48d74c8f98648c6beef78bb3.massart_countable_average_tail",
-            "PaperProofTasks.job_paper_8d614b8e54384bdaa316eb81207fecf6.ext_model_1"
+            "PaperProofTasks.job_paper_01c6a64047f34ddc8571c7c136ef6dab.ExternalRevision_c4dc75bc954da59b692294af14480d897fd899669225620c9ca307a80cdcacba.citation"
           ]
         },
         {
-          "module": "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.PaperProofInterfaces.Result_r1_8e140b0ad7e34b6cbff6d58f43cd4e1d",
-          "declaration": "PaperProofTasks.job_paper_1574fdcfec814d558ee3dee791a61f4b.Statlib.Imported.paper_1574fdcfec814d558ee3dee791a61f4b",
-          "allowedAxioms": []
-        },
-        {
-          "module": "ProverJobs.paper_fresh_20261030t103504286z_deep_regression.PaperProofInterfaces.Result_r4_ca83ae08893c497f9e70940ee4dba991",
-          "declaration": "PaperProofTasks.job_paper_383d12cb48d74c8f98648c6beef78bb3.Statlib.Imported.paper_383d12cb48d74c8f98648c6beef78bb3",
+          "module": "ProverJobs.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.Main",
+          "declaration": "PaperProofTasks.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.Statlib.Imported.paper_f9594dd6298f4f5f80ad99dbefb1ae52",
           "allowedAxioms": [
-            "PaperProofTasks.job_paper_383d12cb48d74c8f98648c6beef78bb3.massart_countable_average_tail"
+            "PaperProofTasks.job_paper_f9594dd6298f4f5f80ad99dbefb1ae52.ext_model_2"
           ]
         }
       ]
@@ -83,6 +149,78 @@
   ],
   "cache": {
     "modules": [
+      {
+        "module": "Statlib.HypothesisTesting.Nonparametric.MannWhitney",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HypothesisTesting/Nonparametric/MannWhitney.olean",
+            "sha256": "38108127ca088241e5921ee14a715bca22bd8c9a6c4415bd0bf33a3547047843",
+            "bytes": 2372488
+          }
+        ]
+      },
+      {
+        "module": "Statlib.Nonparametric.Approximation.Metric",
+        "imports": [
+          "Init",
+          "Statlib.Nonparametric.Vocabulary.Risk"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/Nonparametric/Approximation/Metric.olean",
+            "sha256": "9f4fa11e5044a6053d8705db702c54cb5f293be792e9c8fe89f0b859e9299b0d",
+            "bytes": 275136
+          }
+        ]
+      },
+      {
+        "module": "Statlib.Nonparametric.Vocabulary.FunctionClasses",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/Nonparametric/Vocabulary/FunctionClasses.olean",
+            "sha256": "cea1c1db86546a599e0fcddfb3b3a2a64f65a40aed118e8ee5e72ee90f7eaeb6",
+            "bytes": 107864
+          }
+        ]
+      },
+      {
+        "module": "Statlib.Nonparametric.Vocabulary.Loss",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/Nonparametric/Vocabulary/Loss.olean",
+            "sha256": "cd715955456d21164b3d917b65d6bc2327eca9afc0ff7323c154917be27a5979",
+            "bytes": 94280
+          }
+        ]
+      },
+      {
+        "module": "Statlib.Nonparametric.Vocabulary.Risk",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.Nonparametric.Vocabulary.FunctionClasses",
+          "Statlib.Nonparametric.Vocabulary.Loss"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/Nonparametric/Vocabulary/Risk.olean",
+            "sha256": "e655bd393ce89e7560714af3f344ce4e683e43b1e6b27f48a1bbc15800bf721d",
+            "bytes": 84208
+          }
+        ]
+      },
       {
         "module": "Statlib.StatFoundation.BasicAnalysis.ENNRealBridge",
         "imports": [
@@ -98,64 +236,7 @@
         ]
       },
       {
-        "module": "Statlib.StatFoundation.EmpiricalProcess.Symmetrization",
-        "imports": [
-          "Init",
-          "Mathlib",
-          "Statlib.StatFoundation.Vocabulary"
-        ],
-        "files": [
-          {
-            "path": "lib/lean/Statlib/StatFoundation/EmpiricalProcess/Symmetrization.olean",
-            "sha256": "decae6d6752bc9b32223b2cc036b929009492835d7337a3330007aaa000ecc2a",
-            "bytes": 1926464
-          }
-        ]
-      },
-      {
-        "module": "Statlib.StatFoundation.Vocabulary",
-        "imports": [
-          "Init",
-          "Statlib.StatFoundation.Vocabulary.RandomVariable",
-          "Statlib.StatFoundation.Vocabulary.Independence",
-          "Statlib.StatFoundation.Vocabulary.ParametricFamily",
-          "Statlib.StatFoundation.Vocabulary.OrliczNorm",
-          "Statlib.StatFoundation.Vocabulary.EmpiricalProcess",
-          "Statlib.StatFoundation.Vocabulary.CoveringNumbers",
-          "Statlib.StatFoundation.Vocabulary.VCDimension",
-          "Statlib.StatFoundation.Vocabulary.StochasticOrder",
-          "Statlib.StatFoundation.Vocabulary.UniformIntegrability",
-          "Statlib.StatFoundation.Vocabulary.FiniteCoordinate",
-          "Statlib.StatFoundation.Vocabulary.Conformal",
-          "Statlib.StatFoundation.Vocabulary.GaussianCriticalValue",
-          "Statlib.StatFoundation.Vocabulary.MaxType",
-          "Statlib.StatFoundation.Vocabulary.Resampling"
-        ],
-        "files": [
-          {
-            "path": "lib/lean/Statlib/StatFoundation/Vocabulary.olean",
-            "sha256": "0d75c2c1c664dda054e755c72b74b611f2af82d4d8c94829320ee63a263b8b6f",
-            "bytes": 44664
-          }
-        ]
-      },
-      {
-        "module": "Statlib.StatFoundation.Vocabulary.Conformal",
-        "imports": [
-          "Init",
-          "Mathlib",
-          "Statlib.StatFoundation.Vocabulary.Independence"
-        ],
-        "files": [
-          {
-            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/Conformal.olean",
-            "sha256": "28cc6440166ecd1c88908055f0ef53e67247b448c20f16a3cac2b941e14d57c0",
-            "bytes": 77104
-          }
-        ]
-      },
-      {
-        "module": "Statlib.StatFoundation.Vocabulary.CoveringNumbers",
+        "module": "Statlib.StatFoundation.EmpiricalProcess.RademacherContraction",
         "imports": [
           "Init",
           "Mathlib",
@@ -163,9 +244,9 @@
         ],
         "files": [
           {
-            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/CoveringNumbers.olean",
-            "sha256": "db620ec2aef8f590a21e65267299b0d97f63fc62be9bb18cc6df9d95472d2485",
-            "bytes": 245792
+            "path": "lib/lean/Statlib/StatFoundation/EmpiricalProcess/RademacherContraction.olean",
+            "sha256": "0d61a2c30036ad72163bf7f71cb585443fc431ad5797c85990a808be06e8af1f",
+            "bytes": 952768
           }
         ]
       },
@@ -180,162 +261,6 @@
             "path": "lib/lean/Statlib/StatFoundation/Vocabulary/EmpiricalProcess.olean",
             "sha256": "2c1847034cf0dd490f678cb7ca51fb8998e766c0c203333e23942c14e9336dbd",
             "bytes": 108128
-          }
-        ]
-      },
-      {
-        "module": "Statlib.StatFoundation.Vocabulary.FiniteCoordinate",
-        "imports": [
-          "Init",
-          "Mathlib",
-          "Statlib.StatFoundation.Vocabulary.StochasticOrder"
-        ],
-        "files": [
-          {
-            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/FiniteCoordinate.olean",
-            "sha256": "949f65ab8d9922f3e9c505f54f34e997b5f27003a40163988f7dc72e4306814d",
-            "bytes": 90336
-          }
-        ]
-      },
-      {
-        "module": "Statlib.StatFoundation.Vocabulary.GaussianCriticalValue",
-        "imports": [
-          "Init",
-          "Mathlib"
-        ],
-        "files": [
-          {
-            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/GaussianCriticalValue.olean",
-            "sha256": "73fa1af6617c3c9c3dd50928447b0d942f8f81102e5416fc33af4cd7200a7531",
-            "bytes": 50576
-          }
-        ]
-      },
-      {
-        "module": "Statlib.StatFoundation.Vocabulary.Independence",
-        "imports": [
-          "Init",
-          "Mathlib"
-        ],
-        "files": [
-          {
-            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/Independence.olean",
-            "sha256": "1a77d0dd36c329f15895d1b66c52cc7d743d5c477e0939251b77f22493d6253c",
-            "bytes": 55216
-          }
-        ]
-      },
-      {
-        "module": "Statlib.StatFoundation.Vocabulary.MaxType",
-        "imports": [
-          "Init",
-          "Mathlib"
-        ],
-        "files": [
-          {
-            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/MaxType.olean",
-            "sha256": "99beb3f8b7bdd6492e6fc7f02888b524938e6031199d82a59963ba8265fb4756",
-            "bytes": 66920
-          }
-        ]
-      },
-      {
-        "module": "Statlib.StatFoundation.Vocabulary.OrliczNorm",
-        "imports": [
-          "Init",
-          "Mathlib"
-        ],
-        "files": [
-          {
-            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/OrliczNorm.olean",
-            "sha256": "e5c119153481c4786902366aea7c5bbab50f87ce2b3f644b0ca02651f4dcee62",
-            "bytes": 65328
-          }
-        ]
-      },
-      {
-        "module": "Statlib.StatFoundation.Vocabulary.ParametricFamily",
-        "imports": [
-          "Init",
-          "Mathlib"
-        ],
-        "files": [
-          {
-            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/ParametricFamily.olean",
-            "sha256": "370fcb132fa142cc0a193d8f83768d8ca7f42c9bbe863ee2c42b31754b302bc6",
-            "bytes": 88200
-          }
-        ]
-      },
-      {
-        "module": "Statlib.StatFoundation.Vocabulary.RandomVariable",
-        "imports": [
-          "Init",
-          "Mathlib"
-        ],
-        "files": [
-          {
-            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/RandomVariable.olean",
-            "sha256": "2ab20c5afa14d5b6c2d7b2305789c9ef26fbcda7166f77fbd55aaf4d424c943a",
-            "bytes": 124368
-          }
-        ]
-      },
-      {
-        "module": "Statlib.StatFoundation.Vocabulary.Resampling",
-        "imports": [
-          "Init",
-          "Mathlib",
-          "Statlib.StatFoundation.Vocabulary.MaxType"
-        ],
-        "files": [
-          {
-            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/Resampling.olean",
-            "sha256": "aef93a1291262e6084aeff2cf2d8b3b8bc00cf5bb97a9e9200b9d8a32a51670b",
-            "bytes": 99960
-          }
-        ]
-      },
-      {
-        "module": "Statlib.StatFoundation.Vocabulary.StochasticOrder",
-        "imports": [
-          "Init",
-          "Mathlib"
-        ],
-        "files": [
-          {
-            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/StochasticOrder.olean",
-            "sha256": "649da2c9101df8151746a78910fcb4b9f2e2d5624dd49effed56080170b32c13",
-            "bytes": 120816
-          }
-        ]
-      },
-      {
-        "module": "Statlib.StatFoundation.Vocabulary.UniformIntegrability",
-        "imports": [
-          "Init",
-          "Mathlib.MeasureTheory.Function.UniformIntegrable"
-        ],
-        "files": [
-          {
-            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/UniformIntegrability.olean",
-            "sha256": "cfb6b0958f503d1e2d2cff4ec326b5c5fc5b9da8adee9791183fa02b64b64f35",
-            "bytes": 79504
-          }
-        ]
-      },
-      {
-        "module": "Statlib.StatFoundation.Vocabulary.VCDimension",
-        "imports": [
-          "Init",
-          "Mathlib"
-        ],
-        "files": [
-          {
-            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/VCDimension.olean",
-            "sha256": "30959e4a6f6a32d83ea76ec6cfe74153755351eb53b535f29eea12c1388fdd50",
-            "bytes": 420920
           }
         ]
       }

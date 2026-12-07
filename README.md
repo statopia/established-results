@@ -7,7 +7,7 @@ Technical report: Ziyuan Chen, Tong Gan, Wei Zhang, Ruofei Fang, Boyue Tang, Zhe
 - [Statopia Prover](https://prover.statopia.ai/)
 - [Statlib](https://statlib.statopia.ai/)
 
-The collection contains 83 statistics problems, six guided IMO results, eighteen papers (21 main developments and 81 supporting tasks), and a neural-network approximation component.
+The collection contains 83 statistics problems, six guided IMO results, eighteen papers (21 main developments and 80 supporting tasks), and a neural-network approximation component.
 
 - [Paper results](papers/README.md)
 - [Statistics benchmark](statistics-benchmark/README.md)
@@ -29,7 +29,7 @@ The archived proofs depend on our internal Statlib library. The dependency cache
 | [Lipschitz-controlled approximation — Theorem 4.1](papers/lipschitz-approximation/README.md) | 914 | 280,059 | 243 | 1 | 19/19 (1+18) |
 | [Tensor recovery — Theorems 1–2](papers/tensor-recovery/README.md) | 102 | 20,157 | 307 | 0 | 5/5 (2+3) |
 | [ProTrans — Theorem 1 (corrected model-shift bound)](papers/protrans/README.md) | 88 | 11,643 | 44 | 0 | 10/10 (1+9) |
-| [Deep Regression for Repeated Measurements — Theorem 2.1](papers/repeated-deep-regression/README.md) | 44 | 8,774 | 17 | 2 | 4/4 (1+3) |
+| [Deep Regression for Repeated Measurements — Theorem 1 (revised manuscript)](papers/repeated-deep-regression/README.md) | 115 | 32,670 | 8 | 3 | 3/3 (1+2) |
 | [Nonparametric Prior Learning — Theorems 2.4 and 3.3 (specified formulations)](papers/nonparametric-prior-learning/README.md) | 154 | 34,200 | 31 | 1 | 2/2 (2+0) |
 | [HulC — Theorem 1](papers/hulc/README.md) | 15 | 1,397 | 1 | 0 | 2/2 (1+1) |
 | [HMC — Theorems 2.2 (i–ii) and 5.14](papers/hmc/README.md) | 73 | 7,214 | 2 | 1 | 8/8 (2+6) |

@@ -1,0 +1,1199 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{enumerate}
+\usepackage{natbib}
+\usepackage{url} % not crucial - just used below for the URL 
+
+%\pdfminorversion=4
+% NOTE: To produce blinded version, replace "0" with "1" below.
+\newcommand{\blind}{0}
+
+% DON'T change margins - should be 1 inch all around.
+\addtolength{\oddsidemargin}{-.5in}%
+\addtolength{\evensidemargin}{-1in}%
+\addtolength{\textwidth}{1in}%
+\addtolength{\textheight}{1.7in}%
+\addtolength{\topmargin}{-1in}%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%% ysx add
+\RequirePackage{amsthm,amsmath,amsfonts,amssymb,subcaption,booktabs,multirow}
+\usepackage{pdflscape}
+\usepackage{floatrow}
+\floatsetup[table]{capposition=top}
+\usepackage{makecell}
+\usepackage{threeparttable}
+\allowdisplaybreaks
+%\RequirePackage[numbers]{natbib}
+% \RequirePackage[authoryear]{natbib}%% uncomment this for author-year citations
+\RequirePackage[colorlinks,citecolor=blue,urlcolor=blue]{hyperref}
+\RequirePackage{graphicx}
+\theoremstyle{plain}
+\newtheorem{axiom}{Axiom}
+\newtheorem{claim}[axiom]{Claim}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+%\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{example}{Example}
+\newtheorem*{fact}{Fact}
+\newtheorem*{pft}{Proof of Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{assertion}{Assertion}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% \newcommand{\tabincell}[2]{\begin{tabular}{@{}#1@{}}#2\end{tabular}}
+
+\newcommand{\fo}{f^{\circ}}
+\newcommand{\go}{g^{\circ}}
+\newcommand{\xx}{x}
+\newcommand{\x}{X}
+\newcommand{\bs}{\boldsymbol{s}}
+\newcommand{\bk}{\boldsymbol{k}}
+\newcommand{\bl}{\boldsymbol{l}}
+\newcommand{\bu}{\boldsymbol{u}}
+\newcommand{\bo}{\boldsymbol{0}}
+\newcommand{\bv}{\boldsymbol{v}}
+\newcommand{\ba}{\boldsymbol{a}}
+\newcommand{\bka}{\boldsymbol{\kappa}}
+\newcommand{\cf}{\int_{\Omega}(f-\fo)^2d\mathcal{P}_{\x}}
+\newcommand{\chf}{\int_{\Omega}(\hat f-\fo)^2d\mathcal{P}_{\x}}
+\newcommand{\ctf}{\int_{\Omega}(\tilde f-\fo)^2d\mathcal{P}_{\x}}
+\newcommand{\cef}{\sum_{i=1}^{n}\sum_{j=1}^{m}\left( f(\x_{ij})-\fo(\x_{ij})\right)^2}
+\newcommand{\cehf}{\sum_{i=1}^{n}\sum_{j=1}^{m}\left( \hat f(\x_{ij})-\fo(\x_{ij})\right)^2}
+\newcommand{\cetf}{\sum_{i=1}^{n}\sum_{j=1}^{m}\left( \tilde  f(\x_{ij})-\fo(\x_{ij})\right)^2}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\nn}{\mathcal{FNN}}
+\newcommand{\sm}{s_{\text{min} }}
+\newcommand{\sM}{s_{\text{max} }}
+\newcommand{\relu}{\operatorname{ReLU}}
+\newcommand{\ham}{\operatorname{Ham}}
+\newcommand{\kl}{\operatorname{KL}}
+\newcommand{\diag}{\operatorname{diag}}
+\usepackage{tikz}
+\newcommand{\ts}{\tilde{s}}
+\newcommand{\sso}{s_{0}}
+\newcommand{\ddo}{d_{0}}
+\newcommand{\ds}{\varrho}
+\newcommand{\pef}{\mathcal{E}_{\fo}(\hat{f}_{nm})}
+\newcommand{\pefn}{\mathcal{E}_{\fo}(\hat{f}_{n})}
+\newcommand{\pefh}{\mathcal{E}_{\fo}(\hat{f})}
+\newcommand{\delf}{\Delta_{nm}(\hat{f}_{nm})}
+\newcommand{\vc}{\operatorname{VCdim}}
+\newcommand{\hmfhf}{\hat{\mathcal{E}}_{\fo}(\hat{f})}
+
+\newcounter{cnstcnt}
+\newcommand{\xc}{% 
+   \refstepcounter{cnstcnt}%
+   \ensuremath{c_{\thecnstcnt}}
+}
+\newcommand{\jc}[1]{\ensuremath{c_{\ref{#1}}}}
+
+\newcounter{bnstcnt}
+\newcommand{\xb}{% 
+   \refstepcounter{bnstcnt}%
+   \ensuremath{b_{\thebnstcnt}}
+%   \refstepcounter{cnstcnt}%
+%   \ensuremath{c_{\thecnstcnt}}
+}
+\newcommand{\jb}[1]{\ensuremath{b_{\ref{#1}}}}
+
+\newcounter{dbnstcnt}
+\newcommand{\xdb}{% 
+   \refstepcounter{dbnstcnt}%
+   \ensuremath{B_{\thedbnstcnt}}
+}
+\newcommand{\jdb}[1]{\ensuremath{B_{\ref{#1}}}}
+
+
+% ysx加
+\usepackage{enumerate}
+\newtheorem{manualtheoreminner}{Assumption}
+\newenvironment{manualtheorem}[1]{%
+  \renewcommand\themanualtheoreminner{#1}%
+  \manualtheoreminner
+}{\endmanualtheoreminner}
+
+% \usepackage{xr-hyper}
+% \usepackage{hyperref}
+% \makeatletter
+% \newcommand*{\addFileDependency}[1]{
+% \typeout{(#1)}
+% \@addtofilelist{#1}
+% \IfFileExists{#1}{}{\typeout{No file #1.}}
+% }
+% \makeatother
+
+% \newcommand*{\myexternaldocument}[1]{%
+% \externaldocument{#1}%
+% \addFileDependency{#1.tex}%
+% \addFileDependency{#1.aux}%
+% }
+% \myexternaldocument{Deep_Regression_for_Repeated_Measurements_supp}
+
+
+
+
+
+\begin{document}
+
+%\bibliographystyle{natbib}
+
+\def\spacingset#1{\renewcommand{\baselinestretch}%
+{#1}\small\normalsize} \spacingset{1}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+	\if0\blind
+	{
+		\title{\bf Deep Regression for Repeated Measurements}
+		\author{
+			Shunxing Yan 
+                \thanks{Shunxing Yan is the first author,  E-mail: sxyan@stu.pku.edu.cn}
+                \\    
+			School of Mathematical Sciences, Center for Statistical Science, \\
+			Peking University, Beijing, China\\ 
+			Fang Yao
+			\thanks{
+				Fang Yao is the corresponding author, E-mail: fyao@math.pku.edu.cn.
+			}
+            \hspace{.2cm} 
+			\\
+			School of Mathematical Sciences, Center for Statistical Science, \\
+			Peking University, Beijing, China\\ 
+                Hang Zhou 
+                \thanks{hgzhou@ucdavis.edu}
+                \\Department of Statistics, University of California Davis, USA
+		}  
+		\date{}
+		\maketitle
+	} \fi
+	
+
+\if1\blind
+{
+  \bigskip
+  \bigskip
+  \bigskip
+  \begin{center}
+    {\LARGE \bf Deep Regression for Repeated Measurements}
+\end{center}
+  \medskip
+} \fi
+
+\bigskip
+\begin{abstract}
+Nonparametric mean function regression with repeated measurements serves as a cornerstone for many statistical branches, such as longitudinal/panel/functional data analysis.  
+In this work, we investigate this problem using fully connected deep neural network (DNN) estimators with flexible shapes.
+A novel theoretical framework allowing arbitrary sampling frequency is established by adopting empirical process techniques to tackle clustered dependence. 
+We then consider the DNN estimators for H\"older target function and illustrate a key phenomenon, the phase transition in the convergence rate, inherent to repeated measurements and its connection to the curse of dimensionality. 
+Furthermore, we study several examples with low intrinsic dimensions, including the hierarchical composition model, low-dimensional support set and anisotropic H\"older smoothness. We also obtain new approximation results and matching lower bounds to demonstrate the adaptivity of the DNN estimators for circumventing the curse of dimensionality. 
+Simulations and real data examples are provided to support our theoretical findings and practical implications. 
+\end{abstract}
+
+\noindent%
+{\it Keywords:} Clustered dependence,  Functional data, Fully connected ReLU neural networks, Intrinsic dimension, Phase transition
+\vfill
+
+\newpage
+\spacingset{1.9} % DON'T change the spacing!
+
+
+\section{Introduction}
+\subsection{Literature Review}
+Repeated measurements collected from a sample of subjects have been extensively investigated in statistics, finding applications across fields like biomedicine, epidemiology, economics, and engineering. 
+These observations typically possess dependence within subjects while being independent across subjects, also referred to as ``clustered dependence''.
+Consequently, several statistical branches have emerged, including longitudinal data analysis \citep{diggle2002analysis,weiss2005modeling,hedeker2006longitudinal},  panel data analysis \citep{chamberlain1984panel, baltagi2008econometric, hsiao2022analysis}, and functional data analysis \citep{ramsay2005,ferraty2006nonparametric,hsing2015theoretical}.
+Among these, estimating the mean function is a fundamental problem and serves as a crucial step for subsequent analyses. 
+
+Classical nonparametric regression methods \citep{rice1983smoothing, fan1992variable} have addressed this for longitudinal data that typically have finite measurements per subject \citep[i.e., finite sampling frequencies,][]{brumback1998smoothing, lin2000nonparametric}, while cases that allow the sampling frequency to infinity were established in the context of functional data by \citet{cai2011optimal} and \citet{zhang2016sparse}. 
+This line of research on traditional methods spanning over 20 years reflects the challenges and significance of establishing a unified method with theory for various sampling schemes, especially exploring the effect of sampling frequencies and indicating how densely such measurements are needed to achieve the optimal rate of convergence. 
+Moreover, traditional nonparametric methods are usually for univariate or low-dimensional covariates and suffer from the curse of dimensionality. 
+Hence, estimators based on modern tools like neural networks are desired, given the success achieved by deep learning in recent years.
+
+
+
+
+
+Deep neural networks (DNNs) with ReLU activation function have rapidly received increasing attention with a vast literature emerging, due to its computational power and approximation ability \citep{telgarsky2016benefits,fan2021selective}. 
+\citet{yarotsky2017error,schmidtaos,yarotsky2018optimal, kohler2021rate} have established non-asymptotic approximation bounds for sparsely connected or more implementable ReLU DNNs.
+Recently, \citet{shen2020}, \citet{lu2021deep} and  \citet{shen2022optimal} established the (nearly) optimal rate of approximation of fully connected neural networks in terms of both width and depth. 
+A crucial preponderance of DNNs is the adaptability to various low intrinsic-dimensional structures that may circumvent curse of dimensionality. 
+Without specific structure knowledge, DNNs automatically approximate the composition models \citep{bauer2019deep, schmidtaos, kohler2021rate} that contain the common semiparametric models, and various smoothness settings \citep{barron1993universal,suzuki2018adaptivity,suzuki2021deep}. 
+Another perspective is that the predictor lies on a low-dimensional subset.
+\citet{shaham2018provable} used the 4-layer networks to approximate functions with suitable smoothness on low-dimensional manifolds.
+\citet{schmidt2019deep,chen2019efficient,nakada2020adaptive} considered DNN estimators for more general smooth functions with manifold or Minkowski dimension sets input, and \citet{cloninger2021deeparxiv} showed the adaptivity of DNN estimator to intrinsic dimensionality even beyond the domain for some cases.
+A comprehensive theory for fully connected DNN estimators of low-dimensional inputs was then derived in \citet{huangjian}. 
+Recently, \citet{zhang2023effective} introduced a novel effective Minkowski dimension determining the regression rate. 
+
+
+
+
+
+
+Benefiting from the aforementioned advantages, DNNs are gaining attention as an emerging nonparametric approach in various statistical problems. 
+There has been a series of work that successfully established theories of nonparametric DNN regression for independent observations \citep{bauer2019deep,schmidtaos,suzuki2018adaptivity,farrell2021deep,kohler2021rate}, which here is referred to as {\it cross-sectional} model/setting that measures a single observation for each subject and is distinguished from repeated measurements setting. 
+\citet{covnet} proposed a novel CovNet to estimate the covariance function for fully and grid-observed functional data, which approximates well and facilitates a direct eigendecomposition.
+\citet{fan2022noise} studied the Huber DNN estimator for heavy-tail and \citet{deephazard,deepcox} considered survival models. 
+Recently, some noteworthy works \citep{fan2022factor, bhattacharya2023deep} considered the high dimensional problem, including factor augmented sparse throughput model and nonparametric interaction models with rigorous theory and matching lower bounds. 
+
+
+\subsection{Challenges of DNN Regression for Repeated Measurements}
+Compared with the cross-sectional setting, the repeated measurements model is composed of $n$ subjects (often referred to as sample size), and the $i$th individual is measured $m_i$ times. 
+Here we assume $m_i\asymp m$ for convenience, where $a_n\lesssim(\gtrsim) b_n$ indicates $a_n\leq(\geq) C b_n$ for some constant $C>0$, and $a_n\asymp b_n$ means $a_n\lesssim b_n$ and $b_n\lesssim a_n$.  
+To estimate the mean function, we adopt the pooling strategy that combines observations from all subjects. It works well for both sparse and dense designs and has been widely 
+used in many contexts, such as random effects models, generalized estimating equation approaches  \citep{zeger1988models,lin2000nonparametric}, and functional data models   \citep{cai2011optimal,zhang2016sparse}, among others. 
+
+
+Along with broad applicability and excellent properties of pooling repeated measurements, the clustered dependence structure, especially $m$ can be finite or growing with the sample size $n$ at any rate, brings theoretical difficulties,  which renders the techniques and results of the DNN regression based on independent observations \citep{gyorfi2002distribution,koltchinskii2006local}.
+Different from the kernel methods with closed-form estimates and spline/wavelet based methods with specific-structure basis, the DNN suffers greater challenges. 
+Recently, \citet{wang2021estimation} studied this problem without generalization error, while a key assumption on the vanishing maximal eigenvalue of covariance matrix (as $m \rightarrow \infty$) contradicts its positive lower bound. 
+Therefore, a new theoretical framework is desired for clustered dependent data to which existing empirical process results are not applicable.
+
+
+Similar to the cross-sectional setting, 
+the repeated measurements model also suffers from the curse of dimensionality. 
+However, the latter behaves differently due to an interesting phenomenon, namely the {\it phase transition} in the sense that the convergence rate changes when the number of measurements grows from sparse to dense sampling schemes. 
+Here, the curse of dimensionality is accompanied by larger errors under sparse design and the requirement for higher sampling frequency to achieve a faster and even a parametric rate.
+We shall study this phenomenon for DNN estimators in multi-dimensional and complex clustered structures, which would guide the practical sampling design for improving estimation efficiency in statistical scenarios.
+
+
+One of our objectives is to circumvent the curse of dimensionality for repeated measurements as in cross-sectional settings. 
+For this purpose, we need accurate characterizations of the DNN approximation ability in various function spaces that are not fully understood in the existing literature. 
+For instance, the hierarchical composition model used in \citet{kohler2021rate} requires that the smoothness of each function is no less than one and the neural network has a specific shape, which limits its applicability. Moreover, there are no results available on the approximation of fully connected ReLU networks to anisotropic smoothness functions. These problems urge us to develop some new approximation results that are meaningful for both cross-sectional and repeated measurements settings.
+
+\subsection{Our Contributions}
+Motivated by the aforementioned challenges and issues, we establish a comprehensive framework for DNN regression in estimating mean functions for repeated measurements. In particular,
+we exploit a conditioning argument to decouple the randomness between and within subjects, which is the first attempt to adopt and thus allow the use of empirical process tools for general clustered dependence. 
+This can also be utilized for further theoretical analysis in relevant models and problems. 
+The main contributions of this paper are summarized as follows.
+\begin{enumerate}[(1)]
+
+    \item We develop a series of oracle bounds on prediction error for estimators based on minimizing the empirical least squares loss function in the repeated measurements setting. 
+    To the best of our knowledge, it is the first work in this setting and may serve as a cornerstone for developing theories of various statistical models coupled with DNNs.
+    
+    \item We derive the upper bound on the prediction error using fully connected DNNs (and also regression splines as a by-product) when the true function belongs to the H\"older space, as well as the matching minimax lower bound.
+    It follows that a phase transition phenomenon occurs for DNN estimators, which reveals the impact of dimensionality on the convergence rate in a discrepant way with cross-sectional models.    
+    \item To circumvent the curse of dimensionality, we study several representative low intrinsic-dimensional structures, including the hierarchical composition model, low dimensional input and anisotropic H\"older smoothness, and analyze the minimax optimal rates and phase transition phenomena, respectively. 
+    We also develop some new results having their own merits even for cross-sectional settings, for example, representing the hierarchical composition model to allow the smoothness smaller than one and deriving a new approximation result for anisotropic H\"older smooth functions.
+\end{enumerate}
+
+
+{\spacingset{1.2} 
+\begin{table}[htbp]
+  \caption{A summary of convergence rates for ReLU DNN estimators for various function classes and sampling frequencies. All rates are minimax optimal.} \label{tab:addlabel}
+  \begin{threeparttable}   
+    \centering \scriptsize
+    \begin{tabular}{ccccc}
+    \toprule
+    \multicolumn{1}{c}{\multirow{2}[4]{*}{Function Class}} & \multicolumn{1}{c}{\multirow{2}[4]{*}{ 
+    \makecell[c]{ Cross-Sectional\\Regression $(m=1)$}
+    }} & \multicolumn{3}{c}{Repeated Measures Regression $(m \geq 2)$} \\
+\cmidrule{3-5}   &   & \multicolumn{1}{c}{Sparse}    & \multicolumn{1}{c}{Phase transition}  & \multicolumn{1}{c}{Dense} \\
+    \midrule
+    H\"older &  \makecell[c]{ $n^{-2s/(2s+d)}$ \\  \citep{kohler2021rate} }  & $(nm)^{-2s/(2s+d)}$ & $m \asymp n^{d/2s}$  & $n^{-1}$ \\
+    \midrule
+    Hierarchical & \makecell[c]{ $n^{- 2\gamma/(2\gamma+1)}$ \\ \citep{kohler2021rate} }  & $(nm)^{- 2\gamma/(2\gamma+1)}$ & $m \asymp n^{1/2\gamma}$ &$n^{-1}$ \\
+    \midrule
+    Manifold Supp & \makecell[c]{  $n^{-2s/(2s+d_{\mathcal{M}})}$ \\ \citep{huangjian}} & $(nm)^{-2s/(2s+d_{\mathcal{M}})}$ & $m \asymp n^{d_{\mathcal{M}}/2s}$  & $n^{-1}$ \\ 
+    \bottomrule
+    Anisotropic &  \makecell[c]{  $n^{-2\ts/(2\ts+d)}$ \\ \citep[sparse net][]{suzuki2021deep}}  
+    & $(nm)^{-2\ts/(2\ts+d)}$ & $m \asymp n^{d/2\ts}$  & $n^{-1}$ \\
+    \midrule
+    \end{tabular}%
+\begin{tablenotes}    
+\scriptsize%\footnotesize 
+\item[a] Rates for $m\geq 2$ are established in this work. Here, ``Phase transition" indicates the order when phase transition in the convergence rate occurs. ``Sparse" refers to sampling frequencies $m$ sparser than the order where phase transition occurs, while ``Dense" pertains to those denser. 
+\end{tablenotes}           
+\end{threeparttable} 
+\end{table}%
+}
+\vspace{-1.2cm}  
+\subsection{Organization}
+The rest of the article is organized as follows. 
+The model settings, estimators and key oracle inequalities are presented in Section \ref{sec:pre}, based on which 
+Section \ref{sec:holderph} presents the convergence analysis for H\"older space. 
+We then provide in Section \ref{sec:cir} two useful examples to circumvent the curse of dimensionality. 
+Section \ref{sec:sim} illustrates the theoretical findings via simulation experiments and Section \ref{sec:realdata} presents two real data examples, while further discussion is given in  Section \ref{sec:con}. 
+The additional theoretical and numerical results, all proofs and auxiliary lemmas are deferred to the Supplementary Material for space economy.
+\section{Model Estimation and Oracle Inequalities}\label{sec:pre}
+\subsection{Model and Estimation}
+
+Given a random function $Z(\xx)$ defined on $\left[0,1\right]^{d}$. 
+Let $Z_{1}(\xx), Z_{2}(\xx), ..., Z_{n}(\xx)$ be independent and identically distributed (i.i.d.) realizations. 
+In practice, these realizations cannot be fully observed and are measured for the $i$th subject at $m_{i}$ points as ${\x_{i1}, \x_{i2}, ...,\x_{im_{i}}}$, inevitably contaminated with additive noise.
+Under random design assumption, we assume that $\x_{ij}, 1 \leq i \leq n, 1\leq j \leq m_i$ are i.i.d. from a distribution $\mathcal{P}_{\x}$ which is supported on some $\Omega \subseteq \left[0,1\right]^{d}$ and independent of $Z_{i}, 1 \leq i \leq n$.  
+Here, $\Omega$ is assumed to have a well-defined volume measure and $\mathcal{P}_{\x}$ is absolutely continuous with respect to the 
+volume measure. 
+Let $\fo(\xx)=\mathbb{E}\left[ Z(\x)|\x=\xx \right]$ be the regression function (i.e., the mean structure) of interest. 
+Then the repeated measurement responses follow  
+\begin{equation}\label{equ:model}
+    Y_{ij}=Z_{i}(\x_{ij})+\epsilon_{ij}=\fo(\x_{ij})+U_{i}(\x_{ij})+\epsilon_{ij}, \hspace{0.2in}  1\leq i \leq n, 1\leq j \leq m_i,
+\end{equation}
+where $U_{i}(\xx)=Z_{i}(\xx)-\fo(\xx)$ are individual stochastic parts and the $\epsilon_{ij}$ are independent noise variables. 
+A key feature of this repeated measurements model is that observations from the same subject are correlated/dependent, while those from different subjects are independent, which is distinct from the cross-sectional setting based on independent observations.
+In the sequel, to simplify exposition, we assume that each subject is measured $m$ times, i.e.,  $m_1=...=m_{n}=m$ (also referred to as sampling frequency). 
+
+With the available data $\left\{ \left(Y_{ij},\x_{ij} \right): 1\leq i \leq n, 1\leq j \leq m \right\}$, our target is to estimate the mean function $\fo(\xx)$. 
+We pool observations from all subjects for estimation, and define the nonparametric least square estimator within a suitably chosen function class  $\mathcal{F}_{nm}$, minimizing the empirical risk as follows, 
+\begin{equation}\label{equ:estimator}
+    \hat{f}_{nm} \in \arg\min_{f\in \mathcal{F}_{nm}}\frac{1}{nm}\sum_{i=1}^{n}\sum_{j=1}^{m}\left(Y_{ij}-f(X_{ij})\right)^{2}. 
+\end{equation}
+To evaluate the accuracy for an estimator $\hat{f}_{nm}$ quantitatively, we introduce the mean squared prediction error
+$$
+\pef:=\mathbb{E}\left[\int_{\Omega}(\hat{f}_{nm}(\xx)-\fo(\xx))^2d\mathcal{P}_{\x}\right], 
+$$
+which is also equal to the excess risk 
+$\mathbb{E}[|Y-\hat{f}_{nm}(\x)|^{2}]-\mathbb{E}[\left|Y-\fo(\x)\right|^{2}]$. 
+
+In \eqref{equ:estimator}, the candidate class $\mathcal{F}_{nm}$ plays a central role in estimation procedures for the trade-off of approximation error and estimation error.  
+In this paper, we mainly consider the neural network class. 
+A ReLU feedforward neural network with architecture $(L,(W_{L}, W_{L-1},..., W_{0}))$ can be written as a composition of a series of functions
+\begin{equation}\label{equ:fnn0}
+f(\xx)=\mathcal{L}_{L} \circ  \relu  \circ \mathcal{L}_{L-1} \circ  \relu  \circ \mathcal{L}_{L-2} \circ  \relu  \circ \cdots \circ \mathcal{L}_{1} \circ  \relu  \circ \mathcal{L}_{0}(\xx),    
+\end{equation}
+where $\mathcal{L}_{i}(\xx)=L_{i} x+b_{i}$ is a multivariate linear function with $L_{i} \in \mathbb{R}^{W_{i+1} \times W_{i}}, b_{i} \in \mathbb{R}^{W_{i}}$, $x\in \mathbb{R}^{W_{0}}$, and the operator $\relu:\mathbb{R}^{W_{i}}\rightarrow \mathbb{R}^{W_{i}}$ 
+applies rectified linear unit (ReLU) function $a\mapsto \max \{a, 0\}$ to each component of its input. 
+Then we define % $\nn (d, L, W, M)$
+$$
+\nn (d, L, W)= \left\{f: \mathbb{R}^{d} \rightarrow \mathbb{R} \text { is of the form \eqref{equ:fnn0} with } W_{0}=d \text{ and } W_{i}\leq W \text{, } 1\leq i\leq L \right\},
+$$
+ and 
+$$
+\nn (d, L, W, \beta)=\mathcal{T}_{\beta} \nn (d, L, W) =\left\{\mathcal{T}_{M}f: f \in \mathcal{T}_{\beta} \nn (d, L, W)\right\},
+$$ 
+where % the truncation operator 
+$\mathcal{T}_{\beta}f(\xx)=f(\xx)I(|f(\xx)|\leq\beta)+\operatorname{sign}(f(\xx))\beta I(|f(\xx)|>\beta)$ is the truncation operator. 
+Specifically, we call $L$ and $W$ the depth and width of the neural networks, respectively. 
+
+
+
+\subsection{Oracle Inequalities}% \label{sec:oracle}
+We first establish some universal bounds on the mean squared prediction error of the proposed estimators without imposing specific $\mathcal{F}_{nm}$. 
+Denote the infinity norm $\|f\|_\infty=\sup_{x\in \Omega} |f(x)|$ for a function $f$ defined on $\Omega$. 
+We make the following assumptions. 
+
+\begin{assumption}[Regression function and candidate class]\label{ass:fobound} There exist some positive number $\xdb\label{b1}$, such that the target function $\|\fo\|_{\infty}\leq \jdb{b1}$ and 
+$\|f\|_{\infty}\leq \jdb{b1}$ for each $f\in \mathcal{F}_{nm}$.
+\end{assumption}
+
+
+\begin{assumption}[Random process and noise] \label{ass:subexp}
+The random processes $U_{i}(x)$ are continuous, and there exist nonnegative numbers $\xdb\label{b2}$ and $\xdb\label{b3}$, such that for $1\le i \le n, 1\le j \le m$,
+\begin{equation}\label{equ:proexp}
+    \mathbb{E}\left[\exp\left\{\left|\frac{ U_i(\x_{ij})  }{\jdb{b2}} \right|\right\}\right]\leq 2, \hspace{0.2in} 
+    \mathbb{E}\left[\exp\left\{\left|\frac{ \epsilon_{ij}}{\jdb{b3}}\right| \right\}\right]\leq 2.
+\end{equation}
+Here both the random processes $U_i$ and the measurement errors $\epsilon_{ij}$ have mean zero (with $\mathbb{E}[U_i(\xx)] = 0$ for every $\xx \in \Omega$) and are independent of the design. A zero scale means that the corresponding random variable vanishes almost surely.
+\end{assumption}
+
+Assumption \ref{ass:fobound} is a standard condition in empirical process and nonparametric regression. 
+For example, it guarantees a probability bound of $\pef$
+by its empirical version. 
+To satisfy this assumption, the candidate functions are often truncated. 
+Remarkably, our later results are non-asymptotic with respect to $\jdb{b1}$, so it can be relaxed as an increasing sequence with respect to $mn$ when the exact bound of $\|\fo\|_{\infty}$ is unknown. 
+Assumption \ref{ass:subexp} that requires sub-exponential random parts is also standard.
+
+
+Now we specify a condition to characterize the complexity of $\mathcal{F}_{nm}$. Define  
+$\mathcal{F}_{nm}(r)=\left\{ f\in \mathcal{F}_{nm}: \int_{\Omega}\left( f(\xx)-\fo(\xx) \right)^2 d\mathcal{P}_{\x} \leq r  \right\}. $
+We say a function $\phi_{nm}(r)$ is sub-root if and only if  $\phi_{nm}(r)/\sqrt{r}$ is nonnegative and nonincreasing. Let the i.i.d. Rademacher variables $\left\{\sigma_{ij}, 1\leq i \leq n, 1\leq j\leq m\right\}$ be uniformly chosen from $\left\{-1, +1\right\}$. 
+For mathematical rigor, we introduce the definition $\mathbb{E}\sup_{f\in \mathcal{F}}V(f)=\sup \left\{ \mathbb{E}\sup_{f \in \mathcal{F}^\ast} V(f): \mathcal{F}^\ast \subset \mathcal{F}, \mathcal{F}^\ast \ \mbox{is finite}\right\}$ for a random process $V$
+when the index set $\mathcal{F}$ is uncountable.
+
+
+\begin{definition}[Rademacher fixed point]\label{ass:fixpoint}
+Under Assumption \ref{ass:fobound}, let $r^{*}_{nm}$ be a positive number and $\phi_{nm}(r)$ be a sub-root function for $r\geq r^{*}_{nm}$. Assume that $\phi_{nm}( r^{*}_{nm})\leq r^{*}_{nm}$ and 
+$$
+\phi_{nm}(r) \geq \frac{1}{\jdb{b1}}\,\mathbb{E} \left[\sup_{f\in \mathcal{F}_{nm}(\jdb{b1}^2 r)}\left| \frac{1}{nm}\sum_{i=1}^{n}\sum_{j=1}^{m} \sigma_{ij} \left( f(\x_{ij}) - \fo(\x_{ij})\right) \right| \right]
+$$
+for $r \geq r^{*}_{nm}$ (equivalently, $\phi_{nm}$ upper-bounds the localized Rademacher complexity of the normalized class $\mathcal{G}_{nm} = \{f/\jdb{b1} : f \in \mathcal{F}_{nm}\}$ around $\fo/\jdb{b1}$ at radius $r \geq r^{*}_{nm}$). Then $r^{*}_{nm}$ is called the Rademacher fixed point of $\mathcal{F}_{nm}$. 
+\end{definition}
+
+The positive number $r^{*}_{nm}$ is usually referred to as the fixed point of the continuity modulus of the Rademacher average that characterizes the neighborhood complexity of $\fo$ in  $\mathcal{F}_{nm}$. 
+In the empirical process with independent random variables  \citep{bartlett2005local,koltchinskii2006local}, the fixed point is found to be of the same order as the convergence rate of the estimators that minimize an empirical loss criterion over a given function class. 
+Our first main result in the next theorem establishes a non-asymptotic bound on the prediction error in the repeated measures model using $r^{*}_{nm}$. 
+
+
+\begin{theorem}\label{thm:thm1} 
+Consider the repeated measures model \eqref{equ:model} and the estimator $\hat{f}_{nm}$ obtained by \eqref{equ:estimator}. 
+Under Assumptions \ref{ass:fobound} and \ref{ass:subexp}, there is a  
+universal constant $\xc\label{c001}$ such that 
+\begin{equation}
+\begin{aligned}
+\pef \leq &
+\jc{c001}\left(\inf_{f\in\mathcal{F}_{nm}} \int_{\Omega}\left(f-\fo\right)^2d\mathcal{P}_{\x} 
++\frac{\jdb{b1}^2+\jdb{b2}^2}{n}\right.
+\\ & \quad \quad + \left.(r^{*}_{nm} + \frac{1}{nm})(\jdb{b1}^2+\jdb{b2}^2(\log n)^2+\jdb{b3}^2(\log nm)^2)\right).\\
+\end{aligned} \label{equ:thm1}
+\end{equation}
+\end{theorem}
+
+
+The result above can also take optimization error into account using standard techniques, and Remark S.5.1 in the Supplementary Material discusses the lower and upper bounds when the estimator is not the global minimizer. 
+By Theorem \ref{thm:thm1}, the prediction error of an empirical risk minimizer $\hat{f}_{nm}$ can be bounded by the approximation error $\inf_{f\in\mathcal{F}_{nm}}  \int_{\Omega}\left(f-\fo\right)^2d\mathcal{P}_{\x}$ and the estimation error $(\jdb{b1}^2+\jdb{b2}^2) n^{-1}+ (r^{*}_{nm} + (nm)^{-1})(\jdb{b1}^2+\jdb{b2}^2(\log n)^2+\jdb{b3}^2(\log nm)^2)$.  
+Compared with the cross-sectional model
+\begin{equation} \label{equ:modelcs}
+Y_{i}=\fo(\x_{i})+\epsilon_{i}, \hspace{0.2in} 1\leq i \leq n, 
+\end{equation}
+which can be viewed as a special case of \eqref{equ:model} that measures a single observation for each subject.  Accordingly, letting $m=1$ and $\jdb{b2}=0$ yields a parallel result for model (\ref{equ:modelcs}). We remark that the term in (\ref{equ:thm1}) involving $n^{-1}$  plays an interesting role in the repeated measurements model, coupling with   
+the terms $\inf_{f\in\mathcal{F}_{nm}}  \int_{\Omega}\left(f-\fo\right)^2d\mathcal{P}_{\x}+(r^{*}_{nm} + (nm)^{-1})(\log nm)^2$ depending on the total number of observations $n m$. 
+To minimize the right-hand side (r.h.s.) of (\ref{equ:thm1}), we choose the function class $\mathcal{F}_{nm}$ that usually expands with the sample size to balance the trade-off between two errors. Then the upper bound on the r.h.s. can be shown of the order $n^{-1}+(nm)^{-\alpha}$ up to logarithmic factors for specific problems. 
+This reveals some fundamentally different behavior of nonparametric regression estimators in the repeated measurements model. No matter how large $m$ is, even when the $n$ functions are fully observed, one cannot make the prediction error faster than the order of $n^{-1}$ that is customarily called the parametric rate in terms of sample size. 
+
+The logarithmic terms in (\ref{equ:thm1}) are caused by technical issues due to the sub-exponential tails in Assumption \ref{ass:subexp}, and will vanish if ones assume bounded variables as in \citet{gyorfi2002distribution}. 
+A similar result could be also given with sub-Gaussian assumptions and is omitted. 
+It is worth noting that the bound $\jdb{b1}$ for the target function $\fo$ and $f\in \mathcal{F}_{nm}$ can be relaxed as a sequence that slowly grows with $nm$, especially when one has no prior information about such functions.
+For example, we can set $\jdb{b1}=\log n$ for the chosen function class $\mathcal{F}_{nm}$ as in (S.3) in the Supplementary Material, and the convergence rate in the result remains nearly unchanged except for a logarithmic factor. In the sequel, we do not distinguish whether $\jdb{b1}$ is finite or increases with $mn$ when no confusion arises. For convenience, we denote $\iota_{nm}=\jdb{b1}^2+\jdb{b2}^2(\log n)^2+\jdb{b3}^2(\log nm)^2$. 
+
+
+Next, we extend the result in Theorem \ref{thm:thm1} for several situations of interest. The reason is that the bound (\ref{equ:thm1}) utilizes the Rademacher fixed points for $\mathcal{F}_{nm}$ which is an excellent distribution-dependent tool for measuring the complexity of the candidate function class. However, this can only be computed when the distribution is known, which is often not the case in practice. 
+One proposal is to estimate $r^{*}_{nm}$ by an empirical version like Theorem 4.2 in \citet{bartlett2005local} that is data-dependent. Alternatively, a feasible resolution is to derive an upper bound using additional knowledge about the complexity of the class. 
+
+
+\begin{corollary}\label{cor:cor1} Under the same model and assumptions as Theorem \ref{thm:thm1}, we have 
+
+(i) random/uniform covering numbers:
+$$
+\begin{aligned}
+  \pef 
+\leq 
+\xc\label{c:cover} &\left(\inf_{f\in\mathcal{F}_{nm}} \int_{\Omega}\left(f-\fo\right)^2d\mathcal{P}_{\x} 
++\frac{\jdb{b1}^2+\jdb{b2}^2}{n}\right.\\& + \left.
+\frac{\iota_{nm}}{nm}
+\left(  \mathbb{E}\left[ \log \mathcal{N}\left(\frac{\jdb{b1}}{nm}, \left.\mathcal{F}_{nm}\right|_{\mathcal{X}}, L^2 \right) \right] + \log nm  \right) 
+\right),\\
+\end{aligned}
+$$
+and the bound in uniform covering number is of the same form, but with the expectation of $ \log \mathcal{N}\left((nm)^{-1}\jdb{b1}, \left.\mathcal{F}_{nm}\right|_{\mathcal{X}}, L^2 \right) $ replaced by its supremum $\log \mathcal{N}_{nm}\left((nm)^{-1}\jdb{b1}, \mathcal{F}_{nm}, L^2 \right)$.
+
+
+(ii) VC dimension:
+$$
+    \begin{aligned}
+  \pef &
+\leq 
+\xc\label{c:vc}\left(\inf_{f\in\mathcal{F}_{nm}} \int_{\Omega}\left(f-\fo\right)^2d\mathcal{P}_{\x} 
++\frac{\jdb{b1}^2+\jdb{b2}^2}{n}
++\frac{  \vc(\mathcal{F}_{nm}) \iota_{nm} \log nm}{nm} \right).\\
+\end{aligned}
+$$
+where $\jc{c:cover}$ and $\jc{c:vc}$ are universal constants. 
+\end{corollary}
+
+Lastly, we present the case that $\mathcal{F}_{nm}$ is a set of truncated fully connected ReLU feedforward neural networks $\nn (d, L, W, \jdb{b1})$, which demonstrates how the width and depth of the network determine the estimation error explicitly.
+
+\begin{corollary}\label{cor:networksize}
+Under the same model and assumptions as Theorem \ref{thm:thm1} and set the function class $\mathcal{F}_{nm}=\nn (d, L, W, \jdb{b1})$ with $\log LW \geq 1$, then
+$$
+\begin{aligned}
+  \pef &
+\leq 
+\xc\label{c:nn}\left(\inf_{f\in\mathcal{F}_{nm}} \int_{\Omega}\left(f-\fo\right)^2d\mathcal{P}_{\x} 
++\frac{\jdb{b1}^2+\jdb{b2}^2}{n} + 
+\frac{L^2W^2 \log LW \iota_{nm} \log nm}{nm}  
+\right), \\
+\end{aligned}
+$$
+where $\jc{c:nn}$ is a positive constant. 
+\end{corollary}
+
+Since this result is the first in the repeated measurement setting, we may only compare it with existing results for the cross-sectional setting (\ref{equ:modelcs}) by letting $m=1$.
+First, our error bounds work for sub-exponential noise, while  
+\citet{gyorfi2002distribution} assumes the response to be bounded and \citet{schmidtaos} requires the noises to be not heavier than Gaussian. 
+Second, the estimation error in our results is bounded in various ways, including Rademacher fixed point, random/uniform covering numbers and VC dimension. This allows easy extensions for future works, even if $\mathcal{F}_{nm}$ is not a feedforward neural network class.\label{ju1}
+In particular, these results are usually sharper than the functional covering number which leads to the further boundedness requirement of network weights and bias. 
+
+
+
+\section{H\"older Space and Phase Transition}\label{sec:holderph} 
+In this section, we apply these oracle inequalities to the situation that the target function belongs to the H\"older space that has general smoothness assumptions and plays an important role in nonparametric regression problems. 
+We first establish a theoretical bound of the DNN estimator considered above, then demonstrate a matching lower bound and analyze its optimal convergence rate, while the phase transition owing to repeated measurements is revealed. 
+Assume $\Omega = [0,1]^d$ in this section for brevity.
+Recall the definition of H\"older space. 
+
+\begin{definition}[H\"older space  $\mathcal{C}^{s}\left(\Sigma\right)$] \label{def:holder}
+Let $s$ be a positive number and $\lfloor s \rfloor$ be the largest integer strictly smaller than $s$. The $s$-H\"older norm of a function $f:\Sigma\rightarrow\mathbb{R}$ is defined as 
+$$
+\|f\|_{\mathcal{C}^{s}}=
+\sum_{\boldsymbol{\alpha}:|\boldsymbol{\alpha}|<s}\left\|\partial^{\boldsymbol{\alpha}} f\right\|_{\infty}+\sum_{\boldsymbol{\alpha}:|\boldsymbol{\alpha}|=\lfloor s \rfloor} \sup _{\substack{\xx, \xx' \in \Sigma \\ \xx \neq \xx'}} \frac{\left|\partial^{\boldsymbol{\alpha}} f(\xx)-\partial^{\boldsymbol{\alpha}} f(\xx')\right|}{\|\xx-\xx'\|^{s-\lfloor s \rfloor}},
+$$
+where  $\partial^{\alpha}:=\partial^{\alpha_{1}}_{1}\partial^{\alpha_{2}}_{2} \ldots \partial^{\alpha_{d}}_{d}$  and $|\boldsymbol{\alpha}|:=\alpha_{1}+\alpha_{2}+\dots+\alpha_{d}$ with $\boldsymbol{\alpha}=\left(\alpha_{1}, \ldots, \alpha_{d}\right) \in \mathbb{N}^{d}$.
+H\"older space $\mathcal{C}^{s}\left(\Sigma\right)$ consists of all functions for which the $s$-H\"older norm is finite. Typical examples include Lipschitz functions and continuously differentiable functions on a compact set. 
+\end{definition}
+
+\begin{assumption}[H\"older smoothness] \label{ass:holder}
+The target function $\fo$ belongs to the H\"older space $\mathcal{C}^{s}\left([0,1]^d\right)$ 
+for a given positive number $s$, and $\|\fo \|_{\mathcal{C}^{s}}\leq \xdb\label{holdernorm}$  for some constant $\jdb{holdernorm}>0$.
+\end{assumption}
+
+The non-asymptotic error bound of the ReLU feedforward neural network estimator is determined by a trade-off between the estimation error and the approximation error in Corollary \ref{cor:networksize}, associated with the depth and width. 
+Combining Corollary \ref{cor:networksize} and the approximation error in \citet{huangjian}, we arrive at the following result.
+
+\begin{theorem}\label{thm:holdernn}
+Consider the model \eqref{equ:model} and the estimator $\hat{f}_{nm}$ obtained by \eqref{equ:estimator}. Suppose that Assumptions \ref{ass:fobound}, 
+\ref{ass:subexp} and \ref{ass:holder} hold, and set
+$\mathcal{F}_{nm} = \nn\left(d, \xc\label{c500} L \log L, \xc\label{c501} W \log W, \jdb{b1}\right)
+$ with $\jc{c500}, \jc{c501}$ not depending on $L, W$.    
+If we specify the neural network in a flexible way satisfying 
+$
+LW=\lfloor \xc\label{c55} (nm)^{ d/(4s+2d) } (\log nm)^{  - 4d/(2s+d) } \rfloor
+$
+for some constant $\jc{c55}$ not depending on $n$ and $m$, then  
+$$
+\pef \leq \xc\label{c58} ( n^{-1}+ (nm)^{- 2s/(2s+d)}(\log nm)^{16s/(2s+d)} ), 
+$$
+where $\jc{c58}$ is a constant free of $n$ and $m$. 
+\end{theorem}
+
+
+
+Let $\mathcal{P}_{Z,\epsilon}$ be the probability measure for the random function $Z$ and noise $\epsilon$, and $\mathcal{Q}_{Z,\epsilon}$ be a collection of $\mathcal{P}_{Z,\epsilon}$ satisfying some certain conditions. 
+The next theorem provides a lower bound on the minimax convergence rate for repeated measurement regression estimators. 
+\begin{theorem}\label{thm:low1}
+Consider the repeated measures model \eqref{equ:model} and assume that $\mathcal{P}_{\x}$ has a uniform distribution on $\Omega$.
+Under the Assumptions \ref{ass:subexp} and \ref{ass:holder}, we have 
+$$
+    \inf_{\tilde{f}}\sup_{ \mathcal{P}_{Z,\epsilon} \in \mathcal{Q}_{Z,\epsilon} 
+    }  \mathcal{E}_{\fo}(\tilde{f})
+\geq \xc\label{c60} (n^{-1} + (nm)^{-2s/(2s+d)}).
+$$
+where the infimum is taken over all possible estimators $\tilde{f}$ based on the available data set $\left\{ \left(Y_{ij},\x_{ij} \right): 1\leq i \leq n, 1\leq j \leq m \right\}$, the supremum is taken over all distribution $\mathcal{P}_{Z,\epsilon}\in \mathcal{Q}_{Z,\epsilon}$ satisfying Assumptions \ref{ass:subexp} and \ref{ass:holder}, and $\jc{c60}$ is a positive number not depending on $n$ and $m$. 
+\end{theorem}
+
+Combining the two theorems yields that the optimal convergence rate is of the order $O(n^{-1} + (nm)^{-2s/(2s+d)})$ (up to logarithmic factors) for H\"older smoothness index $s\in \mathbb{R}_{+}$. 
+It matches the existing minimax rate $n^{-2s/(2s+d)}$ in cross-sectional case \citep{stone1980,schmidtaos,kohler2021rate} by setting $m=1$, 
+and $n^{-1} + (nm)^{-2s/(2s+1)}$ in repeated measures regression for RKHS with $O(k^{-2s})$ eigendecay \citep{cai2011optimal} and $n^{-1} + (nm)^{-4/5}$ for local linear regression by assuming $s=2,d=1$ \citep{zhang2016sparse}. 
+Intriguingly, we observe a phase transition phenomenon in the minimax convergence rate. To see this, when the sampling frequency $m \gtrsim n^{d / 2s}$, the rate reaches $n^{-1}$ which is usually called the parametric rate of convergence in terms of the sample size $n$. After that, no matter how many more repeated measurements are collected, the order $n^{-1}$ cannot be improved, even when the $n$ functions are fully observed which is considered the ideal situation in functional data analysis. On the other hand, 
+When $m \lesssim n^{d / 2s}$ that is viewed as the sparse sampling scheme, the convergence is slowed to an of order $(nm)^{-2s/(2s+d)}$ that depends on the total number of observations $nm$ and in accordance to the so-called nonparametric rate.
+For $d=1$, the phenomenon was studied in integer Sobolev smoothness \citep{cai2011optimal} and continuously differentiable functions \citep{zhang2016sparse}, as well as in Riemannian manifold space  \citep{shao2022intrinsic} and online estimation setting \citep{yang2022online}. 
+
+This phase transition reveals the impact of dimensionality on the convergence rate in two folds. 
+First, when the sample size is $n$, the optimal rate $n^{-1}$ is not improvable. To achieve this rate, the sampling frequency should be of order $m \asymp n^{d / 2s}$. 
+A higher dimension $d$ requires a much larger number of measurements that has to grow exponentially in terms of the dimension $d$. 
+Second, when the subjects are sparsely sampled, the rate $(nm)^{-2s/(2s+d)}$  would be fairly slow when the dimension is relatively large compared to smoothness, hence the curse of dimensionality behaves similarly to the cross-sectional setting with $nm$ independent observations.  
+We close the section by mentioning that the same technique can be applied to other commonly used $\mathcal{F}_{nm}$ to establish the associated optimal convergence analysis, which is also illustrated for regression spline estimators in Section S.2 in the Supplementary Material. 
+
+\section{Circumventing Curse of Dimensionality}\label{sec:cir}
+In modern statistical modeling and machine learning, the prevalence of multi-dimensional data has posed the formidable challenge of the curse of dimensionality, particularly salient for nonparametric regression. 
+Our previous findings indicate that while the convergence of DNN-based estimators in repeated measurements differs from that in cross-sectional context, the curse of dimensionality persists in smoothness class like H\"older space, which requires a much larger sampling frequency to achieve the optimal parametric rate. 
+In this work, we examine several low intrinsic-dimensional function spaces, encompassing the hierarchical composition model, manifold input and anisotropic H\"older smoothness. For brevity, this section only shows the results for the first two cases, while additional results are given in Section S.1.2 in Supplementary Material. Demonstrably, DNN estimators exhibit adaptability to these structures without prior knowledge and specialized design, thereby mitigating the curse of dimensionality to a certain extent.
+
+
+
+
+
+
+
+\subsection{Hierarchical Composition Structure}\label{sec:hier}
+
+The classical approach in statistics to circumvent the curse of dimensionality is to make semiparametric model assumptions, such as single index models, generalized additive models and partially linear models, so that faster convergence can be achieved.
+In fact, these model assumptions can be subsumed within a broader framework of the hierarchical composition structure \citep{bauer2019deep,schmidtaos,kohler2021rate} that has optimal cross-sectional regression rate $n^{-2\gamma/(2\gamma+1)}$ with some index $\gamma$.
+Now, we introduce the definition of the Hierarchical composition model $\mathcal{H}^{l, \mathcal{G}}(\Sigma)$ in this paper. 
+
+
+\begin{definition}[Hierarchical composition model $\mathcal{H}^{l, \mathcal{G}}(\Sigma)$] Suppose $\Sigma \subseteq \mathbb{R}^d$, $l\in \mathbb{N}$ and $\mathcal{G}$ is a $l$ height tree with nodes belonging to $(0, \infty)\times \mathbb{N}$, then the hierarchical composition model $\mathcal{H}^{l, \mathcal{G}}(\Sigma)$ is recursively defined as follows. For $l=1$ and  $\mathcal{G}=((s,K))$, 
+$$
+\begin{aligned}
+\mathcal{H}^{l, \mathcal{G} }(\Sigma)=&\Big\{f: \Sigma \rightarrow \mathbb{R}:  f(\xx)=g(x_{\pi(1)}, x_{\pi(2)}, ...,x_{\pi(K)}) \text{, where } \\
+&\ \ \quad  g: \mathbb{R}^{K} \rightarrow \mathbb{R} \text{ satisfies } \|g\|_{\mathcal{C}^{s}}\leq M 
+\text{ and } \pi:[K] \rightarrow[d]
+\Big\}.
+\end{aligned}
+$$
+For $l\geq 2$, given $\mathcal{G}=((s,K);\mathcal{G}_{1},...,\mathcal{G}_{K} )$ with $(s,K)\in (0,\infty)\times \mathbb{N}$, 
+$$
+\begin{aligned}
+\mathcal{H}^{l, \mathcal{G} }(\Sigma)=\Big\{&f: \Sigma \rightarrow \mathbb{R}:  f(\xx)=g\left(h_{1}(\xx),h_{2}(\xx), ..., h_{K}(\xx)\right) \text{, where } \\
+& g: \mathbb{R}^{K} \rightarrow \mathbb{R} \text{ satisfies } \|g\|_{\mathcal{C}^{s}}\leq M  
+\text{ and } h_{k} \in \mathcal{H}^{l_{k}, \mathcal{G}_{k}}(\Sigma) \text{ with } l_{k}\leq l-1 \text{ for } 1\leq k\leq K
+\Big\}.
+\end{aligned}
+$$
+Here, $M$ is a positive constant and $x_{\pi(j)}$ is the $\pi(j)$-th component of $\xx$.
+\end{definition}
+
+
+
+
+Note that our definition of the hierarchical composition model contains more information than that in \citet{kohler2021rate}. 
+Due to the difficulty in deriving the convergence upper bound, Theorem 1 in \citet{kohler2021rate} demands that the smoothness of functions in each layer should be no less than 1, which limits its applicability. 
+Therefore, in the above definition, we introduced $\mathcal{G}$ with a tree data structure to store the smoothness and dimension of functions at each level to deal with the transport of sub-smoothness in the composition.  
+Further, we define the intrinsic smoothness-dimension ratio $\gamma$ by recursion. 
+Initially, let $\gamma=s/K$ for $l=1$ and $\mathcal{G}=((s,K))$. 
+For $l\geq 2$, assume the root node of $\mathcal{G}$ is $(s,K)$ and $\mathcal{G}_{1}, \mathcal{G}_{2}, ...,\mathcal{G}_{K}$ are sub-trees whose roots are children of $(s,K)$. 
+Then we define 
+$$\gamma= \min\left(s/K, \min_{1\leq k\leq K}\gamma_{k}\cdot \min(1,s)\right),$$ 
+where $\gamma_{k}$ are the intrinsic smoothness-dimension ratios of $\mathcal{H}^{l-1, \mathcal{G}_{k} }(\Sigma)$. 
+Alternatively, the intrinsic smoothness-dimension ratio could be calculated directly. 
+For each node $G=(s_{G},K_{G})$ of $\mathcal{G}$, define the effective smoothness index as 
+$
+s_{G}^{*}=s \cdot\prod_{(s',K')\in\mathcal{A}(G)}\min(1,s'),
+$
+where $\mathcal{A}(G)$ denotes the ancestor set of $G$ in the tree $\mathcal{G}$. One can verify that 
+$
+\gamma=\min_{G\in \operatorname{node}(\mathcal{G})} s_{G}^{*}/K_{G}, 
+$
+where the minimum value is taken over all nodes $G$ of tree $\mathcal{G}$. 
+
+We derive a new result that characterizes the approximation ability of deep ReLU feedforward neural network to the hierarchical composition function, which sets the stage for studying the error bound and optimal rate of convergence.  
+
+\begin{theorem}\label{lem:hie}
+Suppose that $f \in \mathcal{H}^{l, \mathcal{G}}(\Omega)$, $\|f\|_{\infty}\leq \jdb{b1}$ and $\gamma$ is defined as above. 
+Then, for any $L,W\geq 3$, there exists some neural network 
+$f_{\nn}\in \nn\left(d, \xc\label{c506} L \log L, \xc\label{c507} W \log W, \jdb{b1}\right)$ satisfying
+$$
+|f_{\nn}(x)-f(x)|\leq \xc\label{c508}\left(LW\right)^{-2 \gamma},
+$$
+for every $x\in \Omega$, where
+$\jc{c506}$ and $\jc{c507}$ are constants not depending on $L$, $W$ and $f$, and 
+$\jc{c508}$ is a constant free of $L$ and $W$.
+\end{theorem}
+
+Now we assume the target function $\fo$ has such a hierarchical structure, and arrive at the following non-asymptotic error bound for repeated measurements model by coupling with Corollary \ref{cor:networksize}, which shows how this alleviates 
+the curse of dimensionality.
+\begin{assumption}[Hierarchical structure] \label{ass:f0Hiera}
+The target function $\fo(\xx)$ belongs to the hierarchical composition model $\mathcal{H}^{l, \mathcal{G}}(\Omega)$ for given $l$, $\mathcal{G}$ and $M$. 
+\end{assumption}
+
+\begin{theorem}\label{thm:hieup}
+Consider model \eqref{equ:model} and the estimator $\hat{f}_{nm}$ obtained by \eqref{equ:estimator}. Suppose that Assumptions \ref{ass:fobound}, %\eqref{ass:02},
+\ref{ass:subexp} and \ref{ass:f0Hiera} hold, and set $\mathcal{F}_{nm} = \nn\left(d, \jc{c500} L \log L, \jc{c501} W \log W, \jdb{b1}\right).
+$
+If we specify the neural network in a flexible way satisfying 
+$
+LW=\lfloor \xc\label{c62} (nm)^{1/(4 \gamma +2)} (\log nm)^{ -4/(2\gamma +1) } \rfloor
+$
+for some constant $\jc{c62}$ not depending on $n$ and $m$, then 
+$$
+\pef \leq \xc\label{c61} ( n^{-1}+ (nm)^{-2\gamma/(2\gamma+1)   }(\log  nm)^{ 16\gamma/(2\gamma+1)} ), 
+$$
+where $\jc{c61}$ is a constant free of $n$ and $m$. 
+\end{theorem}
+
+
+The following lower bound is constructed for the repeated measurement setting and the hierarchical composition model. 
+\begin{theorem}\label{thm:hielow}
+Consider the repeated measures model \eqref{equ:model} and assume that $\mathcal{P}_{\x}$ has a uniform distribution on $\Omega$. 
+Assume that there exists a node $G=(s_{G},K_{G})$ such that $s_{G}^{*}/K_{G}=\gamma$ and $K_{G}\leq d$. 
+Under the Assumption \ref{ass:subexp} and \ref{ass:f0Hiera}, we have
+$$
+    \inf_{\tilde{f}}\sup_{\mathcal{P}_{Z,\epsilon} \in \mathcal{Q}_{Z,\epsilon}}  \mathcal{E}_{\fo}(\tilde{f})
+\geq \xc\label{c63} (n^{-1} + (nm)^{-2\gamma/(2\gamma+1)}),
+$$
+where the infimum is taken over all possible estimators $\tilde{f}$ based on the available data set $\left\{ \left(Y_{ij},\x_{ij} \right): 1\leq i \leq n, 1\leq j \leq m \right\}$, 
+the supremum is taken over all distributions $\mathcal{P}_{Z,\epsilon} \in \mathcal{Q}_{Z,\epsilon}$  satisfying Assumptions \ref{ass:subexp} and \ref{ass:f0Hiera}, 
+and $\jc{c63}$ is a positive number not depending on $n$ and $m$. 
+\end{theorem}
+
+The previous two theorems demonstrate that the minimax optimal rate in the hierarchical composition model becomes $O(n^{-1} + (nm)^{-2\gamma/(2\gamma+1)})$ up to some logarithmic factors. 
+That means the intrinsic smoothness-dimension ratio $\gamma$, rather than the extrinsic smoothness-dimension ratio $s/d$, determines the convergence rates under the assumption of the representational function set $\mathcal{H}^{l, \mathcal{G}}(\Omega)$, while one typically has $\gamma<s/d$.
+Accordingly, the phase transition phenomenon inherent to repeated measurements takes place at the order $m \asymp O(n^{1/2\gamma})$ instead of $O(n^{d/2s})$.  
+Hence, the curse of dimensionality is lessened, and exponentially less sample frequency is required to achieve the parametric rate. 
+
+
+
+In traditional works, hierarchical structure often appears as model assumptions in one of its specific forms, such as assuming that the true function satisfies a single-index model, additive model, varying coefficient model, or their combinations. Given a particular structure, tailored estimation methods are designed. A closely related work is \citet{horowitz2007} which used the penalized least squares method to estimate the known composition of the additive model.
+For the adaptivity of traditional tools to unknown hierarchical structures, \citet{schmidtaos} demonstrated that wavelet series do not adapt to unknown hierarchical structures. \citet{suzuki2021deep} extended this conclusion on non-adaptivity to more general linear estimators, including local polynomials, RKHS, regression splines, and wavelets.
+For completeness, we also show that the linear estimators cannot be adaptive to hierarchical models without specific knowledge and designs in the repeated measurements model, even if the true function is of a single index form; see Section S.1.1 in Supplementary Material for more details.
+
+
+
+
+\subsection{Low-dimensional Support}\label{sec:lowipz}
+Considering predictors in a low-dimensional structure is sensible in many applications, such as image processing, natural language processing and bio-medical studies. 
+There is rich literature to study regression on an unknown manifold $\mathcal{M}$, especially for local polynomial methods \citep{bickel2007local,aswani2011regression,cheng2013local}. 
+\citet{bickel2007local} revealed that local polynomial regression can adapt to the unknown low dimensional structure and achieve the optimal convergence rate $O(n^{-2s/(2s+d_{\mathcal{M}})})$, \citet{aswani2011regression} and \citet{cheng2013local} learned the manifold structure first and consider further estimation.  
+Recent works in the cross-sectional regression have shown that DNNs are also adaptive to intrinsic structures  \citep[e.g.][]{chen2019efficient,schmidt2019deep,nakada2020adaptive,huangjian}, classification \citep[e.g.][]{liu2021besov,zhang2024nonparametric}, and more advanced scenarios \citep[e.g.][]{dahal2022deep,xu2023sample}. 
+The previous regression works are all cross-sectional, and now we consider the repeated measures model when $\Omega = \mathcal{M}$. 
+
+
+
+
+\begin{assumption}[Manifold support] \label{ass:manifold}
+The predictor $\x$ is supported on a compact Riemannian manifold $\mathcal{M}$ that is $d_{\mathcal{M}}$-dimensional and isometrically embedded in $[0,1]^d$ with conditional number $1/\tau$ and a finite area. 
+The target function $\fo(\xx)$ belongs to the H\"older space $\mathcal{C}^{s}\left( \mathcal{M} \right)$ for a given positive number $s$.
+\end{assumption}
+In this assumption, the condition number is defined to be $1/\tau$, where $\tau$ is the largest number such that, for any $r<\tau$, the open normal bundle about $\mathcal{M}$ of radius $r$ is embedded in $\mathbb{R}^d$. Intuitively, a smaller condition number means the manifold is flatter, and it is easier to approximate by DNNs. 
+Definition \ref{def:holder} cannot be directly generalized to manifolds, a detailed definition of $\mathcal{C}^{s}\left( \mathcal{M} \right)$ is provided in Section S.1.3 in the Supplementary Material. 
+
+
+\begin{theorem}\label{thm:maniup}
+Consider model \eqref{equ:model} and the estimator $\hat{f}_{nm}$ obtained by \eqref{equ:estimator}.
+Suppose that Assumptions \ref{ass:fobound}, %\eqref{ass:02},
+\ref{ass:subexp}, \ref{ass:holder} and \ref{ass:manifold} hold, set $\mathcal{F}_{nm} = \nn\left(d, \xc\label{c503p} L \log L, \xc\label{c504p} W \log W, \jdb{b1}\right).
+$
+If we specify the neural network in a flexible way satisfying 
+$
+LW=\lfloor \xc\label{c76} (nm)^{d_{\mathcal{M}} / (4s+2d_{\mathcal{M}})} (\log nm)^{-4d_{\mathcal{M}}/(2s+d_{\mathcal{M}}) } \rfloor
+$ 
+for some constant $\jc{c76}$ not depending on $n$ and $m$, then 
+$$
+\pef \leq \xc\label{c77} ( n^{-1}+ (nm)^{-2s/(2s+d_{\mathcal{M}}) }(\log nm)^{16s/(2s+d_{\mathcal{M}})}), 
+$$
+where $\jc{c77}$ is a constant independent of $n$ and $m$. 
+\end{theorem}
+
+Combining with the minimax lower bound in Theorem \ref{thm:low1}, it follows that the ReLU DNN estimator attains the optimal minimax rate $O(n^{-1}+(nm)^{-2s/(2s+d_{\mathcal{M}})})$ up to logarithmic factors under the manifold support set assumption. 
+The convergence rate is usually faster than $O(n^{-1}+(nm)^{-2s/(2s+d)})$ since the intrinsic dimension $d_{\mathcal{M}}\le d$. 
+Accordingly, the phase transition takes place at $O(n^{d_{\mathcal{M}}/2s})$ rather than $O(n^{d/2s})$, i.e., which hints that substantially less repeated measurements are required to obtain the parametric rate. 
+
+
+We close this section by mentioning that the results developed for the repeated measurements model are readily applicable to other low-dimensional structures like the approximate manifold and Minkowski dimension set. 
+Some error bounds use recent results\citep{huangjian} have been shown in Section S.1.3 in the Supplementary Material. 
+
+
+
+\section{ Simulation Studies} \label{sec:sim}
+{We conduct simulation studies to demonstrate the adaptivity of the DNN estimators and the phase transition phenomenon. Under various unknown structures, the comparisons with RKHS method in \citet{cai2011optimal} and local linear method in \citet{zhang2016sparse} are also provided since they are two available common methods of allowing arbitrary sampling frequency $m$. The numerical behaviors of the regression spline method in Section S.2 of the Supplementary Material for cases with $d\leq 5$ that our computational capacity allows are also shown. For more simulated examples on hierarchical structure with common closed forms and on anisotropic smoothness, see Section S.3 in the Supplementary Material. 
+
+The Adam optimization algorithm is used with a maximum of 200 epochs and early stopping with a patience of $10$ for regularization.
+In all simulations, the $d$-dimensional covariate $X$ is generated from the uniform distribution on $\Omega \subseteq [0,1]^d$.
+Recalling the model setting $Y_{ij}=\fo(\x_{ij})+U_{i}(\x_{ij})+\epsilon_{ij}$, we take the individual stochastic part  $U_{i}(\xx)=\sum_{k=1}^{\infty}\sum_{l=1}^{d}\frac{\sqrt{3}\xi_{ikl}}{\sqrt{d}k}\cos(k\pi\xx_{l})$ with independent scores $\xi_{ikl} \sim N(0,0.1^2)$, and measurement errors $\epsilon_{ij} \sim N(0,0.01^2)$. Let $a=0.3$ and $b=1.6$, we consider the following cases:
+\begin{align*}
+& \text { Case } 1 : \fo(x) =
+\sum_{ k_1,...,k_5\geq 1} a^{ \max\{k_1,k_2,k_3,k_4,k_5\}} \prod_{l=1}^{5}\cos(2\pi l^{-1} b^{k_l} \xx_l), \Omega = [0,1]^5,  \\
+& \text { Case } 2 : \fo(x) = \sum_{l=1}^5 \sum_{ k\geq 1} a^{k} \cos(2\pi l^{-1} b^{k_l} \xx_l), \Omega = [0,1]^5, \\
+& \text { Case } 3 : \fo(x) =
+\sum_{ k_1,...,k_5\geq 1} a^{ \max\{k_1,k_2,k_3,k_4,k_5\}} \prod_{l=1}^{5}\cos(2\pi l^{-1} b^{k_l} \xx_l),\\
+&\quad\quad\quad\quad \Omega = \{(\cos(2\pi t_1), \sin(2\pi t_1),\sin(2\pi t_2),t_1,t_2):t_1,t_2\in[0,1]\},\\
+& \text { Case } 4 : \fo(x) = \sin\left( \frac{12 \pi }{d(d+1)} \sum_{l=1}^{d} l x_l \right) , \Omega = [0,1]^d, d=10,20,30
+\end{align*}
+Cases 1-3 take the form of series expansions, ensuring their appropriate smoothness inversely related with the values of $a$ and $b$.
+Case 2 represents an additive function, thus serving as an example of the hierarchical model. 
+In Case 3, the support $\Omega$ is an intrinsically 2-dimensional manifold. 
+Case 4 contains large-dimensional examples with low intrinsic dimensions due to the hierarchical structure. 
+
+
+
+
+For each case, we conduct 50 Monte Carlo runs and the datasets of smaller $n$ and $m$ are subsets of larger ones. 
+A separate i.i.d. set, comprising $25\%$ of the training sample size, is used for hyperparameter selection of each method. 
+For DNN estimators, the networks are setting to be $(L,W) = (1,50),(2,100),(3,200),(4,400),(5,600),(5,800)$ with equal width hidden layers.
+Each example trains all networks with different depths and widths, then we select the model with the minimal validation error. 
+The estimate $\hat{f}$ is then evaluated using empirical mean squared error, computed over an independent set of $10^4$ independently and uniformly distributed points. 
+Results of DNN estimators are shown in Figure \ref{fig:simualtion}, and the comparisons are in Table \ref{tab:bijiao}.
+
+
+\begin{figure}[!ht]
+\spacingset{1.36}
+\scriptsize
+    \centering
+    \includegraphics[width=\textwidth]{fig/simulation.png}
+	\caption{Finite sample mean squared error of the DNN estimators for $n=100,200,300,400$ and sampling frequencies $m=1,2,3,5,8,10,12,15,20,25,30,40,50,60,80$. Each subplot portrays sampling frequencies ($m$) on the horizontal axis and logarithmic empirical mean squared error on the vertical axis. }\label{fig:simualtion}
+\end{figure}
+\vspace{-0.5cm}
+
+\begin{table}[ht]
+\spacingset{1.36}
+\centering%\tiny
+\scriptsize
+    \caption{Finite sample mean square error of the DNN estimator, regression spline estimator (for cases with $d\leq 5$), RKHS and local linear regression estimators. }
+    \setlength{\tabcolsep}{0.03in}
+	\label{tab:bijiao}
+ \begin{tabular}{ccccccccccccccccccc}
+		\hline
+		  \multicolumn{2}{c}{}& \multicolumn{5}{c}{Case 1}&&\multicolumn{5}{c}{Case 2}&&\multicolumn{5}{c}{Case 3}\\
+    \cline{3-7}\cline{9-13} \cline{15-19}
+    \multicolumn{2}{c}{Sample size $n$} & \multicolumn{2}{c}{$100$}& & \multicolumn{2}{c}{$300$} & &\multicolumn{2}{c}{$100$}& & \multicolumn{2}{c}{$300$} & &\multicolumn{2}{c}{$100$}& & \multicolumn{2}{c}{$300$} \\
+    \cline{3-4} \cline{6-7}\cline{9-10} \cline{12-13} \cline{15-16}\cline{18-19}
+    \multicolumn{2}{c}{Sampling frequency  $m$} 
+    & $10$ &$30$&& $10$ &$30$&& $10$ &$30$&& $10$ &$30$&& $10$ &$30$&& $10$ &$30$\\
+    \hline
+    &DNN  & 0.7598 & 0.2839 && 0.2762 & 0.1043& & 0.0178 & 0.0092 && 0.0084 & 0.0045 & & 0.1016 & 0.0305 && 0.0275 & 0.0112 \\
+    & Spline 
+    & 1.5913 & 0.8543 && 0.7995 & 0.3080&
+    & 0.2105 & 0.0570 && 0.0570 & 0.0333 & 
+    & 0.2170 & 0.0518 && 0.0464 & 0.0100 \\
+    % & --- & --- & & --- & --- \\
+    & RKHS  & 0.8289 & 0.4630 && 0.4652 & 0.2205& & 0.0264 & 0.0130 && 0.0129 & 0.0069 & & 0.1090 & 0.0401 && 0.0390 & 0.0149 \\
+    & Local Linear  
+    & 1.3112 & 0.9221 && 0.8854 & 0.6147 &
+    & 0.6633 & 0.4535 && 0.5883 & 0.2353 & 
+    & 0.2371 & 0.1395 && 0.1472 & 0.1260 \\
+    \hline
+    \hline
+    \multicolumn{2}{c}{}& \multicolumn{5}{c}{Case 4: $d=10$ }&&\multicolumn{5}{c}{Case 4: $d=20$}&&\multicolumn{5}{c}{Case 4: $d=30$}\\
+    \cline{3-7}\cline{9-13} \cline{15-19}
+    \multicolumn{2}{c}{Sample size $n$} & \multicolumn{2}{c}{$100$}& & \multicolumn{2}{c}{$300$} & &\multicolumn{2}{c}{$100$}& & \multicolumn{2}{c}{$300$} & &\multicolumn{2}{c}{$100$}& & \multicolumn{2}{c}{$300$} \\
+    \cline{3-4} \cline{6-7}\cline{9-10} \cline{12-13} \cline{15-16}\cline{18-19}
+    \multicolumn{2}{c}{Sampling frequency  $m$} 
+    & $10$ &$30$&& $10$ &$30$&& $10$ &$30$&& $10$ &$30$&& $10$ &$30$&& $10$ &$30$\\
+    \hline
+    &DNN  & 0.0170 & 0.0110 && 0.0111 & 0.0066 & 
+    & 0.0370 & 0.0167 && 0.0166 & 0.0074 & 
+    & 0.0642 & 0.0268 && 0.0269 & 0.0105 \\
+    & RKHS  & 0.1996 & 0.1100 && 0.1104 & 0.0573 & 
+    & 0.1820 & 0.1364 && 0.1363 & 0.0754 & 
+    & 0.1119 & 0.0967 && 0.0963 & 0.0752 \\
+    & Local Linear  & 0.5246 & 0.3767 && 0.3988 & 0.2447 & 
+    & 0.4644 & 0.3049 && 0.3305 & 0.2074 & 
+    & 0.2644 & 0.2064 && 0.2012 & 0.1790 \\
+    \hline
+	\end{tabular}
+\end{table}
+Analyzing the results in Figure \ref{fig:simualtion}, we observe that for a fixed value of sample size $n$, as $m$ increases initially, the error significantly decreases. However, if $m$ continues to increase beyond some points, the gain becomes less significant, which supports our theoretical findings on the phase transition phenomenon. 
+Compared to Case 1 with similar series structures, Case 2 has a more explicit additive structure and thus converges faster. 
+Case 3 and Case 1 share the same $\fo$, differing only in their input support, and the results exhibit substantially improved convergence rates and a more pronounced phase transition phenomenon, aligning well with our theoretical guidance.
+Case 4 benefits from the composition structure that allows these large dimensional functions to converge with relatively small samples. 
+Nevertheless, the larger $d$ is, the larger $m$ is needed for the same $n$ to obtain the same convergence error, because the coefficients of the $nm$ term depending on $d$.
+Table \ref{tab:bijiao} presents a comparison of the performance of the four methods, highlighting the strengths of the DNN estimator in all cases. As expected by theoretical developments, the DNN estimator is preferred over linear estimators when dealing with unknown hierarchical structures in Case 2. 
+With low-dimensional input, the DNN estimator surpasses the local linear estimator, which is also adaptive to unknown manifold structures \citep{bickel2007local}. 
+The superiority of the DNN estimator is also evident in the high-dimensional cases (Case 4).
+}
+
+
+
+\vspace{-0.5cm}
+\section{ Real Data Applications}\label{sec:realdata}
+\vspace{-0.3cm}
+\subsection{Airline Delay Example}
+The airline dataset contains information about commercial flight arrivals and departures in the USA from October 1987 to April 2008, which is publicly available at 
+\href{https://community.amstat.org/jointscsg-section/dataexpo/dataexpo2009}{https://community.}
+\href{https://community.amstat.org/jointscsg-section/dataexpo/dataexpo2009}{amstat.org/jointscsg-section/dataexpo/dataexpo2009}. 
+With nearly 120 million records involving 304 airports, daily records per airport range from 1 to 1269. Our study focuses on delay durations during peak hours (6:00 to 23:00) in 2008, considering airports with at least 50 daily flights in this period. 
+Assuming data independence across airports and days, we treat daily data for each airport as individual subjects. Time acts as a covariate, while flight delay times constitute measurements. This aligns with our clustered dependent model, as delay times within the same airport on a given day exhibit correlation. 
+There are a total of $8234$ subjects in 2008, we divide the training and validation sets in a $4:1$ ratio. 
+The network construction is the same as in Simulation.
+For illustration, we randomly sample 50 measurements from each subject as full sample based on which the estimation is taken as the baseline.
+To illustrate the proposed method and theory, in a sequentially growing manner, we also train subsamples $n = 100, 500, 1000, 5000$ and sampling frequencies $m = 1,5,10,25,50$, while the rest data with the sample size $0.25 n$ and sampling frequencies $m$ are used as the validation sets. 
+The results are shown in Figure \ref{fig:air}.
+
+\begin{figure}[!ht]
+	\label{fig:example}\spacingset{1.36}
+	\centering
+	\begin{subfigure}{.61\textwidth}%调整尺寸
+	   \centering				   \includegraphics[width=\textwidth,height=2.6in]{fig/air1.png} 
+	   \caption{Estimated functions}\label{fig:air1}
+	\end{subfigure}
+	\begin{subfigure}{.38\textwidth}
+		\centering
+		\includegraphics[width=\textwidth,height=2.6in]{fig/mds.png}
+		\caption{Multiple-dimensional scaling}\label{fig:mds1}
+	\end{subfigure}
+
+    \caption{ (a) Graphs depicting estimated function profiles for distinct sample sizes and sampling frequencies. 
+    (b) Multiple-dimensional scaling visualization. The numerical values denote $m$, the colors represent $n$, and the black triangles symbolize the estimation with full data.
+    }\label{fig:air}
+\end{figure}
+
+As depicted in Figure \ref{fig:air1}, estimated functions progressively approach the baseline with larger sample sizes and increased sampling frequencies. 
+Figure \ref{fig:mds1} provides a more intuitive confirmation of our points. 
+When fixing the number of subjects $n$, increasing $m$ results in shifting towards some sub-center. As $n$ increases, these sub-centers become closer to the baseline obtained from the full data. This provides evidence for the phase transition and certain practical guidance on different roles played by the sample size and sampling frequency.
+
+{\color{black}
+\subsection{PM2.5 Example}\label{sec:pm2p5}
+The second example concerns the PM2.5 concentration problem with the dataset extracted from \citet{zheng2024dynamic} available at \href{https://github.com/FlyHighest/Dynamic-Synthetic-Control}{https://github.com/FlyHighest/Dynamic-Synthetic-Control}. 
+The dataset includes air pollution and meteorological variables of 94 monitoring stations in Beijing and nearby provinces (Tianjin, Hebei, Shandong, Shanxi). 
+The variables include pollution concentrations of PM$2.5$, PM$10$, $\text{SO}_2$, $\text{NO}_2$, $\text{O}_3$ and CO, wind speed, humidity, dew point temperature, and air pressure. 
+Each station records 72 hourly measurements, with the last 24 taken during Beijing's orange air pollution alert, impacting all stations.  %due to their proximity to Beijing. 
+In this study, each station is taken as a subject, and we focus on the first $48$ records of each station, i.e., $m=48$. 
+The concentrations of $\text{SO}_2$, $\text{NO}_2$, $\text{O}_3$ and CO, meteorological conditions including wind speed, humidity, dew point temperature, and air pressure are taken as covariates, while the logarithmic concentration of PM2.5 is the response. Given the complicated relationship between these variables and PM2.5 \citep{chen2017detecting,zou2022estimation}, we frame this as an 8-dimensional regression problem.
+
+
+For comparison, we consider three commonly used statistical models: linear model, single index model \citep[R package `PLSiMCpp',][]{PLSiMCpp} and additive model \citep[R package `gam',][]{gampackage}, using working independence correlation during estimation.  
+Meanwhile, the RKHS estimation \citep{cai2011optimal} and the local linear regression method \citep{zhang2016sparse} are also compared. 
+We randomly select $20\%$ of the subjects as test data to compare the performance of the proposed DNN estimator with alternative methods.
+Then, the remaining subjects are randomly split into training and validation sets in $4:1$ ratio. The validation set is used for hyperparameter selections, including early stops, network size, and tuning parameters of other methods. The DNN structures are the same as in the simulation. 
+Now, with $n_{train} = 62$ and $m =48$, the testing errors of the all methods are shown in Table \ref{tab:pm2.5}.
+
+\begin{table}[!ht] 
+\setlength{\tabcolsep}{0.1in}
+\spacingset{1.36}
+\caption{Mean square testing error of the DNN estimator and the other five estimators.} \label{tab:pm2.5}
+\centering
+\begin{tabular}{ccccccc}
+\hline
+& DNN & Linear & Single index & Additive  & RKHS & Local linear\\ 
+\hline
+Testing error &0.1142 & 0.4449 & 0.1541 & 0.1310 & 0.1520 & 0.1691
+\\ 
+\hline
+\end{tabular}
+\end{table}
+
+From Table \ref{tab:pm2.5}, the DNN estimator exhibits the lowest testing error. The linear regression model performs poorly due to bias introduced by its overly strong linear assumptions, and the single index model shows improvement. The additive model performs relatively well, indicating a significant proportion of the effects of covariates on PM2.5 can be attributed separately. However, it still underperforms the DNN estimator, suggesting that interactions between predictors are also important and cannot be ignored.
+The RKHS estimator and local linear estimator outperform both the linear regression and single index models due to no model bias. Nevertheless, they still fall short of the performance of the DNN estimator. 
+
+\begin{figure}[!ht]
+\spacingset{1.36}
+\scriptsize
+    \centering
+    \includegraphics[width=\textwidth]{fig/pm2p5.png}
+	\caption{ Plots of the estimated function with respect to each covariate. In each subplot, other covariates are held at their 0.25/0.50/0.75 quantile.}\label{fig:pm}
+\end{figure}
+
+Figure \ref{fig:pm} displays the marginal relation between the log PM2.5 concentration and each covariate, with the remaining covariates set to their respective q-quantiles.
+For most variables, the response exhibits similar trends across different quantiles, suggesting that the function is closely approximated by an additive model. 
+Among the four pollutants, NO$_2$ and CO are most significantly correlated with PM2.5, mainly due to their similar sources in the considered region, including traffic exhaust and industrial emissions. Higher wind speeds tend to homogenize PM2.5 concentrations. 
+Humidity and dew point temperature have complex effects on PM2.5 levels: they elevate PM2.5 levels by promoting particle growth and secondary aerosol formation, while also bringing precipitation to wash out particulates from the air. 
+Higher air pressure typically means cold and clean air from Siberia, hence leading to lower PM2.5 levels.
+}
+
+
+
+
+
+\section{Conclusion and Discussion}\label{sec:con}
+Clustered dependent regression with arbitrary sampling frequency $m$ is a cornerstone for related statistical fields such as longitudinal and functional data analysis. 
+We made the attempt to adopt and (thus) allow the use of empirical process tools for general clustered dependence problems, obtaining a series of oracle inequalities. 
+These inequalities are new and their proof inspires further studies.
+Then a phenomenon, called  ``phase transition'', i.e. repeated measures regression can achieve a parametric rate when increasing the sampling frequency $m$, imparts a unique influence on the asymptotic performance and the curse of dimensionality. 
+By considering three further examples, we show the proposed estimator can circumvent the curse of dimensionality, such as achieving a parametric rate with lower sampling frequency and getting faster convergence with sparse design. 
+
+
+The neural networks employed in this article are fully connected feedforward neural networks, while other popular networks are certainly of interest, like convolutional neural networks and deep residual networks. 
+More of their properties need to be further understood.
+Our oracle inequalities distinguish the approximation error and quantify estimation errors in multiple means (e.g., Rademacher complexity and covering numbers) since we hope that our results will still work with new results about network construction and complexity measure in the future. 
+For example, the oracle inequalities could be applied to overparameterized convolutional residual networks with norm constraints using recent advanced results developed in \citet{zhang2024nonparametric}. 
+
+
+
+\begin{thebibliography}{xx}
+
+\harvarditem[Aswani et~al.]{Aswani, Bickel \harvardand\ Tomlin}{2011}{aswani2011regression}
+Aswani, A., Bickel, P. \harvardand\ Tomlin, C.  \harvardyearleft 2011\harvardyearright , `Regression on manifolds: Estimation of the exterior derivative', {\em Annals of Statistics} {\bf 39}(1),~48--81.
+
+\harvarditem{Baltagi}{2021}{baltagi2008econometric}
+Baltagi, B.~H.  \harvardyearleft 2021\harvardyearright , {\em Econometric Analysis of Panel Data}, 6th edn, Springer Cham.
+
+\harvarditem{Barron}{1993}{barron1993universal}
+Barron, A.~R.  \harvardyearleft 1993\harvardyearright , `Universal approximation bounds for superpositions of a sigmoidal function', {\em IEEE Transactions on Information theory} {\bf 39}(3),~930--945.
+
+\harvarditem[Bartlett et~al.]{Bartlett, Bousquet \harvardand\ Mendelson}{2005}{bartlett2005local}
+Bartlett, P.~L., Bousquet, O. \harvardand\ Mendelson, S.  \harvardyearleft 2005\harvardyearright , `Local rademacher complexities', {\em The Annals of Statistics} {\bf 33}(4),~1497--1537.
+
+\harvarditem[Bartlett et~al.]{Bartlett, Harvey, Liaw \harvardand\ Mehrabian}{2019}{Bartlett2019nearly}
+Bartlett, P.~L., Harvey, N., Liaw, C. \harvardand\ Mehrabian, A.  \harvardyearleft 2019\harvardyearright , `Nearly-tight vc-dimension and pseudodimension bounds for piecewise linear neural networks', {\em Journal of Machine Learning Research} {\bf 20}(63),~1--17.
+
+\harvarditem{Bauer \harvardand\ Kohler}{2019}{bauer2019deep}
+Bauer, B. \harvardand\ Kohler, M.  \harvardyearleft 2019\harvardyearright , `On deep learning as a remedy for the curse of dimensionality in nonparametric regression', {\em The Annals of Statistics} {\bf 47}(4),~2261--2285.
+
+\harvarditem[Bhattacharya et~al.]{Bhattacharya, Pati \harvardand\ Dunson}{2014}{Anirban2014anisot}
+Bhattacharya, A., Pati, D. \harvardand\ Dunson, D.  \harvardyearleft 2014\harvardyearright , `{Anisotropic function estimation using multi-bandwidth Gaussian processes}', {\em The Annals of Statistics} {\bf 42}(1),~352 -- 381.
+
+\harvarditem[Bhattacharya et~al.]{Bhattacharya, Fan \harvardand\ Mukherjee}{2023}{bhattacharya2023deep}
+Bhattacharya, S., Fan, J. \harvardand\ Mukherjee, D.  \harvardyearleft 2023\harvardyearright , `Deep neural networks for nonparametric interaction models with diverging dimension', {\em ArXiv preprint. arXiv:2302.05851} .
+
+\harvarditem{Bickel \harvardand\ Li}{2007}{bickel2007local}
+Bickel, P.~J. \harvardand\ Li, B.  \harvardyearleft 2007\harvardyearright , `Local polynomial regression on unknown manifolds', {\em Lecture Notes-Monograph Series} {\bf 54},~177--186.
+
+\harvarditem{Brumback \harvardand\ Rice}{1998}{brumback1998smoothing}
+Brumback, B.~A. \harvardand\ Rice, J.~A.  \harvardyearleft 1998\harvardyearright , `Smoothing spline models for the analysis of nested and crossed samples of curves', {\em Journal of the American Statistical Association} {\bf 93}(443),~961--976.
+
+\harvarditem{Cai \harvardand\ Yuan}{2011}{cai2011optimal}
+Cai, T.~T. \harvardand\ Yuan, M.  \harvardyearleft 2011\harvardyearright , `Optimal estimation of the mean function based on discretely sampled functional data: Phase transition', {\em The Annals of Statistics} {\bf 39}(5),~2330--2355.
+
+\harvarditem{Carlsson}{2009}{carlsson2009topology}
+Carlsson, G.  \harvardyearleft 2009\harvardyearright , `Topology and data', {\em Bulletin of the American Mathematical Society} {\bf 46}(2),~255--308.
+
+\harvarditem{Chamberlain}{1984}{chamberlain1984panel}
+Chamberlain, G.  \harvardyearleft 1984\harvardyearright , Panel data, {\em in} `Handbook of Econometrics', Vol.~2, Elsevier.
+
+\harvarditem[Chen et~al.]{Chen, Jiang, Liao \harvardand\ Zhao}{2022}{chen2019efficient}
+Chen, M., Jiang, H., Liao, W. \harvardand\ Zhao, T.  \harvardyearleft 2022\harvardyearright , `Nonparametric regression on low-dimensional manifolds using deep relu networks: Function approximation and statistical recovery', {\em Information and Inference: A Journal of the IMA} {\bf 11}(4),~1203--1253.
+
+\harvarditem[Chen et~al.]{Chen, Cai, Gao, Xu, Dai, He \harvardand\ Xie}{2017}{chen2017detecting}
+Chen, Z., Cai, J., Gao, B., Xu, B., Dai, S., He, B. \harvardand\ Xie, X.  \harvardyearleft 2017\harvardyearright , `Detecting the causality influence of individual meteorological factors on local pm2. 5 concentration in the jing-jin-ji region', {\em Scientific Reports} {\bf 7}(1),~40735.
+
+\harvarditem{Cheng \harvardand\ Wu}{2013}{cheng2013local}
+Cheng, M.-Y. \harvardand\ Wu, H.-t.  \harvardyearleft 2013\harvardyearright , `Local linear regression on manifolds and its geometric interpretation', {\em Journal of the American Statistical Association} {\bf 108}(504),~1421--1434.
+
+\harvarditem{Cloninger \harvardand\ Klock}{2021}{cloninger2021deeparxiv}
+Cloninger, A. \harvardand\ Klock, T.  \harvardyearleft 2021\harvardyearright , `A deep network construction that adapts to intrinsic dimensionality beyond the domain', {\em Neural Networks} {\bf 141},~404--419.
+
+\harvarditem[Dahal et~al.]{Dahal, Havrilla, Chen, Zhao \harvardand\ Liao}{2022}{dahal2022deep}
+Dahal, B., Havrilla, A., Chen, M., Zhao, T. \harvardand\ Liao, W.  \harvardyearleft 2022\harvardyearright , `On deep generative models for approximation and estimation of distributions on manifolds', {\em Advances in Neural Information Processing Systems} {\bf 35},~10615--10628.
+
+\harvarditem[Diggle et~al.]{Diggle, Diggle, Heagerty, Liang, Zeger et~al.}{2002}{diggle2002analysis}
+Diggle, P., Diggle, P.~J., Heagerty, P., Liang, K.-Y., Zeger, S. et~al.  \harvardyearleft 2002\harvardyearright , {\em Analysis of Longitudinal Data}, 2 edn, Oxford university press, Oxford.
+
+\harvarditem{Fan \harvardand\ Gijbels}{1992}{fan1992variable}
+Fan, J. \harvardand\ Gijbels, I.  \harvardyearleft 1992\harvardyearright , `Variable bandwidth and local linear regression smoothers', {\em The Annals of Statistics} {\bf 20}(4),~2008--2036.
+
+\harvarditem{Fan \harvardand\ Gu}{2023}{fan2022factor}
+Fan, J. \harvardand\ Gu, Y.  \harvardyearleft 2023\harvardyearright , `Factor augmented sparse throughput deep relu neural networks for high dimensional regression', {\em Journal of the American Statistical Association} {\bf 0}(0).
+
+\harvarditem[Fan et~al.]{Fan, Gu \harvardand\ Zhou}{2024}{fan2022noise}
+Fan, J., Gu, Y. \harvardand\ Zhou, W.-X.  \harvardyearleft 2024\harvardyearright , `{How do noise tails impact on deep ReLU networks?}', {\em The Annals of Statistics} {\bf 52}(4),~1845 -- 1871.
+
+\harvarditem[Fan et~al.]{Fan, Ma \harvardand\ Zhong}{2021}{fan2021selective}
+Fan, J., Ma, C. \harvardand\ Zhong, Y.  \harvardyearleft 2021\harvardyearright , `A selective overview of deep learning', {\em Statistical science: a review journal of the Institute of Mathematical Statistics} {\bf 36}(2),~264.
+
+\harvarditem[Farrell et~al.]{Farrell, Liang \harvardand\ Misra}{2021}{farrell2021deep}
+Farrell, M.~H., Liang, T. \harvardand\ Misra, S.  \harvardyearleft 2021\harvardyearright , `Deep neural networks for estimation and inference', {\em Econometrica} {\bf 89}(1),~181--213.
+
+\harvarditem{Ferraty \harvardand\ Vieu}{2006}{ferraty2006nonparametric}
+Ferraty, F. \harvardand\ Vieu, P.  \harvardyearleft 2006\harvardyearright , {\em Nonparametric Functional Data Analysis: Theory and Practice}, Vol.~76, 1 edn, Springer-Verlag, New York.
+
+\harvarditem{Giné \harvardand\ Nickl}{2015}{ginebook}
+Giné, E. \harvardand\ Nickl, R.  \harvardyearleft 2015\harvardyearright , {\em Mathematical Foundations of Infinite-Dimensional Statistical Models}, Cambridge Series in Statistical and Probabilistic Mathematics, 1 edn, Cambridge University Press, New York.
+
+\harvarditem[Gy{\"o}rfi et~al.]{Gy{\"o}rfi, Kohler, Krzyzak, Walk et~al.}{2002}{gyorfi2002distribution}
+Gy{\"o}rfi, L., Kohler, M., Krzyzak, A., Walk, H. et~al.  \harvardyearleft 2002\harvardyearright , {\em A Distribution-Free Theory of Nonparametric Regression}, 1 edn, Springer, New York.
+
+\harvarditem{Hang \harvardand\ Steinwart}{2021}{HANG2021337}
+Hang, H. \harvardand\ Steinwart, I.  \harvardyearleft 2021\harvardyearright , `Optimal learning with anisotropic gaussian svms', {\em Applied and Computational Harmonic Analysis} {\bf 55},~337--367.
+
+\harvarditem{Hastie}{2023}{gampackage}
+Hastie, T.  \harvardyearleft 2023\harvardyearright , {\em gam: Generalized Additive Models}.
+\newblock R package version 1.22-3.
+
+\harvarditem{Hedeker \harvardand\ Gibbons}{2006}{hedeker2006longitudinal}
+Hedeker, D. \harvardand\ Gibbons, R.~D.  \harvardyearleft 2006\harvardyearright , {\em Longitudinal Data Analysis}, 1 edn, Wiley-Interscience, Hoboken, NJ.
+
+\harvarditem{Horowitz \harvardand\ Mammen}{2007}{horowitz2007}
+Horowitz, J.~L. \harvardand\ Mammen, E.  \harvardyearleft 2007\harvardyearright , `{Rate-optimal estimation for a general class of nonparametric regression models with unknown link functions}', {\em The Annals of Statistics} {\bf 35}(6),~2589 -- 2619.
+
+\harvarditem{Hsiao}{2022}{hsiao2022analysis}
+Hsiao, C.  \harvardyearleft 2022\harvardyearright , {\em Analysis of Panel Data}, 3 edn, Cambridge university press, Cambridge.
+
+\harvarditem{Hsing \harvardand\ Eubank}{2015}{hsing2015theoretical}
+Hsing, T. \harvardand\ Eubank, R.  \harvardyearleft 2015\harvardyearright , {\em Theoretical foundations of functional data analysis, with an introduction to linear operators}, 1 edn, John Wiley \& Sons, Chichester, West Sussex.
+
+\harvarditem[Jiao et~al.]{Jiao, Shen, Lin \harvardand\ Huang}{2023}{huangjian}
+Jiao, Y., Shen, G., Lin, Y. \harvardand\ Huang, J.  \harvardyearleft 2023\harvardyearright , `{Deep nonparametric regression on approximate manifolds: Nonasymptotic error bounds with polynomial prefactors}', {\em The Annals of Statistics} {\bf 51}(2),~691 -- 716.
+
+\harvarditem{Kohler \harvardand\ Langer}{2021}{kohler2021rate}
+Kohler, M. \harvardand\ Langer, S.  \harvardyearleft 2021\harvardyearright , `On the rate of convergence of fully connected deep neural network regression estimates', {\em The Annals of Statistics} {\bf 49}(4),~2231--2249.
+
+\harvarditem{Koltchinskii}{2006}{koltchinskii2006local}
+Koltchinskii, V.  \harvardyearleft 2006\harvardyearright , `Local rademacher complexities and oracle inequalities in risk minimization', {\em The Annals of Statistics} {\bf 34}(6),~2593--2656.
+
+\harvarditem{Ledoux \harvardand\ Talagrand}{1991}{ledoux1991probability}
+Ledoux, M. \harvardand\ Talagrand, M.  \harvardyearleft 1991\harvardyearright , {\em Probability in Banach Spaces: Isoperimetry and Processes}, Vol.~23, 1 edn, Springer Science \& Business Media, Berlin, Heidelberg.
+
+\harvarditem{Leisner}{2003}{LeisnerPhD}
+Leisner, C.  \harvardyearleft 2003\harvardyearright , `Nonlinear wavelet approximation in anisotropic besov spaces', {\em Indiana University Mathematics Journal} {\bf 52}(2),~437--455.
+
+\harvarditem{Lin \harvardand\ Carroll}{2000}{lin2000nonparametric}
+Lin, X. \harvardand\ Carroll, R.~J.  \harvardyearleft 2000\harvardyearright , `Nonparametric function estimation for clustered data when the predictor is measured without/with error', {\em Journal of the American statistical Association} {\bf 95}(450),~520--534.
+
+\harvarditem[Liu et~al.]{Liu, Chen, Zhao \harvardand\ Liao}{2021}{liu2021besov}
+Liu, H., Chen, M., Zhao, T. \harvardand\ Liao, W.  \harvardyearleft 2021\harvardyearright , Besov function approximation and binary classification on low-dimensional manifolds using convolutional residual networks, {\em in} `International Conference on Machine Learning', PMLR, pp.~6770--6780.
+
+\harvarditem[Lu et~al.]{Lu, Shen, Yang \harvardand\ Zhang}{2021}{lu2021deep}
+Lu, J., Shen, Z., Yang, H. \harvardand\ Zhang, S.  \harvardyearleft 2021\harvardyearright , `Deep network approximation for smooth functions', {\em SIAM Journal on Mathematical Analysis} {\bf 53}(5),~5465--5506.
+
+\harvarditem{Massart}{2000}{pascalta}
+Massart, P.  \harvardyearleft 2000\harvardyearright , `{About the constants in Talagrand's concentration inequalities for empirical processes}', {\em The Annals of Probability} {\bf 28}(2),~863 -- 884.
+
+\harvarditem{Nakada \harvardand\ Imaizumi}{2020}{nakada2020adaptive}
+Nakada, R. \harvardand\ Imaizumi, M.  \harvardyearleft 2020\harvardyearright , `Adaptive approximation and generalization of deep neural network with intrinsic dimensionality', {\em Journal of Machine Learning Research} {\bf 21}(174),~1--38.
+
+\harvarditem{Ramsay \harvardand\ Silverman}{2005}{ramsay2005}
+Ramsay, J. \harvardand\ Silverman, B.  \harvardyearleft 2005\harvardyearright , {\em Functional Data Analysis}, Springer Series in Statistics, 1 edn, Springer New York.
+
+\harvarditem{Rice \harvardand\ Rosenblatt}{1983}{rice1983smoothing}
+Rice, J. \harvardand\ Rosenblatt, M.  \harvardyearleft 1983\harvardyearright , `Smoothing splines: regression, derivatives and deconvolution', {\em The Annals of Statistics} {\bf 11}(1),~141--156.
+
+\harvarditem{Sarkar \harvardand\ Panaretos}{2022}{covnet}
+Sarkar, S. \harvardand\ Panaretos, V.~M.  \harvardyearleft 2022\harvardyearright , `Covnet: Covariance networks for functional data on multidimensional domains', {\em Journal of the Royal Statistical Society: Series B (Statistical Methodology)} {\bf 84}(5),~1785--1820.
+
+\harvarditem{Schmidt-Hieber}{2019}{schmidt2019deep}
+Schmidt-Hieber, J.  \harvardyearleft 2019\harvardyearright , `Deep relu network approximation of functions on a manifold', {\em ArXiv preprint. arXiv:1908.00695} .
+
+\harvarditem{Schmidt-Hieber}{2020}{schmidtaos}
+Schmidt-Hieber, J.  \harvardyearleft 2020\harvardyearright , `{Nonparametric regression using deep neural networks with ReLU activation function}', {\em The Annals of Statistics} {\bf 48}(4),~1875 -- 1897.
+
+\harvarditem[Shaham et~al.]{Shaham, Cloninger \harvardand\ Coifman}{2018}{shaham2018provable}
+Shaham, U., Cloninger, A. \harvardand\ Coifman, R.~R.  \harvardyearleft 2018\harvardyearright , `Provable approximation properties for deep neural networks', {\em Applied and Computational Harmonic Analysis} {\bf 44}(3),~537--557.
+
+\harvarditem[Shao et~al.]{Shao, Lin \harvardand\ Yao}{2022}{shao2022intrinsic}
+Shao, L., Lin, Z. \harvardand\ Yao, F.  \harvardyearleft 2022\harvardyearright , `Intrinsic riemannian functional data analysis for sparse longitudinal observations', {\em The Annals of Statistics} {\bf 50}(3),~1696--1721.
+
+\harvarditem{Shen}{2020}{shen2020}
+Shen, Z.  \harvardyearleft 2020\harvardyearright , `Deep network approximation characterized by number of neurons', {\em Communications in Computational Physics} {\bf 28}(5),~1768--1811.
+
+\harvarditem[Shen et~al.]{Shen, Yang \harvardand\ Zhang}{2019}{SHEN201974}
+Shen, Z., Yang, H. \harvardand\ Zhang, S.  \harvardyearleft 2019\harvardyearright , `Nonlinear approximation via compositions', {\em Neural Networks} {\bf 119},~74--84.
+
+\harvarditem[Shen et~al.]{Shen, Yang \harvardand\ Zhang}{2022}{shen2022optimal}
+Shen, Z., Yang, H. \harvardand\ Zhang, S.  \harvardyearleft 2022\harvardyearright , `Optimal approximation rate of relu networks in terms of width and depth', {\em Journal de Math{\'e}matiques Pures et Appliqu{\'e}es} {\bf 157},~101--135.
+
+\harvarditem{Stone}{1980}{stone1980}
+Stone, C.~J.  \harvardyearleft 1980\harvardyearright , `{Optimal Rates of Convergence for Nonparametric Estimators}', {\em The Annals of Statistics} {\bf 8}(6),~1348 -- 1360.
+
+\harvarditem{Suzuki}{2018}{suzuki2018adaptivity}
+Suzuki, T.  \harvardyearleft 2018\harvardyearright , `Adaptivity of deep relu network for learning in besov and mixed smooth besov spaces: optimal rate and curse of dimensionality', {\em ArXiv preprint. arXiv:1810.08033} .
+
+\harvarditem{Suzuki \harvardand\ Nitanda}{2021}{suzuki2021deep}
+Suzuki, T. \harvardand\ Nitanda, A.  \harvardyearleft 2021\harvardyearright , Deep learning is adaptive to intrinsic dimensionality of model smoothness in anisotropic besov space, {\em in} `Advances in Neural Information Processing System 34 (NeurIPS 2021)', Vol.~34.
+
+\harvarditem{Talagrand}{2014}{talagrand2014process}
+Talagrand, M.  \harvardyearleft 2014\harvardyearright , {\em Upper and Lower Bounds for Stachastic Processes}, 1 edn, Springer Berlin, Heidelberg.
+
+\harvarditem{Telgarsky}{2016}{telgarsky2016benefits}
+Telgarsky, M.  \harvardyearleft 2016\harvardyearright , Benefits of depth in neural networks, {\em in} `Conference on learning theory', PMLR, pp.~1517--1539.
+
+\harvarditem[Wang et~al.]{Wang, Cao, Shang \harvardand\ Initiative}{2021}{wang2021estimation}
+Wang, S., Cao, G., Shang, Z. \harvardand\ Initiative, A. D.~N.  \harvardyearleft 2021\harvardyearright , `Estimation of the mean function of functional data via deep neural networks', {\em Stat} {\bf 10}(1),~e393.
+
+\harvarditem{Weiss}{2005}{weiss2005modeling}
+Weiss, R.~E.  \harvardyearleft 2005\harvardyearright , {\em Modeling Longitudinal Data}, 1 edn, Springer-Verlag, New York.
+
+\harvarditem[Wu et~al.]{Wu, Zhang, Li \harvardand\ Liang}{2022}{PLSiMCpp}
+Wu, S., Zhang, Q., Li, Z. \harvardand\ Liang, H.  \harvardyearleft 2022\harvardyearright , {\em PLSiMCpp: Methods for Partial Linear Single Index Model}.
+\newblock R package version 1.0.4.
+
+\harvarditem[Xu et~al.]{Xu, Ji, Chen, Wang \harvardand\ Zhao}{2024}{xu2023sample}
+Xu, Z., Ji, X., Chen, M., Wang, M. \harvardand\ Zhao, T.  \harvardyearleft 2024\harvardyearright , `Sample complexity of neural policy mirror descent for policy optimization on low-dimensional manifolds', {\em Journal of Machine Learning Research} {\bf 25}.
+
+\harvarditem{Yang \harvardand\ Yao}{2023}{yang2022online}
+Yang, Y. \harvardand\ Yao, F.  \harvardyearleft 2023\harvardyearright , `Online estimation for functional data', {\em Journal of the American Statistical Association} {\bf 118}(543),~1630--1644.
+
+\harvarditem{Yarotsky}{2017}{yarotsky2017error}
+Yarotsky, D.  \harvardyearleft 2017\harvardyearright , `Error bounds for approximations with deep {ReLU} networks', {\em Neural Networks} {\bf 94},~103--114.
+
+\harvarditem{Yarotsky}{2018}{yarotsky2018optimal}
+Yarotsky, D.  \harvardyearleft 2018\harvardyearright , Optimal approximation of continuous functions by very deep relu networks, {\em in} `Conference on learning theory', PMLR, pp.~639--649.
+
+\harvarditem[Zeger et~al.]{Zeger, Liang \harvardand\ Albert}{1988}{zeger1988models}
+Zeger, S.~L., Liang, K.-Y. \harvardand\ Albert, P.~S.  \harvardyearleft 1988\harvardyearright , `Models for longitudinal data: a generalized estimating equation approach', {\em Biometrics} pp.~1049--1060.
+
+\harvarditem[Zhang et~al.]{Zhang, Zhang, Chen, Takeda, Wang, Zhao \harvardand\ Wang}{2024}{zhang2024nonparametric}
+Zhang, K., Zhang, Z., Chen, M., Takeda, Y., Wang, M., Zhao, T. \harvardand\ Wang, Y.-X.  \harvardyearleft 2024\harvardyearright , `Nonparametric classification on low dimensional manifolds using overparameterized convolutional residual networks', {\em ArXiv preprint. arXiv:2307.01649} .
+
+\harvarditem[Zhang et~al.]{Zhang, Wong \harvardand\ Zheng}{2002}{zhang2002wavelet}
+Zhang, S., Wong, M.-Y. \harvardand\ Zheng, Z.  \harvardyearleft 2002\harvardyearright , `Wavelet threshold estimation of a regression function with random design', {\em Journal of multivariate analysis} {\bf 80}(2),~256--284.
+
+\harvarditem{Zhang \harvardand\ Wang}{2016}{zhang2016sparse}
+Zhang, X. \harvardand\ Wang, J.-L.  \harvardyearleft 2016\harvardyearright , `From sparse to dense functional data and beyond', {\em The Annals of Statistics} {\bf 44}(5),~2281--2321.
+
+\harvarditem[Zhang et~al.]{Zhang, Chen, Wang, Liao \harvardand\ Zhao}{2023}{zhang2023effective}
+Zhang, Z., Chen, M., Wang, M., Liao, W. \harvardand\ Zhao, T.  \harvardyearleft 2023\harvardyearright , Effective minkowski dimension of deep nonparametric regression: function approximation and statistical theories, {\em in} `International Conference on Machine Learning', PMLR, pp.~40911--40931.
+
+\harvarditem{Zheng \harvardand\ Chen}{2024}{zheng2024dynamic}
+Zheng, X. \harvardand\ Chen, S.~X.  \harvardyearleft 2024\harvardyearright , `Dynamic synthetic control method for evaluating treatment effects in auto-regressive processes', {\em Journal of the Royal Statistical Society Series B: Statistical Methodology} {\bf 86}(1),~155--176.
+
+\harvarditem[Zhong et~al.]{Zhong, M\"uller \harvardand\ Wang}{2021}{deephazard}
+Zhong, Q., M\"uller, J.~W. \harvardand\ Wang, J.-L.  \harvardyearleft 2021\harvardyearright , Deep extended hazard models for survival analysis, {\em in} `Advances in Neural Information Processing Systems', Vol.~34, Curran Associates, Inc., pp.~15111--15124.
+
+\harvarditem[Zhong et~al.]{Zhong, M\"uller \harvardand\ Wang}{2022}{deepcox}
+Zhong, Q., M\"uller, J. \harvardand\ Wang, J.-L.  \harvardyearleft 2022\harvardyearright , `{Deep learning for the partially linear Cox model}', {\em The Annals of Statistics} {\bf 50}(3),~1348 -- 1375.
+
+\harvarditem[Zou et~al.]{Zou, Ke \harvardand\ Zhang}{2022}{zou2022estimation}
+Zou, C., Ke, Y. \harvardand\ Zhang, W.  \harvardyearleft 2022\harvardyearright , `Estimation of low rank high-dimensional multivariate linear models for multi-response data', {\em Journal of the American Statistical Association} {\bf 117}(538),~693--703.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,2476 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{enumerate}
+\usepackage{natbib}
+\usepackage{url} % not crucial - just used below for the URL 
+
+%\pdfminorversion=4
+% NOTE: To produce blinded version, replace "0" with "1" below.
+\newcommand{\blind}{0}
+
+% DON'T change margins - should be 1 inch all around.
+\addtolength{\oddsidemargin}{-.5in}%
+\addtolength{\evensidemargin}{-1in}%
+\addtolength{\textwidth}{1in}%
+\addtolength{\textheight}{1.7in}%
+\addtolength{\topmargin}{-1in}%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%% ysx add
+\RequirePackage{amsthm,amsmath,amsfonts,amssymb,subcaption,booktabs,multirow}
+\usepackage{pdflscape}
+\usepackage{floatrow}
+\floatsetup[table]{capposition=top}
+\usepackage{makecell}
+\usepackage{threeparttable}
+\allowdisplaybreaks
+%\RequirePackage[numbers]{natbib}
+% \RequirePackage[authoryear]{natbib}%% uncomment this for author-year citations
+\RequirePackage[colorlinks,citecolor=blue,urlcolor=blue]{hyperref}
+\RequirePackage{graphicx}
+\theoremstyle{plain}
+\newtheorem{axiom}{Axiom}
+\newtheorem{claim}[axiom]{Claim}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+%\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{example}{Example}
+\newtheorem*{fact}{Fact}
+\newtheorem*{pft}{Proof of Theorem}
+%\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{assertion}{Assertion}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% \newcommand{\tabincell}[2]{\begin{tabular}{@{}#1@{}}#2\end{tabular}}
+
+\newcommand{\fo}{f^{\circ}}
+\newcommand{\go}{g^{\circ}}
+\newcommand{\xx}{x}
+\newcommand{\x}{X}
+\newcommand{\bs}{\boldsymbol{s}}
+\newcommand{\bk}{\boldsymbol{k}}
+\newcommand{\bl}{\boldsymbol{l}}
+\newcommand{\bu}{\boldsymbol{u}}
+\newcommand{\bo}{\boldsymbol{0}}
+\newcommand{\bv}{\boldsymbol{v}}
+\newcommand{\ba}{\boldsymbol{a}}
+\newcommand{\bka}{\boldsymbol{\kappa}}
+\newcommand{\cf}{\int_{\Omega}(f-\fo)^2d\mathcal{P}_{\x}}
+\newcommand{\chf}{\int_{\Omega}(\hat f-\fo)^2d\mathcal{P}_{\x}}
+\newcommand{\ctf}{\int_{\Omega}(\tilde f-\fo)^2d\mathcal{P}_{\x}}
+\newcommand{\cef}{\sum_{i=1}^{n}\sum_{j=1}^{m}\left( f(\x_{ij})-\fo(\x_{ij})\right)^2}
+\newcommand{\cehf}{\sum_{i=1}^{n}\sum_{j=1}^{m}\left( \hat f(\x_{ij})-\fo(\x_{ij})\right)^2}
+\newcommand{\cetf}{\sum_{i=1}^{n}\sum_{j=1}^{m}\left( \tilde  f(\x_{ij})-\fo(\x_{ij})\right)^2}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\nn}{\mathcal{FNN}}
+\newcommand{\sm}{s_{\text{min} }}
+\newcommand{\sM}{s_{\text{max} }}
+\newcommand{\relu}{\operatorname{ReLU}}
+\newcommand{\ham}{\operatorname{Ham}}
+\newcommand{\kl}{\operatorname{KL}}
+\newcommand{\diag}{\operatorname{diag}}
+\usepackage{tikz}
+\newcommand{\ts}{\tilde{s}}
+\newcommand{\sso}{s_{0}}
+\newcommand{\ddo}{d_{0}}
+\newcommand{\ds}{\varrho}
+\newcommand{\pef}{\mathcal{E}_{\fo}(\hat{f}_{nm})}
+\newcommand{\pefn}{\mathcal{E}_{\fo}(\hat{f}_{n})}
+\newcommand{\pefh}{\mathcal{E}_{\fo}(\hat{f})}
+\newcommand{\delf}{\Delta_{nm}(\hat{f}_{nm})}
+\newcommand{\vc}{\operatorname{VCdim}}
+\newcommand{\hmfhf}{\hat{\mathcal{E}}_{\fo}(\hat{f})}
+
+\newcounter{cnstcnt}
+\newcommand{\xc}{% 
+   \refstepcounter{cnstcnt}%
+   \ensuremath{c_{\thecnstcnt}}
+}
+\newcommand{\jc}[1]{\ensuremath{c_{\ref{#1}}}}
+
+\newcounter{bnstcnt}
+\newcommand{\xb}{% 
+   \refstepcounter{bnstcnt}%
+   \ensuremath{b_{\thebnstcnt}}
+%   \refstepcounter{cnstcnt}%
+%   \ensuremath{c_{\thecnstcnt}}
+}
+\newcommand{\jb}[1]{\ensuremath{b_{\ref{#1}}}}
+
+\newcounter{dbnstcnt}
+\newcommand{\xdb}{% 
+   \refstepcounter{dbnstcnt}%
+   \ensuremath{B_{\thedbnstcnt}}
+}
+\newcommand{\jdb}[1]{\ensuremath{B_{\ref{#1}}}}
+
+
+% ysx加
+\usepackage{enumerate}
+\newtheorem{manualtheoreminner}{Assumption}
+\newenvironment{manualtheorem}[1]{%
+  \renewcommand\themanualtheoreminner{#1}%
+  \manualtheoreminner
+}{\endmanualtheoreminner}
+
+% \usepackage{xr-hyper}
+% \usepackage{hyperref}
+% \makeatletter
+% \newcommand*{\addFileDependency}[1]{
+% \typeout{(#1)}
+% \@addtofilelist{#1}
+% \IfFileExists{#1}{}{\typeout{No file #1.}}
+% }
+% \makeatother
+
+% \newcommand*{\myexternaldocument}[1]{%
+% \externaldocument{#1}%
+% \addFileDependency{#1.tex}%
+% \addFileDependency{#1.aux}%
+% }
+% \myexternaldocument{Deep_Regression_for_Repeated_Measurements_supp}
+
+
+
+
+
+\begin{document}
+\setcounter{section}{0}  % 重新开始section计数，从1开始
+\setcounter{equation}{0}
+\renewcommand\thesection{S.\arabic{section}}
+\renewcommand{\theequation}{S.\arabic{equation}}
+% \newtheorem{remark}{Remark}[section]
+\theoremstyle{plain}
+\newtheorem{stheorem}{Theorem}%[section]
+\newtheorem{slemma}{Lemma}%[section]
+\renewcommand{\theslemma}{S.\arabic{slemma}}
+\renewcommand{\thestheorem}{S.\arabic{stheorem}}
+\newtheorem{sdefinition}{Definition}
+\renewcommand{\thesdefinition}{S.\arabic{sdefinition}}
+\newtheorem{sassumption}{Assumption}
+\renewcommand{\thesassumption}{S.\arabic{sassumption}}
+
+
+\theoremstyle{remark}
+% \newtheorem{remark}{Remark}[section]
+\renewcommand{\thetable}{S.\arabic{table}}
+\renewcommand{\thefigure}{S.\arabic{figure}}
+% \newtheorem{sequation}{equation}%[section]
+
+
+
+
+\begin{center}
+\LARGE
+\textbf{Supplement to ``Deep Regression for
+repeated measurements''}
+\end{center}
+
+
+
+In this supplementary material, we provide the additional results, auxiliary lemmas, and all proofs for the main manuscript. 
+Section \ref{sec:cirs} further elucidates more results on circumventing the curse of dimensionality from Section \ref{sec:cir}. 
+In Section \ref{app:spline}, we extend the discussion on regression splines, a supplementing result of Section \ref{sec:holderph}.
+Additional numerical results are shown in Section \ref{sec: anr}. 
+Then Section \ref{app:lem} presents a collection of technical lemmas.  The detailed proofs of theorems and corollaries can be found in Section \ref{app:pftc} and proofs of the the lemmas are given in Section \ref{app:prflem}. 
+
+
+
+
+
+
+
+
+
+\section{Additional Results on Circumventing Curse of Dimensionality}\label{sec:cirs}
+
+\subsection{Suboptimality of Linear Estimators for Hierarchical Composition Structure}\label{sec:linearnonada}
+\citet{schmidtaos} demonstrated that wavelet series estimators are not adaptive to the unknown composition structure in the regression function, even for the single index model. \citet{suzuki2021deep} then extended to the multi-index model and a broader class of linear estimators. 
+Here, the linear estimators for cross-sectional regression are any estimators with the form 
+$$
+\tilde{f}_{L}(\xx)=\sum_{i=1}^n Y_i \varphi_i\left(\xx, X_1,X_2, \ldots, X_n\right), 
+$$
+where $\varphi_i, i=1,2...,n$ are measurable functions that only depend on $x, X_1, X_2, \ldots, X_n$. 
+It is easy to verify that the linear estimator class includes local polynomials, RKHS, regression splines, wavelet series and so on.  
+Similarly, one can show, in the repeated measurements setting, the linear estimators
+$$
+\tilde{f}_{L}(\xx)=\sum_{i=1}^n\sum_{j=1}^m Y_{ij} \varphi_{ij}\left(\xx, X_{11}, \ldots, X_{nm}\right),
+$$
+are also not adaptive to unknown composition structures. 
+For simplicity, we only discuss the single index models. 
+
+
+\begin{stheorem}\label{thm:lowlinear}
+Consider the repeated measurement model \eqref{equ:model} and assume that $\mathcal{P}_{\x}$ has a uniform distribution on $\Omega = [0,1]^d$, $d\geq 3$. 
+Then we have 
+$$
+\inf_{\tilde{f}_{L}}\sup_{\mathcal{P}_{Z,\epsilon} \in \mathcal{Q}_{Z,\epsilon}} \mathcal{E}_{\fo}(\tilde{f}_{L})  
+\geq \xc\label{c691} \left( n^{-1} + (nm)^{-(2s+d)/(2s+2d)} \right), 
+$$
+where the infimum is taken over all linear estimators $\tilde{f}_{L}$ based on the available data set $\left\{ \left(Y_{ij},\x_{ij} \right): 1\leq i \leq n, 1\leq j \leq m \right\}$ with form $
+\tilde{f}_{L}(\xx)=\sum_{i=1}^n\sum_{j=1}^m Y_{ij} \varphi_{ij}\left(\xx, X_{11}, \ldots, X_{nm}\right)$ and the supremum is taken over all distributions $\mathcal{P}_{Z,\epsilon} \in \mathcal{Q}_{Z,\epsilon}$ satisfying Assumption \ref{ass:subexp} and $\fo(\xx) = g(A^T\xx + b)$ for some $\|g\|_{ \mathcal{C}^{s}([0,1])} \leq 1$, $A\in \mathbb{R}^{d}, b\in \mathbb{R}$ s.t. $A\xx+b \in [0,1]$, $\forall \xx \in [0,1]^d$, and $\jc{c691}$ is a positive number not depending on $n$ and $m$. 
+\end{stheorem}
+
+Theorem \ref{thm:lowlinear} provides a lower bound that the convergence rate of linear estimators cannot be faster than $ n^{-1} + (nm)^{-(2s+d)/(2s+2d)}$, which is slower than the optimal rate $ n^{-1} + (nm)^{-2s/(2s+1)}$ achieved by the DNN estimator given in Theorem \ref{thm:hieup} when $2s+d<2sd$. 
+This illustrates that the linear estimators are not adaptive to the hierarchical composition structure, i.e., the minimax rate cannot be achieved when the structure is unknown. 
+Therefore, traditional methods often assume a specific structure of the real model and then design the tailored estimation method for that known structure.
+In contrast, 
+the DNNs can adapt to unknown low intrinsic dimension structures through optimization because the minimizer can learn the unknown hierarchical structures without specific knowledge and designs. 
+
+
+
+\subsection{Anisotropic H\"older Smoothness} \label{sec:anisoh}
+In the previous subsection, we have studied that the function of interest obeys a general presumed structural assumption and has shown success in theoretical terms. 
+However, assuming a hierarchical composition structure for each regression problem is impractical. To confront this challenge, another effective approach is to consider the functions that exhibit varying smoothness along different coordinate directions, as improving smoothness isotropically can be a daunting task  \citep{Anirban2014anisot}.
+This is also practically sensible, given that the coordinates may have distinct meanings, such as spatial and temporal features, thus different smoothness is often preferred for different coordinates.
+Based on these considerations, we introduce the definition of anisotropic H\"older space as follows.
+
+\begin{sdefinition} 
+Let $\boldsymbol{s} =\left( s _{1}, s _{2}, \ldots,  s _{d}\right),  s _{i}>0$ be the smoothness index. 
+Assume $d\geq 2$, the anisotropic $\boldsymbol{s}$-H\"older norm of a function $f:\Sigma \in \mathbb{R}^d  \rightarrow\mathbb{R}$ is defined as 
+$$
+\|f\|_{\mathcal{C}^{\boldsymbol{s}}}=
+\sum_{i=1}^{d}\sum_{\alpha< s_{i}}\left\|\partial^{\alpha}_{i} f\right\|_{\infty}
++ \sum_{i=1}^{d}\sum_{\alpha = \lfloor s_{i} \rfloor}
+\sup _{\substack{\xx, \xx' \in \Sigma \\  \xx' = \xx + te_{i}, t\neq 0}} \frac{\left|\partial^{\alpha}_{i} f(\xx)-\partial^{\alpha}_{i} f(\xx')\right|}{\|\xx-\xx'\|^{s_{i}-\lfloor s_{i} \rfloor}},
+$$
+where $\partial^{\alpha}_{i}$ is the $\alpha$-th order partial derivative of $f$ with respect to the $i$-th component $e_{i}$ with $\alpha \in \mathbb{N}$. Furthermore, the  anisotropic H\"older space $\mathcal{C}^{\boldsymbol{s}}\left(\Sigma\right)$ consists of all functions for which the anisotropic $\boldsymbol{s}$-H\"older norm is finite.
+\end{sdefinition}
+
+
+Some existing works consider similar anisotropic smoothness functions for cross-sectional regression.
+\citet{HANG2021337} investigated the nonparametric regression problem using SVMs with anisotropic Gaussian RBF kernels and established the optimal convergence rates. 
+They assume knowing function smoothness in each direction to establish the theory, and their method needs to tune $(d+1)$ parameters.
+Recently, \citet{suzuki2021deep} developed nonparametric regression theory via sparsely connected DNNs. 
+From the previous literature, the optimal rate for cross-sectional regression is $O(n^{-2\ts/(2\ts + d)})$, where $\ts$ is the harmonic mean of the smoothness in each direction
+$$
+\ts := \left(\frac{1}{d}\sum_{i=1}^{d}\frac{1}{s_i} \right)^{-1}. 
+$$
+Now, we first build the approximation theorem of fully connected DNNs for anisotropic H\"older function.
+
+\begin{stheorem}[Approximation for anisotropic H\"older function]\label{thm:aniso}
+Suppose that $f \in \mathcal{C}^{\bs}\left(\Omega\right)$ with the anisotropic $\boldsymbol{s}$-H\"older norm $\| f  \|_{\mathcal{C}^{\bs}}\leq \xdb\label{anisoholdernorm}$ for some $\jdb{anisoholdernorm}>0$ and  $\|f\|_{\infty}\leq\jdb{b1}$. 
+Then, for any $L,W\geq 3$, there is some neural network 
+$f_{\nn}\in \nn\left(d, \xc\label{c66} L \log L, \xc\label{c67} W \log W, \jdb{b1}\right)$
+satisfying 
+$$
+|f_{\nn}(\xx)-f(\xx)|\leq \xc\label{c68}\left(LW\right)^{-2 \tilde{s} / d},
+$$
+for each $\xx\in \Omega$, where
+$\jc{c66}$ and $\jc{c67}$ are constants not depending on $L$, $W$ and $f$, and 
+$\jc{c68}$ is a constant free of $L$ and $W$.
+
+\end{stheorem}
+
+By assuming the anisotropic H\"older smoothness, we obtain the non-asymptotic upper bound and the matching minimax lower bound that lead to the optimal convergence rate for the repeated measurements model.
+
+
+\begin{sassumption}[Anisotropic H\"older smoothness] \label{ass:anisoholder}
+The target function $\fo(\xx)$ belongs to the anisotropic H\"older space $\mathcal{C}^{\bs}\left(\Omega\right)$ for a given positive  $\bs$ and $\|\fo \|_{\mathcal{C}^{\bs}}\leq \jdb{anisoholdernorm}$. 
+\end{sassumption}
+
+\begin{stheorem}\label{thm:anisoholdernn}
+Consider model \eqref{equ:model} and the estimator $\hat{f}_{nm}$ obtained by \eqref{equ:estimator}. Suppose that Assumptions \ref{ass:fobound},
+\ref{ass:subexp} and \ref{ass:anisoholder} hold, and set 
+$\mathcal{F}_{nm} = \nn\left(d, \jc{c66} L \log L, \jc{c67} W \log W, \jdb{b1}\right).$
+ If we specify the neural network in a flexible way satisfying 
+$
+LW=\lfloor \xc\label{c69} (nm)^{ d/(4\tilde{s}+2d)  } (\log nm)^{ -4d/(2\tilde{s}+d)} \rfloor
+$ 
+for some certain constant $\jc{c69}$ not depending on $n$ and $m$, then 
+$$
+\pef \leq \xc\label{c70} ( n^{-1}+ (nm)^{-2\tilde{s}/(2\tilde{s}+d)}(\log nm)^{ 16\tilde{s}/(2\tilde{s}+d)} ), 
+$$
+where $\jc{c70}$ is a constant free of $n$ and $m$. 
+\end{stheorem}
+
+\begin{stheorem}\label{thm:anisolow}
+Consider the repeated measures model \eqref{equ:model} and assume that $\mathcal{P}_{\x}$ has a uniform distribution on $\Omega$.
+Under the Assumptions \ref{ass:subexp} and \ref{ass:anisoholder}, we have
+$$
+    \inf_{\tilde{f}}\sup_{  \mathcal{P}_{Z,\epsilon} \in \mathcal{Q}_{Z,\epsilon} }  \mathcal{E}_{\fo}(\tilde{f})
+\geq \xc\label{c71} (n^{-1} + (nm)^{-2\tilde{s}/(2\tilde{s}+d)}), 
+$$
+where the infimum is taken over all possible estimators $\tilde{f}$ based on the available data set $\left\{ \left(Y_{ij},\x_{ij} \right): 1\leq i \leq n, 1\leq j \leq m \right\}$, the supremum is taken over all distributions $\mathcal{P}_{Z,\epsilon} \in \mathcal{Q}_{Z,\epsilon}$ satisfying Assumption \ref{ass:subexp} and \ref{ass:anisoholder}, 
+and $\jc{c71}$ is a positive number not depending on $n$ and $m$. 
+\end{stheorem}
+
+Similar conclusions can be drawn from these theorems that our ReLU DNN estimator attains the minimax optimal rate $O(n^{-1} + (nm)^{-2\tilde{s}/(2\tilde{s}+d)})$ up to logarithmic factors for the repeated measurement model \eqref{equ:model}, with the phase transition occurs at $m\asymp O(n^{-d/2\tilde{s}})$. It is worth noting that in the anisotropic framework $\fo \in \mathcal{C}^{\bs} $ in contrast to $\fo \in \mathcal{C}^{\sm}$ in the isotropic case with the convergence rate $O(n^{-1} + (nm)^{-2\sm/(2\sm+d)})$ by Theorem \ref{thm:holdernn}. 
+Knowing $\min_{1\leq i\leq d} s_{i}\leq \tilde{s}\leq \max_{1\leq i\leq d} s_{i}$, the harmonic mean $\tilde{s}$ can be significantly larger than $\sm$ when the smoothness is highly anisotropic.
+
+
+\subsection{Low-dimensional Support} \label{sec:lowip}
+
+For completeness of the paper, we first briefly introduce some of the basic concepts about manifolds used. 
+
+\begin{sdefinition}[Chart]
+A chart for $\mathcal{M}$ is a pair $(U, \phi)$ such that $U \subset \mathcal{M}$ is open and $\phi: U \to \mathbb{R}^d$, where $\phi$ is a homeomorphism, i.e. $\phi$ is a bijective, both $\phi$ and the inverse of $\phi$ are continuous. 
+\end{sdefinition}
+\begin{sdefinition}[$C^k$ compatible]
+We say two charts $(U, \phi)$ and $(V, \psi)$ on $\mathcal{M}$ are $C^k$ compatible if and only if 
+$$
+\phi \circ \psi^{-1}: \psi(U \cap V) \mapsto \phi(U \cap V) \quad \text { and } \quad \psi \circ \phi^{-1}: \phi(U \cap V) \mapsto \psi(U \cap V)
+$$
+are both $C^k$. 
+\end{sdefinition}
+\begin{sdefinition}[Atlas]
+An atlas for $\mathcal{M}$ is a collection $\left\{\left(U_i, \phi_i\right)\right\}_{i \in I}$ of charts such that $\bigcup_i U_i=\mathcal{M}$. 
+Then a $C^k$ atlas for $\mathcal{M}$ is an atlas consisting of pairwise $C^k$ compatible charts. 
+\end{sdefinition}
+\begin{sdefinition}[Smooth manifold and Riemannian manifold]
+ A smooth manifold is a manifold together with a $C^{\infty}$ atlas. A Riemannian manifold is a smooth manifold $\mathcal{M}$ endowed with Riemannian metric. 
+\end{sdefinition}
+\begin{sdefinition}[H\"older space $\mathcal{C}^{s}\left( \mathcal{M} \right)$]
+Let $\mathcal{M}$ be a $d_{\mathcal{M}}$-dimensional Riemannian manifold isometrically embedded in $\mathbb{R}^d$. Let $\left\{\left(U_i, \phi_i\right)\right\}_{i \in \mathcal{I}}$ be a $C^{\infty}$ atlas of $\mathcal{M}$ where the $\phi_i^{\prime}s$ are orthogonal projections onto tangent space. 
+Let $s$ be a positive number.
+We say $f\in \mathcal{C}^{s}\left( \mathcal{M} \right)$ if and only if, for any chart $\left(U_i, \phi_i\right)$, the composition $f \circ \phi^{-1}: \phi(U) \mapsto \mathbb{R}$ satisfies $f \circ \phi^{-1} \in \mathcal{C}^{s}\left( \phi(U) \right)$. 
+\end{sdefinition}
+
+It is important to note that the above definition does not depend on the choice of the atlas $\left\{\left(U_i, \phi_i\right)\right\}_{i \in \mathcal{I}}$. Given chart $(U, \phi)$, consider an alternate chart $(V, \psi)$ such that the intersection $V \cap U$ is not empty.
+In this context, the function $f \circ \psi^{-1}$ can be decomposed as $\left(f \circ \phi^{-1}\right) \circ \left(\phi \circ \psi^{-1}\right)$. 
+Because $f \circ \phi^{-1}$ is s-H\"older smooth and $\phi \circ \psi^{-1}$ is $C^{\infty}$ smooth, their composition is still $\mathcal{C}^{s}$ smooth. 
+
+
+
+
+We also extend to the approximate manifold and Minkowski dimension set, coupling with the latest approximation theory of DNN estimators based on fully connected ReLU neural networks \citep{huangjian}.  
+We keep Assumption \ref{ass:holder} that $\fo \in \mathcal{C}^{s}\left( [0,1]^d\right)$. Based on it, we assume that the predictor $X$ is supported on some lower dimensional sets.
+
+Let $\mathcal{M}$ be a compact $d_{\mathcal{M}}$-dimensional Riemannian submanifold and define the approximate manifold as 
+$$
+\mathcal{M}_\rho=\left\{x \in[0,1]^d: \inf \left\{\|x-y\|_2: y \in \mathcal{M}\right\} \leq \rho\right\}, \rho \in(0,1). 
+$$
+Since, in practice, observations may not fall strictly on a manifold but still tend to have a low-dimensional structure, as the empirical studies in \citet{carlsson2009topology} reveal for image data. 
+Combining Corollary \ref{cor:networksize} and the approximation theory in the proof of Theorem 6.1 in \citet{huangjian}, we have the following result.
+
+\begin{sassumption}[Approximate manifold] \label{ass:nearmanifold}
+Assume the predictor $X$ is supported on an approximate manifold $\mathcal{M}_\rho$. 
+\end{sassumption}
+
+\begin{stheorem}\label{thm:nearmanifold}
+Consider the repeated measures model \eqref{equ:model} and the estimator $\hat{f}_{nm}$ obtained by \eqref{equ:estimator}. Suppose that Assumptions \ref{ass:fobound}, %\eqref{ass:02},
+\ref{ass:subexp}, \ref{ass:holder} and \ref{ass:nearmanifold} hold, and set the candidate class
+$$\mathcal{F}_{nm} = \nn\left(d, \xc\label{c680} L \log L,  \xc\label{c681} W \log W, \jdb{b1}\right).
+$$ 
+with $\jc{c680}, \jc{c681}$ not depending on $L, W$.  
+If we specify the neural network in a flexible way satisfying 
+$$
+LW=\lfloor \xc\label{c682}  (nm)^{d_{\delta}/(4s+2d_{0})} (\log nm)^{4d_{\delta}/(2s+d_{\delta}) } \rfloor
+$$ with some constant $\jc{c682}$ not depending on $m$ and $n$, 
+and $d_\delta=O\left(d_{\mathcal{M}} \log (d / \delta) / \delta^2\right)$ is an integer such that $d_{\mathcal{M}} \leq d_\delta<d$ for any $\delta \in(0,1)$, 
+then 
+$$
+\pef \leq \xc\label{c683} ( n^{-1}+ (nm)^{-2s/(2s+d_{\delta})}(\log nm)^{16s/(2s+d_{\delta})} ), 
+$$
+where $\jc{c683}$ is a constant free of $n$ and $m$.
+\end{stheorem}
+
+
+
+
+
+
+
+
+Another effective method to measure the intrinsic complexity of a set is the Minkowski dimension. 
+Given a set $\Sigma \subseteq \mathbb{R}^{d}$, define the Minkowski dimension as
+$$
+\operatorname{Mdim}(\Sigma):=\lim _{\varepsilon \rightarrow 0} \frac{\log \mathcal{N}\left(\varepsilon,\Sigma, L^2 \right)}{\log (1 / \varepsilon)},
+$$
+if the limit on the right side exists.
+The Minkowski dimension characterizes the limiting behavior of the covering number when the radius of the balls converges to zero, which provides an intuitive measure for the complexity of a set. It is worth noting that the Minkowski dimension does not depend on smoothness, thus it can measure the intrinsic dimension of some highly non-smooth sets. 
+
+\begin{sassumption}[Minkowski dimension] \label{ass:f0minkowski}
+The predictor $\x$ is supported on a set $A\subset\Omega$ with Minkowski dimension $d^{*}$ less than $d$. 
+\end{sassumption}
+
+\begin{stheorem}\label{thm:minkup}
+Consider the repeated measures model \eqref{equ:model} and the estimator $\hat{f}_{nm}$ obtained by \eqref{equ:estimator}. Suppose that Assumptions \ref{ass:fobound}, %\eqref{ass:02},
+\ref{ass:subexp}, \ref{ass:holder} and \ref{ass:f0minkowski} hold, and set the candidate class
+$$\mathcal{F}_{nm} = \nn\left(d, \xc\label{c80} L \log L,  \xc\label{c81} W \log W, \jdb{b1}\right).
+$$ 
+with $\jc{c80}, \jc{c81}$ not depending on $L, W$.  
+If we specify the neural network in a flexible way satisfying 
+$$
+LW=\lfloor \xc\label{c82}  (nm)^{d_{0}/(4s+2d_{0})} (\log nm)^{4d_{0}/(2s+d_{0}) } \rfloor
+$$ with some constant $\jc{c82}$ not depending on $m$ and $n$, and $d \geq d_0 \geq \kappa d^* / \delta^2=O\left(d^* / \delta^2\right)$ for $\delta \in(0,1)$ and some constant $\kappa>0$, then 
+$$
+\pef \leq \xc\label{c83} ( n^{-1}+ (nm)^{-2s/(2s+d_{0})}(\log nm)^{16s/(2s+d_{0})} ), 
+$$
+where $\jc{c83}$ is a constant free of $n$ and $m$.
+\end{stheorem}
+
+Note that the convergence rate depends on $d_{\delta}=O(d_{\mathcal{M}}\log(d))$ under the approximate manifold assumption and $d_0=O\left(d^* / \delta^2\right)$ under the low Minkowski dimension assumption, respectively, which are smaller than $d$ but still greater than the intrinsic dimension. These error bounds may be sharpened given improved approximation theory that remains an open problem in theoretical deep learning. 
+
+
+
+\section{Results on Regression Splines}
+\label{app:spline}
+
+
+We present here a typical regression spline formulation in the form of the cardinal B-splines, which is also used extensively in later proofs.
+Let the univariate function $B(x)=I(x \in[0,1])$ be the indicator function on for the interval $[0,1]$, and the cardinal B-splines of order $r$ are defined recursively by
+$$
+ B_{1}(x)=B(x), \quad B_{r}(x)=B_{r-1}(r) * B(x),
+$$
+where $*$ denotes convolution, i.e. 
+$f * g(x):=\int f(x-t) g(t) \mathrm{d} t$. 
+Then an explicit expression of $B_{r}(x)$ is given by 
+\begin{equation}\label{equ:301}
+B_{r}(x)=\frac{1}{(r-1) !} \sum_{i=0}^{r}(-1)^{i}
+\binom{r}{i}
+(x-i)_{+}^{r-1},        
+\end{equation}
+which is a piecewise polynomial of degree $(r-1)$ with the support  $[0,r]$ and $\|B_{r}\|_{\infty}=1$.
+In multivariate situation, for $\bk=(k_{1}, k_{2}, ..., k_{d})$ and $\bl=(l_{1}, l_{2}, ..., l_{d})$, we define 
+\begin{equation}\label{equ:302}
+\mathcal{B}^{d}_{\bk,\bl}=\prod_{i=1}^{d} B_{r}( k_{i} x_{i}-l_{i}).    
+\end{equation}
+as the multivariate cardinal B-splines, where $r$ is suppressed for brevity.
+For the isotropic case $k\in \mathbb{N}$, we slightly abuse the notation and let
+$
+\mathcal{B}^{d}_{k,\bl}=\prod_{i=1}^{d} B_{r}( k x_{i}-l_{i})
+$ when all components of $\bk$ equal to $k$.
+The following approximation result on splines for H\"older functions is well known. 
+
+\begin{slemma}\label{lem:splineholder}
+Suppose that $f \in \mathcal{C}^{s}\left(\Omega\right)$ and $\| f  \|_{\mathcal{C}^{s}}\leq \jdb{holdernorm}$. 
+Let $k$ be a positive integer, 
+there are $\left\{ a_{k,\bl} \right\}$ with $j\in \mathbb{Z}_{+}$ and multi-index 
+$\bl \in \prod_{i=1}^{d} \left\{-r+1,-r+2, \ldots, k-1,
+k\right\},
+$
+such that
+$$
+\left\|f-  \sum_{\bl} a_{k,\bl}  \mathcal{B}^{d}_{k,\bl}  \right\|_{\infty} \leq \xc\label{c360} k^{-s} \| f  \|_{\mathcal{C}^{s}},  
+$$
+where $a_{k,\bl}\leq \xc\label{c361}\| f  \|_{\mathcal{C}^{s}}$ for any $k$ and $\bl$,   
+$\jc{c360}$ and $\jc{c361}$ are constants no depending on $k$ and $f$. 
+\end{slemma}
+
+ Note that the theory in this paper requires the functions in $\mathcal{F}_{nm}$ to be bounded. A simple way is to let $\mathcal{F}_{nm}$ be the truncated version of the functional space  $\left\{ \sum_{\bl} \alpha_{k,\bl}  \mathcal{B}^{d}_{k,\bl} : a_{k,\bl}\in \mathbb{R} \right\}$ for suitable $k$, which brings no significant change to the VC dimension of $\mathcal{F}_{nm}$. 
+
+Another remedy is to set $\mathcal{F}_{nm}$ as $\left\{ \sum_{\bl} \alpha_{k,\bl}  \mathcal{B}^{d}_{k,\bl} : a_{k,\bl}\leq \jc{c361}\| f  \|_{\mathcal{C}^{s}} \right\}$. 
+However, the upper bound $\jc{c361}\| f  \|_{\mathcal{C}^{s}} $ is usually unknown, which can be circumvented by relaxation to an increasing sequence, i.e.,
+\begin{equation}\label{equ:splineinc}
+    \mathcal{F}_{nm}=\left\{ \sum_{\bl} \alpha_{k,\bl}  \mathcal{B}^{d}_{k,\bl} : a_{k,\bl}\leq \log n \right\}.
+\end{equation}
+Recall the definition of the regression spline estimator as in \eqref{equ:estimator}, while $\log n$ does not introduce much computational complexity to the optimization. 
+Lemma \ref{lem:splineholder} implies the approximation error is of order $O(k^{-2s})$, 
+and a direct application of Corollary \ref{cor:cor1} yields the following result.
+\begin{stheorem}
+    Consider the repeated measures model \eqref{equ:model} and the estimator $\hat{f}_{nm}$ obtained by \eqref{equ:estimator}. Suppose that Assumptions \ref{ass:fobound}, 
+\ref{ass:subexp} and \ref{ass:holder} hold, and set the candidate class
+as \eqref{equ:splineinc}, then
+$$
+\pef \leq \xc\label{c690} (k^{-2s} + n^{-1}(\log n)^2 + (nm)^{-1} k^d (\log nm)^3),
+$$
+for sufficiently large $n$, where \jc{c690} is a constant free of $n$, $m$ and $k$. 
+\end{stheorem}
+Hence we choose $k\asymp O( (nm)^{1/(2s+d)}(\log nm)^{-3/(2s+d)} ) $ for trade-off, leading to the prediction error  $O( n^{-1}(\log n)^2 + (nm)^{-2s/(2s+d)}(\log nm)^{6s/(2s+d)} )$ which matches the lower bound established in Theorem \ref{thm:low1}. 
+
+
+
+
+\section{Additional Numerical Results} \label{sec: anr}
+In this study, the Adam optimizer with a maximum iteration limit of 200 epochs is used for network training.  We only employ the early stopping technique with patience $10$ for regularization. The network configurations are setting to be $(L,W) = (1,50),(2,100),$$(3,200),$$(4,400),$ $(5,600),(5,800)$. Each example trains all networks with different depths and widths, then we select the model with the minimal validation error. Note that the proposed theory in this work assumes the order of $LW$. In the simulation study, $LW$ ranges from $50$ to $4000$, which is in the typical selection range of tuning parameters.
+
+
+
+
+
+
+For all simulations, the $d$-dimensional covariate $X$ is generated from the uniform distribution on $\Omega \subseteq [0,1]^d$.
+Recalling the model setting $Y_{ij}=\fo(\x_{ij})+U_{i}(\x_{ij})+\epsilon_{ij}$, we take the individual stochastic part  $U_{i}(\xx)=\sum_{k=1}^{\infty}\sum_{l=1}^{d}\frac{\sqrt{3}\xi_{ikl}}{\sqrt{d}k}\cos(k\pi\xx_{l})$ with independent scores $\xi_{ikl} \sim N(0,0.1^2)$, and measurement errors $\epsilon_{ij} \sim N(0,0.01^2)$.
+Now, we add three examples, 
+\begin{align*}
+& \text { Case S.}1:  \fo(x) =  x_1^2x_2^3 + \log(1+x_3) + \sqrt{1+x_4x_5} +\exp(x_5/2),\Omega = [0,1]^5,\\
+& \text { Case S.}2: \fo(x) =  (x_1^2x_2^3 + \log(1+x_3) + \sqrt{1+x_4x_5} +\exp(x_5/2))^2 - 12 ,\Omega = [0,1]^5, \\
+& \text { Case S.}3: \fo(x) = \sum_{ k_1,...,k_5\geq 1} a^{ \max\{k_1,2k_2,2k_3,2k_4,2k_5\}} \prod_{l=1}^{5}\cos(2\pi l^{-1} b^{k_l} \xx_l), \Omega = [0,1]^5. 
+\end{align*}
+Case S.1 and Case S.2 have been previously considered by \citet{deepcox} for the hierarchical model.
+Case S.3 serves as an anisotropic smooth counterpart of Case 1 because the coefficient decay rate in the last four components is higher.
+Results of the DNN estimator are shown in Figure \ref{fig:simualtions}, and the comparisons with the regression spline method in Section \ref{app:spline}, RKHS method in \citet{cai2011optimal}, and local linear method in \citet{zhang2016sparse}, are in Table \ref{tab:bijiaos}. 
+Here, the RKHS method uses the comment Laplace kernel, and the local linear regression uses the comment Epanechnikov Kernel; the tuning parameters are selected by the validation set.
+
+
+\begin{figure}[!ht]
+\spacingset{1.36}
+\scriptsize
+    \centering
+    \includegraphics[width=\textwidth]{fig/simulations.png}
+	\caption{Finite sample mean squared error of DNN estimators for $n=100,200,300,400$ and sampling frequencies $m=1,2,3,5,8,10,12,15,20,25,30,40,50,60,80$. Each subplot portrays sampling frequencies ($m$) on the horizontal axis and logarithmic empirical mean squared error on the vertical axis. }\label{fig:simualtions}
+\end{figure}
+
+
+
+
+\begin{table}[ht]
+\spacingset{1.36}
+\centering%\tiny
+\scriptsize
+    \caption{Finite sample mean square error of the DNN estimator, naive regression spline estimator (for cases with $d\leq 5$), RKHS estimator and local linear regression estimator. }
+    \setlength{\tabcolsep}{0.03in}
+	\label{tab:bijiaos}
+ \begin{tabular}{ccccccccccccccccccc}
+		\hline
+		  \multicolumn{2}{c}{}& \multicolumn{5}{c}{Case S.1}&&\multicolumn{5}{c}{Case S.2}&&\multicolumn{5}{c}{Case S.3}\\
+    \cline{3-7}\cline{9-13} \cline{15-19}
+    \multicolumn{2}{c}{Sample size $n$} & \multicolumn{2}{c}{$100$}& & \multicolumn{2}{c}{$300$} & &\multicolumn{2}{c}{$100$}& & \multicolumn{2}{c}{$300$} & &\multicolumn{2}{c}{$100$}& & \multicolumn{2}{c}{$300$} \\
+    \cline{3-4} \cline{6-7}\cline{9-10} \cline{12-13} \cline{15-16}\cline{18-19}
+    \multicolumn{2}{c}{Sampling frequency  $m$} 
+    & $10$ &$30$&& $10$ &$30$&& $10$ &$30$&& $10$ &$30$&& $10$ &$30$&& $10$ &$30$\\
+    \hline
+    &DNN  & 0.0045 & 0.0027 && 0.0020 & 0.0010& 
+    & 0.0141 & 0.0078 && 0.0075 & 0.0038 & 
+    & 0.0513 & 0.0235 && 0.0226 & 0.0118 \\
+    & Spline & 0.1143 & 0.0177 && 0.0182 & 0.0045& 
+    & 0.1108 & 0.0178 && 0.0183 & 0.0045& 
+    & 0.2603 & 0.0691 && 0.0690 & 0.0315 \\
+    & RKHS  & 0.0074 & 0.0039 && 0.0037 & 0.0019& 
+    & 0.0339 & 0.0159 && 0.0159 & 0.0079 & 
+    & 0.0819 & 0.0493 && 0.0488 & 0.0280 \\
+    & Local Linear  & 0.7918 & 0.3556 && 0.3438 & 0.1099 & 
+    & 1.1696 & 0.7856 && 0.6618 & 0.2783 & 
+    & 0.1615 & 0.1320 && 0.1200 & 0.0941 \\
+    \hline
+	\end{tabular}
+\end{table}
+Similarly with Figure \ref{fig:simualtion} in the paper, Figure \ref{fig:simualtions} also reflects the phase transition as $n$ and $m$ grow.
+It is observed that the DNN estimators learn these functions significantly better than Case 1 in the paper, due to their hierarchical structure and higher smoothness. Table \ref{tab:bijiaos} then demonstrates the outstanding performance of the DNN estimators compared to other methods. 
+Finally, to further verify the rate more comprehensively, we add the verification for the influence of total observations $nm$ and sample size $n$. In particular, Figure \ref{fig:simualtionss} corresponds to Case S.1 with the sample size $n=25,100,400$ and the overall observation size $nm=400,800,1200,2000,3200,4000,4800,6000,8000,12000,16000,20000,24000,32000$. The figure indicates that larger values of $n$ lead to better estimation even when $nm$ is the same, which provides more comprehensive empirical validation. 
+
+\begin{figure}[!ht]
+\spacingset{1.36}
+\scriptsize
+    \centering
+    \includegraphics[width=0.6\textwidth]{fig/simulationdn.png}
+	\caption{Finite sample mean squared error of the  DNN estimators for sample size $n=25,100,400$ and overall observation size $nm=400,800,1200,2000,3200,4000,4800,6000,8000,12000,16000,20000,24000,32000$. Each subplot portrays the overall observation size ($nm$) on the horizontal axis and the logarithmic empirical mean squared error on the vertical axis. }\label{fig:simualtionss}
+\end{figure}
+
+
+
+
+
+\section{Technical Lemmas}\label{app:lem}
+
+This supplement contains the lemmas that are crucial for proof.
+Lemmas \ref{lem:lema1}-\ref{lem:lema2} are crucial findings in the proof of Theorem \ref{thm:thm1} without involving cluster dependence.
+Lemmas \ref{lem:bloc}-\ref{lem:bspl} play significant roles in the approximation theory of fully connected neural networks, while Lemmas \ref{lem:ltc}-\ref{lem:quj} serve as fundamental components for the empirical process. 
+Additionally, Lemma \ref{lem:lowerlinearlemma} is to prove the suboptimality of the linear estimator class for unknown hierarchical structures. 
+
+ 
+
+\begin{slemma}\label{lem:lema1}
+    Under the same model and assumptions as Theorem \ref{thm:thm1}, we have 
+    $$
+    \begin{aligned}
+         &\left| \chf -\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m}\left(\hat f\left(\x_{i j}\right)- \fo\left(\x_{i j}\right)\right)^{2}\right| \\
+        \leq & \frac{1}{2}\chf  +\xc\label{c801}\jdb{b1}^2r^{*}+\frac{\xc\label{c802}\jdb{b1}^2t}{nm}, 
+    \end{aligned}
+    $$
+    with probability at least $1-\exp\{-t\}$, where \jc{c801} and \jc{c802} are universal constants.
+\end{slemma}
+
+
+
+\begin{slemma}\label{lem:lema2}
+    Under the same model and assumptions as Theorem \ref{thm:thm1}, for any $\beta_{\epsilon} \geq 0$ and $t \geq 0$, we have 
+    $$
+    \begin{aligned}
+    & \left| 
+     \frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \left(\mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij}-\mathbb{E}\left[ \mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij} \right]\right)\left(\hat{f}\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)
+    \right|\\
+     \leq &\frac{1}{16}\chf  +\xc\label{c803}\left(\jdb{b1}^2+\beta_{\epsilon}^2\right)r^{*}+\frac{\xc\label{c804}(\jdb{b1}\beta_{\epsilon}+ \jdb{b3}^{2}  ) t }{nm}.
+     \end{aligned}
+      $$
+    with probability at least $1-\exp\{-t\}$, where
+    $\mathcal{T}_{\beta_{\epsilon}}$ is the truncation operator, 
+    \jc{c803} and \jc{c804} are universal constants.
+\end{slemma}
+
+
+
+ 
+\begin{slemma}\label{lem:bloc}
+Given positive integer $L,W$ and $K\leq L^2W^2$, assume positive number $ \delta \leq \frac{1}{3 K}$. Then there is some ReLU neural network function $f_{\nn}\in \nn\left(1,  4L+5 ,  4W+3 \right)$ that satisfies 
+$$
+f_{\nn}(\xx)=k, \quad \text {when } x \in\left[\frac{k}{K}, \frac{k+1}{K}-\delta \cdot I_{\{k \leq K-2\}}\right], 
+$$
+for $k=0,1, ..., K-1$.
+\end{slemma}
+
+
+\begin{slemma}[Proposition 4.4 in \citet{lu2021deep}]\label{lem:pof}
+Given positive integer $L, W$ and $\lceil s \rceil $. 
+Suppose that  $y_{l}=0$ or $1$ for $l=0,1,2,...,  L^{2}W^{2}-1$. Then  there exists a ReLU neural network function $f_{\nn}\in \nn\left(1,  5(L+2)\log_{2}(4L) ,  16 \lceil s \rceil(W+1) \log_{2}(8W)\right)$  that satisfies 
+$$
+\left|f_{\nn}(l)-y_{l}\right| \leq (LW)^{-2 \lceil s \rceil}, 
+$$ for $l=0,1,2, ... , L^{2}W^{2}-1$
+and 
+$0 \leq f_{\nn}(x) \leq 1$ for $x \in \mathbb{R}$. 
+
+\end{slemma}
+
+
+\begin{slemma}\label{lem:bspl}
+Suppose that $\mathcal{B}^{d}_{\bk,\bl}$ is defined by \eqref{equ:302}.
+Then, for any $L,W\geq 3$, there exists a ReLU neural network function $f_{\nn}\in \nn\left(d, \xc\label{c531} L , \xc\label{c532} W , 1\right)$ satisfying
+$$
+|f_{\nn}(\xx)-\mathcal{B}^{d}_{ 1,\bo}|\leq \xc\label{c533}W^{-\xc\label{c534}L},
+$$
+for every $\xx\in \left\{ \xx: x_{i}\in [0, r/k_{i}], 1\leq i\leq d \right\} $ and $\jc{c531}, \jc{c532}, \jc{c533}, \jc{c534}$ are all constants independent of $L$, $W$. 
+\end{slemma}
+
+Compared with Lemma 1 in \citet{suzuki2018adaptivity}, this result has more flexible choices of the depth and width, since we use the approximation construction of multivariate product given by \citet{lu2021deep}.
+
+
+The following lemmas are classic results of the empirical process, and their proofs will be omitted. 
+For mathematical rigor, we define 
+$$\mathbb{E}\sup_{f\in \mathcal{F}}V(f)=\sup \left\{ \mathbb{E}\sup_{f \in \mathcal{F}^\ast} V(f): \mathcal{F}^\ast \subset \mathcal{F}, \mathcal{F}^\ast \ \mbox{is finite}\right\}$$ for a random process $V$ as in \citet{talagrand2014process} when the index set $\mathcal{F}$ is uncountable.
+
+\begin{slemma}[Comparison Theorem; see Theorem 4.12 in \citet{ledoux1991probability}] \label{lem:ltc}
+Let $\left\{\Phi_{i}, 1\leq i \leq n\right\}$ be functions that are $\xb\label{b103}$-Lipschitz and satisfy $\Phi_{i}(0)=0$.
+Assume that $\left\{\sigma_{i}, 1\leq i \leq n\right\}$ are Rademacher random variables not depending on others. 
+Then for any bounded subset $\Omega'$ in $\mathbb{R}^n$, we have
+$$
+\mathbb{E}\left[\sup_{ (t_1,...,t_n)\in \Omega'} \left|\frac{1}{n}\sum_{i=1}^{n} \sigma_{i} \Phi_{i}\left(t_{i}\right)\right|\right] \leq 2 \jb{b103} \cdot \mathbb{E}\left[\sup_{ (t_1,...,t_n)\in \Omega' } \left|\frac{1}{n} \sum_{i=1}^{n} \sigma_{i} t_{i}\right|\right],
+$$
+where the expectation is taken with respect to $\sigma_{i}$.
+\end{slemma}
+
+
+
+\begin{slemma}[Talagrand's inequality]\label{lem:tal}
+Let $\left\{W_{i,f}, 1\leq i \leq n, f\in \mathcal{F}\right\}$ be  random variables independent cross $i$. Assume that for any $1\leq i \leq n$ and $f\in \mathcal{F}$, we have $|W_{i,f}|\leq \xb\label{b101}$, $\mathbb{E}\left[W_{i,f}\right]=0$
+and $\mathbb{E}\left[W_{i,f}^2\right]\leq \xb\label{b102}$. 
+Then with probability at least $1-\exp\left\{-t\right\}$, the following inequality holds:
+$$
+\sup_{f \in \mathcal{F}} \left| \frac{1}{n} \sum_{i=1}^{n} W_{i,f} \right| \leq 2\mathbb{E}\left[ \sup_{f \in \mathcal{F}} \left| \frac{1}{n} \sum_{i=1}^{n} W_{i,f} \right| \right] + \sqrt{\frac{8 \jb{b102} t}{n}}+\frac{35\jb{b101}t}{n}.
+$$
+\end{slemma}
+
+Lemma \ref{lem:tal} could be derived from Theorem 4 of \citet{pascalta}. 
+Unlike the usual versions of Talagrand's inequality with better constants, it does not impose the requirement that $W_{i}, 1\leq i \leq n$ to be identically distributed. 
+
+
+\begin{slemma}[Dudley’s entropy integral]\label{lem:chain}
+Let $\mathcal{F}$ be a function class and suppose that $\sup_{f\in \mathcal{F}}\sum_{i=1}^n(f(X_{i})-\fo(X_{i}))^2/n\leq \xb^2\label{b106}$ with given $\mathcal{\x}=\{\x_{i}, 1\leq i \leq n\}$. Then we have 
+$$
+\mathbb{E}\left[ \sup_{f\in \mathcal{F}}
+\left| \frac{1}{n}\sum_{i=1}^n \sigma_{i} (f(X_{i})-\fo(X_{i})) \right|
+\right]
+\leq \inf _{0 \leq t \leq \jb{b106}}\left\{4 t+\frac{12}{\sqrt{n}} \int_{t}^{\jb{b106}} \sqrt{\log \mathcal{N}\left(\varepsilon, \left.\mathcal{F}\right|_{\mathcal{X}}, L^2 \right)} d \varepsilon\right\},
+$$
+where the expectation is taken with respect to $\sigma_{i}$.
+\end{slemma}
+
+
+\begin{slemma}[Corollary 2.2 in \citet{bartlett2005local}]\label{lem:quj}
+Let $\mathcal{F}$ be a function class and suppose that  $\|f\|_{\infty}\leq 1$ for any $f\in\mathcal{F}$. Suppose that positive numbers $r$ and $t$ satisfy
+$$
+r \geq 10  \mathbb{E}\left[ 
+\sup_{f\in \mathcal{F}(r)}\left| \frac{1}{n}\sum_{i=1}^{n} \sigma_{i} \left(f(\x_{i})-\fo(\x_{i})\right) \right|
+\right] +\frac{11   t}{n},
+$$
+where $\left\{X_{i}, 1\leq i \leq n\right\}$ are i.i.d. random variables. Then with probability at least $1-\exp\left\{-t\right\}$, one holds: 
+$$
+\mathcal{F}(r) \subseteq\left\{f \in \mathcal{F}: \sum_{i=1}^{n}\left(f(\x_{i})-\fo(\x_{i})\right)^2 \leq 2 r\right\}.
+$$
+\end{slemma}
+
+\begin{slemma}\label{lem:lowerlinearlemma}
+Consider the repeated measurement model \eqref{equ:model} and assume that $\mathcal{P}_{\x}$ has a uniform distribution on $\Omega = [0,1]^d$. 
+Given a partition $\mathcal{A}$ of domain $\Omega$ with $|\mathcal{A}|\asymp 2^K$ where $K \asymp \log (nm) $, and each $A\in\mathcal{A}$ has the same measure $2^{-K}$. 
+For a constant $C$, define the event $\mathcal{D}$ by
+$$
+\max_{A\in \mathcal{A}}\left|\left\{\x_{ij} \mid \x_{ij} \in A, 1\leq i \leq n, 1\leq j\leq m \right\}\right| \leq C 2^{-K}nm . 
+$$
+Consider the functional class $\mathcal{F}^{\circ}$ defined on domain $\Omega$. 
+Assume that there are positive numbers $\xb\label{xb:delta}, \xb\label{xb:bf}$ and $\xb\label{xb:bcpp}$ such that the following conditions holds.  
+
+(i) $\forall A \in \mathcal{A}$, there is a function $g \in \mathcal{F}^{\circ}$ satisfying $g(\xx) \geq \frac{1}{2}\jb{xb:delta}\jb{xb:bf}$ for any $\xx \in A$.
+
+(ii) There is a $K'>0$ such that $ \sum_{i=1}^{n}\sum_{j=1}^{m} g(\x_{ij})^2 \leq nm\jb{xb:bcpp}\jb{xb:delta}^2 2^{-K^{\prime}}$ for any $g \in \mathcal{F}^{\circ}$ on the event $\mathcal{D}$. 
+Then we have 
+$$
+\inf_{\tilde{f}_{L}}\sup_{\mathcal{P}_{Z,\epsilon} \in \mathcal{Q}_{Z,\epsilon}} \mathcal{E}_{\fo}(\tilde{f}_{L})  
+\gtrsim \frac{1}{n} + \min\left( \frac{\jb{xb:bf}^2 2^{K'}}{\jb{xb:bcpp}nm} +  \jb{xb:delta}^2 \jb{xb:bf}^2 2^{-K} \right), 
+$$
+where the infimum is taken over all linear estimators $\tilde{f}_{L}$ based on the available data set $\left\{ \left(Y_{ij},\x_{ij} \right): 1\leq i \leq n, 1\leq j \leq m \right\}$ with form $
+\tilde{f}_{L}(\xx)=\sum_{i=1}^n\sum_{j=1}^m Y_{ij} \varphi_{ij}\left(\xx, X_{11}, \ldots, X_{nm}\right)$ and the supremum is taken over all distributions $\mathcal{P}_{Z,\epsilon}$ satisfying the same assumptions in Theorem  \ref{thm:lowlinear}.
+\end{slemma}
+
+
+\section{Proofs of Theorems and Corollaries} \label{app:pftc}
+In this section, we provide proofs for the theorems and corollaries presented earlier in the paper.
+Due to space economy, we write  $\cf$ for the integral $\int_{\Omega}\left(f(\xx)-\fo(\xx)\right)^2d\mathcal{P}_{\x}$, $\mathcal{F}=\mathcal{F}_{nm}$, and abbreviate $\phi=\phi_{nm}$, $r^{*}=r^{*}_{nm}$, etc.
+
+
+
+\begin{proof}[Proof of Theorem \ref{thm:thm1}]\label{prf:thm1}
+The proof is divided into five steps. 
+In the first step, we bound the prediction error  $\pefh$ by 
+$ \hmfhf := \mathbb{E}[\sum_{i=1}^{n}\sum_{j=1}^{m}(\hat{f}(\x_{ij})-\fo(\x_{ij}))^2/nm] $. 
+According to Step 2, we bound $\hmfhf$ through several parts, which will be further analyzed in Step 3 and Step 4, respectively. 
+Then the desired result follows from the conclusion in Step 5. 
+
+Step 1. 
+If $nm = 1$, then since $\|\hat{f}\|_{\infty} \leq \jdb{b1}$ and $\|\fo\|_{\infty} \leq \jdb{b1}$, we immediately have $\pefh \leq 4\jdb{b1}^2 \leq 4(r^{*} + \frac{1}{nm})\jdb{b1}^2$, so \eqref{equ:thm1} holds directly for any $\jc{c001} \geq 4$. Henceforth we assume $nm \geq 2$.
+Lemma \ref{lem:lema1} implies that for every $t \geq 0$,
+$$
+\chf \leq \frac{2}{n m}\cehf+2\jc{c801}\jdb{b1}^2r^{*}
++\frac{2\jc{c802}\jdb{b1}^2t}{nm}, 
+$$
+holds with probability at least $1-\exp\{-t\}$. 
+Applying tail integration to the nonnegative excess $Z := (\chf - \frac{2}{nm}\cehf - 2\jc{c801}\jdb{b1}^2r^{*})_{+}$ via $\mathbb{E}[Z] = \int_{0}^{\infty} \mathbb{P}(Z > s)\,ds \leq \frac{2\jc{c802}\jdb{b1}^2}{nm}\int_{0}^{\infty} e^{-t}\,dt = \frac{2\jc{c802}\jdb{b1}^2}{nm}$, we obtain
+\begin{equation}\label{equ:106}
+\pefh \leq \frac{2}{n m}\mathbb{E}\left[\cehf\right]+2\jc{c801}\jdb{b1}^2r^{*}
++\frac{2\jc{c802}\jdb{b1}^2}{nm}.     
+\end{equation}
+
+
+
+Step 2. 
+We now focus on the first term on the right side of \eqref{equ:106}. Recalling that $\hat{f}$ minimize the empirical loss, we have 
+\begin{equation}\label{equ:107}
+\frac{1}{n m}\mathbb{E}\left[ \sum_{i=1}^{n}\sum_{j=1}^{m} \left( Y_{ij} - \hat f(\x_{ij})\right)^2   \right] \leq \frac{1}{n m}\mathbb{E}\left[ \sum_{i=1}^{n}\sum_{j=1}^{m} \left( Y_{ij} - f(\x_{ij})\right)^2   \right]
+\end{equation}
+holds for any $f\in \mathcal{F}$. Substituting $Y_{ij}=\fo(\x_{ij})+U_{i}(\x_{ij})+\epsilon_{ij}$ into the above inequality, a bit of algebra shows 
+$$ 
+\begin{aligned}
+\hmfhf
+\leq \int_{\Omega}\left(f-\fo\right)^2d\mathcal{P}_{\x} + \frac{2}{n m}\mathbb{E}\left[\sum_{i=1}^{n}\sum_{j=1}^{m}U_{i}(\x_{ij})\hat f(\x_{ij}) \right]+\frac{2}{n m}\mathbb{E}\left[\sum_{i=1}^{n}\sum_{j=1}^{m}\epsilon_{ij}\hat f(\x_{ij}) \right].
+\end{aligned}
+$$
+Because $f$ is arbitrary and $\mathbb{E}\left[ U_{i}(\x_{ij}) \fo(\x_{ij}) \right]=\mathbb{E}\left[ \epsilon_{ij} \fo(\x_{ij}) \right]=0$, we have 
+\begin{equation}\label{equ:112}
+\begin{aligned}
+\hmfhf \leq & \inf_{f\in\mathcal{F}} \int_{\Omega}\left(f-\fo\right)^2d\mathcal{P}_{\x} + \frac{2}{n m}\mathbb{E}\left[\sum_{i=1}^{n}\sum_{j=1}^{m}U_{i}(\x_{ij})\left(\hat f(\x_{ij})-\fo(\x_{ij})\right) \right]\\
+&+\frac{2}{n m}\mathbb{E}\left[\sum_{i=1}^{n}\sum_{j=1}^{m}\epsilon_{ij}\left(\hat f(\x_{ij})-\fo(\x_{ij})\right)\right].
+\end{aligned}   
+\end{equation}
+
+
+
+Step 3. In this step, we mainly bound $\frac{1}{n m}\mathbb{E}\left[\sum_{i=1}^{n}\sum_{j=1}^{m}U_{i}(\x_{ij})\left(\hat f(\x_{ij})-\fo(\x_{ij})\right) \right]$ in \eqref{equ:112}.
+Recalling the truncation operator $\mathcal{T}_{\beta}$:  $\mathcal{T}_{\beta}f(x)=f(x)I(|f(x)|\leq\beta)+\operatorname{sign}(f)\beta I(|f(x)|>\beta)$, the triangle inequality implies
+\begin{equation}\label{equ:113}
+ \begin{aligned}
+& \frac{1}{n m}\mathbb{E}\left[\sum_{i=1}^{n}\sum_{j=1}^{m}U_{i}(\x_{ij})\left(\hat f(\x_{ij})-\fo(\x_{ij})\right) \right]\\
+\leq & \mathbb{E}\left[ \left|\frac{1}{n} \sum_{i=1}^{n}\left(\frac{1}{m} \sum_{j=1}^{m} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{i j}\right)\left(\hat{f}\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)-\int_{\Omega} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\hat{f}-\fo\right) d \mathcal{P}_{\x}\right)\right| \right]\\ 
+&+\mathbb{E}\left[ \left|\frac{1}{nm} \sum_{i=1}^{n} \sum_{j=1}^{m} \left(U_{i} - \mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{i j}\right)\left(\hat{f}\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)-\int_{\Omega} \left(U_{i} - \mathcal{T}_{\beta_{U}} U_{i}\right)\left(\hat{f}-\fo\right) d \mathcal{P}_{\x}\right| \right]\\ 
+&+\mathbb{E}\left[\left|\frac{1}{n} \sum_{i=1}^{n} \int_{\Omega} U_{i}\left(\hat{f}-\fo\right) d \mathcal{P}_{\x}\right|\right]\\
+:=& \left(\uppercase\expandafter{\romannumeral1}\right)+\left(\uppercase\expandafter{\romannumeral2}\right)+\left(\uppercase\expandafter{\romannumeral3}\right).
+\end{aligned}   
+\end{equation}
+
+Step 3.1. 
+To control $\left(\uppercase\expandafter{\romannumeral1}\right)$, we condition on $U = (U_1, \dots, U_n)$ (noting that given $U$, the design points $\x_{ij}$ are i.i.d.\ across all $1 \leq i \leq n, 1 \leq j \leq m$) and study, for any $r \geq \jdb{b1}^2 r^{*}$, 
+$$
+\sup_{f\in \mathcal{F}}
+\left| 
+\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{i j}\right)\left(f\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)-\int_{\Omega} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)(f-\fo) d \mathcal{P}_{\x}}{\cf  +r} 
+\right|.
+$$
+By the symmetrization result of the Rademacher process conditional on $U$, we have
+$$
+\begin{aligned}
+&\mathbb{E}\left[ \sup_{f\in \mathcal{F}} \left| 
+\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{i j}\right)\left(f\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)-\int_{\Omega} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)(f-\fo) d \mathcal{P}_{\x}}{\cf  +r} 
+\right| \,\middle|\, U \right]\\
+\leq& 2 \mathbb{E}\left[\sup _{f \in \mathcal{F}}\left|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\sigma_{i j} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{i j}\right)\left(f\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)}{\cf+r}\right| \,\middle|\, U \right],
+\end{aligned}
+$$
+where $\sigma_{ij}$'s are i.i.d. Rademacher random variables independent of $(U, X)$. 
+Then a peeling of the function class implies that it is less than 
+$$
+\begin{aligned}
+\leq &  2\mathbb{E}\left[\sup _{f \in \mathcal{F}(r)}\left|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\sigma_{i j} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{i j}\right)\left(f\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)}{\cf  +r}\right| \,\middle|\, U \right]\\
+&+\sum_{k=1}^{\infty}2\mathbb{E}\left[\sup _{f \in \mathcal{F}(4^{k}r) \backslash \mathcal{F}(4^{k-1}r)}\left|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\sigma_{i j} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{i j}\right)\left(f\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)}{\cf  +r}\right| \,\middle|\, U \right], 
+\end{aligned}
+$$
+which could be further bounded by 
+\begin{equation}\label{equ:180}
+\begin{aligned}
+& \frac{2}{r}\mathbb{E}\left[\sup _{f \in \mathcal{F}(r)}\bigg|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \sigma_{i j} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{i j}\right)\left(f\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)\bigg| \,\middle|\, U \right]\\
+&+\sum_{k=1}^{\infty} \frac{2}{(4^{k-1}+1)r} \mathbb{E}\left[\sup _{f \in \mathcal{F}(4^{k}r) }\bigg|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \sigma_{i j} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{i j}\right)\left(f\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right) \bigg| \,\middle|\, U \right].\\
+\end{aligned}
+\end{equation}
+Taking the expectation conditional on $(U, X)$ and utilizing Lemma \ref{lem:ltc} (since $|(\mathcal{T}_{\beta_U} U_i)(\x_{ij})| \leq \beta_U$) together with Definition \ref{ass:fixpoint}, we conclude that for any $r' \geq \jdb{b1}^2 r^{*}$,
+$$
+\begin{aligned}
+&\mathbb{E}\left[ \sup _{f \in \mathcal{F}(r')}\bigg|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \sigma_{i j} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{i j}\right)\left(f\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)\bigg| \,\middle|\, U \right]\\
+=& \mathbb{E}\left[\mathbb{E}\left[ \sup _{f \in \mathcal{F}(r')}\left.\bigg|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \sigma_{i j} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{i j}\right)\left(f\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)\bigg|\right|U,X \right] \,\middle|\, U \right]\\
+\leq &  2\beta_{U} \mathbb{E}\left[ \sup _{f \in \mathcal{F}(r')}\bigg|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \sigma_{i j} \left(f\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)\bigg|\right]\\
+\leq & 2\beta_{U}\jdb{b1} \phi\!\left(\frac{r'}{\jdb{b1}^2}\right).
+\end{aligned}
+$$
+Combining the previous several inequalities and using that $\phi$ is sub-root on $[r^{*}, \infty)$, we obtain for every $r \geq \jdb{b1}^2 r^{*}$,
+\begin{align}\label{equ:120}
+&\mathbb{E}\left[ \sup_{f\in \mathcal{F}} \left| 
+\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{i j}\right)\left(f-\fo\right)\left(\x_{i j}\right)-\int_{\Omega} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)(f-\fo) d \mathcal{P}_{\x}}{\cf  +r} 
+\right| \,\middle|\, U \right] \notag \\
+ &\leq \frac{4\beta_{U}\jdb{b1} \phi(r/\jdb{b1}^2)}{r}+\sum_{k=1}^{\infty} \frac{4\beta_{U}\jdb{b1} \phi(4^k r/\jdb{b1}^2)}{(4^{k-1}+1)r} 
+\leq  \frac{4\beta_{U}\jdb{b1} \phi(r/\jdb{b1}^2)}{r}+\sum_{k=1}^{\infty} \frac{2^{k+2} \beta_{U}\jdb{b1} \phi(r/\jdb{b1}^2)}{(4^{k-1}+1)r} 
+\leq  \frac{16\beta_{U}\jdb{b1} \phi(r/\jdb{b1}^2)}{r}.
+\end{align}
+Furthermore, conditional on $U$, one can verify that
+\begin{equation}\label{equ:121}
+\mathbb{E}\left[
+\frac{\left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{ij}\right)\left(f\left(\x_{ij}\right)-\fo\left(\x_{ij}\right)\right)-\int_{\Omega} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)(f-\fo) d \mathcal{P}_{\x}}{\cf  +r} 
+\,\middle|\, U \right]=0,
+\end{equation}
+\begin{equation}\label{equ:122}
+\left| 
+\frac{\left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{ij}\right)\left(f\left(\x_{ij}\right)-\fo\left(\x_{ij}\right)\right)-\int_{\Omega} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)(f-\fo) d \mathcal{P}_{\x}}{\cf  +r} 
+\right|\leq \frac{4\jdb{b1}\beta_{U}}{r},
+\end{equation}
+and
+\begin{equation}\label{equ:123}
+\mathbb{E}\left[\left| 
+\frac{\left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{ij}\right)\left(f\left(\x_{ij}\right)-\fo\left(\x_{ij}\right)\right)-\int_{\Omega} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)(f-\fo) d \mathcal{P}_{\x}}{\cf  +r} 
+\right|^2 \,\middle|\, U \right]\leq \frac{\beta_{U}^2}{4r}.
+\end{equation}
+By combining \eqref{equ:120}, \eqref{equ:121}, \eqref{equ:122} and \eqref{equ:123} and applying Lemma \ref{lem:tal} conditional on $U$ (then taking expectation over $U$), we conclude that for any $r \geq \jdb{b1}^2 r^{*}$ and $t \geq 0$, with probability at least $1-\exp\{-t\}$,
+$$
+\begin{aligned}
+& \left| 
+\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{i j}\right)\left(\hat f\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)-\int_{\Omega} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\hat{f}-\fo\right) d \mathcal{P}_{\x}}{\chf  +r} 
+\right|\\
+\leq & \sup_{f\in \mathcal{F}}
+\left| 
+\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{i j}\right)\left(f\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)-\int_{\Omega} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)(f-\fo) d \mathcal{P}_{\x}}{\cf  +r} 
+\right|\\
+\leq & \frac{32\beta_{U}\jdb{b1} \phi(r/\jdb{b1}^2)}{r}+\sqrt{ \frac{2\beta_{U}^2 t}{nmr} }+ \frac{140\jdb{b1}\beta_{U} t}{nmr}.
+\end{aligned}
+$$
+We choose universal constants $\xc\label{c107}$ and $\xc\label{c108}$ and set $r_{U}(t)=\left(\jdb{b1}^2+\jc{c107}\beta_{U}^2\right)r^{*}+\frac{\jc{c108}(\jdb{b1}+\beta_{U})\beta_{U} t }{nm}$. Notice that $r_{U}(t) \geq \jdb{b1}^2 r^{*}$ holds unconditionally for all $\beta_{U} \geq 0$ and $t \geq 0$, so $\phi(r_{U}(t)/\jdb{b1}^2)/\sqrt{r_{U}(t)/\jdb{b1}^2} \leq \phi(r^{*})/\sqrt{r^{*}} \leq \sqrt{r^{*}}$, which gives
+$$
+\frac{32\beta_{U}\jdb{b1} \phi(r_{U}/\jdb{b1}^2)}{r_{U}}+\sqrt{ \frac{2\beta_{U}^2 t}{nmr_{U}} }+ \frac{140\jdb{b1}\beta_{U} t}{nmr_{U}}
+\leq \frac{32}{\sqrt{\jc{c107}}} + \sqrt{\frac{2}{\jc{c108}}} + \frac{140}{\jc{c108}} \leq \frac{1}{32},
+$$
+for sufficiently large universal constants $\jc{c107}, \jc{c108}$.
+Therefore, with probability at least $1-\exp\{-t\}$ for every $t \geq 0$,
+$$
+\begin{aligned}
+& \left| 
+\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\x_{i j}\right)\left(\hat f\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)-\int_{\Omega} \left(\mathcal{T}_{\beta_{U}} U_{i}\right)\left(\hat{f}-\fo\right) d \mathcal{P}_{\x}
+\right|\\
+\leq &\frac{1}{32}\chf  +\frac{\left(\jdb{b1}^2+\jc{c107}\beta_{U}^2\right)r^{*}}{32}+\frac{\jc{c108}(\jdb{b1}+\beta_{U})\beta_{U} t }{32nm}.
+\end{aligned}
+$$
+Applying tail integration over $t \geq 0$ as in Step 1, we obtain the expectation bound
+\begin{equation}\label{equ:125}
+\begin{aligned}
+\left(\uppercase\expandafter{\romannumeral1}\right)
+\leq \frac{1}{32}\pefh  
++\jc{c109}\left(\jdb{b1}^2+\beta_{U}^2\right)r^{*}+\frac{\jc{c110}(\jdb{b1}+\beta_{U})\beta_{U}  }{nm}, 
+\end{aligned}    
+\end{equation}
+where $\xc\label{c109}$ and $\xc\label{c110}$ are universal constants. 
+
+
+Step 3.2. 
+For $Z=U_i(\x_{ij})$ or $Z=\epsilon_{ij}$, let $B=\jdb{b2}$ or $B=\jdb{b3}$, respectively. For $B>0$, Markov's inequality and \eqref{equ:proexp} give, for every $\beta\geq0$,
+\begin{equation}\label{equ:140}
+\mathbb E|Z-\mathcal T_\beta Z|
+=\int_\beta^\infty \mathbb P(|Z|>t)\,dt
+\leq 2B\exp(-\beta/B).
+\end{equation}
+For $B=0$ the truncation residual is zero. Bounding $|\hat f-\fo|$ by $2\jdb{b1}$ in both the empirical and the integral terms of $\left(\uppercase\expandafter{\romannumeral2}\right)$ yields
+\begin{equation}\label{equ:126}
+\left(\uppercase\expandafter{\romannumeral2}\right)
+\leq 4\jdb{b1}\mathbb E|U_1(\x_{11})-(\mathcal T_{\beta_U}U_1)(\x_{11})|
+\leq 8\jdb{b1}\jdb{b2}\exp(-\beta_U/\jdb{b2}).
+\end{equation}
+
+Step 3.3. Now we consider $\left(\uppercase\expandafter{\romannumeral3}\right)$. 
+ Using the GM-QM inequality,
+ $$
+\begin{aligned}
+\left(\uppercase\expandafter{\romannumeral3}\right)
+= &\mathbb{E}\left[\left| \int_{\Omega}\left( \frac{1}{n}\sum_{i=1}^{n}U_{i}\right) \left(\hat{f}-\fo\right) d \mathcal{P}_{\x}\right|\right]\\
+\leq & 8 \mathbb{E}\left[ \int_{\Omega}\left( \frac{1}{n}\sum_{i=1}^{n}U_{i}\right)^2 d \mathcal{P}_{\x}\right]+\frac{1}{32}\mathbb{E}\left[ \int_{\Omega} \left(\hat{f}-\fo\right)^ 2 \mathcal{P}_{\x}\right].
+\end{aligned}
+$$
+Since $t^2\leq e^t-1$ for $t\geq0$, \eqref{equ:proexp} gives $\mathbb E[U(X)^2]\leq\jdb{b2}^2$ and $\mathbb E[\epsilon_{ij}^2]\leq\jdb{b3}^2$. By independence and centering of the $U_i$, $\mathbb E\int_\Omega(n^{-1}\sum_i U_i)^2\,d\mathcal P_{\x}\leq\jdb{b2}^2/n$. Hence
+\begin{equation}\label{equ:127}
+\begin{aligned}
+\left(\uppercase\expandafter{\romannumeral3}\right)
+\leq  \frac{8\jdb{b2}^2 }{n} + \frac{1}{32}\pefh.
+\end{aligned}    
+\end{equation}
+
+Substituting \eqref{equ:125}, \eqref{equ:126} and \eqref{equ:127} into \eqref{equ:113} and setting $\beta_{U}=2\jdb{b2} \log n$, we have 
+\begin{equation}\label{equ:128}
+\begin{aligned}
+&\frac{1}{n m}\mathbb{E}\left[\sum_{i=1}^{n}\sum_{j=1}^{m}U_{i}(\x_{ij})\left(\hat f(\x_{ij})-\fo(\x_{ij})\right) \right] \\
+\leq & \frac{1}{16}\pefh+ \frac{\xc (\jdb{b1}^2+\jdb{b2}^2 )}{n}+ \frac{5\jc{c110}(\jdb{b1}^2+\jdb{b2}^2 \log^2 n)}{nm}+\jc{c109}(\jdb{b1}^2+4\jdb{b2}^2 \log^2 n) r^{*}.
+\end{aligned}
+\end{equation}
+
+
+Step 4. 
+In this step, we aim to control $\frac{1}{n m}\mathbb{E}\left[\sum_{i=1}^{n}\sum_{j=1}^{m}\epsilon_{ij}\left(\hat f(\x_{ij})-\fo(\x_{ij})\right)\right]$. 
+The proof in this step is similar to Step 3. The main gap is that $\epsilon_{ix}$ is not integrable with respect to $\xx$. 
+Thus it cannot be given by a direct extension of Step 3. 
+Using the triangle inequality, we have
+\begin{align}\label{equ:129}
+& \frac{1}{n m}\mathbb{E}\left[\sum_{i=1}^{n}\sum_{j=1}^{m}\epsilon_{ij}\left(\hat f(\x_{ij})-\fo(\x_{ij})\right) \right] \notag \\ 
+\leq & \mathbb{E}\left[ \left|\frac{1}{n} \sum_{i=1}^{n}\left(\frac{1}{m} \sum_{j=1}^{m} \left(\mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij} - \mathbb{E}\left[ \mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij} \right]\right)\left(\hat{f}\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)
+\right)\right| \right]\\ 
+&+\left|\mathbb{E}\left[ \frac{1}{nm} \sum_{i=1}^{n}\sum_{j=1}^{m}  \left(\epsilon_{ij} - \mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij}+\mathbb{E}\left[ \mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij} \right]\right)\left(\hat{f}\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right) \right]\right| \notag \\ 
+:=& \left(\uppercase\expandafter{\romannumeral4}\right)+\left(\uppercase\expandafter{\romannumeral5}\right). \notag
+\end{align}    
+
+
+
+Step 4.1.
+Lemma \ref{lem:lema2} implies that, for every $t \geq 0$,
+with probability at least $1-\exp\{-t\}$, 
+    \begin{align*}
+    & \left| 
+     \frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \left(\mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij}-\mathbb{E}\left[ \mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij} \right]\right)\left(\hat{f}\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)
+    \right|\\
+     \leq &\frac{1}{16}\chf  +\jc{c803}\left(\jdb{b1}^2+\beta_{\epsilon}^2\right)r^{*}+\frac{\jc{c804}(\jdb{b1}\beta_{\epsilon}+ \jdb{b3}^{2}  ) t }{nm}.
+     \end{align*}
+Applying tail integration over $t \geq 0$ as in Step 1, we have
+\begin{equation}\label{equ:135}
+\begin{aligned}
+\left(\uppercase\expandafter{\romannumeral4}\right) \leq  \frac{1}{16}\pefh  +\jc{c803}\left(\jdb{b1}^2+\beta_{\epsilon}^2\right)r^{*}+\frac{\jc{c804}(\jdb{b1}\beta_{\epsilon}+ \jdb{b3}^{2}  )  }{nm}.
+\end{aligned}    
+\end{equation}
+
+Step 4.2.
+Since $\mathbb E\epsilon_{ij}=0$, we have $|\mathbb E\mathcal T_{\beta_\epsilon}\epsilon_{ij}|\leq\mathbb E|\epsilon_{ij}-\mathcal T_{\beta_\epsilon}\epsilon_{ij}|$. Thus \eqref{equ:140} gives
+\begin{equation}\label{equ:136}
+\left(\uppercase\expandafter{\romannumeral5}\right)
+\leq \frac{4\jdb{b1}}{nm}\sum_{i=1}^n\sum_{j=1}^m \mathbb E|\epsilon_{ij}-\mathcal T_{\beta_\epsilon}\epsilon_{ij}|
+\leq 8\jdb{b1}\jdb{b3}\exp(-\beta_\epsilon/\jdb{b3}).
+\end{equation}
+Substituting \eqref{equ:135} and \eqref{equ:136} into \eqref{equ:129}, setting $\beta_{\epsilon}=2\jdb{b3} \log(nm)$, and using $nm \geq 2$ (so $\log(nm) \geq \log 2$ and $\jdb{b3}^2 \leq (\log 2)^{-2} \jdb{b3}^2 \log^2(nm)$), we have 
+\begin{equation}\label{equ:137}
+\begin{aligned}
+&\frac{1}{n m}\mathbb{E}\left[\sum_{i=1}^{n}\sum_{j=1}^{m}\epsilon_{ij}\left(\hat f(\x_{ij})-\fo(\x_{ij})\right) \right] \\
+\leq & \frac{1}{16}\pefh+ \frac{\jc{c118}(\jdb{b1}^2+\jdb{b3}^{2} \log ^2 nm)}{nm}+\jc{c119}(\jdb{b1}^2+\jdb{b3}^{2} \log^2 nm) r^{*},
+\end{aligned}
+\end{equation}
+where $\xc\label{c118}$ and $\xc\label{c119}$ are universal constants. 
+
+Step 5. 
+Plugging \eqref{equ:128} and \eqref{equ:137} into \eqref{equ:112} yields
+\begin{equation}\label{equ:138}
+\begin{aligned}
+\hmfhf
+\leq & \inf_{f\in\mathcal{F}} \int_{\Omega}\left(f-\fo\right)^2d\mathcal{P}_{\x} 
++\frac{1}{4}\pefh+\frac{\xc(\jdb{b1}^2+\jdb{b2}^2 )}{n}
+\\&+ \frac{\xc(\jdb{b1}^2+\jdb{b2}^2 \log^2 n+\jdb{b3}^{2} \log^2 nm)}{nm}
++\xc r^{*}(\jdb{b1}^2+\jdb{b2}^2 \log^2 n+\jdb{b3}^{2} \log^2 nm).\\
+\end{aligned}   
+\end{equation}
+Substituting \eqref{equ:138} into \eqref{equ:106} and noting that all constants $c_{k}$ used in this proof are universal, the desired result follows. 
+Thus we complete the proof.
+\end{proof}
+ 
+
+
+
+
+
+\begin{remark} \label{rem:rem1}
+
+It is known that, in practice, the exact empirical risk minimizer may not be attainable due to optimization error, while the non-convex function class could also trap the gradient-descent-based optimization methods into local minima. Thus 
+it is meaningful to study the theoretical performance of estimators when they cannot strictly reach the global minimum. 
+Like in \citet{schmidtaos}, we define the optimization error of an estimator $\hat{f}_{nm}$ by
+$$
+\delf
+:=\mathbb{E}\left[\frac{1}{nm} \sum_{i=1}^{n}\sum_{j=1}^{m}\left(Y_{ij}-\hat{f}_{nm}\left(\x_{ij}\right)\right)^{2}-\inf _{f \in \mathcal{F}_{nm}} \frac{1}{n} \sum_{i=1}^{n}\sum_{j=1}^{m}\left(Y_{ij}-f\left(\x_{ij}\right)\right)^{2}\right],
+$$
+which measures the difference between the estimator $\hat{f}_{nm}$ and the global empirical risk minimum over the chosen class $\mathcal{F}_{nm}$.
+It is easy to show that $\delf \geq 0$ and $\delf = 0$ if and only if $\hat{f}_{nm}$ satisfies \eqref{equ:estimator}. Consider the optimization error $\delf$ defined above and 
+under the same model and assumptions as Theorem \ref{thm:thm1}, there are 
+universal positive constants $\xc\label{c005}$, $\xc\label{c006}$ and $\xc\label{c007}$ such that 
+$$
+\begin{aligned}
+&\jc{c005}\delf - \jc{c006}\left(\frac{\jdb{b1}^2+\jdb{b2}^2}{n} + (r^{*}_{nm} + \frac{1}{nm})\iota_{nm}
+\right)\\
+&\leq \pef \\
+&\leq 
+\jc{c007}\left(\inf_{f\in\mathcal{F}_{nm}} \int_{\Omega}\left(f-\fo\right)^2d\mathcal{P}_{\x} + \delf 
++\frac{\jdb{b1}^2+\jdb{b2}^2}{n}+(r^{*}_{nm} + \frac{1}{nm})\iota_{nm}
+\right),\\
+\end{aligned}
+$$
+where $\iota_{nm}=\jdb{b1}^2+\jdb{b2}^2(\log n)^2+\jdb{b3}^2(\log nm)^2$.
+
+We first prove the upper bound. 
+It requires a reconstruction of Step 2 in the proof of Theorem \ref{thm:thm1}. 
+Obviously, 
+$$
+\inf _{f \in \mathcal{F}_{nm}} \frac{1}{n} \sum_{i=1}^{n}\sum_{j=1}^{m}\left(Y_{ij}-f\left(\x_{ij}\right)\right)^{2}
+\leq \frac{1}{n m} \sum_{i=1}^{n}\sum_{j=1}^{m} \left( Y_{ij} - f(\x_{ij})\right)^2 
+$$
+holds for any $f\in \mathcal{F}$. 
+Therefore we have
+$$
+\frac{1}{n m}\mathbb{E}\left[ \sum_{i=1}^{n}\sum_{j=1}^{m} \left( Y_{ij} - \hat f(\x_{ij})\right)^2   \right] \leq \frac{1}{n m}\mathbb{E}\left[ \sum_{i=1}^{n}\sum_{j=1}^{m} \left( Y_{ij} - f(\x_{ij})\right)^2   \right] + \delf. 
+$$
+Because $f$ is arbitrary and $\mathbb{E}\left[ U_{i}(\x_{ij})\hat \fo(\x_{ij}) \right]=\mathbb{E}\left[ \epsilon_{ij}\hat \fo(\x_{ij}) \right]=0$, we have 
+$$
+\begin{aligned}
+& \frac{1}{n m}\mathbb{E}\left[\cehf\right]\\
+\leq & \inf_{f\in\mathcal{F}} \int_{\Omega}\left(f-\fo\right)^2d\mathcal{P}_{\x} + \frac{2}{n m}\mathbb{E}\left[\sum_{i=1}^{n}\sum_{j=1}^{m}U_{i}(\x_{ij})\left(\hat f(\x_{ij})-\fo(\x_{ij})\right) \right]\\
+&+\frac{2}{n m}\mathbb{E}\left[\sum_{i=1}^{n}\sum_{j=1}^{m}\epsilon_{ij}\left(\hat f(\x_{ij})-\fo(\x_{ij})\right)\right] + \delf.
+\end{aligned}   
+$$
+The rest is the same as the proof of Theorem \ref{thm:thm1}.
+
+For the lower bound.  
+Let    $$\tilde{f}_{nm}\in \arg\min_{f\in \mathcal{F}_{nm}}\frac{1}{nm}\sum_{i=1}^{n}\sum_{j=1}^{m}\left(Y_{ij}-f(X_{ij})\right)^{2}$$ be a exact empirical risk minimizer.
+A few algebra shows 
+$$
+\begin{aligned}
+& \frac{1}{n m}\mathbb{E}\left[\cehf\right]-  \frac{1}{n m}\mathbb{E}\left[\cetf\right]\\
+= & \delf 
++ \frac{2}{n m}\mathbb{E}\left[\sum_{i=1}^{n}\sum_{j=1}^{m}(U_{i}(\x_{ij})+\epsilon_{ij})(\hat f(\x_{ij})-\fo(\x_{ij})) \right]\\
+&-\frac{2}{n m}\mathbb{E}\left[\sum_{i=1}^{n}\sum_{j=1}^{m}(U_{i}(\x_{ij})+\epsilon_{ij})(\hat f(\x_{ij})-\fo(\x_{ij})) \right].
+\end{aligned}
+$$
+Using the results of Step 3 and Step 4 in the Proof of Theorem \ref{thm:thm1}, we have 
+\begin{equation}\label{equ:151}
+    \begin{aligned}
+& \frac{1}{n m}\mathbb{E}\left[\cehf\right]-  \frac{1}{n m}\mathbb{E}\left[\cetf\right]\\
+\geq & \delf 
+- \frac{1}{4}\left(  \mathbb{E}\left[\chf\right] +  \mathbb{E}\left[\ctf\right]  \right)\\
+&- \xc\left( \frac{\jdb{b1}^2+\jdb{b2}}{n} +  (r^{*}_{nm} + \frac{1}{nm})\iota_{nm} \right)
+\end{aligned}.
+\end{equation}
+Similar to the proof of Lemma \ref{lem:lema1} and Step 1 in the proof of Theorem \ref{thm:thm1}, we can derive that
+$$
+\mathbb{E}\left[\ctf\right] \leq \frac{2}{n m}\mathbb{E}\left[\cetf\right]+2\jc{c801}\jdb{b1}^2r^{*}
++\frac{2\jc{c802}\jdb{b1}^2}{nm}. 
+$$
+and 
+$$
+\mathbb{E}\left[\ctf\right] \geq \frac{2}{3n m}\mathbb{E}\left[\cetf\right]-\frac{2\jc{c801}\jdb{b1}^2r^{*}}{3}
+-\frac{2\jc{c802}\jdb{b1}^2}{3nm}.   
+$$
+Substituting the above two formulas and their counterparts about $\hat{f}$ together into the \eqref{equ:151}. 
+Noting that the term $\mathbb{E}\left[\cetf\right]$ is nonnegative, the desired lower bound follows. 
+    
+\end{remark}
+
+
+
+\begin{proof}[Proof of Corollary \ref{cor:cor1} ]
+
+(i) Let  $\mathcal{G}=\left\{g=f/\jdb{b1}:f\in \mathcal{F}\right\}$, then every $g\in \mathcal{G}$ satisfies $\|g\|_{\infty}\leq 1$. Denote $\go=\fo/\jdb{b1}$. Then the estimation problem becomes 
+$$
+\hat{g}_{nm}=\arg\min_{g\in \mathcal{G}_{nm}}\sum_{i=1}^{n}\sum_{j=1}^{m}\left(Y_{ij}/\jdb{b1}-g(X_{ij})\right)^{2}.
+$$
+Denote $\jdb{b2} '=\jdb{b2} /\jdb{b1}$ and $\jdb{b3} '=\jdb{b3} /\jdb{b1}$. By Theorem \ref{thm:thm1}, we have 
+\begin{equation}\label{equ:145}
+\begin{aligned}
+  \mathcal{E}_{\go}(\hat{g}_{nm})
+\leq & 
+\jc{c001}\left(\inf_{g\in\mathcal{G}} \int_{\Omega}\left(g-\go\right)^2d\mathcal{P}_{\x} 
++\frac{1+\jdb{b2}'^{2} }{n}\right.
+\\ & \quad \quad + \left.\left(r^{*}_{nm}(\mathcal{G}) + \frac{1}{nm}\right)(1+\jdb{b2}'^2 (\log n)^2+\jdb{b3}'^{2} (\log nm)^2)\right).\\
+\end{aligned}
+\end{equation}
+Let
+$$
+r_1=\sup\left\{ r: 10\mathbb{E}\left[ 
+\sup_{g\in \mathcal{G}(r)}\left| \frac{1}{nm}\sum_{i=1}^{n}\sum_{j=1}^{m} \sigma_{ij} \left(g(\x_{ij})-\go(\x_{ij})\right) \right|
+\right] +\frac{11 \log nm}{nm} \geq r \right\}.
+$$
+Because $
+\mathbb{E}\left[ 
+\sup_{g\in \mathcal{G}(r)}\left| \frac{1}{nm}\sum_{i=1}^{n}\sum_{j=1}^{m} \sigma_{ij} \left(g(\x_{ij})-\go(\x_{ij})\right) \right|
+\right]
+$ is monotonic non-decreasing with respect to $r$, simple analysis shows that $r_1$ satisfies
+\begin{equation}\label{equ:165}
+r_1=10\mathbb{E}\left[ 
+\sup_{g\in \mathcal{G}(r_1)}\left| \frac{1}{nm}\sum_{i=1}^{n}\sum_{j=1}^{m} \sigma_{ij} \left(g(\x_{ij})-\go(\x_{ij})\right) \right|
+\right] +\frac{11 \log nm}{nm}.
+\end{equation}
+(In fact, we can deduce a contradiction if replacing the equal sign in the above equation with either the greater or less.)
+ For any $r\geq r_1$, consider
+$$
+\begin{aligned}
+\mathcal{R}_{nm}\left(\mathcal{G}(r)\right)=&\mathbb{E}\left[\sup_{g\in \mathcal{G}(r)}\left| \frac{1}{nm}\sum_{i=1}^{n}\sum_{j=1}^{m} \sigma_{ij} \left(g(\x_{ij})-\go(\x_{ij})\right)\right| \right]\\
+\leq &  \mathbb{E}\left[\sup_{g\in \hat{\mathcal{G}}(2r)}\left| \frac{1}{nm}\sum_{i=1}^{n}\sum_{j=1}^{m} \sigma_{ij} \left(g(\x_{ij})-\go(\x_{ij})\right)\right|\right]\\
+&+ \mathbb{E}\left[\sup_{g\in \mathcal{G}(r)\backslash \hat{\mathcal{G}}(2r)}\left| \frac{1}{nm}\sum_{i=1}^{n}\sum_{j=1}^{m} \sigma_{ij} \left(g(\x_{ij})-\go(\x_{ij})\right)\right| \right].
+\end{aligned}
+$$
+where $ \hat{\mathcal{G}}(2r)=\left\{ g\in\mathcal{G}: \sum_{i=1}^{n}\sum_{j=1}^{m}\left( \hat g(\x_{ij})-\go(\x_{ij})\right)^2/nm \leq 2r \right\}$ is a random set depending on samples.
+ Applying Lemma \ref{lem:chain}, we have  
+$$
+\begin{aligned}
+\sup_{g\in \hat{\mathcal{G}}(2r)}\left| \frac{1}{nm}\sum_{i=1}^{n}\sum_{j=1}^{m} \sigma_{ij} \left(g(\x_{ij})-\go(\x_{ij})\right)\right| \leq& \frac{4}{nm}+\frac{12}{\sqrt{nm}} \int_{1/nm}^{\sqrt{2r}} \sqrt{\log \mathcal{N}\left(\varepsilon, \left.\mathcal{G}\right|_{\mathcal{X}}, L^2 \right)} d \varepsilon \\
+\leq & \frac{4}{nm}+\frac{12\sqrt{2r}}{\sqrt{nm}}\sqrt{\log \mathcal{N}\left(1/nm, \left.\mathcal{G}\right|_{\mathcal{X}}, L^2 \right)}.
+\end{aligned}
+$$
+Hence, the first term is bounded by 
+$$
+\frac{4}{nm}+\frac{12\sqrt{2r}}{\sqrt{nm}}\mathbb{E}\left[\sqrt{\log \mathcal{N}\left(1/nm, \left.\mathcal{G}\right|_{\mathcal{X}}, L^2 \right)}\right].
+$$
+Also, the second term could be bounded by
+$$
+\begin{aligned}
+& \mathbb{E}\left[\sup_{g\in \mathcal{G}(r)\backslash \hat{\mathcal{G}}(2r)}\left| \frac{1}{nm}\sum_{i=1}^{n}\sum_{j=1}^{m} \sigma_{ij} \left(g(\x_{ij})-\go(\x_{ij})\right)\right| \right]\\
+\leq & \mathbb{P}\left(\left\{ \exists g\in\mathcal{G}(r):\  \frac{1}{nm}\sum_{i=1}^{n}\sum_{j=1}^{m} \sigma_{ij} \left(g(\x_{ij})-\go(\x_{ij})\right) > 2r \right\}\right)\cdot 2 \\
+\leq & \frac{2 }{nm}, 
+\end{aligned}
+$$
+where the last inequality is given by Lemma \ref{lem:quj} and \eqref{equ:165}. 
+Hence,
+$$
+\begin{aligned}
+\mathcal{R}_{nm}\left(\mathcal{G}(r)\right)&\leq \frac{6}{nm}+\frac{12\sqrt{2r}}{\sqrt{nm}}\mathbb{E}\left[\sqrt{\mathcal{N}\left(1/nm, \left.\mathcal{G}\right|_{\mathcal{X}}, L^2 \right)}\right]\\
+\end{aligned}
+$$
+is bounded by a sub-root function for $r\geq r_1$. In addition, recalling \eqref{equ:165}, we have
+$$
+\begin{aligned}
+r_1 =& 10\mathbb{E}\left[ 
+\sup_{g\in \mathcal{G}(r_1)}\left| \frac{1}{nm}\sum_{i=1}^{n}\sum_{j=1}^{m} \sigma_{ij} \left(g(\x_{ij})-\go(\x_{ij})\right) \right|
+\right] +\frac{11 \log nm}{nm}\\
+\leq & \frac{60}{nm}+\frac{120\sqrt{2r_1}}{\sqrt{nm}}\mathbb{E}\left[\sqrt{\log \mathcal{N}\left(1/nm, \left.\mathcal{G}\right|_{\mathcal{X}}, L^2 \right)}\right] + \frac{11 \log nm}{nm}\\
+\leq & \frac{60}{nm}+\frac{r_1}{2}+\frac{120^2}{nm}\mathbb{E}\left[\log \mathcal{N}\left(1/nm, \left.\mathcal{G}\right|_{\mathcal{X}}, L^2 \right)\right] + \frac{11 \log nm}{nm}.
+\end{aligned}
+$$
+That implies, there exists a constant $\xc\label{c120}$
+$$
+r_1 \leq \frac{\jc{c120}}{nm} \left( \mathbb{E}\left[ \log \mathcal{N}\left(1/nm, \left.\mathcal{G}\right|_{\mathcal{X}}, L^2 \right) \right]  + \log nm \right).
+$$
+Substituting $r^{*}_{nm}(\mathcal{G}) \leq r_1$ to \eqref{equ:145}, we have 
+$$
+\begin{aligned}
+  \mathcal{E}_{\go}(\hat{g}_{nm})&
+\leq 
+\xc\left(\inf_{g\in\mathcal{G}} \int_{\Omega}\left(g-\go\right)^2d\mathcal{P}_{\x} 
++\frac{1+\jdb{b2}'^2 }{n}\right.
+\\& + \left.\frac{1}{nm}\left(  \mathbb{E}\left[ \log \mathcal{N}\left(1/nm, \left.\mathcal{G}\right|_{\mathcal{X}}, L^2 \right) \right] + \log nm  \right)(1+\jdb{b2}'^2\log n+\jdb{b3}'^{2} \log nm)\right).\\
+\end{aligned}
+$$
+Recalling that $\jdb{b1}\mathcal{G}=\mathcal{F}$ yields $\mathcal{N}\left(1/nm, \left.\mathcal{G}\right|_{\mathcal{X}}, L^2 \right) = \mathcal{N}\left(\jdb{b1}/nm, \left.\mathcal{F}\right|_{\mathcal{X}}, L^2 \right)$, the desired result follows.
+
+
+(ii) Applying Theorem 9.4 in \citet{gyorfi2002distribution} and the relationship of covering number and packing number (see, for example, Lemma 9.2 in \citet{gyorfi2002distribution}), we have
+$$
+\log \mathcal{N}\left(\frac{\jdb{b1}}{nm}, \left.\mathcal{F}_{nm}\right|_{\mathcal{X}}, L^2 \right)
+\leq  \vc(\mathcal{F}_{nm})\log ( 2e(nm)^2 \log 3e(nm)^2 ) +\log 3.
+$$
+Recalling that $\log nm\geq 1$, then (i) yields the desired result. 
+\end{proof}
+
+
+
+
+
+\begin{proof}[Proof of Corollary \ref{cor:networksize} ]
+
+Theorem 6 in \citet{Bartlett2019nearly} tells us that the VC dimension of a ReLU neural with length $L$ and width $W$ can be bounded by
+$$
+\vc\leq \xc\label{c188} L^2W^2\log(LW),
+$$
+where \jc{c188} is a constant. 
+Combining this conclusion and (ii) of Corollary \ref{cor:cor1} implies the desired result immediately. 
+
+
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem \ref{thm:holdernn}]
+By Corollary 3.1 of \citet{huangjian}, we know there is a neural network $f'_{\nn}$ with width $\xc L\log L$ and depth $\xc W\log W$ that can uniformly approximate $\fo$ with an accuracy of  $\xc \left(LW\right)^{-2 s / d}$, where the constants do not depend on $L$ and $W$.
+Using a truncation that could be realized by ReLU units easily, we can substitute the approximation error into Corollary \ref{cor:networksize}. 
+Specifying $L, W$ satisfying 
+$$
+LW=\lfloor \jc{c55} (nm)^{ d/(4s+2d) } (\log nm)^{  - 4d/(2s+d) } \rfloor
+$$ 
+and the desired result follows.
+\end{proof}
+
+
+
+\begin{proof}[Proof of Theorem \ref{thm:low1}]
+
+Given the sample sizes $n$ and $m$, we define  
+$$J=\lfloor  \log_{2}(nm) /(2s+d) \rfloor$$ and $\xc\label{c555}$ to be a constant determined later.  
+To consider B-splines with disjoint support sets,  we introduce a multi-index set 
+\begin{equation}\label{equ:332}
+\mathcal{V}= 
+    \left\{  \bv=(v_{1}, v_{2},...,v_{d}) : -r+1 \leq  v_{i} \leq 2^{J} \text{ and } v_{i} = rt+1 \text{ for some } t\in \mathbb{Z} \right\}.
+\end{equation}
+One can verify that, for $\bv, \bv' \in \mathcal{V}, \bv\neq \bv'$, the support sets of $\mathcal{B}^{d}_{2^J,\bv}$ and $\mathcal{B}^{d}_{2^J,\bv'}$ are disjoint. 
+Then we consider the following set 
+\begin{equation}\label{equ:333}
+    \left\{  \sum_{\bv} a_{J,\bv} 2^{-Js} \jc{c555} \mathcal{B}^{d}_{2^J,\bv} : a_{J,\bv}\in\{0,1\}, \bv \in  \mathcal{V} \right\}.
+\end{equation}
+It can be shown that the cardinality of $\mathcal{V}$ is given by $|\mathcal{V}|=( \lceil 2^{J} /r \rceil +1)^{d}\geq 2^{Jd} /r^d$.
+Moreover, for any $\ba = \left(a_{J,\bv}: v \in \mathcal{V} \right)$,   the function $f_{\ba}=\sum_{\bv}  a_{J,\bv} 2^{-Js} \jc{c555} \mathcal{B}^{d}_{2^J,\bv}$ in the set defined by \eqref{equ:333}   belongs to $\mathcal{C}^{s}$, since it is a linear combination of  B-splines with order $r$ and disjoint support sets. In fact, 
+$$\|f_{\ba}\|_{\mathcal{C}^{s}} \leq \xc \jc{c555} 2^{-Js} \|   \mathcal{B}^{d}_{2^J,\bo} \|_{\mathcal{C}^{s}} \leq \xc\label{c556} \jc{c555} < \infty.$$ 
+Note that $f_{\ba}-f_{\ba'} = \sum_{\bv} (a_{J,\bv} - a_{J,\bv}' )  2^{-Js} \jc{c555} \mathcal{B}^{d}_{2^J,\bv}$ for two different functions $f_{\ba}$ and $f_{\ba'}$ from the set \eqref{equ:333}.
+By the construction of $\mathcal{V}$, we have 
+$$
+\left\| f_{\ba}-f_{\ba'} \right\|_{L^2(\Omega)}^{2} = 2^{-2Js-Jd}  \xc\label{c550} \jc{c555}^2 \ham (\ba,\ba') ,
+$$
+where $\ham$ is the standard Hamming distance and $\jc{c550}=\| \mathcal{B}^{d}_{1,\bo} \|_{L^2(\Omega)}^{2}$.   
+Using the Varshamov-Gilbert lemma, there is a subset $\mathcal{A} \subseteq \{0,1\}^{ |\mathcal{V}| }$ of cardinality $|\mathcal{A}|\geq \exp\{ |\mathcal{V}| /8 \}$, such that, for any $\ba, \ba' \in \mathcal{A}, \ba\neq \ba'$, $\ham(\ba, \ba') \geq |\mathcal{V}| /8 $ holds. 
+
+Note that proving the lower bound only requires consideration of a specific case. Thus, we can first assume $Z$ is a Gaussian process and $\epsilon$ is a Gaussian noise with variance $\jdb{b3}$. 
+Then,  the joint distribution of $(Y_{11}, Y_{12}, ..., Y_{1m},...,Y_{n1}, Y_{n2}, ..., Y_{nm})$ is multivariate normal distribution with mean 
+\begin{equation}\label{equ:345}
+    \mu_{\x,f_{\ba}}= (f_{\ba}(\x_{11}),f_{\ba}(\x_{11}),...,f_{\ba}(\x_{1m}),..., f_{\ba}(\x_{n1}),f_{\ba}(\x_{n1}),...,f_{\ba}(\x_{nm}) )
+\end{equation}
+and covariance matrix 
+\begin{equation}\label{equ:346}
+    C_{\x} =\diag\left\{ \left(\cov(Z_{1}(\x_{1j}, \x_{1k}))\right)_{1\leq j,k \leq m} \right\}_{1\leq i \leq n}  + \jdb{b3} I,
+\end{equation}
+conditional on  $\fo=f_{\ba}$ and measurement points $\left\{\x_{ij},  1\leq j\leq m  \right\} $. Hence, we can bound the Kullback-Leibler divergence of two probability measures from $\mathcal{P}_{f_{\ba}}$ to $\mathcal{P}_{f_{\ba'}}$ by 
+$$
+\begin{aligned}
+   \kl(\mathcal{P}_{f_{\ba}},\mathcal{P}_{f_{\ba'}})= & \mathbb{E}\left[ ( \mu_{\x,f_{\ba}}-\mu_{\x,f_{\ba'}} ) C_{\x}^{-1} ( \mu_{\x,f_{\ba}}-\mu_{\x,f_{\ba'}} ) \right]\\
+   \leq & \mathbb{E}\left[ ( \mu_{\x,f_{\ba}}-\mu_{\x,f_{\ba'}} ) (\jdb{b3} I)^{-1} ( \mu_{\x,f_{\ba}}-\mu_{\x,f_{\ba'}} ) \right]\\
+   =& nm \jdb{b3}^{-1} \left\| f_{\ba}-f_{\ba'} \right\|_{L^2(\Omega)}^{2} \\
+   =&  2^{-2Js-Jd} \xc \jc{c555}^2 nm \jdb{b3}^{-1} \ham (\ba,\ba')\\
+   \leq & \xc\label{c551} \jc{c555}^2 \jdb{b3}^{-1}  (nm)^{d/(2s+d)},
+\end{aligned}
+$$
+where $\jc{c551}$ is a constant independent of $n$ and $m$. 
+Also, 
+$$
+\begin{aligned}
+\left\| f_{\ba}-f_{\ba'} \right\|_{L^2(\Omega)}^{2} = &  2^{-2Js-Jd}\jc{c550}  \jc{c555}^2 \ham (\ba,\ba')\\
+\geq & \xc\label{c552} \jc{c555}^2 (nm)^{-2s/(2s+d)},
+\end{aligned}
+$$
+where $\jc{c552}$ is also a constant independent of $n$ and $m$. 
+Applying Fano's inequality yields 
+$$
+\begin{aligned}
+ \max_{a\in\mathcal{A}} \mathbb{E}_{f_{\ba}} \big[\int_{\Omega}(\tilde{f}-f_{\ba}&)^2d\mathcal{P}_{\x}\big] 
+=
+\max_{a\in\mathcal{A}}\mathbb{E}_{f_{\ba}}\left[ \left\| \tilde{f}-f_{\ba} \right\|_{L^2(\Omega)}^{2} \right]\\
+\geq & \frac{\jc{c552} \jc{c555}^2 (nm)^{-2s/(2s+d)}}{4}\left( 
+1-\frac{\jc{c551} \jc{c555}^2 \jdb{b3}^{-1}  (nm)^{d/(2s+d)} + \log 2}{2^{-d-3}r^{-d} (nm)^{d/(2s+d)} }
+\right).
+\end{aligned}
+$$
+Now we specify the value of $\jc{c555}$ such that $\jc{c556} \jc{c555} \leq 1$ and $\jc{c552} \jc{c555}^2 \leq 2^{-d-5}r^{-d} $. Then we have 
+$$
+1-\frac{\jc{c551} \jc{c555}^2 \jdb{b3}^{-1}  (nm)^{d/(2s+d)} + \log 2}{2^{-d-3}r^{-d} (nm)^{d/(2s+d)} } \geq \frac{1}{2}, 
+$$
+for $nm$ large enough. Taking into account the finite cases where $nm$ is small, we know that there is a constant $\xc\label{c557}$ independent of $n$ and $m$ such that 
+$$
+\max_{a\in\mathcal{A}} \mathbb{E}_{f_{\ba}} \left[\int_{\Omega}(\tilde{f}-f_{\ba})^2d\mathcal{P}_{\x}\right] 
+\geq \jc{c557} (nm)^{-2s/(2s+d)}.
+$$
+for any estimator $\tilde{f}$. This implies 
+\begin{equation}\label{equ:336}
+    \inf_{\tilde{f}}\sup_{\mathcal{P}_{Z,\epsilon} \in \mathcal{Q}_{Z,\epsilon}} \mathbb{E}_{\fo} \left[\int_{\Omega}(\tilde{f}-\fo)^2d\mathcal{P}_{\x}\right] 
+\geq \jc{c557} (nm)^{-2s/(2s+d)}.
+\end{equation}
+
+To show the remaining $1/n$ term in the lower bound,  it now suffices to consider $Z_{i}$ as constant functions over $\xx \in \Omega$ and the measurement noise $\epsilon_{ij}$ as zero. Assume that $\var(Z_{i}(\x)|\x)=\jdb{b2}$. Then the problem becomes the mean estimation from $n$ i.i.d. observations. It is well known that
+the optimal rate is $\jdb{b2}/n$. It implies
+\begin{equation}\label{equ:337}
+    \inf_{\tilde{f}}\sup_{\mathcal{P}_{Z,\epsilon} \in \mathcal{Q}_{Z,\epsilon}} \mathbb{E}_{\fo} \left[\int_{\Omega}(\tilde{f}-\fo)^2d\mathcal{P}_{\x}\right] 
+\geq \jdb{b2}n^{-1}.
+\end{equation}
+Then combining \eqref{equ:336} and \eqref{equ:337} completes the proof. 
+\end{proof}
+
+
+
+\begin{proof}[Proof of Theorem \ref{lem:hie}]
+The proof is shown by induction on $l$.
+
+First, the case $l=1$ is given by Corollary 3.1 in \citet{huangjian}.
+Assume that the result holds for cases $<l$.
+Now we consider the case for $l$. 
+Suppose that $f \in \mathcal{H}^{l,\mathcal{G}}$ with $\mathcal{G}=((s,K);\mathcal{G}_{1},...,\mathcal{G}_{K} )$. 
+Then we have $\gamma_{i}=\gamma(\mathcal{G}_{i})\leq \gamma/\min(1,s)$ and $s/K \leq \gamma$. 
+By the definition of hierarchical composition model, we know $f(x)$ is equal to some $g\left(h_{1}(x), \ldots, h_{K}(x)\right)$, where
+ $h_{i} \in \mathcal{H}^{l-1, \mathcal{G}_{i}}(\Omega)$ and $g\in \mathcal{C}^{s}$. 
+Since $h_{i} \in \mathcal{H}^{l-1, \gamma_{i}}(\Omega)$, 
+there exist positive numbers $M_l$ such that $h_{i}(x)\leq M_l$ for each $x\in \Omega$ and $i: 1\leq i\leq K$. Note that 
+$$g\left(h_{1}(x), \ldots, h_{K}(x)\right)=g\left( 2M_l \cdot  \frac{h_{1}(x) + M_l }{2M_l}-\frac{1}{2}, \ldots, 2M_l \cdot  \frac{h_{K}(x) + M_l }{2M_l}-\frac{1}{2}\right)$$ 
+and functions $g\left( 2M_l \cdot*  -1/2, \ldots, 2M_l \cdot *   -1/2\right)\in \mathcal{C}^{s}([0,1]^K)$, 
+$h_{i}/M_l \in \mathcal{H}^{l-1, \gamma_{i}}(\Omega)$, without loss of generality, we assume that $0\leq h_{i}(x)\leq 1$ for each $i$ and $x\in \Omega$. 
+
+Given any $L,W\geq 2$. By the inductive hypothesis, there exist neural networks 
+$$\check h_{i} \in \nn\left(d, \xc\label{c515} L \log L, \xc\label{c516} W \log W, 1\right),$$
+and a constant $\xc\label{c510}$ such that
+\begin{equation}\label{equ:210}
+|\check h_{i}(x)-h_{i}(x)|\leq \jc{c510} \left(LW\right)^{-2 \gamma_{i}},    
+\end{equation}
+for every $x\in \Omega$. 
+Also, according to Corollary 3.1 in \citet{huangjian},  there exist a $\check g_{i} \in \nn\left(d, \xc\label{c513} L \log L, \xc\label{c514} W \log W, \jdb{b1}\right)$ and a constant $\xc\label{c511}$ such that 
+\begin{equation}\label{equ:211}
+|\check g(x)-g(x)|\leq \jc{c511}\left(LW\right)^{-2 s/k} ,     
+\end{equation} for each $x\in [0,1]^K$. Then
+$$
+\begin{aligned}
+& \left|\check g\left(\check h_{1}(x), \ldots, \check h_{K}(x)\right)-g\left(h_{1}(x), \ldots, h_{K}(x)\right)\right|\\
+\leq & \left|\check g\left(\check h_{1}(x), \ldots, \check h_{K}(x)\right)-g\left(\check h_{1}(x), \ldots, \check h_{K}(x)\right)\right|\\
+&\quad +\left| g\left(\check h_{1}(x), \ldots, \check h_{K}(x)\right)-g\left(h_{1}(x), \ldots, h_{K}(x)\right)\right|.
+\end{aligned}
+$$
+By \eqref{equ:211}, the first term is bounded by $\jc{c511}\left(LW\right)^{-2 s/K}\leq \jc{c511}\left(LW\right)^{-2 \gamma}$. 
+Additionally, by recalling \eqref{equ:210} and $g\in \mathcal{C}^{s}$, the second term is bounded by $$\xc (\sum_{i=1}^{K} \left(LW\right)^{-2 \gamma_{i}})^{\min(s,1)}\leq \xc  \left(LW\right)^{-2 \min_{i} \gamma_{i} \min(s,1)} \leq \xc \left(LW\right)^{-2 \gamma }. $$
+To obtain the final result, we only need to check the size of $\check g \circ \left(\check h_{1}, \ldots, \check h_{K}\right)$. The width is bounded by $\max\left(  \jc{c516} W \log W, \jc{c514} W \log W \right)= \xc W \log W $ and the depth is bounded by $  \jc{c515} L \log L + \jc{c513} L \log L=\xc L \log L$. This completes the proof. 
+
+
+
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem \ref{thm:hieup}]
+Combining Theorem \ref{thm:anisoholdernn} and Corollary \ref{cor:networksize} yields the desired result immediately. 
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem \ref{thm:hielow}]
+By the assumption, we know that there is a node $G^{\iota}_{1}=(\sso,\ddo)$ in the tree $\mathcal{G}$ such that $\sso^{*}/\ddo=\gamma$ and $\ddo\leq d$.
+Assume that $G_{1}^{\iota-1}, G_{2}^{\iota-1}, ...,G_{\ddo}^{\iota-1}$ are children nodes of $G^{\iota}_{1}$ in the tree $\mathcal{G}$.
+Let  $\mathcal{G}_{1}^{\iota}$ and $\mathcal{G}_{1}^{\iota-1}, \mathcal{G}_{2}^{\iota-1}, ...,\mathcal{G}_{\ddo}^{\iota-1}$ be the maximal sub-trees whose roots are $G_{1}^{\iota}$ and $G_{1}^{\iota-1}, G_{2}^{\iota-1}, ...,G_{\ddo}^{\iota-1}$, respectively. 
+Let $h_{k}(\xx)=x_{k}$ be the $k$-th component of $\xx$. 
+It is easy to verify that $h_{k} \in \mathcal{H}^{\iota-1, \mathcal{G}_{k}}(\Omega)$ for $1\leq k\leq \ddo$.
+Therefore, $$
+g\left(h_{1}(\xx),h_{2}(\xx), ..., h_{\ddo}(\xx)\right) 
+\in \mathcal{H}^{\iota, \mathcal{G}_{1}^{\iota}}(\Omega)
+$$ for any $g: [0,1]^{\ddo} \rightarrow \mathbb{R}$ satisfying $\|g\|_{\mathcal{C}^{\sso}}\leq M$. 
+Denote $\ds=\prod_{(s,K)\in\mathcal{A}(G_{1}^{\iota})}\min(1,s)$ where $\mathcal{A}(G_{1}^{\iota})$ denotes the ancestor nodes of $G_{1}^{\iota}$.
+Iteratively applying the fact that $m(\xx)=(h_{k}(\xx))^{\min (1,s)} \in \mathcal{C}^{s}$ yields
+\begin{equation}\label{equ:347}
+    f=(g\left(h_{1}(\xx),h_{2}(\xx), ..., h_{K}(\xx)\right))^{\ds} 
+\in \mathcal{H}^{l, \mathcal{G}}(\Omega).
+\end{equation}
+ 
+
+Given the sample sizes $n$ and $m$, let  $J=\lfloor  \log_{2}(nm) /(2s_{0}^{*}+ \ddo ) \rfloor$ and $\xc\label{c569}$ be a constant to specific later.  
+Let 
+$$
+\mathcal{V}= 
+    \left\{  \bv=(v_{1}, v_{2},...,v_{\ddo}) : -r+1 \leq  v_{i} \leq 2^{J} \text{ and } v_{i} = rt+1 \text{ for some } t\in \mathbb{Z} \right\}.
+$$
+We consider the following set 
+$$
+    \left\{ f \text{ is of the form } \eqref{equ:347} \text{ with } g= \sum_{\bv} a_{J,\bv} 2^{-J\sso} \jc{c569} \mathcal{B}^{\ddo}_{2^J,\bv} , a_{J,\bv}\in\{0,1\}, \bv \in  \mathcal{V} \right\}.
+$$
+Note that the support sets of $\mathcal{B}^{\ddo}_{2^J,\bv}$ and $\mathcal{B}^{\ddo}_{2^J,\bv'}$ are disjoint for $\bv, \bv' \in \mathcal{V}, \bv\neq \bv'$, hence $\|g_{a}\|_{\mathcal{C}^{\sso}} \leq 2\|  2^{-J\sso} \jc{c569} \mathcal{B}^{\ddo}_{2^J,\bv}  \|_{\mathcal{C}^{\sso}}   \leq \xc\label{c570}\jc{c569}$.  
+Moreover, we could rewrite the above set as
+$$
+  \left\{ f= \sum_{\bv} a_{J,\bv} 2^{-Js^{*}} \jc{c569}^{\ds} (\mathcal{B}^{\ddo}_{2^J,\bv})^{\ds}: a_{J,\bv}\in\{0,1\}, \bv \in  \mathcal{V} \right\}.
+$$
+The remaining discussion to obtain the $(nm)^{-\gamma/(2\gamma+1)}$ term in the lower bound is entirely similar to Theorem \ref{thm:low1}. 
+Additionally, the proof of $n^{-1}$ term is also the same. 
+Finally, by combining the results, we complete the proof. 
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem \ref{thm:aniso}]
+Define the high order difference operator $\Delta_{\boldsymbol{h}}^{r}(f)$ by 
+$$\Delta_{\boldsymbol{h}}^{r}(f)(x)= \sum_{i=0}^{r} \binom{r}{i} (-1)^{r-i} f(x+i \boldsymbol{h}),
+$$
+when $x+i h$ are all within the domain. Otherwise, define $\Delta_{\boldsymbol{h}}^{r}(f)(x)=0$ if some $x+i h$ are out of the domain. 
+For $p \in(0, \infty]$, we define the $r$-th modulus of smoothness of $f$ by 
+$$
+\omega_{r, p}(f, \boldsymbol{t})=\sup _{|h_{j}| \leq t_{j}}\left\|\Delta_{\boldsymbol{h}}^{r}(f)\right\|_{p}, 
+$$
+when $\boldsymbol{t}=(t_{1}, t_{2},...,t_{d})$ is a positive component vector. 
+We also define the $i$-th partial modulus of smoothness by
+$$
+\omega_{r, p}^{(i)}(f, t)=\omega_{r, p}(f, t \boldsymbol{e}_{i}),
+$$
+when $t$ is a positive real number.
+
+
+Step 1. 
+We first approximate the anisotropic $\boldsymbol{s}$-Hölder function by B-spline quasi-interpolant representation. 
+By the definition of modulus and $(4.76)$ in \citet{ginebook}, 
+$$
+\begin{aligned}
+\sup_{t>0} \frac{ \omega_{r, \infty }^{(i)}(f, t) }{t^{s_{i}}}
+\leq & 2^{r-\lfloor s_{i}\rfloor -1}  \sup_{t>0} \frac{ \omega_{\lfloor s_{i}\rfloor +1, \infty }^{(i)}(f, t) }{t^{s_{i}}}\\
+\leq & 2^{r-\lfloor s_{i}\rfloor -1}  \sup_{t>0} \frac{ \omega_{1, \infty }^{(i)}(\partial^{\lfloor s_{i}\rfloor}_{i} f, t) }{t^{s_{i}-\lfloor s_{i}\rfloor}}\\
+= & 2^{r-\lfloor s_{i}\rfloor -1}  \sup _{\substack{x, x' \in \Sigma \\  x' = x + te_{i}, t\neq 0}} \frac{\left|\partial^{\lfloor s_{i}\rfloor}_{i} f(x)-\partial^{\lfloor s_{i}\rfloor}_{i} f(x')\right|}{\|x-x'\|^{s_{i}-\lfloor s_{i} \rfloor}}.
+\end{aligned}
+$$
+Therefore, there exists $\xc\label{c535}$ not depending on $f$ such that
+\begin{equation}\label{equ:305}
+    \|f\|_{\infty} + \sum_{i=1}^d \sup_{t>0} \frac{ \omega_{r, \infty }^{(i)}(f, t) }{t^{s_{i}}} \leq \jc{c535} \|f\|_{\mathcal{C}^{\boldsymbol{s}}} <\infty. 
+\end{equation}
+Denote $\sM=\max_{1\leq j \leq d}s_{j} $, $\sm=\min_{1\leq j \leq d}s_{j} $,  $s_{i}'= \sm/s_{i}$ 
+and the harmonic mean
+$$
+\tilde{s}=\frac{d}{\frac{1}{s_{1}}+\frac{1}{s_{2}}+...+\frac{1}{s_{d}}}.
+$$
+Let 
+$$
+\bk(j)= \left(  2^{\lfloor j s_{1}^{\prime}\rfloor}, 2^{\lfloor j s_{2}^{\prime}\rfloor}, ...,  2^{\lfloor j s_{d}^{\prime}\rfloor}  \right),
+$$ for each positive integer $j$. 
+By Theorem 3.2.6 in \citet{LeisnerPhD}, there are real numbers $\left\{ a_{j,\bl} \right\}$ for $j\in \mathbb{Z}_{+}$ and multi-index $\bl \in \prod_{i=1}^{d} \left\{-r+1,-r+2, \ldots, 2^{\left\lfloor j s_{i}^{\prime}\right\rfloor}-1,2^{\left\lfloor j s_{i}^{\prime}\right\rfloor}\right\},
+$
+such that 
+$$
+\left\|f-  \sum_{\bl} a_{j,\bl}  \mathcal{B}^{d}_{\bk(j),\bl}  \right\|_{\infty} \leq \xc\label{c536} \omega_{r, \infty }\left(f,(2^{-j s_{1}^{\prime}},2^{-j s_{2}^{\prime}}, ..., 2^{-j s_{d}^{\prime}})\right).
+$$
+By the definition of $\omega_{r, \infty }$ and $\omega_{r, \infty}^{(i)}$, we know $$\omega_{r, \infty }\left(f,(2^{-j s_{1}^{\prime}},2^{-j s_{2}^{\prime}}, ..., 2^{-j s_{d}^{\prime}})\right)\leq \sum_{i=1}^{d} \omega_{r, \infty}^{(i)}(f, 2^{-j s_{i}^{\prime}}). $$
+Further, using \eqref{equ:305}, we have
+$$
+\begin{aligned}
+\sum_{i=1}^{d} \omega_{r, \infty}^{(i)}(f, 2^{-j s_{i}^{\prime}})
+\leq  \sum_{i=1}^{d} \xc 2^{-j s_{i}^{\prime}s_{i}} \|f\|_{\mathcal{C}^{\boldsymbol{s}}}=\xc 2^{-j\sm } \|f\|_{\mathcal{C}^{\boldsymbol{s}}}.
+\end{aligned}
+$$
+Combining several inequalities derived above yields that there is a constant $\xc\label{c538}$ independent of $f$ and $j$ such that 
+\begin{equation}\label{equ:304}
+    \left\|f-  \sum_{\bl} a_{j,\bl}  \mathcal{B}^{d}_{\bk(j),\bl}  \right\|_{\infty} \leq \jc{c538} 2^{-j\sm } \|f\|_{\mathcal{C}^{\boldsymbol{s}}}
+\end{equation}
+holds. In addition, by 
+Lemma 3.2.2 and 
+Lemma 3.2.5 in \citet{LeisnerPhD}, it follows that one exists $\xc\label{c539}$ and $\xc\label{c540}$ such that
+\begin{equation}\label{equ:306}
+    \left| a_{j,\bl} \right| \leq 
+\jc{c539}\left\| \sum_{\bl} a_{j,\bl}  \mathcal{B}^{d}_{\bk(j),\bl}  \right\|_{\infty} \leq \jc{c540}  \|f\|_{\mathcal{C}^{\boldsymbol{s}}}
+\end{equation}
+for each $j$ and $\bl$.
+
+Step 2.
+Given $L$ and $W$, 
+let $J=\lfloor \frac{2\tilde{s}}{d\sm } \log_{2}(LW) \rfloor$. We will  approximate $\sum_{\bl} a_{J,\bl}  \mathcal{B}^{d}_{\bk(J),\bl} $ by a fully connected ReLU neural network with the desired size. 
+Since $J$ has been determined, let $\delta\in \left(0,\min_{1\leq i \leq d }2^{-\lfloor J s_{i}^{\prime}\rfloor}/3 \right]$ be a small number to be determined latter. 
+Define a trifling region $\Upsilon(J,\delta) \subseteq \Omega$ by
+$$
+\Upsilon(J,\delta):=\bigcup_{t=1}^{d}\left\{\xx=(x_{1}, x_{2}, ...,x_{d}): \xx\in \Omega \text{ and } x_{t}\in \cup_{k=1}^{2^{J s_{t}^{\prime}}-1}\left(\frac{k}{2^{J s_{t}^{\prime}}}-\delta, \frac{k}{2^{J s_{t}^{\prime}}}\right) \right\}.
+$$
+Note that 
+$$
+\begin{aligned}
+2^{J s_{i}^{\prime}} 
+\leq (LW)^{\frac{2\tilde{s}}{d\sm } s_{i}^{\prime} } = (LW)^{\frac{2\tilde{s}}{d s_{i}} } \leq (LW)^{2},
+\end{aligned}
+$$
+where the last inequality is due to $1/s_{i}\leq \sum_{i=1}^{d}1/s_{i}=d/\tilde{s}$. Hence, applying Lemma \ref{lem:bloc}, we get 
+$\check{f}_{1,i}\in \nn\left(1,  4L+5 ,  4W+3 \right)$  satisfying
+$$
+\check{f}_{1,i}(x)=\kappa_{i}, \quad \text {when } x \in\left[\frac{\kappa_{i}}{2^{J s_{i}^{\prime}}}, \frac{\kappa_{i} +1}{2^{J s_{i}^{\prime}}}-\delta \cdot I_{\{\kappa_{i} \leq 2^{J s_{i}^{\prime}}-2\}}\right] ,
+$$
+for $\kappa_{i}=0,1, ..., 2^{J s_{i}^{\prime}}-1$ and $i=1,2,...,d$. Let 
+$$
+\check{f}_{2}(\xx)=(\check{f}_{1,1}(\xx),\check{f}_{1,2}(\xx),...,\check{f}_{1,d}(\xx)).
+$$
+Intuitively, this function divides $\Omega\backslash \Upsilon(J,\delta)$ into $\prod_{i=1}^{d} 2^{\lfloor J s_{i}^{\prime}\rfloor}$ blocks, i.e. for any $\xx=(x_{1},x_{2},...,x_{d}) \in \Omega\backslash \Upsilon(J,\delta)$, $\check{f}_{2}(\xx)=(\kappa_{1},\kappa_{2},...,\kappa_{d})$ if and only if $$\xx \in \prod_{i=1}^{d} \left[\frac{\kappa_{i}}{2^{J s_{i}^{\prime}}}, \frac{\kappa_{i}+1}{2^{J s_{i}^{\prime}}}-\delta \cdot I_{\{\kappa_{i} \leq 2^{J s_{i}^{\prime}}-2\}}\right]. $$
+
+
+Note that the domain of a B-spline is bounded.  
+Let $$\mathcal{U}:=\left\{ \bu= (u_{1},u_{2},...u_{d})\in \mathbb{Z}^{d}: 0\leq u_{i}\leq r-1 \text{ for } 1\leq i \leq d \right\}. $$
+For  any $\xx \in \Omega\backslash \Upsilon(J,\delta)$, 
+assume that 
+$\check{f}_{2}(\xx)=(\kappa_{1},\kappa_{2},...,\kappa_{d}):=\bka$. 
+ Then we know that $\mathcal{B}^{d}_{\bk(J),\bl}(\xx)\neq 0$ if and only if $\bka - \bl \in \mathcal{U}$. 
+We should approximate the coefficients of these terms for each $\xx$. 
+To apply Lemma \ref{lem:pof}, we should first construct a function $\check{f}_{3}(\bka )=\sum_{i=1}^{d}\kappa_{i}2^{J(i-1)}$ that maps all possible values of $\bka$ onto a subset of $\mathbb{Z}$ one by one.
+Because $\bka$  only takes $\prod_{i=1}^{d} 2^{\lfloor J s_{i}^{\prime}\rfloor}\leq \prod_{i=1}^{d} (LW)^{\frac{2\tilde{s}}{d s_{i}} } = (LW)^{2}$ different values, by Lemma \ref{lem:pof}, there are 
+$\check{f}_{4,\bu}\in \nn\left(1,  5(L+2)\log_{2}(4L) ,  16 \lceil \sM \rceil(W+1) \log_{2}(8W)\right)$  satisfying
+\begin{equation}\label{equ:307}
+    \left|\check{f}_{4,\bu} \circ \check{f}_{3} (\bka ) - a_{j,\bka+\bu} \right| \leq \xc (LW)^{-2 \lceil \sM \rceil}, 
+\end{equation}
+for $\bu\in \mathcal{U}$. 
+
+By Lemma \ref{lem:bspl}, there is a $\check{f}_{5}\in \nn\left(d, \jc{c531} L , \jc{c532} W , 1\right)$ satisfying
+$
+|\check{f}_{5}(\xx)-\mathcal{B}^{d}_{ 1,\bo}|\leq \jc{c533}W^{-\jc{c534}L},
+$
+for every $\xx\in \left\{ \xx: x_{i}\in [0, r/k_{i}], 1\leq i\leq d \right\}.$
+Also, by  Lemma 4.2 in \citet{lu2021deep}, there is a function $\check{f}_{6}$ implemented by a ReLU FNN with depth $L$ and width $9W + 1$ could approximate product function in a determined bounded domain and suitable precision.
+Let 
+$$ 
+\check{f}_{7}(\xx) = \sum_{\bu \in\mathcal{U}}
+\check{f}_{6}\left(
+\check{f}_{4,\bu} \circ \check{f}_{3} \circ \check{f}_{2}(\xx), 
+\check{f}_{5}( 2^{\bk(J)} \xx - \check{f}_{2}(\xx)-\bu )
+\right).
+$$ 
+The approximation error could be bounded by 
+$$
+\begin{aligned}
+&\left|\check{f}_{7}(\xx)- \sum_{\bl} a_{J,\bl}  \mathcal{B}^{d}_{\bk(J),\bl} \right|
+=\left|\check{f}_{7}(\xx)- \sum_{\bu \in\mathcal{U}} a_{J,\bka+\bu}  \mathcal{B}^{d}_{\bk(J),\bka+\bu} \right|\\
+\leq & \sum_{\bu \in\mathcal{U}} \left|\check{f}_{6}\left(
+\check{f}_{4,\bu} \circ \check{f}_{3} \circ \check{f}_{2}(\xx), 
+\check{f}_{5}( 2^{\bk(J)} \xx - \check{f}_{2}(\xx)-\bu ) 
+\right)-  a_{J,\bka+\bu}  \mathcal{B}^{d}_{\bk(J),\bka+\bu} \right|\\
+\leq &  \sum_{\bu \in\mathcal{U}}  \left|\check{f}_{6}\left(
+\check{f}_{4,\bu} \circ \check{f}_{3} \circ \check{f}_{2}(\xx), 
+\check{f}_{5}( 2^{\bk(J)} \xx - \check{f}_{2}(\xx)-\bu ) 
+\right)- \check{f}_{4,\bu} \circ \check{f}_{3} \circ \check{f}_{2}(\xx)\times 
+\check{f}_{5}( 2^{\bk(J)} \xx - \check{f}_{2}(\xx)-\bu )\right|\\
+&+\sum_{\bu \in\mathcal{U}}  \left|
+\check{f}_{4,\bu} \circ \check{f}_{3} \circ \check{f}_{2}(\xx)\times 
+\check{f}_{5}( 2^{\bk(J)} \xx - \check{f}_{2}(\xx)-\bu ) -  a_{J,\bka+\bu}  \mathcal{B}^{d}_{\bk(J),\bka+\bu} \right|.
+\end{aligned}
+$$
+By  \eqref{equ:306}, \eqref{equ:307} and  Lemma 4.2 in \citet{lu2021deep}, the first term can be bounded by $\xc\label{c541} W^{-L} $. The second term is bounded by
+$$
+\begin{aligned}
+& \sum_{\bu \in\mathcal{U}}  \left|
+\check{f}_{4,\bu} \circ \check{f}_{3} \circ \check{f}_{2}(\xx)\times 
+\check{f}_{5}( 2^{\bk(J)} \xx - \check{f}_{2}(\xx)-\bu ) -  a_{J,\bka+\bu}  \mathcal{B}^{d}_{\bk(J),\bka+\bu} \right|\\
+\leq & \sum_{\bu \in\mathcal{U}}  \left|
+\check{f}_{4,\bu} \circ \check{f}_{3} \circ \check{f}_{2}(\xx)
+ -  a_{J,\bka+\bu}   \right| \cdot 
+| \check{f}_{5}( 2^{\bk(J)} \xx - \check{f}_{2}(\xx)-\bu )|\\
+& +\sum_{\bu \in\mathcal{U}}  \left|
+\check{f}_{5}( 2^{\bk(J)} \xx - \check{f}_{2}(\xx)-\bu ) -    \mathcal{B}^{d}_{\bk(J),\bka+\bu} \right| \cdot | a_{J,\bka+\bu}|\\
+\leq & \xc \label{c542} (LW)^{-2 \lceil \sM \rceil}+ \xc \label{c543} W^{-\jc{c534}L}.
+\end{aligned}
+$$
+Therefore, 
+$$
+\left|\check{f}_{7}(\xx)- \sum_{\bl} a_{J,\bl}  \mathcal{B}^{d}_{\bk(J),\bl} \right| \leq \jc{c541} W^{-L} + \jc{c542} (LW)^{-2 \lceil \sM \rceil}+ \jc{c543} W^{-\jc{c534}L} \leq \xc\label{c545} (LW)^{-2\tilde{s}/d}, 
+$$
+for $\xx \in \Omega\backslash \Upsilon(J,\delta)$.
+Recalling \eqref{equ:304} and $J=\lfloor \frac{2\tilde{s}}{d\sm } \log_{2}(LW) \rfloor$, we have 
+$$\left|f(x)-   \sum_{\bl} a_{J,\bl} \mathcal{B}^{d}_{\bk(J),\bl} (x) \right|\leq  \jc{c538} 2^{-J\sm } \|f\|_{\mathcal{C}^{\boldsymbol{s}}}\leq \xc (LW)^{-2 \tilde{s}/d }.$$
+Combining the previous two results by triangle inequality, it follows that 
+$$
+\left| \check{f}_{7}(\xx)-f(\xx)\right| \leq \xc\label{c546} (LW)^{-2 \tilde{s}/d },
+$$
+where $\xx \in \Omega\backslash \Upsilon(J,\delta)$ and $\jc{c546}$ is a constant independent of $L$ and $W$. 
+And the size of an implementation can be determined by Figure \ref{fig:101} easily.
+
+\begin{figure}
+    \centering
+    
+    \begin{tikzpicture}
+		[L1Node/.style={rounded corners,draw=black!100,
+		minimum size=20pt},
+		L2Node/.style={rounded corners,draw=pink!50,fill=pink!20,very thick, minimum size=20pt}]
+		
+		\foreach \x in {1}  
+		\node[L1Node] (a_1) at (0,0){$\xx$};
+		
+		\node[L1Node] (a_2) at (1.3,1.3) {$\xx$};
+		\node[L1Node] (a_3) at (1.3,-0.9) {$\bka$};
+		
+		\node[L1Node] (a_4) at (3,1.3) {$\xx$};
+		\node[L1Node] (a_5) at (3,-0.15) {$\bka$};
+		\node[L1Node] (a_6) at (3,-1.65) {$\check{f}_{3}\left(\bka \right)$};
+		
+		\node[L1Node] (a_7) at (6,1.8) {$\check{\mathcal{B}}^{d}_{\bk(J),\bka+\bu_{1}}( \xx )$};
+		\node[L1Node] (a_8) at (6,0.25) {$\check{\mathcal{B}}^{d}_{\bk(J),\bka+\bu_{r^d}}( \xx )$};
+		
+		\node[L1Node] (a_9) at (6,-0.9) {$\check{a}_{J,\bka+\bu_{1}}$};
+		\node[L1Node] (a_10) at (6,-2.2) {$\check{a}_{J,\bka+\bu_{r^d}}$};
+		
+		\node[L1Node] (a_11) at (10,1) {$\check{f}_{6}(\check{a}_{J,\bka+\bu_{1}}, \check{\mathcal{B}}^{d}_{\bk(J),\bka+\bu_{1}}( \xx ) )$};
+		\node[L1Node] (a_12) at (10,-1.4) {$\check{f}_{6}(\check{a}_{J,\bka+\bu_{r^d}}, \check{\mathcal{B}}^{d}_{\bk(J),\bka+\bu_{r^d}}( \xx ) )$};
+		
+		\node[L1Node] (a_13) at (13,0) {$\check{f}_{7}(\xx)$};
+		
+		
+		\draw[-stealth](a_1)--(a_2);
+		\draw[-stealth](a_1)--(a_3);
+		\draw[-stealth](a_2)--(a_4);
+		\draw[-stealth](a_3)--(a_5);
+		\draw[-stealth](a_3)--(a_6);
+		\draw[-stealth](a_4)--(a_7);
+		\draw[-stealth](a_4)--(a_8);
+		\draw[-stealth](a_5)--(a_7);
+		\draw[-stealth](a_5)--(a_8);
+		\draw[-stealth](a_6)--(a_9);
+		\draw[-stealth](a_6)--(a_10);
+		\draw[-stealth](a_7)--(a_11);
+		\draw[-stealth](a_8)--(a_12);
+		\draw[-stealth](a_9)--(a_11);
+		\draw[-stealth](a_10)--(a_12);
+		\draw[-stealth](a_11)--(a_13);
+		\draw[-stealth](a_12)--(a_13);
+		
+		\node[](w_1) at (0.7,-0.3){$\check{f}_{2}$};
+		\node[](w_2) at (2.1,-1.1){$\check{f}_{3}$};
+		\node[](w_3) at (4.5,1.35){$\check{f}_{5,\bu_{1}}$};
+		\node[](w_4) at (4.3,0.34){$\check{f}_{5,\bu_{r^d}}$};
+		\node[](w_5) at (4.4,-1.1){$\check{f}_{4,\bu_{1}}$};
+		\node[](w_6) at (4.42,-1.68){$\check{f}_{4,\bu_{r^d}}$};
+		\node[](w_7) at (6,1.15){$\vdots$};
+		\node[](w_8) at (6,-1.5){$\vdots$};
+		\node[](w_9) at (10,0){$\vdots$};
+		\node[](w_9) at (11.6,0){add};
+		
+		
+	\end{tikzpicture}
+    
+    \caption{An illustration of the sub-network architecture implementing $\check{f}_{7}(\xx)$. Here, we denote $\check{f}_{5}( 2^{\bk(J)} \xx - \check{f}_{2}(\xx)-\bu )$, $\check{f}_{5}( 2^{\bk(J)} \xx -  \check{f}_{2}(\xx)-\bu )$ and $\check{f}_{4,\bu} \circ \check{f}_{3} (\bka ) $ as $\check{f}_{5,\bu}(\xx)$, $\check{\mathcal{B}}^{d}_{\bk(J),\bka+\bu}(\xx)$ and  $\check{a}_{J,\bka+\bu}$, respectively.}
+    
+    \label{fig:101}
+\end{figure}
+
+
+
+
+
+
+
+Step 3. 
+The median function of three arguments could be implemented by a ReLU neural network with width $14$ and depth $2$ because
+$$
+\begin{aligned}
+\operatorname{mid}\left(t_{1}, t_{2}, t_{3}\right)=&\relu\left(t_{1}+t_{2}+t_{3}\right)-\relu\left(-t_{1}-t_{2}-t_{3}\right)\\&-\max \left\{t_{1}, t_{2}, t_{3}\right\}-\min \left\{t_{1}, t_{2}, t_{3}\right\},
+\end{aligned}
+$$
+where 
+$$
+\begin{aligned}
+\max \left\{t_{1}, t_{2}, t_{3}\right\}& =\max \left\{\max \left\{t_{1}, t_{2}\right\}, t_{3}\right\}\\ & =\max \left\{\max \left\{t_{1}, t_{2}\right\}, \relu\left(t_{3}\right)-\relu\left(-t_{3}\right)\right\},
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\max \left\{t_{1}, t_{2}\right\}=\frac{1}{2}(& \relu\left(t_{1}+t_{2}\right)-\relu\left(-t_{1}-t_{2}\right)\\&+\relu\left(t_{1}-t_{2}\right)+\relu\left(t_{2}-t_{1}\right)).
+\end{aligned}
+$$ 
+and the min function can be implemented similarly.
+
+Set $\check{f}_{8,0}=\check{f}_{7}$, then we inductively define
+$$
+\check{f}_{8,i}(x):=\operatorname{mid}\left(\check{f}_{8,i-1}\left(x-\delta e_{i}\right), \check{f}_{8,i-1}(x), \check{f}_{8,i-1}\left(x+\delta e_{i}\right)\right), 
+$$
+for $i=1, 2,..., d$. 
+We also introduce 
+$$
+\Upsilon_{i}(J,\delta):=\bigcup_{t=i+1}^{d}\left\{\xx=(x_{1}, x_{2}, ...,x_{d}): \xx\in \Omega \text{ and } x_{t}\in \cup_{k=1}^{2^{J s_{t}^{\prime}}-1}\left(\frac{k}{2^{J s_{t}^{\prime}}}-\delta, \frac{k}{2^{J s_{t}^{\prime}}}\right) \right\},
+$$
+for $i=0,1,..., d$. It is trivial that $\Upsilon_{0}(J,\delta)=\Upsilon(J,\delta)$ and $\Upsilon_{d}(J,\delta)=\emptyset$. 
+
+
+To control the approximation error $\check{f}_{8,d}$ in $\Sigma$,  we prove the following stronger claim by induction 
+\begin{equation}\label{equ:308}
+    |\check{f}_{8,i}(\xx) - f(\xx)|\leq \jc{c546} (LW)^{-2 \tilde{s}/d } + i \|f\|_{\mathcal{C}^{\boldsymbol{s}}} \delta^{\min(\sm,1)}
+\end{equation}
+for $ \xx \in \Omega\backslash \Upsilon_{i}(J,\delta)$ and $i=0,1,..., d$.
+In fact, 
+when $i=0$, it is given by the construction in the previous step. 
+Suppose that the claim holds for $<i$, consider the case for $i=t$. 
+Recalling the definition of $\Upsilon_{i}(J,\delta)$, we know there are at most one of $\xx-\delta e_{i}$, $\xx$ and $\xx+\delta e_{i}$ is in $\Upsilon_{i}(J,\delta) $.
+Hence, by inductive assumption, there is at most one of $ \check{f}_{8,i-1}(\xx-\delta e_{i}) -f(\xx-\delta e_{i})$, $ \check{f}_{8,i-1}(\xx) - f(\xx)$ and $  \check{f}_{8,i-1}(\xx+\delta e_{i})-f(\xx+\delta e_{i})$ is larger than 
+$\jc{c546} (LW)^{-2 \tilde{s}/d } + (i-1) \|f\|_{\mathcal{C}^{\boldsymbol{s}}} \delta^{\min(\sm,1)}$.
+Combining with 
+$
+\left|f\left(\xx \pm \delta e_{i}\right)-f(\xx)\right| \leq \|f\|_{\mathcal{C}^{\boldsymbol{s}}}  \delta^{\min(s_{i},1)}\leq \|f\|_{\mathcal{C}^{\boldsymbol{s}}}  \delta^{\min(\sm ,1)}  
+$ 
+yields
+that at least two of 
+$|\check{f}_{8,i-1}(\xx-\delta e_{i})- f(\xx) |$, $| \check{f}_{8,i-1}(\xx) -f(\xx)|$ and $|  \check{f}_{8,i-1}(\xx+\delta e_{i})|-f(\xx)$ are smaller than $$\jc{c546} (LW)^{-2 \tilde{s}/d } + i \|f\|_{\mathcal{C}^{\boldsymbol{s}}} \delta^{\min(\sm,1)}. $$
+This implies that at least two of $\check{f}_{8,i}(\xx-\delta e_{i})$, $\check{f}_{8,i}(\xx)$ and $\check{f}_{8,i}(\xx+\delta e_{i})$ are in the interval 
+$$
+\left[ f(\xx)-\jc{c546} (LW)^{-2 \tilde{s}/d } - i \|f\|_{\mathcal{C}^{\boldsymbol{s}}} \delta^{\min(\sm,1)},  f(\xx)+\jc{c546} (LW)^{-2 \tilde{s}/d } + i \|f\|_{\mathcal{C}^{\boldsymbol{s}}} \delta^{\min(\sm,1)} \right].
+$$
+Therefore, middle value $\check{f}_{8,i}(x)= \operatorname{mid}\left( \check{f}_{8,i-1}(\xx-\delta e_{i}),\check{f}_{8,i}(\xx), \check{f}_{8,i-1}(\xx+\delta e_{i}) \right)$ belongs to the above interval, i.e. $$\left| \check{f}_{8,i}(x)-f(x)\right| \leq \jc{c546} (LW)^{-2 \tilde{s}/d } + i \|f\|_{\mathcal{C}^{\boldsymbol{s}}} \delta^{\min(\sm,1)}.$$
+Hence, the case for $i$ holds. This completes the proof of the claim \eqref{equ:308} by induction. In particularly, let $i=d$ and it follows 
+$$
+|\check{f}_{8,d}(\xx) - f(\xx)|\leq \jc{c546} (LW)^{-2 \tilde{s}/d } + d \|f\|_{\mathcal{C}^{\boldsymbol{s}}} \delta^{\min(\sm,1)},
+$$
+for $\xx \in \Omega$.
+Since the exact value of $\delta$ has not yet been determined, we take it small enough to $\delta^{\min(\sm,1)}\leq  (LW)^{-2\tilde{s}/d}$. Hence, 
+$$
+|\check{f}_{8,d}(\xx) - f(\xx)|\leq \jc{c546} (LW)^{-2 \tilde{s}/d } + d \|f\|_{\mathcal{C}^{\boldsymbol{s}}} \delta^{\min(\sm,1)}\leq \xc\label{c548} (LW)^{-2 \tilde{s}/d },
+$$
+for $\xx \in \Omega$ and $\jc{c548}$ which is a constant independent of $L$ and $W$. 
+The recursive construction of the neural network makes the size verification simple, and the desired result follows.
+
+
+\end{proof}
+
+
+
+
+\begin{proof}[Proof of Theorem \ref{thm:anisoholdernn}]
+By the proof of Theorem 6.2 in \citet{huangjian}, we know that for any $f \in \mathcal{C}^{s}\left(\Omega\right)$ satisfying $\|f\|_{\infty}\leq \jdb{b1}$ 
+and any $L,W\geq 3$, there is some ReLU neural network function $f_{\nn}\in \nn\left(d, \xc\label{c503} L \log L, \xc\label{c504} W \log W, \jdb{b1}\right)$ satisfying
+$$
+|f_{\nn}(x)-f(x)| \leq \xc\label{c505}\left(LW\right)^{-2 s / d_{\mathcal{M}}},
+$$
+for every $x\in \mathcal{M}$.
+Here, $\jc{c503}$ and $\jc{c504}$ are constants independent of $L$, $W$ and $f$. 
+Combining the above conclusion and Corollary \ref{cor:networksize}, the desired result follows immediately. 
+
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+\begin{proof}[Proof of Theorem \ref{thm:anisolow}]
+
+This proof is similar to the proof of Theorem \ref{thm:low1}. We first recall some notations. 
+Let $\sM=\max_{1\leq j \leq d}s_{j} $, $\sm=\min_{1\leq j \leq d}s_{j} $,  $s_{i}'= \sm/s_{i}$ 
+and $\tilde{s}$ is the harmonic mean of $s_{i}$ for $1\leq i \leq d$. 
+Denote 
+$$
+\bk(j)= \left(  2^{\lfloor j s_{1}^{\prime}\rfloor}, 2^{\lfloor j s_{2}^{\prime}\rfloor}, ...,  2^{\lfloor j s_{d}^{\prime}\rfloor}  \right),
+$$
+for each positive integer $j$. 
+Given the sample sizes $n$ and $m$, let  $J=\lfloor  \log_{2}(nm) \cdot \ts /(2 \ts\sm+d\sm ) \rfloor$ and $\xc\label{c560}$ be a constant determined next.   
+Then we define a multi-index set
+\begin{equation}\label{equ:340}
+\mathcal{V}= 
+    \left\{  \bv=(v_{1}, v_{2},...,v_{d}) : -r+1 \leq  v_{i} \leq 2^{\lfloor J s_{i}^{\prime}\rfloor} \text{ and } v_{i} = rt+1 \text{ for some } t\in \mathbb{Z} \right\}.
+\end{equation}
+and the B-spline linear space
+\begin{equation}\label{equ:341}
+    \left\{  \sum_{\bv} a_{J,\bv} 2^{-J\sm} \jc{c560} \mathcal{B}^{d}_{\bk(J),\bv} : a_{J,\bv}\in\{0,1\}, \bv \in  \mathcal{V} \right\}.
+\end{equation}
+We know that $|\mathcal{V}|= \prod_{i=1}^{d} ( \lceil k_{i} /r \rceil +1)^{d}\geq 2^{Jd \sm/\ts } /(2r)^d \geq (nm)^{d/(2\ts+d) }2^{-d(\sm+\ts)/\ts}r^{-d}$ $=\xc\label{c561}(nm)^{d/(2\ts+d)}$, for a constant $\jc{c561}$.
+Consider $x' = x + te_{i}$.
+Note that 
+$$
+\begin{aligned}
+& 2^{-J\sm}   \frac{\left|\partial^{\lfloor s_{i} \rfloor}_{i} \mathcal{B}^{d}_{\bk(J),\bv}(\xx)-\partial^{\lfloor s_{i} \rfloor}_{i} \mathcal{B}^{d}_{\bk(J),\bv}(\xx')\right|}{\|\xx-\xx'\|^{s_{i}-\lfloor s_{i} \rfloor}}\\
+= &   2^{-J\sm} k_{i}^{s_{i}}  \frac{\left|\partial^{\lfloor s_{i} \rfloor}_{i} \mathcal{B}^{d}_{1,\bo}( \bk(J) \xx - \bv )-\partial^{\lfloor s_{i} \rfloor}_{i} \mathcal{B}^{d}_{1,\bo}( \bk(J) \xx' - \bv )\right|}{ k_{i}^{s_{i}-\lfloor s_{i} \rfloor} \|\xx-\xx'\|^{s_{i}-\lfloor s_{i} \rfloor}}\\
+\leq &  \frac{\left|\partial^{\lfloor s_{i} \rfloor}_{i} \mathcal{B}^{d}_{1,\bo}( \bk(J) \xx - \bv )-\partial^{\lfloor s_{i} \rfloor}_{i} \mathcal{B}^{d}_{1,\bo}( \bk(J) \xx' - \bv )\right|}{ k_{i}^{s_{i}-\lfloor s_{i} \rfloor} \|\xx-\xx'\|^{s_{i}-\lfloor s_{i} \rfloor}}.
+\end{aligned}
+$$
+It implies that 
+$$
+ \|   2^{-J\sm} \mathcal{B}^{d}_{\bk(J),\bv} \|_{\mathcal{C}^{\boldsymbol{s}}}\leq \|\mathcal{B}^{d}_{1,\bo}\|_{\mathcal{C}^{\boldsymbol{s}}}.
+$$
+Recall that the support sets of each B-spline disjoint. Therefore, we have 
+$$
+\|   \sum_{\bv} a_{J,\bv} 2^{-J\sm} \jc{c560} \mathcal{B}^{d}_{\bk(J),\bv}  \|_{\mathcal{C}^{\boldsymbol{s}}}\leq 2\jc{c560} \|\mathcal{B}^{d}_{1,\bo}\|_{\mathcal{C}^{\boldsymbol{s}}}=\jc{c560}\xc\label{c562}<\infty.
+$$
+for any $\ba = \left(a_{J,\bv}: v \in \mathcal{V} \right)$.
+In addition, we have 
+$$
+\xc\label{c563} \jc{c560}^2 \ham (\ba,\ba')2^{-2J\sm -Jd\sm/\ts}\leq 
+\left\| f_{\ba}-f_{\ba'} \right\|_{L^2(\Omega)}^{2} \leq 
+\xc\label{c564} \jc{c560}^2 \ham (\ba,\ba')2^{-2J\sm -Jd\sm/\ts},
+$$
+where $\jc{c563}$ and $\jc{c564}$ are constants independent of $n$ and $m$. 
+We still use the Varshamov-Gilbert bound, and know that there exists a subset $\mathcal{A} \subseteq \{0,1\}^{ |\mathcal{V}| }$ which satisfies $|\mathcal{A}|\geq \exp\{ |\mathcal{V}| /8 \}$, and $\ham(\ba, \ba') \geq |\mathcal{V}| /8 $ for $\ba, \ba' \in \mathcal{A}, \ba\neq \ba'$.
+
+
+
+Similar with the previous proof, to show the $(nm)^{-2\ts/(\ts+d)}$ term in the lower bound, 
+we assume that  $Z$ is a Gaussian process and the measurement noise $\epsilon$ is normal random variables with variance $\jdb{b3}$. 
+Hence, using the KL divergence of two Gaussian probability measures, we have
+$$
+\begin{aligned}
+   \kl(\mathcal{P}_{f_{\ba}},\mathcal{P}_{f_{\ba'}})= & \mathbb{E}\left[ ( \mu_{\x,f_{\ba}}-\mu_{\x,f_{\ba'}} ) C_{\x}^{-1} ( \mu_{\x,f_{\ba}}-\mu_{\x,f_{\ba'}} ) \right]\\
+   \leq &  nm \jdb{b3}^{-1} \left\| f_{\ba}-f_{\ba'} \right\|_{L^2(\Omega)}^{2} \\
+   \leq & \jc{c564} \jc{c560}^2 nm \jdb{b3}^{-1}  2^{-2J\sm -Jd\sm/\ts} |\mathcal{V}|\\
+   \leq & \xc\label{c565} \jc{c560}^2 \jdb{b3}^{-1}  (nm)^{d/(2\ts+d)},
+\end{aligned}
+$$
+where $ \mu_{\x,f_{\ba}}$,  $ \mu_{\x,f_{\ba'}}$  and $C_{\x}$ are given by \eqref{equ:345} and  \eqref{equ:346}, and  
+$\jc{c565}$ is a constant independent of $n$ and $m$. 
+We can also check that  
+$$
+\begin{aligned}
+\left\| f_{\ba}-f_{\ba'} \right\|_{L^2(\Omega)}^{2} \geq  & \jc{c563}  \jc{c560}^2 \ham (\ba,\ba') 2^{-2Js-Jd}\\
+\geq & \xc\label{c566} \jc{c560}^2 (nm)^{-2\ts/(2\ts+d)},
+\end{aligned}
+$$
+with $\ba,\ba'\in \mathcal{A}$ and $\ba\neq \ba'$. 
+Here $\jc{c566}$ is a constant independent of sample size.
+Then it follows from Fano's inequality that
+$$
+\begin{aligned}
+& \max_{a\in\mathcal{A}} \mathbb{E}_{f_{\ba}} \left[\int_{\Omega}(\tilde{f}-f_{\ba})^2d\mathcal{P}_{\x}\right] =
+\max_{a\in\mathcal{A}}\mathbb{E}_{f_{\ba}}\left[ \left\| \tilde{f}-f_{\ba} \right\|_{L^2(\Omega)}^{2} \right]\\
+\geq & \frac{\jc{c566} \jc{c560}^2 (nm)^{-2s/(2s+d)}}{4}\left( 
+1-\frac{\jc{c565} \jc{c560}^2 \jdb{b3}^{-1}  (nm)^{d/(2\ts+d)} + \log 2}{2^{-3}\jc{c561} (nm)^{d/(2\ts+d)} }
+\right), 
+\end{aligned}
+$$
+for any estimator $\tilde{f}$. 
+Let $\jc{c560}$ small enough such that  $\jc{c560}\jc{c562}\leq 1$ and $\jc{c565} \jc{c560}^2 \jdb{b3}^{-1} \leq 2^{-5} \jc{c561} $. Then 
+$$
+1-\frac{\jc{c565} \jc{c560}^2 \jdb{b3}^{-1}  (nm)^{d/(2\ts+d)} + \log 2}{2^{-3}\jc{c561} (nm)^{d/(2\ts+d)} } \geq \frac{1}{2}, 
+$$
+when $nm$ is larger than some fixed number. 
+Therefore, there exists a constant $\xc\label{c567}$ free of $n$ and $m$ such that 
+$$
+\begin{aligned}
+    \inf_{\tilde{f}}\sup_{\mathcal{P}_{Z,\epsilon} \in \mathcal{Q}_{Z,\epsilon} } \mathbb{E}_{\fo} \left[\int_{\Omega}(\tilde{f}-\fo)^2d\mathcal{P}_{\x}\right] \geq &
+\inf_{\tilde{f}} \max_{a\in\mathcal{A}} \mathbb{E}_{f_{\ba}} \left[\int_{\Omega}(\tilde{f}-f_{\ba})^2d\mathcal{P}_{\x}\right] \\
+\geq & \xc (nm)^{-2s/(2s+d)}.
+\end{aligned}
+$$
+The infimum here is correct because Fano inequality holds for any estimator.
+Moreover, after the same argument as \eqref{equ:337}, we have
+$$
+    \inf_{\tilde{f}}\sup_{\mathcal{P}_{Z,\epsilon} \in \mathcal{Q}_{Z,\epsilon}} \mathbb{E}_{\fo} \left[\int_{\Omega}(\tilde{f}-\fo)^2d\mathcal{P}_{\x}\right] 
+\geq \jdb{b2}n^{-1}.
+$$
+Then the desired result follows.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{thm:lowlinear}]
+Using Lemma \ref{lem:lowerlinearlemma}, the proof is given by the construction of partition $\mathcal{A}$ in (ii-b) of the proof of Theorem 5 in \citet{suzuki2021deep} with $\tilde{d} = 1$. 
+\end{proof}
+
+
+\section{Proofs of Lemmas}\label{app:prflem}
+
+
+
+\begin{proof}[Proof of Lemma \ref{lem:lema1}]
+    For the purpose of bounding $\chf$ with its empirical version sharply, we use the peeling technique combined with Talagrand's inequality. Assume that $r$ is a positive number. 
+We first consider
+$$
+\left|  \frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\chf  -\left(\hat f\left(\x_{i j}\right)- \fo\left(\x_{i j}\right)\right)^{2}}{\chf  +r} 
+\right|,
+$$
+which is bounded by 
+$$
+\sup_{f\in \mathcal{F}}
+\left| 
+\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\cf  -\left(f\left(\x_{i j}\right)- \fo\left(\x_{i j}\right)\right)^{2}}{\cf  +r} 
+\right|.
+$$
+As a result of the symmetry and convexity, we have
+$$
+\begin{aligned}
+&\mathbb{E}\left[\sup _{f \in \mathcal{F}}\left|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\cf  -\left(f\left(\x_{i j}\right)- \fo\left(\x_{i j}\right)\right)^{2}}{\cf  +r}\right|\right]\\
+\leq & 2 \mathbb{E}\left[\sup _{f \in \mathcal{F}}\left|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\sigma_{i j}\left(f\left(\x_{i j}\right)- \fo\left(\x_{i j}\right)\right)^{2}}{\cf  +r}\right|\right],
+\end{aligned}
+$$
+which is usually called as the symmetrization conclusion of Rademacher process.
+Let the real number $r$ satisfy $r \geq \jdb{b1}^2 r^{*}$. 
+Note that $\mathcal{F}$ is the union of $\mathcal{F}(r)$ and $\mathcal{F}(4^{k}r) \backslash \mathcal{F}(4^{k-1}r)$ for $\ k\geq 1$, we have 
+\begin{align*}
+& \mathbb{E}\left[\sup _{f \in \mathcal{F}}\left|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\sigma_{i j}\left(f\left(\x_{i j}\right)- \fo\left(\x_{i j}\right)\right)^{2}}{\cf  +r}\right|\right]\\
+\leq &  \mathbb{E}\left[\sup _{f \in \mathcal{F}(r)}\left|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\sigma_{i j}\left(f\left(\x_{i j}\right)- \fo\left(\x_{i j}\right)\right)^{2}}{\cf  +r}\right|\right]\\
+&+\sum_{k=1}^{\infty}\mathbb{E}\left[\sup _{f \in \mathcal{F}(4^{k}r) \backslash \mathcal{F}(4^{k-1}r)}\left|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\sigma_{i j}\left(f\left(\x_{i j}\right)- \fo\left(\x_{i j}\right)\right)^{2}}{\cf  +r}\right|\right],
+\end{align*}
+which could be further bounded by
+$$
+\begin{aligned}
+ & \frac{1}{r}\mathbb{E}\left[\sup _{f \in \mathcal{F}(r)}\left|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \sigma_{i j}\left(f\left(\x_{i j}\right)- \fo\left(\x_{i j}\right)\right)^{2}\right|\right]\\
+&+\sum_{k=1}^{\infty} \frac{1}{(4^{k-1}+1)r} \mathbb{E}\left[\sup _{f \in \mathcal{F}(4^{k}r) }\left|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \sigma_{i j}\left(f\left(\x_{i j}\right)- \fo\left(\x_{i j}\right)\right)^{2} \right|\right].\\
+\end{aligned}
+$$
+The last inequality stems from the definition of $\mathcal{F}(\cdot)$. 
+As a reminder, the functions in $\mathcal{F}$ and $\fo$ are bounded by $\jdb{b1}$ in infinity norm, so $t \mapsto t^2$ is $4\jdb{b1}$-Lipschitz on $[-2\jdb{b1}, 2\jdb{b1}]$. 
+By invoking Lemma \ref{lem:ltc} together with Definition \ref{ass:fixpoint}, we can further upper-bound the Rademacher complexity of $\left\{ (f-\fo)^2: f\in \mathcal{F}(r') \right\}$ with
+$$
+\begin{aligned}
+&\mathbb{E}\left[ \sup _{f \in \mathcal{F}(r')}\left|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \sigma_{i j}\left(f\left(\x_{i j}\right)- \fo\left(\x_{i j}\right)\right)^{2}\right|
+\right]\\
+\leq & 8\jdb{b1} \mathbb{E}\left[ \sup _{f \in \mathcal{F}(r')}\left|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \sigma_{i j}\left(f\left(\x_{i j}\right)- \fo\left(\x_{i j}\right)\right)\right|
+\right]\\
+\leq & 8 \jdb{b1}^2 \phi\!\left(\frac{r'}{\jdb{b1}^2}\right),
+\end{aligned}
+$$
+for any $r' \geq \jdb{b1}^2 r^{*}$. 
+Hence, by substituting this bound into the last line of the earlier formula, we obtain
+$$
+\begin{aligned}
+\frac{8 \jdb{b1}^2 \phi(r/\jdb{b1}^2)}{r}+\sum_{k=1}^{\infty} \frac{8 \jdb{b1}^2 \phi(4^k r/\jdb{b1}^2)}{(4^{k-1}+1)r} 
+\leq \frac{8 \jdb{b1}^2 \phi(r/\jdb{b1}^2)}{r}+\sum_{k=1}^{\infty} \frac{2^{k+3} \jdb{b1}^2 \phi(r/\jdb{b1}^2)}{(4^{k-1}+1)r} 
+\leq \frac{32 \jdb{b1}^2 \phi(r/\jdb{b1}^2)}{r},
+\end{aligned}
+$$
+where the first inequality is because that $\phi$ is sub-root on $[r^{*}, \infty)$ and the second inequality is derived by simple algebra.
+Combining the above several results yields
+\begin{equation}\label{equ:101}
+\begin{aligned}
+&\mathbb{E}\left[\sup _{f \in \mathcal{F}}\left|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\cf  -\left(f\left(\x_{i j}\right)- \fo\left(\x_{i j}\right)\right)^{2}}{\cf  +r}\right|\right]\leq \frac{64 \jdb{b1}^2 \phi(r/\jdb{b1}^2)}{r}.
+\end{aligned}    
+\end{equation}
+Then, to apply Talagrand's inequality, we shall verify the remaining conditions. It is easy to show 
+\begin{equation}\label{equ:102}
+    \mathbb{E}\left[ \frac{\cf  -\left(f\left(\x\right)- \fo\left(\x\right)\right)^{2}}{\cf  +r} \right] = 0,
+\end{equation}
+\begin{equation}\label{equ:103}
+    \left|\frac{\cf  -\left(f\left(\x\right)- \fo\left(\x\right)\right)^{2}}{\cf  +r} \right|\leq \frac{4\jdb{b1}^2}{r},
+\end{equation}
+ and 
+\begin{equation}\label{equ:104}
+\begin{aligned}
+ \mathbb{E}\left[ \left|\frac{\cf  -\left(f\left(\x\right)- \fo\left(\x\right)\right)^{2}}{\cf  +r} \right|^2 \right]
+\leq \frac{\mathbb{E}\left[ \left(f\left(\x\right)- \fo\left(\x\right)\right)^{4} \right]}{4r \cf }
+\leq  \frac{\jdb{b1}^2}{r}.
+\end{aligned}
+\end{equation}
+The first inequality of \eqref{equ:104} is because both that the expectation of the numerator is zero  
+and using AM–GM inequality for the denominator (and when $\cf = 0$ the numerator vanishes $\mathcal{P}_{\x}$-a.e.).
+Accordingly, we can use Talagrand's concentration inequality now. By Lemma \ref{lem:tal} and \eqref{equ:101}, \eqref{equ:102}, \eqref{equ:103}, \eqref{equ:104}, for any $r \geq \jdb{b1}^2 r^{*}$ and $t \geq 0$, with probability at least $1-\exp\{-t\}$, it holds 
+\begin{equation}\label{equ:105}
+\begin{aligned}
+&\left|\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\chf  -\left(\hat f\left(\x_{i j}\right)- \fo\left(\x_{i j}\right)\right)^{2}}{\chf  +r}\right| \\
+\leq &
+\sup_{f\in \mathcal{F}}
+\left| 
+\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{\cf  -\left(f\left(\x_{i j}\right)- \fo\left(\x_{i j}\right)\right)^{2}}{\cf  +r} 
+\right|\\
+\leq & 
+\frac{128 \jdb{b1}^2 \phi(r/\jdb{b1}^2)}{r}+ \sqrt{\frac{8 \jdb{b1}^2 t}{nmr}} +\frac{140 \jdb{b1}^2 t}{nmr}.
+\end{aligned}    
+\end{equation}
+Therefore, choosing sufficiently large universal constants $\jc{c801} \geq \frac{1}{2}$ and $\jc{c802} > 0$, the radius $r_{1}(t)=2\jc{c801}\jdb{b1}^2r^{*}+\frac{2\jc{c802}\jdb{b1}^2t}{nm}$ satisfies $r_{1}(t) \geq \jdb{b1}^2 r^{*}$ for all $t \geq 0$, and hence by sub-rootness of $\phi$ on $[r^{*}, \infty)$,
+$$
+\frac{128 \jdb{b1}^2 \phi(r_{1}(t)/\jdb{b1}^2)}{r_{1}(t)}
++ \sqrt{\frac{8 \jdb{b1}^2 t}{nmr_{1}(t)}} +\frac{140 \jdb{b1}^2 t}{nmr_{1}(t)}
+\leq \frac{128}{\sqrt{2\jc{c801}}} + \sqrt{\frac{4}{\jc{c802}}} +\frac{70 }{\jc{c802}}
+\leq \frac{1}{2}.
+$$
+Substituting $r=r_{1}(t)$ into \eqref{equ:105}, the desired result follows. 
+\end{proof}
+
+
+
+\begin{proof}[Proof of Lemma \ref{lem:lema2}]
+We use a similar method with Lemma \ref{lem:lema1} and consider, for any $r \geq \jdb{b1}^2 r^{*}$, 
+$$
+\left|
+\frac{
+\left(\mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij}-\mathbb{E}\left[ \mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij} \right]\right)\left(\hat{f}\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)
+}{\chf  +r}\right|,
+$$
+which is bounded by
+$$
+\sup_{f\in \mathcal{F}}
+\left| 
+ \frac{
+\left(\mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij}-\mathbb{E}\left[ \mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij} \right]\right)\left(f\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)
+}{\cf  +r}
+\right|.
+$$
+Note that $|\mathcal{T}_{\beta_{\epsilon}}\epsilon_{ij} - \mathbb{E}[\mathcal{T}_{\beta_{\epsilon}}\epsilon_{ij}]| \leq 2\beta_{\epsilon}$, $|f - \fo| \leq 2\jdb{b1}$, and $\operatorname{Var}(\mathcal{T}_{\beta_{\epsilon}}\epsilon_{ij}) \leq \mathbb{E}[\epsilon_{ij}^2] \leq \jdb{b3}^2$.
+After symmetrization, peeling, contraction (Lemma \ref{lem:ltc} with Lipschitz constant $2\beta_{\epsilon}$ and Definition \ref{ass:fixpoint}), and Talagrand's inequality (Lemma \ref{lem:tal}) as in the proof of Lemma \ref{lem:lema1}, we obtain that for any $r \geq \jdb{b1}^2 r^{*}$ and $t \geq 0$, with probability at least $1-\exp\{-t\}$,
+$$
+\begin{aligned}
+& \left| 
+\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{
+\left(\mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij}-\mathbb{E}\left[ \mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij} \right]\right)\left(\hat{f}\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)
+}{\chf  +r} 
+\right|\\
+\leq & \sup_{f\in \mathcal{F}}
+\left| 
+\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \frac{
+\left(\mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij}-\mathbb{E}\left[ \mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij} \right]\right)\left(f\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)
+}{\cf  +r} 
+\right|\\
+\leq & \frac{64\beta_{\epsilon}\jdb{b1} \phi(r/\jdb{b1}^2)}{r}+\sqrt{ \frac{2 \jdb{b3}^{2}  t}{nmr} }+ \frac{140\jdb{b1}\beta_{\epsilon} t}{nmr}.
+\end{aligned}
+$$
+The second term on the right side is different from its counterpart in step 3 of the proof of Theorem \ref{thm:thm1} because the variance estimation is smaller due to the independence of $X_{ij}$ and $\epsilon_{ij}$. 
+Choosing sufficiently large universal constants $\xc\label{c111}$ and $\xc\label{c112}$, the radius $r_{3}(t)=\left(\jdb{b1}^2+\jc{c111}\beta_{\epsilon}^2\right)r^{*}+\frac{\jc{c112}(\jdb{b1}\beta_{\epsilon}+\jdb{b3}^{2} ) t }{nm}$ satisfies $r_{3}(t) \geq \jdb{b1}^2 r^{*}$ for all $\beta_{\epsilon} \geq 0$ and $t \geq 0$, and hence
+$$
+ \frac{64\beta_{\epsilon}\jdb{b1} \phi(r_{3}(t)/\jdb{b1}^2)}{r_{3}(t)}+\sqrt{ \frac{2 \jdb{b3}^{2}  t}{nmr_{3}(t)} }+ \frac{140\jdb{b1}\beta_{\epsilon} t}{nmr_{3}(t)}
+ \leq \frac{64}{\sqrt{\jc{c111}}} + \sqrt{\frac{2}{\jc{c112}}} + \frac{140}{\jc{c112}}
+ \leq \frac{1}{16}.
+$$
+Therefore, with probability at least $1-\exp\{-t\}$,
+$$
+\begin{aligned}
+& \left| 
+\frac{1}{n m} \sum_{i=1}^{n} \sum_{j=1}^{m} \left(\mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij}-\mathbb{E}\left[ \mathcal{T}_{\beta_{\epsilon}} \epsilon_{ij} \right]\right)\left(\hat{f}\left(\x_{i j}\right)-\fo\left(\x_{i j}\right)\right)
+\right|\\
+\leq &\frac{1}{16}\chf  +\frac{\left(\jdb{b1}^2+\jc{c111}\beta_{\epsilon}^2\right)r^{*}}{16}+\frac{\jc{c112}(\jdb{b1}\beta_{\epsilon}+ \jdb{b3}^{2}  ) t }{16nm}.
+\end{aligned}
+$$
+This completes the proof. 
+\end{proof}
+
+
+\begin{proof}[Proof of Lemma \ref{lem:bloc}]
+The main proof of Step 1 can be found in \citet{lu2021deep}. 
+
+Step 1. We first consider the case $K=L^2 W^2$.
+Applying Lemma  2.2 in \citet{SHEN201974} or Lemma 5.2 in \citet{lu2021deep} yields that there is a ReLU neural network
+$$
+\check{f}_{1} \in \nn\left(\text{inputdim}=1, \text{widthvec}=  [2W; 4WL-1]  \right)
+$$
+satisfying
+$$
+\check{f}_{1}\left(\frac{k}{L W^2}\right)=\check{f}_{1}\left(\frac{k+1}{L W^2}-\delta\right)=k
+$$
+for $k=0,1,...,L W^2-2$, 
+$$
+\check{f}_{1}\left(\frac{L W^2-1}{L W^2}\right)=\check{f}_{1}\left(1\right)=L W^2-1,\quad \check{f}_{1}\left(2\right)=0,
+$$
+and being linear on each interval between the nodes above.
+These imply that 
+$$
+\check{f}_{1}\left(x\right)=k, \quad \text {when } x \in\left[\frac{k}{L W^2}, \frac{k+1}{L W^2}-\delta \cdot I_{\{k \leq L W^2-2\}}\right],
+$$
+for $k=0,1,...,L W^2-2$, and 
+$$
+\check{f}_{1}\left(x\right)=L W^2-1, \quad \text {when } x \in\left[\frac{L W^2-1}{L W^2}, 1\right].
+$$
+To represent the shallow and wide neural network $\check{f}_{1}$ with a deep and narrow one, we use Proposition 2.2 in \citet{shen2020} and get there is a neural network 
+$$
+\check{f}_{2}\in \nn\left( 1, 2L+1, 4W+2 \right)
+$$
+such that  $\check{f}_{2}(\xx)$ is 
+always equal to $\check{f}_{1}(\xx)$.
+
+
+Reconsider the construction of $\check{f}_{2}(\xx)$ and set $W=1$, we know there is a neural network 
+$$
+\check{f}_{3}\in \nn\left( 1, 2L+1, 6 \right)
+$$
+such that
+$$
+\check{f}_{3}\left(x\right)=k, \quad \text {when } x \in\left[\frac{k}{L}, \frac{k+1}{L}-\delta \cdot I_{\{k \leq L-2\}}\right]
+$$
+for $k=0,1,..., L-2$, and 
+$$
+\check{f}_{3}\left(x\right)= L-1, \quad \text {when } x \in\left[\frac{ L-1}{L}, 1\right].
+$$
+
+After constructing $\check{f}_{2}$ and $\check{f}_{3}$, we analyze the original problem. Let $$
+\check{f}_{4}=L\check{f}_{2}(\xx)+\check{f}_{3}\left(L W^2(x-\check{f}_{2}(\xx))\right), 
+$$
+it is easy to verify 
+$$
+\check{f}_{4}(\xx)=k, \quad \text {when } x \in\left[\frac{k}{L^2 W^2}, \frac{k+1}{L^2 W^2}-\delta \cdot I_{\{k \leq L^2 W^2-2\}}\right] ,
+$$
+for $k=0,1, \cdots, L^2 W^2-1$.
+And now we should only specify the width and depth of the desired network. To this goal, we decompose the function $\check{f}_{4}$. The first composited network inputs $x$ and outputs $(\check{f}_{2}(x),x)$. Then the second composited network inputs $(\check{f}_{2}(x),x)$ and outputs $(\check{f}_{2}(x),L^2 W(x-\check{f}_{2}(x))$. Using the results of the previous layer, the last composited network calculates $\check{f}_{4}=L\check{f}_{2}(x)+\check{f}_{3}\left(L^2 W(x-\check{f}_{2}(x))\right)$. This yields the width of $\check{f}_{4}$ is less than $ 4W+2+1 \leq 4W+3 $ and depth $\leq 2L+1+2+2L+1+2= 4L+6$. This completes the proof for $K=L^2 W^2$.
+
+Step 2. 
+When $K<L^2 W^2$, Let 
+$$
+\check{f}_{5}(x)= \check{f}_{4}'\left(\frac{Kx}{L^2 W^2}\right).
+$$
+The construction of  $ \check{f}_{4}'$ uses the previous step, 
+and the only difference is that $\delta'$ is taken as $\frac{K\delta}{L^2 W^2}$. 
+One can check that $\check{f}_{5}$ satisfies the requirements. The desired result follows.
+\end{proof}
+
+
+
+
+\begin{proof}[Proof of Lemma \ref{lem:bspl}]
+
+Step 1.
+We first consider the case $d=1$. 
+Applying Lemma 5.3 in \citet{lu2021deep}, we know there is a ReLU neural network
+$$
+\check{f}_{1} \in \nn\left(1, 7(r-1)(r-2)L, 9W+r+7  \right)
+$$
+satisfying
+$$
+\left| \check{f}_{1}(x)-x^{r-1} \right| \leq 9 (r-2)(W+1)^{-7(r-1)L},
+$$
+for $x\in[0,1]$. Let $\check{f}_{2}=r^{r-1}\check{f}_{1}\left(\frac{x}{r}\right)$. Then 
+$$
+\left| \check{f}_{2}(x)-x^{r-1} \right| \leq 9 (r-2)r^{r-1}(W+1)^{-7(r-1)L},
+$$
+for $x\in[0,r]$. Using $\check{f}_{2}$ and recalling $\eqref{equ:301}$, 
+let  
+$$
+\check{f}_{3}(x)=\frac{1}{(r-1) !} \sum_{i=0}^{r}(-1)^{i} \binom{r}{i}\check{f}_{2} \circ \operatorname{ReLU}(x-i).
+$$
+In order to make the composition in the next step more convenient, we truncate the function 
+$$
+\check{f}_{4}(x)=
+\operatorname{ReLU} \left(\check{f}_{3}(x) \right) - \operatorname{ReLU} \left(\check{f}_{3}(x) -1\right).
+$$
+Then the approximation error is bounded by
+$$
+\begin{aligned}
+\left|\check{f}_{4}(x)- B_{r}(x) \right|\leq & \left|\check{f}_{3}(x)- B_{r}(x) \right|\\
+\leq & \frac{1}{(r-1) !} \sum_{i=0}^{r} \binom{r}{i}\left|\check{f}_{2} \circ \operatorname{ReLU}(x-i) - (x-i)_{+}^{r-1} \right|\\
+< & \frac{9\cdot 2^{r}r^{r}}{(r-1) !} (W+1)^{-7(r-1)L}.
+\end{aligned}
+$$
+
+Step 2. 
+Now we focus on the multivariate case for $\mathcal{B}^{d}_{\bk,\bo}(x)$ with 
+$x=(x_{1}, x_{2}, ..., x_{d})$. By Lemma 5.3 in \citet{lu2021deep}, we know there is a ReLU neural network
+$$
+\check{f}_{5} \in \nn\left(d, 7d(d-1)L, 9W+d+8  \right)
+$$
+satisfying 
+$$
+\left|\check{f}_{5}(x_{1}, x_{2}, ..., x_{d})-x_{1}x_{2}\cdots x_{d}\right|\leq 9(d-1)(N+1)^{-7dL},
+$$
+for $x_{i}\in [0,1]$. 
+Let 
+$$
+\check{f}_{6}(x)=\check{f}_{5}\left( \check{f}_{4}(x_{1}), \check{f}_{4}(x_{2}), ... ,\check{f}_{4}(x_{d})  \right).
+$$
+Hence, we have
+$$
+\begin{aligned}
+& \left|\check{f}_{6}(x)- \mathcal{B}^{d}_{1,\bo}(x) \right|\\
+= & \left|\check{f}_{5}\left( \check{f}_{4}(x_{1}), \check{f}_{4}(x_{2}), ... ,\check{f}_{4}(x_{d})  \right) - \prod_{i=1}^{d} B_{r}(  x_{i}) \right|\\
+\leq & \left|\check{f}_{5}\left( \check{f}_{4}(x_{1}), \check{f}_{4}(x_{2}), ... ,\check{f}_{4}(x_{d})  \right) - \prod_{i=1}^d \check{f}_{4}(x_{i}) \right|  
++ \left| \prod_{i=1}^d \check{f}_{4}(x_{i}) - \prod_{i=1}^d B_{r}(x_{i}) \right| .
+\end{aligned}
+$$
+By the construction of $\check{f}_{5}$, the first term is bounded by $9(d-1)(W+1)^{-7dL}$. Then the second term is bounded by
+$$
+\begin{aligned}
+& \left| \prod_{i=1}^d \check{f}_{4}(x_{i} ) - \prod_{i=1}^d B_{r}(x_{i} ) \right|\\
+\leq & \sum_{j=0}^{d-1} \left| \prod_{i=1}^{d-j} \check{f}_{4}(x_{i} )\prod_{i=d-j+1}^d B_{r}( x_{i} ) - \prod_{i=1}^{d-j-1} \check{f}_{4}(x_{i} )\prod_{i=d-j}^d B_{r}(  x_{i} ) \right|\\
+\leq & \sum_{j=0}^{d-1} \left| \check{f}_{4}(x_{d-j})-  B_{r}(x_{d-j})  \right|\\
+\leq & \frac{9\cdot 2^{r}r^{r}d}{(r-1) !} (W+1)^{-7(r-1)L}.
+\end{aligned}
+$$
+The first inequality is given by triangle inequality, the second inequality is due to $|\check{f}_{4}|, |B_{r}|\leq 1$, and the last inequality is implied from the approximation error of $\check{f}_{4}$.
+Hence, it follows that the approximation error satisfies the requirement. 
+Finally, it is easy to check the size of neural network $\check{f}_{6}$. This completes the proof. 
+\end{proof}
+
+
+
+
+\begin{proof}[Proof of Lemma \ref{lem:lowerlinearlemma}]
+The proof is divided into two parts, each proving a term on the right-hand side. The proof of the $nm$ terms comes from Theorem 1 in \citet{zhang2002wavelet}, and the $n$ terms are the same as the other lower bound in this paper. 
+To prove the $nm$ term, we assume $Z$ is a Gaussian process and $\epsilon$ is a Gaussian noise with variance $\jdb{b3}$. 
+For simplicity, we write
+$$
+\varphi_{ij}\left(x\right)=\varphi_{ij}\left(x, X_{11}, \ldots, X_{nm}\right).
+$$
+By \citet{zhang2002wavelet},  we know that $P(\mathcal{D})\geq 1-o(1)$. Denote $I_{\mathcal{D}}$ as indicator function of event $\mathcal{D}$. 
+Recalling the definition of linear estimator $\tilde{f}_{L}$, we have
+\begin{equation}\label{equ:681}
+\begin{aligned}
+\mathcal{E}_{\fo}(\tilde{f}_{L})=&\mathbb{E}\left[ \left\| \sum_{i=1}^n\sum_{j=1}^m Y_{ij} \varphi_{ij}\left(\xx\right) - \fo(\xx) \right\|_{L^2(\Omega)}^{2}\right]\\
+\geq & \mathbb{E}\left[ \left\| \sum_{i=1}^n\sum_{j=1}^m \fo(\x_{ij}) \varphi_{ij}\left(x\right) - \fo(\xx) \right\|_{L^2(\Omega)}^{2}I_{\mathcal{D}}\right] \\ & + \jdb{b3} \sum_{i=1}^{n} \sum_{j=1}^m \mathbb{E}\left[ \left\| \varphi_{ij}(\xx) \right\|_{L^2(\Omega)}^{2} I_{\mathcal{D}}\right]. \\
+\end{aligned}
+\end{equation}
+Because $\mathcal{A}$ is a partition of $\Omega$ and $|\mathcal{A}|\geq \xc\label{c601}^{-1} 2^K$ for some constant $\jc{c601}$, there exists $A\in\mathcal{A}$ such that 
+\begin{equation}\label{equ:682}
+\sum_{i=1}^{n} \sum_{j=1}^m \mathbb{E}\left[ \left\| \varphi_{ij}(\xx) \right\|_{L^2(A)}^{2} I_{\mathcal{D}} \right] \leq \jc{c601} 2^{-K} \jdb{b3}^{-1} \mathcal{E}_{\fo}(\tilde{f}_{L}). 
+\end{equation}
+Fix $A$ and use condition (i), there is a function $g \in \mathcal{F}^{\circ}$ satisfying $g(\xx) \geq \frac{1}{2}\jb{xb:delta}\jb{xb:bf}$ for all $\xx \in A$, which further implies
+\begin{equation}\label{equ:683}
+\mathbb{E}\left[ \left\| g(\xx) \right\|_{L^2(A)}I_{\mathcal{D}}\right]  \geq  \frac{1}{2}\jb{xb:delta}\jb{xb:bf} 2^{-K/2} P(\mathcal{D}).
+\end{equation}
+Denote the random function
+$$
+h(\xx) = \sum_{i=1}^n\sum_{j=1}^m g(\x_{ij}) \varphi_{ij}\left(x\right). 
+$$
+Then, we have 
+$$
+\begin{aligned}
+\mathbb{E}\left[ \left\| h(\xx) \right\|_{L^2(\Omega)}^{2} I_{\mathcal{D}} \right] = & \mathbb{E}\left[  \int_{\Omega}\left( \sum_{i=1}^n\sum_{j=1}^m g(\x_{ij}) \varphi_{ij}\left(x\right) \right)^2 d\xx \cdot I_{\mathcal{D}} \right] \\ 
+\leq & \mathbb{E}\left[ \left( \sum_{i=1}^n\sum_{j=1}^m g^2 (\x_{ij}) \right)   \int_{\Omega}  \sum_{i=1}^n\sum_{j=1}^m \varphi_{ij}^2\left(x\right)  d\xx \cdot I_{\mathcal{D}} \right] \\
+\leq & \jc{c601} 2^{-(K^{\prime}+K)} nm \jb{xb:bcpp}\jb{xb:delta}^2  \jdb{b3}^{-1} \mathcal{E}_{\fo}(\tilde{f}_{L}), 
+\end{aligned}
+$$
+where the first inequality is given by Cauchy inequality and the second inequality is due to \eqref{equ:682} and condition (ii).  
+This implies 
+\begin{equation}\label{equ:684}
+\mathbb{E}\left[ \left\| h(\xx) \right\|_{L^2(\Omega)} I_{\mathcal{D}} \right] \leq \sqrt{\mathbb{E}\left[ \left\| h(\xx) \right\|_{L^2(\Omega)}^{2} I_{\mathcal{D}} \right]} \leq \sqrt{ \jc{c601} 2^{-(K^{\prime}+K)} nm \jb{xb:bcpp}\jb{xb:delta}^2  \jdb{b3}^{-1} \mathcal{E}_{\fo}(\tilde{f}_{L}) }.
+\end{equation}
+$$
+\begin{aligned}
+\sup_{\mathcal{P}_{Z, \epsilon} \in \mathcal{Q}_{Z,\epsilon}} \mathcal{E}_{\fo}(\tilde{f}_{L})  \geq & \mathbb{E}\left[ \left\| h\left(x\right) - g(\xx) \right\|_{L^2(\Omega)}^{2}I_{\mathcal{D}}\right]\\
+\geq & \mathbb{E}\left[ \left\| h\left(x\right) - g(\xx) \right\|_{L^2(A)}^{2}I_{\mathcal{D}}\right]\\
+\geq & \mathbb{E}\left[ \left(
+\left\| g(\xx) \right\|_{L^2(A)}I_{\mathcal{D}} - \left\| h\left(x\right) \right\|_{L^2(A)}I_{\mathcal{D}}
+\right)^{2}\right]\\
+\geq &  \left( \mathbb{E}\left[ \left\| g(\xx) \right\|_{L^2(A)}I_{\mathcal{D}}\right] - 
+\mathbb{E}\left[\left\| h\left(x\right) \right\|_{L^2(A)}I_{\mathcal{D}}\right]
+\right)^{2}\\
+\end{aligned}
+$$
+where the first inequality is implied from \eqref{equ:681}, the third inequality is due to the Triangle inequality, and the last inequality is given by Jensen inequality. Recalling \eqref{equ:683} and \eqref{equ:684}, we have 
+\begin{equation}\label{equ:689}
+\begin{aligned}
+ & \mathbb{E}\left[ \left\| g(\xx) \right\|_{L^2(A)}I_{\mathcal{D}}\right] - \mathbb{E}\left[\left\| h\left(x\right) \right\|_{L^2(A)}I_{\mathcal{D}}\right] \\&\quad\quad\quad\geq \frac{1}{2}\jb{xb:delta}\jb{xb:bf} 2^{-K/2} P(\mathcal{D}) - \sqrt{ \jc{c601} 2^{-(K^{\prime}+K)} nm \jb{xb:bcpp}\jb{xb:delta}^2  \jdb{b3}^{-1} \mathcal{E}_{\fo}(\tilde{f}_{L})} . 
+\end{aligned}   
+\end{equation}
+If the right side of \eqref{equ:689} $\leq \frac{1}{4}\jb{xb:delta}\jb{xb:bf} 2^{-K/2} P(\mathcal{D})$, i.e. $$\frac{1}{4}\jb{xb:delta}\jb{xb:bf} 2^{-K/2} P(\mathcal{D}) \leq  \sqrt{ \jc{c601} 2^{-(K^{\prime}+K)} nm \jb{xb:bcpp}\jb{xb:delta}^2  \jdb{b3}^{-1} \mathcal{E}_{\fo}(\tilde{f}_{L})},$$ we have 
+\begin{equation}\label{equ:685}
+\mathcal{E}_{\fo}(\tilde{f}_{L}) \geq \frac{\jb{xb:bf}^2 2^{K'} \jdb{b3}P(\mathcal{D})}{16\jc{c601} nm \jb{xb:bcpp} } . 
+\end{equation}
+If the right side of \eqref{equ:689} $\geq \frac{1}{4}\jb{xb:delta}\jb{xb:bf} 2^{-K/2} P(\mathcal{D})>0$, we have 
+\begin{equation}\label{equ:686}
+\begin{aligned}
+\sup_{\mathcal{P}_{Z, \epsilon} \in \mathcal{Q}_{Z,\epsilon}} \mathcal{E}_{\fo}(\tilde{f}_{L})  
+\geq &  \left( \mathbb{E}\left[ \left\| g(\xx) \right\|_{L^2(A)}I_{\mathcal{D}}\right] - 
+\mathbb{E}\left[\left\| h\left(x\right) \right\|_{L^2(A)}I_{\mathcal{D}}\right]
+\right)^{2}\\
+\geq & \frac{1}{16}\jb{xb:delta}^2 \jb{xb:bf}^2  2^{-K} P(\mathcal{D})^2 . 
+\end{aligned}  
+\end{equation}
+Combining the discussion in \eqref{equ:685} and \eqref{equ:686} and noting that $P(\mathcal{D}) \geq 1-o(1)$, we have 
+\begin{equation}\label{equ:687}
+    \inf_{\tilde{f}_{L}}\sup_{\mathcal{P}_{Z,\epsilon} \in \mathcal{Q}_{Z,\epsilon}} \mathcal{E}_{\fo}(\tilde{f}_{L})  
+\gtrsim \min\left( \frac{\jb{xb:bf}^2 2^{K'}}{\jb{xb:bcpp}nm} +  \jb{xb:delta}^2 \jb{xb:bf}^2 2^{-K} \right). 
+\end{equation}
+Moreover, to show the remaining $1/n$ term in the lower bound,  it now suffices to consider $Z_{i}$ as constant functions over $\xx \in \Omega$ and the measurement noise $\epsilon_{ij}$ as zero. Assume that $\var(Z_{i}(\x)|\x)=\jdb{b2}$. Then the problem becomes the mean estimation from $n$ i.i.d. observations. It is well known that
+the rate 
+\begin{equation}\label{equ:688}
+    \inf_{\tilde{f}}\sup_{\mathcal{P}_{Z,\epsilon} \in \mathcal{Q}_{Z,\epsilon}} \mathcal{E}_{\fo}(\tilde{f}_{L}) 
+\geq \jdb{b2}n^{-1}.
+\end{equation}
+Then combining \eqref{equ:687} and \eqref{equ:688} completes the proof. 
+
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+\begin{thebibliography}{xx}
+
+\harvarditem[Aswani et~al.]{Aswani, Bickel \harvardand\ Tomlin}{2011}{aswani2011regression}
+Aswani, A., Bickel, P. \harvardand\ Tomlin, C.  \harvardyearleft 2011\harvardyearright , `Regression on manifolds: Estimation of the exterior derivative', {\em Annals of Statistics} {\bf 39}(1),~48--81.
+
+\harvarditem{Baltagi}{2021}{baltagi2008econometric}
+Baltagi, B.~H.  \harvardyearleft 2021\harvardyearright , {\em Econometric Analysis of Panel Data}, 6th edn, Springer Cham.
+
+\harvarditem{Barron}{1993}{barron1993universal}
+Barron, A.~R.  \harvardyearleft 1993\harvardyearright , `Universal approximation bounds for superpositions of a sigmoidal function', {\em IEEE Transactions on Information theory} {\bf 39}(3),~930--945.
+
+\harvarditem[Bartlett et~al.]{Bartlett, Bousquet \harvardand\ Mendelson}{2005}{bartlett2005local}
+Bartlett, P.~L., Bousquet, O. \harvardand\ Mendelson, S.  \harvardyearleft 2005\harvardyearright , `Local rademacher complexities', {\em The Annals of Statistics} {\bf 33}(4),~1497--1537.
+
+\harvarditem[Bartlett et~al.]{Bartlett, Harvey, Liaw \harvardand\ Mehrabian}{2019}{Bartlett2019nearly}
+Bartlett, P.~L., Harvey, N., Liaw, C. \harvardand\ Mehrabian, A.  \harvardyearleft 2019\harvardyearright , `Nearly-tight vc-dimension and pseudodimension bounds for piecewise linear neural networks', {\em Journal of Machine Learning Research} {\bf 20}(63),~1--17.
+
+\harvarditem{Bauer \harvardand\ Kohler}{2019}{bauer2019deep}
+Bauer, B. \harvardand\ Kohler, M.  \harvardyearleft 2019\harvardyearright , `On deep learning as a remedy for the curse of dimensionality in nonparametric regression', {\em The Annals of Statistics} {\bf 47}(4),~2261--2285.
+
+\harvarditem[Bhattacharya et~al.]{Bhattacharya, Pati \harvardand\ Dunson}{2014}{Anirban2014anisot}
+Bhattacharya, A., Pati, D. \harvardand\ Dunson, D.  \harvardyearleft 2014\harvardyearright , `{Anisotropic function estimation using multi-bandwidth Gaussian processes}', {\em The Annals of Statistics} {\bf 42}(1),~352 -- 381.
+
+\harvarditem[Bhattacharya et~al.]{Bhattacharya, Fan \harvardand\ Mukherjee}{2023}{bhattacharya2023deep}
+Bhattacharya, S., Fan, J. \harvardand\ Mukherjee, D.  \harvardyearleft 2023\harvardyearright , `Deep neural networks for nonparametric interaction models with diverging dimension', {\em ArXiv preprint. arXiv:2302.05851} .
+
+\harvarditem{Bickel \harvardand\ Li}{2007}{bickel2007local}
+Bickel, P.~J. \harvardand\ Li, B.  \harvardyearleft 2007\harvardyearright , `Local polynomial regression on unknown manifolds', {\em Lecture Notes-Monograph Series} {\bf 54},~177--186.
+
+\harvarditem{Brumback \harvardand\ Rice}{1998}{brumback1998smoothing}
+Brumback, B.~A. \harvardand\ Rice, J.~A.  \harvardyearleft 1998\harvardyearright , `Smoothing spline models for the analysis of nested and crossed samples of curves', {\em Journal of the American Statistical Association} {\bf 93}(443),~961--976.
+
+\harvarditem{Cai \harvardand\ Yuan}{2011}{cai2011optimal}
+Cai, T.~T. \harvardand\ Yuan, M.  \harvardyearleft 2011\harvardyearright , `Optimal estimation of the mean function based on discretely sampled functional data: Phase transition', {\em The Annals of Statistics} {\bf 39}(5),~2330--2355.
+
+\harvarditem{Carlsson}{2009}{carlsson2009topology}
+Carlsson, G.  \harvardyearleft 2009\harvardyearright , `Topology and data', {\em Bulletin of the American Mathematical Society} {\bf 46}(2),~255--308.
+
+\harvarditem{Chamberlain}{1984}{chamberlain1984panel}
+Chamberlain, G.  \harvardyearleft 1984\harvardyearright , Panel data, {\em in} `Handbook of Econometrics', Vol.~2, Elsevier.
+
+\harvarditem[Chen et~al.]{Chen, Jiang, Liao \harvardand\ Zhao}{2022}{chen2019efficient}
+Chen, M., Jiang, H., Liao, W. \harvardand\ Zhao, T.  \harvardyearleft 2022\harvardyearright , `Nonparametric regression on low-dimensional manifolds using deep relu networks: Function approximation and statistical recovery', {\em Information and Inference: A Journal of the IMA} {\bf 11}(4),~1203--1253.
+
+\harvarditem[Chen et~al.]{Chen, Cai, Gao, Xu, Dai, He \harvardand\ Xie}{2017}{chen2017detecting}
+Chen, Z., Cai, J., Gao, B., Xu, B., Dai, S., He, B. \harvardand\ Xie, X.  \harvardyearleft 2017\harvardyearright , `Detecting the causality influence of individual meteorological factors on local pm2. 5 concentration in the jing-jin-ji region', {\em Scientific Reports} {\bf 7}(1),~40735.
+
+\harvarditem{Cheng \harvardand\ Wu}{2013}{cheng2013local}
+Cheng, M.-Y. \harvardand\ Wu, H.-t.  \harvardyearleft 2013\harvardyearright , `Local linear regression on manifolds and its geometric interpretation', {\em Journal of the American Statistical Association} {\bf 108}(504),~1421--1434.
+
+\harvarditem{Cloninger \harvardand\ Klock}{2021}{cloninger2021deeparxiv}
+Cloninger, A. \harvardand\ Klock, T.  \harvardyearleft 2021\harvardyearright , `A deep network construction that adapts to intrinsic dimensionality beyond the domain', {\em Neural Networks} {\bf 141},~404--419.
+
+\harvarditem[Dahal et~al.]{Dahal, Havrilla, Chen, Zhao \harvardand\ Liao}{2022}{dahal2022deep}
+Dahal, B., Havrilla, A., Chen, M., Zhao, T. \harvardand\ Liao, W.  \harvardyearleft 2022\harvardyearright , `On deep generative models for approximation and estimation of distributions on manifolds', {\em Advances in Neural Information Processing Systems} {\bf 35},~10615--10628.
+
+\harvarditem[Diggle et~al.]{Diggle, Diggle, Heagerty, Liang, Zeger et~al.}{2002}{diggle2002analysis}
+Diggle, P., Diggle, P.~J., Heagerty, P., Liang, K.-Y., Zeger, S. et~al.  \harvardyearleft 2002\harvardyearright , {\em Analysis of Longitudinal Data}, 2 edn, Oxford university press, Oxford.
+
+\harvarditem{Fan \harvardand\ Gijbels}{1992}{fan1992variable}
+Fan, J. \harvardand\ Gijbels, I.  \harvardyearleft 1992\harvardyearright , `Variable bandwidth and local linear regression smoothers', {\em The Annals of Statistics} {\bf 20}(4),~2008--2036.
+
+\harvarditem{Fan \harvardand\ Gu}{2023}{fan2022factor}
+Fan, J. \harvardand\ Gu, Y.  \harvardyearleft 2023\harvardyearright , `Factor augmented sparse throughput deep relu neural networks for high dimensional regression', {\em Journal of the American Statistical Association} {\bf 0}(0).
+
+\harvarditem[Fan et~al.]{Fan, Gu \harvardand\ Zhou}{2024}{fan2022noise}
+Fan, J., Gu, Y. \harvardand\ Zhou, W.-X.  \harvardyearleft 2024\harvardyearright , `{How do noise tails impact on deep ReLU networks?}', {\em The Annals of Statistics} {\bf 52}(4),~1845 -- 1871.
+
+\harvarditem[Fan et~al.]{Fan, Ma \harvardand\ Zhong}{2021}{fan2021selective}
+Fan, J., Ma, C. \harvardand\ Zhong, Y.  \harvardyearleft 2021\harvardyearright , `A selective overview of deep learning', {\em Statistical science: a review journal of the Institute of Mathematical Statistics} {\bf 36}(2),~264.
+
+\harvarditem[Farrell et~al.]{Farrell, Liang \harvardand\ Misra}{2021}{farrell2021deep}
+Farrell, M.~H., Liang, T. \harvardand\ Misra, S.  \harvardyearleft 2021\harvardyearright , `Deep neural networks for estimation and inference', {\em Econometrica} {\bf 89}(1),~181--213.
+
+\harvarditem{Ferraty \harvardand\ Vieu}{2006}{ferraty2006nonparametric}
+Ferraty, F. \harvardand\ Vieu, P.  \harvardyearleft 2006\harvardyearright , {\em Nonparametric Functional Data Analysis: Theory and Practice}, Vol.~76, 1 edn, Springer-Verlag, New York.
+
+\harvarditem{Giné \harvardand\ Nickl}{2015}{ginebook}
+Giné, E. \harvardand\ Nickl, R.  \harvardyearleft 2015\harvardyearright , {\em Mathematical Foundations of Infinite-Dimensional Statistical Models}, Cambridge Series in Statistical and Probabilistic Mathematics, 1 edn, Cambridge University Press, New York.
+
+\harvarditem[Gy{\"o}rfi et~al.]{Gy{\"o}rfi, Kohler, Krzyzak, Walk et~al.}{2002}{gyorfi2002distribution}
+Gy{\"o}rfi, L., Kohler, M., Krzyzak, A., Walk, H. et~al.  \harvardyearleft 2002\harvardyearright , {\em A Distribution-Free Theory of Nonparametric Regression}, 1 edn, Springer, New York.
+
+\harvarditem{Hang \harvardand\ Steinwart}{2021}{HANG2021337}
+Hang, H. \harvardand\ Steinwart, I.  \harvardyearleft 2021\harvardyearright , `Optimal learning with anisotropic gaussian svms', {\em Applied and Computational Harmonic Analysis} {\bf 55},~337--367.
+
+\harvarditem{Hastie}{2023}{gampackage}
+Hastie, T.  \harvardyearleft 2023\harvardyearright , {\em gam: Generalized Additive Models}.
+\newblock R package version 1.22-3.
+
+\harvarditem{Hedeker \harvardand\ Gibbons}{2006}{hedeker2006longitudinal}
+Hedeker, D. \harvardand\ Gibbons, R.~D.  \harvardyearleft 2006\harvardyearright , {\em Longitudinal Data Analysis}, 1 edn, Wiley-Interscience, Hoboken, NJ.
+
+\harvarditem{Horowitz \harvardand\ Mammen}{2007}{horowitz2007}
+Horowitz, J.~L. \harvardand\ Mammen, E.  \harvardyearleft 2007\harvardyearright , `{Rate-optimal estimation for a general class of nonparametric regression models with unknown link functions}', {\em The Annals of Statistics} {\bf 35}(6),~2589 -- 2619.
+
+\harvarditem{Hsiao}{2022}{hsiao2022analysis}
+Hsiao, C.  \harvardyearleft 2022\harvardyearright , {\em Analysis of Panel Data}, 3 edn, Cambridge university press, Cambridge.
+
+\harvarditem{Hsing \harvardand\ Eubank}{2015}{hsing2015theoretical}
+Hsing, T. \harvardand\ Eubank, R.  \harvardyearleft 2015\harvardyearright , {\em Theoretical foundations of functional data analysis, with an introduction to linear operators}, 1 edn, John Wiley \& Sons, Chichester, West Sussex.
+
+\harvarditem[Jiao et~al.]{Jiao, Shen, Lin \harvardand\ Huang}{2023}{huangjian}
+Jiao, Y., Shen, G., Lin, Y. \harvardand\ Huang, J.  \harvardyearleft 2023\harvardyearright , `{Deep nonparametric regression on approximate manifolds: Nonasymptotic error bounds with polynomial prefactors}', {\em The Annals of Statistics} {\bf 51}(2),~691 -- 716.
+
+\harvarditem{Kohler \harvardand\ Langer}{2021}{kohler2021rate}
+Kohler, M. \harvardand\ Langer, S.  \harvardyearleft 2021\harvardyearright , `On the rate of convergence of fully connected deep neural network regression estimates', {\em The Annals of Statistics} {\bf 49}(4),~2231--2249.
+
+\harvarditem{Koltchinskii}{2006}{koltchinskii2006local}
+Koltchinskii, V.  \harvardyearleft 2006\harvardyearright , `Local rademacher complexities and oracle inequalities in risk minimization', {\em The Annals of Statistics} {\bf 34}(6),~2593--2656.
+
+\harvarditem{Ledoux \harvardand\ Talagrand}{1991}{ledoux1991probability}
+Ledoux, M. \harvardand\ Talagrand, M.  \harvardyearleft 1991\harvardyearright , {\em Probability in Banach Spaces: Isoperimetry and Processes}, Vol.~23, 1 edn, Springer Science \& Business Media, Berlin, Heidelberg.
+
+\harvarditem{Leisner}{2003}{LeisnerPhD}
+Leisner, C.  \harvardyearleft 2003\harvardyearright , `Nonlinear wavelet approximation in anisotropic besov spaces', {\em Indiana University Mathematics Journal} {\bf 52}(2),~437--455.
+
+\harvarditem{Lin \harvardand\ Carroll}{2000}{lin2000nonparametric}
+Lin, X. \harvardand\ Carroll, R.~J.  \harvardyearleft 2000\harvardyearright , `Nonparametric function estimation for clustered data when the predictor is measured without/with error', {\em Journal of the American statistical Association} {\bf 95}(450),~520--534.
+
+\harvarditem[Liu et~al.]{Liu, Chen, Zhao \harvardand\ Liao}{2021}{liu2021besov}
+Liu, H., Chen, M., Zhao, T. \harvardand\ Liao, W.  \harvardyearleft 2021\harvardyearright , Besov function approximation and binary classification on low-dimensional manifolds using convolutional residual networks, {\em in} `International Conference on Machine Learning', PMLR, pp.~6770--6780.
+
+\harvarditem[Lu et~al.]{Lu, Shen, Yang \harvardand\ Zhang}{2021}{lu2021deep}
+Lu, J., Shen, Z., Yang, H. \harvardand\ Zhang, S.  \harvardyearleft 2021\harvardyearright , `Deep network approximation for smooth functions', {\em SIAM Journal on Mathematical Analysis} {\bf 53}(5),~5465--5506.
+
+\harvarditem{Massart}{2000}{pascalta}
+Massart, P.  \harvardyearleft 2000\harvardyearright , `{About the constants in Talagrand's concentration inequalities for empirical processes}', {\em The Annals of Probability} {\bf 28}(2),~863 -- 884.
+
+\harvarditem{Nakada \harvardand\ Imaizumi}{2020}{nakada2020adaptive}
+Nakada, R. \harvardand\ Imaizumi, M.  \harvardyearleft 2020\harvardyearright , `Adaptive approximation and generalization of deep neural network with intrinsic dimensionality', {\em Journal of Machine Learning Research} {\bf 21}(174),~1--38.
+
+\harvarditem{Ramsay \harvardand\ Silverman}{2005}{ramsay2005}
+Ramsay, J. \harvardand\ Silverman, B.  \harvardyearleft 2005\harvardyearright , {\em Functional Data Analysis}, Springer Series in Statistics, 1 edn, Springer New York.
+
+\harvarditem{Rice \harvardand\ Rosenblatt}{1983}{rice1983smoothing}
+Rice, J. \harvardand\ Rosenblatt, M.  \harvardyearleft 1983\harvardyearright , `Smoothing splines: regression, derivatives and deconvolution', {\em The Annals of Statistics} {\bf 11}(1),~141--156.
+
+\harvarditem{Sarkar \harvardand\ Panaretos}{2022}{covnet}
+Sarkar, S. \harvardand\ Panaretos, V.~M.  \harvardyearleft 2022\harvardyearright , `Covnet: Covariance networks for functional data on multidimensional domains', {\em Journal of the Royal Statistical Society: Series B (Statistical Methodology)} {\bf 84}(5),~1785--1820.
+
+\harvarditem{Schmidt-Hieber}{2019}{schmidt2019deep}
+Schmidt-Hieber, J.  \harvardyearleft 2019\harvardyearright , `Deep relu network approximation of functions on a manifold', {\em ArXiv preprint. arXiv:1908.00695} .
+
+\harvarditem{Schmidt-Hieber}{2020}{schmidtaos}
+Schmidt-Hieber, J.  \harvardyearleft 2020\harvardyearright , `{Nonparametric regression using deep neural networks with ReLU activation function}', {\em The Annals of Statistics} {\bf 48}(4),~1875 -- 1897.
+
+\harvarditem[Shaham et~al.]{Shaham, Cloninger \harvardand\ Coifman}{2018}{shaham2018provable}
+Shaham, U., Cloninger, A. \harvardand\ Coifman, R.~R.  \harvardyearleft 2018\harvardyearright , `Provable approximation properties for deep neural networks', {\em Applied and Computational Harmonic Analysis} {\bf 44}(3),~537--557.
+
+\harvarditem[Shao et~al.]{Shao, Lin \harvardand\ Yao}{2022}{shao2022intrinsic}
+Shao, L., Lin, Z. \harvardand\ Yao, F.  \harvardyearleft 2022\harvardyearright , `Intrinsic riemannian functional data analysis for sparse longitudinal observations', {\em The Annals of Statistics} {\bf 50}(3),~1696--1721.
+
+\harvarditem{Shen}{2020}{shen2020}
+Shen, Z.  \harvardyearleft 2020\harvardyearright , `Deep network approximation characterized by number of neurons', {\em Communications in Computational Physics} {\bf 28}(5),~1768--1811.
+
+\harvarditem[Shen et~al.]{Shen, Yang \harvardand\ Zhang}{2019}{SHEN201974}
+Shen, Z., Yang, H. \harvardand\ Zhang, S.  \harvardyearleft 2019\harvardyearright , `Nonlinear approximation via compositions', {\em Neural Networks} {\bf 119},~74--84.
+
+\harvarditem[Shen et~al.]{Shen, Yang \harvardand\ Zhang}{2022}{shen2022optimal}
+Shen, Z., Yang, H. \harvardand\ Zhang, S.  \harvardyearleft 2022\harvardyearright , `Optimal approximation rate of relu networks in terms of width and depth', {\em Journal de Math{\'e}matiques Pures et Appliqu{\'e}es} {\bf 157},~101--135.
+
+\harvarditem{Stone}{1980}{stone1980}
+Stone, C.~J.  \harvardyearleft 1980\harvardyearright , `{Optimal Rates of Convergence for Nonparametric Estimators}', {\em The Annals of Statistics} {\bf 8}(6),~1348 -- 1360.
+
+\harvarditem{Suzuki}{2018}{suzuki2018adaptivity}
+Suzuki, T.  \harvardyearleft 2018\harvardyearright , `Adaptivity of deep relu network for learning in besov and mixed smooth besov spaces: optimal rate and curse of dimensionality', {\em ArXiv preprint. arXiv:1810.08033} .
+
+\harvarditem{Suzuki \harvardand\ Nitanda}{2021}{suzuki2021deep}
+Suzuki, T. \harvardand\ Nitanda, A.  \harvardyearleft 2021\harvardyearright , Deep learning is adaptive to intrinsic dimensionality of model smoothness in anisotropic besov space, {\em in} `Advances in Neural Information Processing System 34 (NeurIPS 2021)', Vol.~34.
+
+\harvarditem{Talagrand}{2014}{talagrand2014process}
+Talagrand, M.  \harvardyearleft 2014\harvardyearright , {\em Upper and Lower Bounds for Stachastic Processes}, 1 edn, Springer Berlin, Heidelberg.
+
+\harvarditem{Telgarsky}{2016}{telgarsky2016benefits}
+Telgarsky, M.  \harvardyearleft 2016\harvardyearright , Benefits of depth in neural networks, {\em in} `Conference on learning theory', PMLR, pp.~1517--1539.
+
+\harvarditem[Wang et~al.]{Wang, Cao, Shang \harvardand\ Initiative}{2021}{wang2021estimation}
+Wang, S., Cao, G., Shang, Z. \harvardand\ Initiative, A. D.~N.  \harvardyearleft 2021\harvardyearright , `Estimation of the mean function of functional data via deep neural networks', {\em Stat} {\bf 10}(1),~e393.
+
+\harvarditem{Weiss}{2005}{weiss2005modeling}
+Weiss, R.~E.  \harvardyearleft 2005\harvardyearright , {\em Modeling Longitudinal Data}, 1 edn, Springer-Verlag, New York.
+
+\harvarditem[Wu et~al.]{Wu, Zhang, Li \harvardand\ Liang}{2022}{PLSiMCpp}
+Wu, S., Zhang, Q., Li, Z. \harvardand\ Liang, H.  \harvardyearleft 2022\harvardyearright , {\em PLSiMCpp: Methods for Partial Linear Single Index Model}.
+\newblock R package version 1.0.4.
+
+\harvarditem[Xu et~al.]{Xu, Ji, Chen, Wang \harvardand\ Zhao}{2024}{xu2023sample}
+Xu, Z., Ji, X., Chen, M., Wang, M. \harvardand\ Zhao, T.  \harvardyearleft 2024\harvardyearright , `Sample complexity of neural policy mirror descent for policy optimization on low-dimensional manifolds', {\em Journal of Machine Learning Research} {\bf 25}.
+
+\harvarditem{Yang \harvardand\ Yao}{2023}{yang2022online}
+Yang, Y. \harvardand\ Yao, F.  \harvardyearleft 2023\harvardyearright , `Online estimation for functional data', {\em Journal of the American Statistical Association} {\bf 118}(543),~1630--1644.
+
+\harvarditem{Yarotsky}{2017}{yarotsky2017error}
+Yarotsky, D.  \harvardyearleft 2017\harvardyearright , `Error bounds for approximations with deep {ReLU} networks', {\em Neural Networks} {\bf 94},~103--114.
+
+\harvarditem{Yarotsky}{2018}{yarotsky2018optimal}
+Yarotsky, D.  \harvardyearleft 2018\harvardyearright , Optimal approximation of continuous functions by very deep relu networks, {\em in} `Conference on learning theory', PMLR, pp.~639--649.
+
+\harvarditem[Zeger et~al.]{Zeger, Liang \harvardand\ Albert}{1988}{zeger1988models}
+Zeger, S.~L., Liang, K.-Y. \harvardand\ Albert, P.~S.  \harvardyearleft 1988\harvardyearright , `Models for longitudinal data: a generalized estimating equation approach', {\em Biometrics} pp.~1049--1060.
+
+\harvarditem[Zhang et~al.]{Zhang, Zhang, Chen, Takeda, Wang, Zhao \harvardand\ Wang}{2024}{zhang2024nonparametric}
+Zhang, K., Zhang, Z., Chen, M., Takeda, Y., Wang, M., Zhao, T. \harvardand\ Wang, Y.-X.  \harvardyearleft 2024\harvardyearright , `Nonparametric classification on low dimensional manifolds using overparameterized convolutional residual networks', {\em ArXiv preprint. arXiv:2307.01649} .
+
+\harvarditem[Zhang et~al.]{Zhang, Wong \harvardand\ Zheng}{2002}{zhang2002wavelet}
+Zhang, S., Wong, M.-Y. \harvardand\ Zheng, Z.  \harvardyearleft 2002\harvardyearright , `Wavelet threshold estimation of a regression function with random design', {\em Journal of multivariate analysis} {\bf 80}(2),~256--284.
+
+\harvarditem{Zhang \harvardand\ Wang}{2016}{zhang2016sparse}
+Zhang, X. \harvardand\ Wang, J.-L.  \harvardyearleft 2016\harvardyearright , `From sparse to dense functional data and beyond', {\em The Annals of Statistics} {\bf 44}(5),~2281--2321.
+
+\harvarditem[Zhang et~al.]{Zhang, Chen, Wang, Liao \harvardand\ Zhao}{2023}{zhang2023effective}
+Zhang, Z., Chen, M., Wang, M., Liao, W. \harvardand\ Zhao, T.  \harvardyearleft 2023\harvardyearright , Effective minkowski dimension of deep nonparametric regression: function approximation and statistical theories, {\em in} `International Conference on Machine Learning', PMLR, pp.~40911--40931.
+
+\harvarditem{Zheng \harvardand\ Chen}{2024}{zheng2024dynamic}
+Zheng, X. \harvardand\ Chen, S.~X.  \harvardyearleft 2024\harvardyearright , `Dynamic synthetic control method for evaluating treatment effects in auto-regressive processes', {\em Journal of the Royal Statistical Society Series B: Statistical Methodology} {\bf 86}(1),~155--176.
+
+\harvarditem[Zhong et~al.]{Zhong, M\"uller \harvardand\ Wang}{2021}{deephazard}
+Zhong, Q., M\"uller, J.~W. \harvardand\ Wang, J.-L.  \harvardyearleft 2021\harvardyearright , Deep extended hazard models for survival analysis, {\em in} `Advances in Neural Information Processing Systems', Vol.~34, Curran Associates, Inc., pp.~15111--15124.
+
+\harvarditem[Zhong et~al.]{Zhong, M\"uller \harvardand\ Wang}{2022}{deepcox}
+Zhong, Q., M\"uller, J. \harvardand\ Wang, J.-L.  \harvardyearleft 2022\harvardyearright , `{Deep learning for the partially linear Cox model}', {\em The Annals of Statistics} {\bf 50}(3),~1348 -- 1375.
+
+\harvarditem[Zou et~al.]{Zou, Ke \harvardand\ Zhang}{2022}{zou2022estimation}
+Zou, C., Ke, Y. \harvardand\ Zhang, W.  \harvardyearleft 2022\harvardyearright , `Estimation of low rank high-dimensional multivariate linear models for multi-response data', {\em Journal of the American Statistical Association} {\bf 117}(538),~693--703.
+
+\end{thebibliography}
+
+\end{document}
