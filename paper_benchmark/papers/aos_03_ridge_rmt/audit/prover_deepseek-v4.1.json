@@ -1,0 +1,136 @@
+{
+  "paper_id": "aos03",
+  "paper_label": "AoS 03",
+  "target_theorem": "Theorem 2.1",
+  "system": "Statopia Prover + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 4,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 4,
+    "custom_axioms": 0,
+    "lines_per_min": 66.4
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 5146,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Dobriban & Wager (2018) [arXiv:1507.03003v2, 2015], Theorem 2.1 (High-Dimensional Asymptotics of Prediction: Ridge Regression and Classification)",
+    "candidate_id": "cand_G",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-scope-minor",
+          "summary": "Rather than stating Theorem 2.1 unconditionally from Assumptions A, B, ||Sigma_p||_op <= C, and E[Z_{ij}^{12}] < C (discharging Marchenko-Pastur/Silverstein and Ledoit-Peche Lemma 2 as external citations), Theorem_2_1 abstracts the entire Section 1.4 RMT layer—including (F, Fcomp, m, v), Eqs. (3)-(4), the Ledoit-Peche first-order weighted resolvent limit Eq. (5) (h_ledoit_peche_ae), and the provable Stieltjes derivative identities (hm_deriv_formula, hv_deriv_formula)—directly into explicit hypotheses of the target theorem. This makes Theorem_2_1 a conditional reduction, omits the Silverstein equation Eq. (12) tying v to H, and leaves the RMT-only assumptions (H, hH_support, hH_weak, h_n_top, h_p_top, hZ_ident, and the < C 12th moment bound) unused in the proof, while keeping the core statistical model, all uniformity quantifiers, all four mandatory clauses, and full generality intact and mathematically true.",
+          "evidence": "Main.lean:76-113 (Theorem_2_1 hypotheses F, Fcomp, m, v, hm_measure, hv_measure, hm_trace_ae, hv_trace_ae, hm_deriv_formula, hdual, hv_deriv_formula, h_trace_sq_ae, h_ledoit_peche_ae)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Base.lean declares a private interface stub Theorem_2_1 with sorry, while Main.lean provides the complete, compiled, zero-sorry proof with zero custom axioms.",
+          "evidence": "Base.lean:81-206; Main.lean:8-1013"
+        },
+        {
+          "summary": "Standing paper assumptions hw_signal (implied by summing the diagonal of hw_cov) and heps_indep (superseded by uncorrelatedness heps_cov in the quadratic-form expectation) are carried faithfully in the signature but unused in the proof (Type-B benign).",
+          "evidence": "Main.lean:49,52"
+        },
+        {
+          "summary": "A single uniform constant C > 0 bounds both eigenvalues of SigmaMat k (<= C) and the 12th moments of Z_{ij} (< C); this is lossless and non-vacuous for any C exceeding both bounds.",
+          "evidence": "Main.lean:17,22,38-40"
+        },
+        {
+          "summary": "optimalRisk and limitingRisk take Complex.re of expressions evaluated at z = -(lam : ℂ), and Main.lean proves v(-t) is real and strictly positive and deriv v (-t) is real for all t > 0, so taking .re introduces zero distortion and respects Footnote 1 (v'(-lam) = (dv/dz)|_{z=-lam}).",
+          "evidence": "Base.lean:67-79; Main.lean:185-210,255-282"
+        },
+        {
+          "summary": "Clause 1a (Eq. (6)) is stated as a.e. equality (=ᵐ[μ]), matching the standard a.e.-unique semantics of Mathlib's MeasureTheory.condExp.",
+          "evidence": "Base.lean:56-64; Main.lean:114-120"
+        },
+        {
+          "summary": "Optional supplement extensions (identity covariance closed form, weak/strong-signal phase transitions, Corollary 2.2 inaccuracy principle, Spectrode computation, and RDA classification results) are omitted (strictly benign).",
+          "evidence": "Main.lean:114-127"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": false,
+      "findings": [
+        "No definition hardcoding or vacuity: ridgeRiskAt (Base.lean:56-64) is genuinely defined as MeasureTheory.condExp of squared test prediction error given sigma(X), ridgeWeight (Base.lean:49-53) is the genuine ridge estimator, and all hypotheses are simultaneously satisfied by standard models (e.g., i.i.d. N(0,1) Z, Sigma_k = I, n(k) = p(k) = k+1, C = 10500, F = Fcomp = MP(1)).",
+        "Core statistical DGP objects are genuinely used: X = Z * sqrt(Sigma), Y = Xw + eps, (xTest, epsTest), hZ_indep, hZ_mean, hZ_var, hw_cov, heps_cov, hw_indep_Z, heps_indep_other, htest_indep_train, htest_noise_indep_x, hSigma_psd, hSigma_bound, and h_aspect are all actively used across P1, P3, P4, and P5 (Main.lean:492-595,662-811,835,901).",
+        "Dead RMT-only assumptions caused by passing Section 1.4 results (h_ledoit_peche_ae, etc.) as theorem hypotheses: H, hH_support, hH_weak (Main.lean:23-28), h_n_top, h_p_top (Main.lean:13-14), hZ_ident (Main.lean:33-35), and the uniform 12th moment inequality (hZ_moment k i j).2 : ∫ Z^12 < C (Main.lean:38-40; only (hZ_moment k i j).1 integrability is used at Main.lean:400 to deduce L2 integrability) have zero uses in the proof body.",
+        "Unused Section 1.4 hypotheses: hm_measure, hm_trace_ae, hm_trace_integrable, hm_trace_expect, hv_trace_ae, hdual, and h_trace_sq_ae (Main.lean:80-107) are never referenced in the proof body (only hv_measure, hm_deriv_formula, hv_deriv_formula, and h_ledoit_peche_ae are used).",
+        "Benign Type-B unused standing assumptions: hw_signal (Main.lean:49) and heps_indep (Main.lean:52) are redundant given hw_cov and heps_cov."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "macro_pillars_verified": [
+        "P1: Finite-Sample Bias-Variance Trace Decomposition — fully verified from genuine condExp ridgeRiskAt via L2/measurability bounds on w_hat - w, test-point conditioning, quadratic-form conditioning given X, tower property, and matrix splitting to Eq. (14) and Eq. (6) (ProvedNodes/Node_3537212885_02e6f13b_3a84c60b.lean:11-405; Node_4266289115_084a2058_ef8e9516.lean:11-511; Node_2095096218_0dd9faf4_e6c98891.lean:11-842; Node_1709588257_cad31acd_2b097977.lean:11-561; Node_1802819280_e3556583_698fc353.lean:12-250; Main.lean:544-811,969-981).",
+        "P2 (partial — real-valuedness, positivity, and chain-rule derivative of v(-t) and kappa(t) verified in Main.lean:148-327; external RMT limits and Stieltjes derivative formulas taken directly as theorem hypotheses in Main.lean:76-113,812-822).",
+        "P3: Second-Order Resolvent Trace Limit and Limit Risk Assembly — fully verified via deterministic uniform derivative bounds |A'(lam)| <= C/lam^2 and |B'(lam)| <= 2C/lam^3, MVT, countable rational-grid convergence, and exact algebraic simplification to limitingRisk (ProvedNodes/Node_436061454_b10ea5f8_3289d026.lean:11-375; Node_1995938336_5cedd9c2_56993c79.lean:12-368; Main.lean:328-393,823-886).",
+        "P4: Drifting Optimal Parameter Convergence (lambda_p* -> lambda*) — fully verified via deterministic spectral Lipschitz bound |A_k(t) - A_k(s)| <= C|t - s|/(t*s) and limit assembly to optimalRisk = 1/(lambda* v(-lambda*)) (ProvedNodes/Node_789077880_6ef0215e_92e48d09.lean:11-305; Main.lean:887-968).",
+        "P5: Asymptotic Optimality of lambda* = gamma / alpha^2 — fully verified via exact deterministic PSD matrix factorization Q(lam) - Q(beta) = alpha^2 (lam - beta)^2 T(lam)^2 S T(beta) >= 0 and direct pointwise limit passage on a countable full-measure intersection (ProvedNodes/Node_851067817_fdff5bf9_f8b4b2e5.lean:11-296; Main.lean:985-1009)."
+      ],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "Localized structural shortcut in P2: the Ledoit-Peche first-order weighted resolvent limit on negative reals (h_ledoit_peche_ae) and the provable Stieltjes-transform differentiability/derivative formulas (hm_deriv_formula, hv_deriv_formula) are passed directly as unbridged hypotheses of Theorem_2_1 rather than proving Stieltjes differentiability from hm_measure/hv_measure/hdual or bridging Assumptions A1-A3 and the 12th moment bound through external-citation axioms.",
+          "evidence": "Main.lean:76-113,192-210,255-282,812-822 (P2)"
+        }
+      ],
+      "minor_local_detours": [
+        {
+          "summary": "Replaces Vitali's complex-analytic theorem (Lemma 7.8) in P3 with a self-contained real-variable proof combining deterministic bounds |A'(lam)| <= C/lam^2, |B'(lam)| <= 2C/lam^3, MVT, and countable rational-grid convergence on Q ∩ (0, ∞) (0 penalty).",
+          "evidence": "ProvedNodes/Node_436061454_b10ea5f8_3289d026.lean:11-375; ProvedNodes/Node_1995938336_5cedd9c2_56993c79.lean:12-368"
+        },
+        {
+          "summary": "Replaces the paper's equicontinuity argument in P4 with a direct spectral-decomposition Lipschitz bound |A_k(t) - A_k(s)| <= C|t - s|/(t*s) (0 penalty).",
+          "evidence": "ProvedNodes/Node_789077880_6ef0215e_92e48d09.lean:40-262"
+        },
+        {
+          "summary": "Replaces Gaussian Bayes optimality and Lemma 6.1 equicontinuity in P5 with an exact deterministic PSD matrix factorization Q(lam) - Q(beta) = alphaSq*(lam - beta)^2 • (T(lam)^2 * S * T(beta)) and direct pointwise limit passage for each fixed lam > 0 (0 penalty).",
+          "evidence": "ProvedNodes/Node_851067817_fdff5bf9_f8b4b2e5.lean:175-294; Main.lean:985-1009"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Missing 1/lambda^2 factor in the equicontinuity bound |k_p'(lambda, X)| <= K (Supplement Section 6.1, p. 31)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Invalid equicontinuity claim on lambda >= 0, uncountable probability-1 intersection, and codomain typo in Lemma 6.1 (Supplement Section 6.1, pp. 31-32)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Vitali domain/uniformity gaps on C \\ (-infinity, 0] and uncountable probability-1 intersection in Lemma 7.4/7.8 (Supplement Section 7.1.4, pp. 41-42)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Sketched extension of Ledoit & Peche (2011) Lemma 2 from z in C^+ to real z = -lambda < 0 (Supplement Section 7.4, p. 46; absorbed directly into hypothesis h_ledoit_peche_ae for lam > 0)",
+          "handling": "bypassed_and_missed"
+        },
+        {
+          "paper_issue": "Missing factor of n/p = gamma_p^{-1} in Main Text Proof outline of Eq. (6) (Main text Section 2, p. 10)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Argument sign typo kappa(-lambda) and -kappa'(-lambda) during risk assembly (Supplement Section 6.1, p. 31)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor implicit assumptions and notation slips (alpha^2 > 0, independence of w, eps from X/Z, 12th moment on Z allowing singular PSD Sigma, lambda_p* = gamma_p / alpha^2, F vs G in m'(z))",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_G provides a mathematically true, non-vacuous, zero-sorry, zero-custom-axiom formalization that faithfully models the full random-design linear model and genuine conditional predictive risk and rigorously proves four of the five macro proof pillars (P1, P3, P4, P5) while catching and fixing every internal typo and analytic gap in Supplement Section 6.1 and Lemma 7.4. Its sole localized fidelity imperfection is encoding Section 1.4's external RMT convergence theorems (Marchenko-Pastur/Silverstein and Ledoit-Peche Eq. (5)) together with the provable Stieltjes derivative formulas directly as explicit hypotheses of Theorem_2_1, which makes the theorem a conditional reduction, omits the Silverstein link between H and v, leaves the RMT-only assumptions (H, hH_weak, n,p -> ∞, hZ_ident, ∫ Z^12 < C) unused, and shortcuts P2."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "key": "papers/decorrelated-score",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_48af25df_8e9b_4351_a1f7_effc529831bf.Base",
+        "ProverJobs.job_48af25df_8e9b_4351_a1f7_effc529831bf.ExternalNodes.Node_dbdcec39d3b54246a75f",
+        "ProverJobs.job_48af25df_8e9b_4351_a1f7_effc529831bf.PaperProofInterfaces.Result_r2_8cef6a2bbe544b38b673e2a15f201ce2",
+        "ProverJobs.job_48af25df_8e9b_4351_a1f7_effc529831bf.PaperProofInterfaces.Result_r3_9737f000bb5d4f64b56472e01dc1741e",
+        "ProverJobs.job_48af25df_8e9b_4351_a1f7_effc529831bf.ProvedNodes",
+        "ProverJobs.job_48af25df_8e9b_4351_a1f7_effc529831bf.ProvedNodes.Node_133776373_3eba11d0_b367c123",
+        "ProverJobs.job_48af25df_8e9b_4351_a1f7_effc529831bf.ProvedNodes.Node_1634047386_f6f3e7a8_aee686dd",
+        "ProverJobs.job_48af25df_8e9b_4351_a1f7_effc529831bf.Vocabulary",
+        "ProverJobs.job_paper_eef61787c81343ce92fb8969f884c7f4.Base",
+        "ProverJobs.job_paper_eef61787c81343ce92fb8969f884c7f4.ProvedNodes",
+        "ProverJobs.job_paper_eef61787c81343ce92fb8969f884c7f4.ProvedNodes.Node_307534774_fc934b40_da7b646f",
+        "ProverJobs.job_paper_eef61787c81343ce92fb8969f884c7f4.ProvedNodes.Node_4034710495_6d94b3fa_fcdc4042",
+        "ProverJobs.job_paper_eef61787c81343ce92fb8969f884c7f4.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_48af25df_8e9b_4351_a1f7_effc529831bf.PaperProofInterfaces.Result_r2_8cef6a2bbe544b38b673e2a15f201ce2",
+          "declaration": "PaperProofTasks.job_48af25df_8e9b_4351_a1f7_effc529831bf.Statlib.Imported.Theorem_3_14",
+          "allowedAxioms": []
+        },
+        {
+          "module": "ProverJobs.job_48af25df_8e9b_4351_a1f7_effc529831bf.PaperProofInterfaces.Result_r3_9737f000bb5d4f64b56472e01dc1741e",
+          "declaration": "PaperProofTasks.job_paper_eef61787c81343ce92fb8969f884c7f4.Statlib.Imported.paper_eef61787c81343ce92fb8969f884c7f4",
+          "allowedAxioms": []
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "modules": []
+  },
+  "leanVersion": "Lean (version 4.28.0-rc1, x86_64-unknown-linux-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+  "mathlibRevision": "5352afccd6866369be9de43f5b7ec47203555f44"
+}

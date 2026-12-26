@@ -1,0 +1,97 @@
+{
+  "paper_id": "aos09",
+  "paper_target": "Fan, Xue, Zou (2014 / arXiv:1210.5992v1), Theorem 1",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "Finite-dimensional parameter vector β⋆ = (β⋆_1, ..., β⋆_p) in R^p (which may represent the vectorization of a matrix parameter), with true support set A = {j in {1,...,p} : β⋆_j ≠ 0} of cardinality s = |A| and complement (inactive set) A^c = {j in {1,...,p} : β⋆_j = 0}.",
+      "A general differentiable convex loss function ℓ_n : R^p -> R (or on an open convex domain U ⊆ R^p in matrix applications) with gradient vector ∇ℓ_n(β) = (∇_1 ℓ_n(β), ..., ∇_p ℓ_n(β)) and inactive-coordinate gradient subvector ∇_{A^c} ℓ_n(β) = (∇_j ℓ_n(β) : j in A^c).",
+      "The oracle estimator β̂^oracle = (β̂^oracle_A, 0) = argmin_{β : β_{A^c} = 0} ℓ_n(β) (eq. (2)), defined as the unique global minimizer of ℓ_n restricted to the true-support subspace {β : β_{A^c} = 0}, satisfying the first-order optimality condition ∇_j ℓ_n(β̂^oracle) = 0 for all j in A (eq. (3)).",
+      "A general folded concave penalty function P_λ(|t|) = P_{a,λ}(|t|) with tuning parameter λ > 0, fixed positive constants a_1 > 0, a_2 > 0, and a > a_2, defining the penalized estimation problem min_β ℓ_n(β) + sum_{j=1}^p P_λ(|β_j|) (eq. (1)), with right-derivative P'_λ(0) := P'_λ(0+).",
+      "An arbitrary initial estimator β̂^initial = β̂^(0) in R^p.",
+      "One iteration (m = 1) of the Local Linear Approximation (LLA) algorithm (Algorithm 1): adaptive weights ŵ^(0)_j = P'_λ(|β̂^(0)_j|) for j = 1,...,p, and the step-1 weighted ℓ_1-penalized convex optimization problem β̂^(1) = argmin_β { ℓ_n(β) + sum_{j=1}^p ŵ^(0)_j |β_j| }.",
+      "Coordinate-wise minimum and maximum absolute value norms ||u||_min = min_j |u_j| and ||u||_max = max_j |u_j|, localization threshold constant a_0 = min{1, a_2}, and the event E_1 = { ||β̂^initial - β⋆||_max ≤ a_0 λ } ∩ { ||∇_{A^c} ℓ_n(β̂^oracle)||_max < a_1 λ }."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "Convexity and first-order differentiability of ℓ_n: ℓ_n is convex and differentiable; twice-differentiability and strict convexity of ℓ_n are explicitly NOT assumed (Section 2, p. 5; Remark 1, p. 7).",
+      "Uniqueness and regularity of the oracle estimator: the restricted problem (2) has a unique minimizer β̂^oracle with β̂^oracle_{A^c} = 0 and ∇_j ℓ_n(β̂^oracle) = 0 for all j in A (eq. (3), which itself follows from differentiability and interior optimality on the subspace {β : β_{A^c} = 0}, whereas uniqueness of (2) is an independent essential assumption).",
+      "Folded concave penalty properties (i)-(iv) with fixed constants a_1 > 0, a_2 > 0, a > a_2, and λ > 0: (i) P_λ(t) is non-decreasing ('increasing' in the paper) and concave on [0, ∞); (ii) P_λ(t) is differentiable on (0, ∞) with finite right-derivative P'_λ(0) := P'_λ(0+) ≥ a_1 λ; (iii) P'_λ(t) ≥ a_1 λ for t in (0, a_2 λ]; (iv) P'_λ(t) = 0 for t in [a λ, ∞).",
+      "Minimal signal strength assumption (A0): ||β⋆_A||_min > (a + 1)λ (i.e., |β⋆_j| > (a + 1)λ for all j in A).",
+      "Event E_1 localization and oracle score regularity: ||β̂^initial - β⋆||_max ≤ a_0 λ with a_0 = min{1, a_2}, and the strict inactive-gradient inequality ||∇_{A^c} ℓ_n(β̂^oracle)||_max < a_1 λ (strict inequality is essential to guarantee uniqueness of the step-1 LLA minimizer).",
+      "Anti-bypass restrictions: ℓ_n must not be specialized to least-squares/logistic/quadratic losses or restricted to strictly convex or C^2 losses; P_λ must not be hardcoded to SCAD/MCP or bypassed by pre-assuming support-indicator weights instead of computing ŵ^(0)_j = P'_λ(|β̂^(0)_j|); β̂^oracle must be defined via the oracle problem (2) rather than equated to β⋆ or the LLA output; and no unstated statistical assumptions (e.g., restricted eigenvalue, irrepresentable condition, or data distribution) may be imposed."
+    ],
+    "uniformity_quantifiers": [
+      "Non-asymptotic uniformity over dimension p, support A, and sample size n: Theorem 1 holds for EVERY finite dimension p ≥ 1, every β⋆ in R^p (with arbitrary support A satisfying (A0)), and every sample size n, with no asymptotic limit (n, p -> ∞) and no sparsity-ratio requirement (s << p).",
+      "Uniformity of the localization constant a_0 = min{1, a_2}: depends ONLY on the penalty constant a_2 and is uniform over p, n, s, λ, a, a_1, ℓ_n, β⋆, and β̂^initial.",
+      "Universality over differentiable convex losses ℓ_n: quantified over ALL differentiable convex functions ℓ_n possessing a unique regular oracle solution (2)-(3), independent of data-generating distributions or parametric model families.",
+      "Universality over folded concave penalties and tuning parameters: quantified over ALL penalties P_λ satisfying (i)-(iv) and all valid tuples (a_1, a_2, a, λ) with a_1 > 0, a_2 > 0, a > a_2, λ > 0.",
+      "Universality over initial estimators β̂^initial: quantified over ANY initial point/estimator satisfying ||β̂^initial - β⋆||_max ≤ a_0 λ (not restricted to LASSO, CLIME, Dantzig selector, or 0).",
+      "Global optimality quantifier: on E_1, the optimality and uniqueness of β̂^oracle as the step-1 LLA minimizer must hold universally over ALL competitors β in R^p (strictly larger objective for every β ≠ β̂^oracle)."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "Exact one-step LLA oracle recovery and uniqueness on event E_1: Under (A0), folded concave penalty conditions (i)-(iv) with a_0 = min{1, a_2}, differentiable convex ℓ_n, unique regular oracle estimator β̂^oracle satisfying (2)-(3), and on E_1 = { ||β̂^initial - β⋆||_max ≤ a_0 λ } ∩ { ||∇_{A^c} ℓ_n(β̂^oracle)||_max < a_1 λ }, the oracle estimator β̂^oracle is the UNIQUE global minimizer of the step-1 LLA objective Q_1(β) = ℓ_n(β) + sum_{j=1}^p P'_λ(|β̂^initial_j|) |β_j|; equivalently, β̂^(1) = β̂^oracle.",
+      "Both global optimality (Q_1(β̂^oracle) ≤ Q_1(β) for all β) and strict global uniqueness (Q_1(β) > Q_1(β̂^oracle) for all β ≠ β̂^oracle) are mandatory to conclude that the LLA algorithm initiated by β̂^initial finds β̂^oracle after one iteration.",
+      "Either a deterministic realization-wise statement (for arbitrary ℓ_n, β̂^initial, β̂^oracle satisfying the two inequalities of E_1) or a pointwise event-wise statement on a probability space (for every ω in E_1) is faithful to Theorem 1."
+    ],
+    "optional_supplement_extensions": [
+      "Note on supp.pdf scope: In this paper package, supp.pdf is pages 20-42 of the same arXiv preprint (arXiv:1210.5992v1) containing Section 5 (Technical Proofs, including Section 5.1 Proof of Theorem 1), References, and Tables 1-6; it contains no supplementary generalizations or additional regimes of Theorem 1.",
+      "Corollary 1 (Section 2, p. 8): Probabilistic union bound Pr(β̂^(1) = β̂^oracle) ≥ 1 - δ_0 - δ_1 with δ_0 = Pr(||β̂^initial - β⋆||_max > a_0 λ) and δ_1 = Pr(||∇_{A^c} ℓ_n(β̂^oracle)||_max ≥ a_1 λ).",
+      "Theorem 2 and Corollary 2 (Section 2, pp. 8-9; proof in Section 5.2, p. 21): Fixed-point convergence of LLA at β̂^oracle in the second iteration under E_2 = { ||∇_{A^c} ℓ_n(β̂^oracle)||_max < a_1 λ } ∩ { ||β̂^oracle_A||_min > a λ }, giving two-iteration convergence probability ≥ 1 - δ_0 - δ_1 - δ_2.",
+      "Explicit penalty instantiations (Section 2, pp. 5-6): Verification that SCAD (a > 2, a_1 = a_2 = 1) and MCP (a > 1, a_1 = 1 - a^{-1}, a_2 = 1) satisfy (i)-(iv).",
+      "Section 3 model applications (pp. 9-17; proofs in Sections 5.3-5.6, pp. 22-32): Explicit tail bounds for δ_0, δ_1, δ_2 in sparse linear regression with LASSO initialization (Theorem 3, Corollary 3), sparse logistic regression with ℓ_1-MLE initialization (Theorems 4-5, Corollary 4), and sparse precision matrix estimation on the positive-definite cone {Θ ≻ 0} with CLIME initialization (Theorem 6, Corollary 5)."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "Initial Support Separation and LLA Adaptive Weight Reduction",
+      "paper_location": "Section 5.1, p. 20 (supp.pdf p. 1), leading to eq. (9)",
+      "description": "Under ||β̂^(0) - β⋆||_max ≤ a_0 λ (with a_0 = min{1, a_2}) and (A0) ||β⋆_A||_min > (a + 1)λ, show that |β̂^(0)_j| ≤ a_0 λ ≤ a_2 λ for every j in A^c and |β̂^(0)_j| ≥ ||β⋆_A||_min - ||β̂^(0) - β⋆||_max > (a + 1)λ - a_0 λ ≥ a λ for every j in A. Apply penalty properties (iv) on A and (ii)-(iii) on A^c to deduce P'_λ(|β̂^(0)_j|) = 0 for all j in A and P'_λ(|β̂^(0)_j|) ≥ a_1 λ for all j in A^c, reducing the step-1 LLA objective to eq. (9): ℓ_n(β) + sum_{j in A^c} P'_λ(|β̂^(0)_j|) |β_j|.",
+      "replaceable_local_techniques": [
+        "Splitting j in A^c into |β̂^(0)_j| = 0 (property (ii)) vs. |β̂^(0)_j| in (0, a_2 λ] (property (iii)), versus bundling them into a single predicate on [0, a_2 λ].",
+        "Using coordinate-wise inequalities directly rather than intermediate vector norms ||·||_min and ||·||_max.",
+        "Inferring P'_λ(|β̂^(0)_j|) ≥ a_1 λ on [0, a_2 λ] from concavity (i) plus P'_λ(a_2 λ) ≥ a_1 λ instead of invoking (ii) and (iii) separately."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "First-Order Convex Supporting Hyperplane Bound at the Oracle Estimator",
+      "paper_location": "Section 5.1, p. 21 (supp.pdf p. 2), eq. (10)",
+      "description": "Use convexity and differentiability of ℓ_n at β̂^oracle to establish ℓ_n(β) ≥ ℓ_n(β̂^oracle) + sum_{j=1}^p ∇_j ℓ_n(β̂^oracle) (β_j - β̂^oracle_j) for all β in R^p. Apply the oracle first-order optimality condition ∇_j ℓ_n(β̂^oracle) = 0 for all j in A (eq. (3)) and β̂^oracle_{A^c} = 0 to simplify the lower bound to eq. (10): ℓ_n(β) - ℓ_n(β̂^oracle) ≥ sum_{j in A^c} ∇_j ℓ_n(β̂^oracle) β_j.",
+      "replaceable_local_techniques": [
+        "Deriving the first-order convexity inequality via 1D directional derivatives / mean value theorem on t |-> ℓ_n(β̂^oracle + t(β - β̂^oracle)) versus invoking a general Fréchet-derivative / subgradient convexity lemma.",
+        "Proving eq. (3) from Fermat's theorem on the subspace {β : β_{A^c} = 0} versus assuming eq. (3) as part of the regular oracle hypothesis.",
+        "Using convex KKT / subdifferential optimality characterization directly on the reduced objective (9)."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Strict Suboptimality Outside the True Support",
+      "paper_location": "Section 5.1, p. 21 (supp.pdf p. 2), display after eq. (10)",
+      "description": "Combine eq. (9), eq. (10), β̂^oracle_{A^c} = 0, the inactive weight lower bound P'_λ(|β̂^(0)_j|) ≥ a_1 λ (from P1), and the strict inactive gradient bound ||∇_{A^c} ℓ_n(β̂^oracle)||_max < a_1 λ to lower-bound the step-1 objective difference: Q_1(β) - Q_1(β̂^oracle) ≥ sum_{j in A^c} (a_1 λ - |∇_j ℓ_n(β̂^oracle)|) |β_j| ≥ 0. Because every coefficient a_1 λ - |∇_j ℓ_n(β̂^oracle)| is strictly positive, Q_1(β) > Q_1(β̂^oracle) holds strictly whenever β_j ≠ 0 for some j in A^c.",
+      "replaceable_local_techniques": [
+        "Bounding ∇_j ℓ_n(β̂^oracle) β_j ≥ -|∇_j ℓ_n(β̂^oracle)| |β_j| directly (or via ℓ_∞-ℓ_1 Hölder duality) instead of introducing sign(β_j), which also avoids the paper's sign typo.",
+        "Establishing strict dual feasibility |∇_j ℓ_n(β̂^oracle)| < ŵ^(0)_j for all j in A^c via subdifferential calculus to force any minimizer β of Q_1 to satisfy β_{A^c} = 0."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Restriction to the True Support and Global Uniqueness of the Step-1 Solution",
+      "paper_location": "Section 5.1, p. 21 (supp.pdf p. 2), concluding paragraph",
+      "description": "From P3, any β with Q_1(β) ≤ Q_1(β̂^oracle) must satisfy β_{A^c} = 0. On the subspace {β : β_{A^c} = 0}, the penalty term sum_{j in A^c} P'_λ(|β̂^(0)_j|) |β_j| vanishes identically so Q_1(β) = ℓ_n(β). By uniqueness of the oracle estimator β̂^oracle as the minimizer of (2), Q_1(β) = ℓ_n(β) > ℓ_n(β̂^oracle) = Q_1(β̂^oracle) for every β ≠ β̂^oracle with β_{A^c} = 0. Combining both cases shows β̂^oracle is the unique global minimizer of (9), hence β̂^(1) = β̂^oracle.",
+      "replaceable_local_techniques": [
+        "Proving strict global minimality (∀ β ≠ β̂^oracle, Q_1(β) > Q_1(β̂^oracle)) via direct case split on β_{A^c} = 0 vs. β_{A^c} ≠ 0.",
+        "Equivalently, proving first that β̂^oracle is a global minimizer of Q_1 and second that any global minimizer β of Q_1 must satisfy β_{A^c} = 0 and therefore equal β̂^oracle by uniqueness of (2)."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [],
+  "observed_paper_typos_or_gaps": [
+    "Sign typo in Section 5.1 (p. 21 / supp.pdf p. 2): In the chain of inequalities right after eq. (10), the paper writes Q_1(β) - Q_1(β̂^oracle) ≥ sum_{j in A^c} { P'_λ(|β̂^(0)_j|) - ∇_j ℓ_n(β̂^oracle) * sign(β_j) } |β_j| ≥ sum_{j in A^c} { a_1 λ - ∇_j ℓ_n(β̂^oracle) * sign(β_j) } |β_j| ≥ 0. Substituting eq. (10) actually produces a PLUS sign (+ ∇_j ℓ_n(β̂^oracle) * sign(β_j)), because β_j - β̂^oracle_j = β_j = sign(β_j)|β_j| on A^c. The conclusion is unaffected since ∇_j ℓ_n(β̂^oracle) * sign(β_j) ≥ -|∇_j ℓ_n(β̂^oracle)| > -a_1 λ.",
+    "Typo in Algorithm 1 Step (2.a) (Section 2, p. 7): Writes β̂^(m) = min_β ℓ_n(β) + sum_j ŵ^(m-1)_j |β_j| instead of argmin_β (eq. (9) on p. 20 correctly writes argmin_β).",
+    "Implicit positivity of λ and finiteness of P'_λ(0+): Theorem 1 and Section 2 do not explicitly state λ > 0 or P'_λ(0+) < ∞, although λ > 0 is needed for the intervals (0, a_2 λ] and [a λ, ∞) in (iii)-(iv), for (1 - a_0)λ ≥ 0 in P1, and for E_1 to be nonempty when A^c ≠ ∅; finiteness of P'_λ(0+) is needed for well-defined finite weights ŵ^(0)_j when β̂^(0)_j = 0.",
+    "Terminology in penalty condition (i) (Section 2, p. 5): States P_λ(t) is 'increasing' on [0, ∞), which must mean non-decreasing (weakly increasing) because condition (iv) requires P'_λ(t) = 0 on [a λ, ∞) (so P_λ is constant there, as in SCAD and MCP). Moreover, condition (i) itself is not directly invoked in the proof of Theorem 1 once (ii)-(iv) are assumed (it serves to justify LLA as an MM convex majorizer for (1)).",
+    "Unstated domain convention for constrained convex domains: Section 2 states Theorem 1 unconstrained over R^p, while Section 3.3 applies it to precision matrix estimation on the open positive-definite cone {Θ ≻ 0}. The proof of Theorem 1 extends verbatim to any open convex domain U ⊆ R^p containing β̂^oracle.",
+    "Empty support / inactive-set norm conventions: The paper does not define ||β⋆_A||_min when A = ∅ or ||∇_{A^c} ℓ_n(β̂^oracle)||_max when A^c = ∅; reading (A0) and E_1 coordinate-wise (∀ j in A, |β⋆_j| > (a + 1)λ; ∀ j in A^c, |∇_j ℓ_n(β̂^oracle)| < a_1 λ) handles both edge cases cleanly.",
+    "Slack in assumption (A0): Because property (iv) holds on the closed ray [a λ, ∞), even the non-strict inequality ||β⋆_A||_min ≥ (a + 1)λ yields |β̂^(0)_j| ≥ a λ and suffices for Theorem 1 (the paper states strict > (a + 1)λ, which also facilitates Remark 3)."
+  ]
+}

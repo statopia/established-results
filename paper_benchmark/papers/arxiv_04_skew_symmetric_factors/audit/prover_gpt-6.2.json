@@ -1,0 +1,164 @@
+{
+  "paper_id": "arxiv04",
+  "paper_label": "arXiv 04",
+  "target_theorem": "Theorem 3.2",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 7,
+    "lines_per_min": 39.3
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 7466,
+    "custom_axiom_count": 7,
+    "custom_axioms_transitive_closure": [
+      "ext_bai_yin_largest_eigenvalue_theorem_bai_1999_4e38c0b2",
+      "ext_empirical_spectral_distribution_rank_inequality_db4d645b",
+      "ext_rouche_s_theorem_d7613c49",
+      "ext_semicircle_law_bai_and_silverstein_2010_theorem_6515c10a",
+      "Subtask_1:ext_bai_and_silverstein_2010_theorem_2_5_103826e3",
+      "Subtask_1:ext_bai_and_silverstein_2010_theorem_5_2_f9016d08",
+      "Subtask_1:ext_isotropic_local_semicircle_law_bloemendal_et_al_4e38c0b2"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Anna Bykhovskaya, Tomas Espana, and Jianqing Fan (2026), Skew-Symmetric Factor Models, Theorem 3.2",
+    "candidate_id": "cand_F",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "The explicit integrability hypothesis hIntegrable in Theorem_3_2 is redundant given hFourth (and unused directly in Main.lean because variance_preserving_truncation_c85215bc derives integrability from hFourth); this is a harmless standing convenience hypothesis (Type-B).",
+          "evidence": "Main.lean:16; ProvedNodes/Node_986004878_c85215bc_ecfb34b5.lean:64-78"
+        },
+        {
+          "summary": "The observed matrix sequence X is passed as an explicit parameter constrained by hSkew and hModel rather than defined inline, and skewSpikeEigenvalue uses zero-based indexing padded by 0 for j >= n; both are mathematically equivalent to the paper formulation and non-vacuous.",
+          "evidence": "Base.lean:45-52; Main.lean:24-45"
+        },
+        {
+          "summary": "Root and Subtask_1 declare separate sound external axioms for Bai & Silverstein (2010) Theorems 2.5 and 5.2 / Bai (1999) Theorem 2.12 tailored to their respective coupled-array and uncoupled-sizewise contexts, and only 2 standard classical tools (rank inequality and Rouché's theorem) are axiomatized (within the benign 1-2 threshold).",
+          "evidence": "ExternalNodes/Node_4e38c0b212aeaf238af1.lean:25; ExternalNodes/Node_6515c10a3b2a6920f75d.lean:26; ExternalNodes/Node_db4d645b77957b8d955d.lean:13; ExternalNodes/Node_d7613c4983579c33b2c2.lean:32; Subtask_1/ExternalNodes/Node_103826e30030eda123b2.lean:32; Subtask_1/ExternalNodes/Node_f9016d0889b0c03e9436.lean:28"
+        },
+        {
+          "summary": "Interface stub files (Base.lean, Subtask_1/Base.lean, Interfaces/Result_r1_122782d8907c444b8131a93df08935da.lean) contain sorry/axiom interface declarations whose compiled sorry-free proofs are supplied by Main.lean and Subtask_1/Main.lean (compiles_zero_sorry: true in machine_facts.json), and legitimate verified DomainLib lemmas (semicircleMeasure, integral_inv_sub_semicircleMeasure, efron_stein_inequality) are imported without adding custom axioms.",
+          "evidence": "Base.lean:56-91; Subtask_1/Base.lean:27-54; Interfaces/Result_r1_122782d8907c444b8131a93df08935da.lean:29-55; Main.lean:9-502; Subtask_1/Main.lean:9-316"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All definitions in Base.lean:12-52 and Subtask_1/Base.lean:14-23 (SkewSpikeNoiseIndex, skewSpikeNoise, skewSpikeSignal, skewSpikeTimesI, skewSpikeEigenvalue, skewSpikeNoiseAt) are elementary, transparent, and faithful; Vocabulary.lean and Subtask_1/Vocabulary.lean add zero hidden definitions or hardcoded conclusions.",
+        "Every core statistical assumption of Theorem_3_2 is actively used in Main.lean: hSigma in scale normalization and rescaling (Main.lean:49-74, 198-230, 482-488); hMeasurable, hIndependent, hIdentical, hMean, hVariance, hFourth in variance_preserving_truncation_c85215bc and the truncated all-moments calls (Main.lean:345-391); hOrder and hPositive in secular_spectral_localization_78580d79 and semicircle_secular_zeros_e1dc029a (Main.lean:52-55, 405-449); hOrthonormal in proving U^* U = I_{2r} (Main.lean:245-308); hSkew and hModel in hreflect and hmatrix (Main.lean:119-151, 209-219).",
+        "Non-vacuity verified: hSkew is consistent with hModel because skewSpikeSignal and skewSpikeNoise are skew-symmetric, and all spike regimes m = 0 (including r = 0), 1 <= m < r, and m = r, repeated multiplicities, critical spikes theta_j = sigma, and general sigma > 0 are non-trivially covered."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ext_bai_yin_largest_eigenvalue_theorem_bai_1999_4e38c0b2",
+        "location": "ExternalNodes/Node_4e38c0b212aeaf238af1.lean:25",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithfully formalizes Bai (1999, Theorem 2.12) for a zero-diagonal complex Hermitian matrix drawn from a single infinite i.i.d. upper-triangular array with mean zero, second absolute moment t^2 (t > 0), and finite fourth moment, giving largest eigenvalue (eigenvalues0 0) -> 2*t a.s. All integrability, measurability, and Hermiticity preconditions are explicitly present and satisfied at every call site (Node_1730264857_58f87722_963c6a8a.lean:140, Node_219004044_c30344de_0ca156c4.lean:109,115, Node_986004878_c85215bc_ecfb34b5.lean:340)."
+      },
+      {
+        "name": "ext_semicircle_law_bai_and_silverstein_2010_theorem_6515c10a",
+        "location": "ExternalNodes/Node_6515c10a3b2a6920f75d.lean:26",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithfully formalizes Bai & Silverstein (2010, Theorem 2.5) for a zero-diagonal Hermitian Wigner matrix from an infinite i.i.d. upper-triangular array with mean zero and unit second absolute moment, yielding simultaneous a.s. convergence of empirical integrals against all f in C_b(R) to DomainLib semicircleMeasure (proved equal to the variance-1 semicircle law). All integrability and measurability hypotheses are included and satisfied at Node_1730264857_58f87722_963c6a8a.lean:151 and Node_219004044_c30344de_0ca156c4.lean:121."
+      },
+      {
+        "name": "ext_empirical_spectral_distribution_rank_inequality_db4d645b",
+        "location": "ExternalNodes/Node_db4d645b77957b8d955d.lean:13",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Exact formalization of Bai & Silverstein (2010, Theorem A.43) / Lemma A.3: sup_x |F^Q(x) - F^R(x)| <= n^{-1} rank(Q - R) for n >= 1 Hermitian matrices Q, R. Since |FQ x - FR x| <= 1, the real ciSup is bounded above and exact; satisfied at Node_1113984213_3809cc3c_0876321a.lean:64 and Node_219004044_c30344de_0ca156c4.lean:214."
+      },
+      {
+        "name": "ext_rouche_s_theorem_d7613c49",
+        "location": "ExternalNodes/Node_d7613c4983579c33b2c2.lean:32",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Sound homology-form Rouché's theorem for piecewise-C^1 closed cycles homologous to 0 in open U with winding numbers in {0, 1}. Every connected component of U meeting V = {z in U \\ trace : wind z = 1} necessarily intersects trace (otherwise its boundary meets U^c with wind = 1, contradicting hHomology), so ||f - g|| < ||f|| on trace guarantees neither f nor g vanishes identically on any component meeting V, ensuring finite equal zero-multiplicity encards. Satisfied at Node_3261552040_628d093f_8d3cce4b.lean:165."
+      },
+      {
+        "name": "Subtask_1:ext_bai_and_silverstein_2010_theorem_2_5_103826e3",
+        "location": "Subtask_1/ExternalNodes/Node_103826e30030eda123b2.lean:32",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Sound formalization of Bai & Silverstein (2010, Theorem 2.5) for sizewise Hermitian Wigner matrices with independent entries on/above diagonal, i.d. real diagonals, and i.d. square-integrable (MemLp 2) off-diagonals of variance 1. Even without cross-n nesting, diagonal moments, or zero off-diagonal mean, the a.s. weak and CDF convergence to the semicircle law holds mathematically (via rank/Hoffman-Wielandt truncation with exponential Chernoff/Bernstein/Azuma tails). Satisfied at Subtask_1/ProvedNodes/Node_2470710863_09174eb2_6b05ae70.lean:192."
+      },
+      {
+        "name": "Subtask_1:ext_bai_and_silverstein_2010_theorem_5_2_f9016d08",
+        "location": "Subtask_1/ExternalNodes/Node_f9016d0889b0c03e9436.lean:28",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Sound bidirectional formalization of Bai & Silverstein (2010, Theorem 5.2) for an infinite coupled Hermitian array with i.i.d. diagonals and i.i.d. off-diagonals: a.s. convergence of both largest and smallest eigenvalues of (n+1)^{-1/2} X_{n+1} to finite c1, c2 holds iff E[X_{00}^2] < inf, E[X_{01}] = 0, E[|X_{01}|^2] = sigma^2, E[|X_{01}|^4] < inf, c1 = 2*sigma, and c2 = -2*sigma. Both directions are mathematically sound (including sigma = 0 and non-integrable off-diagonals), and the backward direction is invoked at Subtask_1/ProvedNodes/Node_1363848797_fb4f1a98_5ca581c5.lean:124."
+      },
+      {
+        "name": "Subtask_1:ext_isotropic_local_semicircle_law_bloemendal_et_al_4e38c0b2",
+        "location": "Subtask_1/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:40",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithful formalization of the isotropic local semicircle law for complex Hermitian generalized Wigner matrices (Bloemendal et al. 2014, Theorem 2.12, Eq. 2.21-2.25): independent centered upper-triangular/diagonal entries, doubly stochastic variance profile sum_j s_{ij} = 1 with flat bounds c/N <= s_{ij} <= C/N, uniform all-moments E[|sqrt(N) H_{ij}|^p] <= M_p, no constraint on E[H_{ij}^2], and uniform stochastic domination over deterministic unit vectors v, w and z in S_W(omega) with correct resolvent and Stieltjes sign conventions (Im m_sc(z) > 0 on UpperHalfPlane). Satisfied at Subtask_1/ProvedNodes/Node_4114545875_f2628bf4_ca3767cc.lean:107."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Scale reduction sigma -> 1, exact spectral reflection lambda_{n-j+1} = -lambda_j, Hermitian rank-2r factorization i S_n = U_n Theta U_n^* with U_n^* U_n = I_{2r}, and matrix determinant lemma (Lemma A.1) fully proved in Main.lean:49-334, Node_3669375063_f48ee31a_2bae2053.lean, Node_718705025_325bbd61_f76d9a91.lean, and Node_1393337731_78580d79_8140c034.lean:119-219.",
+        "P2: Semicircle law, finite-rank ESD transfer to H_n, noise spectral edge ||W_n|| -> 2, and Stieltjes transform convergence m_n(z) -> m_sc(z) via bounded continuous cutoffs fully proved in Node_219004044_c30344de_0ca156c4.lean, Node_795141110_34569677_1014f528.lean, Node_1730264857_58f87722_963c6a8a.lean, Node_1113984213_3809cc3c_0876321a.lean, and Subtask_1/ProvedNodes/Node_2470710863_09174eb2_6b05ae70.lean.",
+        "P3: Isotropic resolvent concentration (Proposition A.8) with lattice-Lipschitz grid upgrade + Borel-Cantelli + resolvent comparison + conjugation for Im(x) < 0 proved in Subtask_1/Main.lean and its 9 proved nodes; uniform compact convergence of M_n(a) and F_n(a) (Lemma A.9) and spectral exclusion (Lemma A.10) proved in Node_2825863217_05524823_7d1deec9.lean and Node_1393337731_78580d79_8140c034.lean:456-496.",
+        "P4: Limiting secular zero structure and exact multiplicities (Node_4009214408_e1dc029a_d7a390ac.lean), Rouché disk zero counting (Node_3261552040_628d093f_8d3cce4b.lean), spectral exclusion, outlier convergence, and bulk-edge sticking via Portmanteau in the all-moments case proved in Node_1393337731_78580d79_8140c034.lean.",
+        "P5: Variance-preserving truncation under finite fourth moment with simultaneous a.s. norm error ||W_n - W_n^(L)|| -> 2 tau_L (Lemma A.11), Weyl's inequality proved from scratch via Courant-Fischer subspace intersection, and countable-intersection limit transfer proved in Node_986004878_c85215bc_ecfb34b5.lean, Node_683227645_e633a192_9a2ff5e1.lean, and Main.lean:337-501."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "In Proposition A.8, instead of rescaling to zero-diagonal W_n^std = i E_n / sqrt(n-1) and combining Erdos et al. (2013b, Thm 2.3) with Bloemendal et al. (2014, Thm 2.14), the proof adds an independent fair +-n^{-1/2} Rademacher diagonal on a product space so the variance profile is flat (1/n everywhere), applies Bloemendal et al. (2014, Thm 2.12), proves the lattice-Lipschitz grid upgrade and Borel-Cantelli from scratch, compares B_n at x + i n^{-1/8} back to W_n at x via resolvent identities, and projects back to mu.",
+          "evidence": "Subtask_1/Main.lean:77-250; Subtask_1/ProvedNodes/Node_479345279_972b3fa3_922c505b.lean; Subtask_1/ProvedNodes/Node_4114545875_f2628bf4_ca3767cc.lean; Subtask_1/ProvedNodes/Node_1514115233_6267bf37_b22ad403.lean"
+        },
+        {
+          "summary": "To establish a.s. spectral gap ||W_n|| <= 2 + eta under uncoupled Assumption A.6 inside Proposition A.8, the proof pairs Bai & Silverstein Thm 5.2 on an auxiliary coupled infinite-product space (giving convergence in probability) with 32nd-moment truncation and a one-sided Efron-Stein fourth-moment concentration bound to obtain summable tail probabilities.",
+          "evidence": "Subtask_1/ProvedNodes/Node_1363848797_fb4f1a98_5ca581c5.lean; Subtask_1/ProvedNodes/Node_1073778275_eed9d6be_5a2ec772.lean; Subtask_1/ProvedNodes/Node_3020263270_cb3075d9_22e6809e.lean; Subtask_1/ProvedNodes/Node_9156368_a09698f0_577e2685.lean"
+        },
+        {
+          "summary": "In Appendix B.1, outlier and upper-edge localization are formulated via threshold counts #{i : eig n i > a} for non-zero thresholds a > 2 avoiding the finite set {rho_s}, and Lemma A.9 uses uniform continuity of det on compact matrix balls plus compact exhaustion of C \\ [-2, 2] to obtain a single simultaneous a.s. event for all compact K.",
+          "evidence": "ProvedNodes/Node_1393337731_78580d79_8140c034.lean:546-688; ProvedNodes/Node_2825863217_05524823_7d1deec9.lean:375-460"
+        },
+        {
+          "summary": "Standard classical tools including Weyl's inequality (via Courant-Fischer subspace intersection), the matrix determinant lemma, and the lattice-Lipschitz Borel-Cantelli upgrade are proved directly in Lean rather than axiomatized.",
+          "evidence": "ProvedNodes/Node_683227645_e633a192_9a2ff5e1.lean; ProvedNodes/Node_718705025_325bbd61_f76d9a91.lean; Subtask_1/ProvedNodes/Node_4114545875_f2628bf4_ca3767cc.lean"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Cross-reference typo in Proposition A.8 (Appendix A.3, p. 28) referring to '(14)' instead of the unnumbered isotropic resolvent claim.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Closed vs. open interval typo in Appendix B.1 (p. 32) defining D_l closed while treating I_l = D_l cap R as open so K_eps is compact.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Omitted infinite-array coupling in Assumption A.6 (Appendix A.3, pp. 26-27) when Lemma A.7 invokes Bai & Silverstein (2010) Theorems 2.5 and 5.2.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor notational/edge-case imprecisions: Eq. (15) stochastic domination notation and implicit n-dependence/n >= 2 in Proposition A.8, complex-valued C_b(R) cutoff in Lemma A.7(ii), isolatedness of complex zeros of F, and r = 0 handling in L > 2 + theta_1.",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "Candidate cand_F delivers a mathematically exact, non-vacuous, zero-sorry Lean 4 formalization of Theorem 3.2 in full generality (arbitrary sigma > 0, finite fourth moment, nested infinite array, arbitrary n-dependent orthonormal factor directions, arbitrary multiplicities, critical/subcritical spikes, all m in {0, ..., r}, and both spectral edges). Every one of its 7 custom axioms in the transitive closure (5 deep random-matrix external citations and 2 standard classical tools) is mathematically sound and call-site satisfied, and all 5 macro proof pillars P1-P5 are genuinely verified while catching and fixing every documented typo and coupling gap in the paper."
+  }
+}

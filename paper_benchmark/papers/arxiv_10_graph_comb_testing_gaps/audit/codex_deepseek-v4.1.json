@@ -1,0 +1,206 @@
+{
+  "paper_id": "arxiv10",
+  "paper_label": "arXiv 10",
+  "target_theorem": "Theorem 1",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 7,
+    "lines_per_min": 43.0
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 4078,
+    "custom_axiom_count": 7,
+    "custom_axioms_transitive_closure": [
+      "GraphCombTesting.ahle_binomial_even_moment",
+      "GraphCombTesting.averageTest_isPolyTimeTest",
+      "GraphCombTesting.conjecture1_low_degree_hypothesis",
+      "GraphCombTesting.finner_binomial_pair_bound",
+      "GraphCombTesting.hoeffding_vertexOverlap_le_binomial",
+      "GraphCombTesting.outlierTest_isPolyTimeTest",
+      "GraphCombTesting.IsPolyTimeTest.ite"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Theorem 1 (On Statistical-Computational Gaps in Graph Combinatorial Testing Problems)",
+    "candidate_id": "cand_A",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-callsite",
+          "summary": "conjecture1_low_degree_hypothesis omits the nonempty-support/valid-probability precondition `∀ᶠ m in atTop, k m ≤ m`. Without it, choosing `k m = m + 1` makes `kVertexSets m (m + 1) = ∅`, collapsing `mixtureMeasure m (m + 1) 1` to the zero measure and `lowDegreeSecondMoment` to `0` (via `0⁻¹ = 0`), while `outlierTest m m` satisfies `IsPolyTimeTest` and `StrongDetection`, deriving `False`. However, `∀ᶠ m in atTop, 2 ≤ k m ∧ k m ≤ m` is present in `theorem1` via `CliqueSequence k` and satisfied at the sole call site (`Formalization.lean:4069`), so `theorem1` itself is mathematically true and fixing the axiom is purely copying the already-available hypothesis.",
+          "evidence": "Formalization.lean:3467-3476 (conjecture1_low_degree_hypothesis); called at Formalization.lean:4069 (compThreshold_lower_clique) with `hclique` from Formalization.lean:3928"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Type-B sharpening: `PositivePolyOrder k` inside `CliqueSequence k` is faithfully carried in `theorem1`'s signature but unused in the proofs of `statThreshold_upper_clique`, `compThreshold_upper_clique`, `statThreshold_lower_clique`, and `compThreshold_lower_clique`. This is benign because both polynomial-order threshold equalities `IsStatThreshold k (muStatStar k)` and `IsCompThreshold k (muCompStar k)` genuinely hold for all sequences with `2 ≤ k m ≤ m` eventually (`PositivePolyOrder k` is only needed for a strict gap `muStatStar ≪ muCompStar` and scan-test superpolynomiality).",
+          "evidence": "Formalization.lean:433-438, 3486, 3659, 3820, 3928"
+        },
+        {
+          "summary": "`muStatStar` (`k^{-1/2} ∧ m/k^2`) and `muCompStar` (`1 ∧ m/k^2`) unify the piecewise regimes via `k^3/m^2 ≤ 1` and `k^2/m ≤ 1`, strictly strengthening Theorem 1 to cover critical boundary scales (`k ~ m^{2/3}`, `k ~ m^{1/2}`) and oscillating sequences while coinciding with all four polynomial regimes C1–C4.",
+          "evidence": "Formalization.lean:2959-2969, 4073-4076"
+        },
+        {
+          "summary": "The fixed-size clique prior `ν̇` is constructed directly as the uniform average over `kVertexSets m k` rather than via a random permutation `Ȧ` (Eq. (8)), yielding the exact same mixture distribution.",
+          "evidence": "Formalization.lean:16-17, 160-162"
+        },
+        {
+          "summary": "The statistical-computational gap corollary (C5) is not stated as a separate lemma; this matches Theorem 1's displayed statement in main.pdf p. 13 and follows immediately by algebra from `muStatStar` and `muCompStar`.",
+          "evidence": "Formalization.lean:2959-2969, 4073-4076"
+        },
+        {
+          "summary": "`opaque IsPolyTimeTest` together with `outlierTest_isPolyTimeTest`, `averageTest_isPolyTimeTest`, and `IsPolyTimeTest.ite` models the paper's informal real-RAM / non-uniform poly(m)-size circuit testing class (where `μ : ℕ → ℝ` and thresholds `t : ℕ → ℝ` are arbitrary real sequences per `m`, and `ite` selects between two poly-size tests using only an `m`-dependent bit; at its sole call site `:3809`, `P m` is `(k m)^2 / m ≤ 1`, computable in O(1) from `(m, k m)`).",
+          "evidence": "Formalization.lean:3445-3456, 3804-3810"
+        },
+        {
+          "summary": "Unused declarations `PolyStrongSeparation`, `lowDegree_no_strong_separation`, `lemma3_statistical_bound_i/ii`, and `lemma4_lowDegree_bound_i/ii` lie outside `theorem1`'s transitive closure (confirmed by `machine_facts.json`); note that unused `PolyStrongSeparation` omits `|·|` around the expectation difference and unused `lowDegree_no_strong_separation` also omits `∀ᶠ m, k m ≤ m`.",
+          "evidence": "Formalization.lean:1004, 1071, 1562, 1819, 3420-3441"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All core statistical objects (`Edge`, `kVertexSets`, `cliqueEdges`, `nullMeasure`, `conditionalMeasure`, `mixtureMeasure`, `mixtureDensity`, `risk`, `StrongDetection`, `outlierTest`, `averageTest`, `scanTest`, `lowDegreeSecondMoment`, `muStatStar`, `muCompStar`, `IsStatThreshold`, `IsCompThreshold`) are genuinely defined and actively used in `theorem1` (Formalization.lean:14-466, 1186-1190, 2030-2066, 2959-2969, 3458-4076).",
+        "No target conclusion or major intermediate formula is hardcoded into a definition, and `CliqueSequence k` is non-vacuous (e.g., satisfied by `k m = m / 2`).",
+        "`hpos : PositivePolyOrder k` is bound but unused in `statThreshold_upper_clique` (:3486), `compThreshold_upper_clique` (:3659), `statThreshold_lower_clique` (:3820), and `compThreshold_lower_clique` (:3928); this is a benign Type-B sharpening rather than a dead-hypothesis bypass because the threshold equalities remain mathematically true for all `2 ≤ k m ≤ m`."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "GraphCombTesting.hoeffding_vertexOverlap_le_binomial",
+        "location": "Formalization.lean:897-900",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Direct formalization of Hoeffding (1963, Theorem 4) convex ordering between `Hypergeometric(m, k, k)` (`vertexOverlapAverage m k`) and `Binomial(k, k/m)` (`binomExpect k (k/m)`) for `k ≤ m` and `ConvexOn ℝ Set.univ Φ`. Valid even at boundary cases `m = 0, k = 0, k = m`."
+      },
+      {
+        "name": "GraphCombTesting.finner_binomial_pair_bound",
+        "location": "Formalization.lean:904-908",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Sound specialization of Finner (1992, Theorem 2.1, Appendix A Lemma 6) to the Bernoulli pair interaction `exp(a * B(B-1)/2)` for `B ~ Bin(k, q)` with `k ≥ 2`, `q ∈ [0, 1]`, and arbitrary `a : ℝ` (base `1 + q^2(exp(a(k-1)) - 1) = (1-q^2) + q^2 exp(a(k-1)) > 0` for all real `a`, so `Real.rpow` is well-defined)."
+      },
+      {
+        "name": "GraphCombTesting.ahle_binomial_even_moment",
+        "location": "Formalization.lean:1275-1279",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Sound specialization of Ahle (2022, Corollary 1, Appendix A Lemma 5) to `B ~ Bin(k, k/m)` (mean `λ = k^2/m > 0`, sub-Poissonian MGF) at order `2d` for `0 < m`, `2 ≤ k ≤ m`, `1 ≤ d`, with strictly positive denominator `log(1 + 2dm/k^2)`."
+      },
+      {
+        "name": "GraphCombTesting.outlierTest_isPolyTimeTest",
+        "location": "Formalization.lean:3447-3448",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Interface axiom for `opaque IsPolyTimeTest` encoding the O(m^2) real-RAM / non-uniform poly(m)-circuit complexity of the outlier test (main.pdf Section 2.2, p. 10). Sound in the paper's informal real-RAM model; at its call site (:3805), `t m = outlierStatThreshold m (1/(m+1))` is an explicit elementary function of `m`."
+      },
+      {
+        "name": "GraphCombTesting.averageTest_isPolyTimeTest",
+        "location": "Formalization.lean:3450-3451",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Interface axiom for `opaque IsPolyTimeTest` encoding the O(m^2) real-RAM / non-uniform poly(m)-circuit complexity of the average test (main.pdf Section 2.2, p. 10). Sound in the paper's informal real-RAM model; at its call site (:3808), `t m = μ m * choose (k m) 2 / 2`."
+      },
+      {
+        "name": "GraphCombTesting.IsPolyTimeTest.ite",
+        "location": "Formalization.lean:3453-3456",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Interface axiom closing `IsPolyTimeTest` under `m`-dependent branching `if P m then Δ₁ m else Δ₂ m`. Sound under non-uniform poly(m)-size real-RAM circuits (circuit size at `m` is at most `max(size(Δ₁ m), size(Δ₂ m))`; does not branch on `y`), and at its sole call site (:3809), `P m = ((k m)^2 / m ≤ 1)` is O(1)-decidable from `(m, k m)`."
+      },
+      {
+        "name": "GraphCombTesting.conjecture1_low_degree_hypothesis",
+        "location": "Formalization.lean:3467-3476",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "Formalizes Conjecture 1 together with Proposition 1's low-degree overlap identity (Hopkins 2018; Kunisky et al. 2019; Wein 2025), but omits `∀ᶠ m in atTop, k m ≤ m`. When `k m > m`, `kVertexSets m (k m) = ∅`, making `mixtureMeasure = 0` and `lowDegreeSecondMoment = 0 ≤ 2` while `outlierTest m m` achieves `StrongDetection`, yielding `False`. At the sole call site (:4069), `∀ᶠ m, 2 ≤ k m ∧ k m ≤ m` and `∀ᶠ m, 0 < μ m` are in context and satisfied, making the slip call-site-safe."
+      },
+      {
+        "name": "GraphCombTesting.lowDegree_no_strong_separation",
+        "location": "Formalization.lean:3436-3441",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "NOT in `theorem1`'s transitive closure (0 call sites; excluded from `machine_facts.json`). Formalizes Lemma 2 (Bandeira et al. 2022) + Proposition 1's low-degree identity, but has the same missing `∀ᶠ m in atTop, k m ≤ m` precondition (when `k m = m + 1`, `mixtureMeasure = 0` allows degree-1 strong separation while `lowDegreeSecondMoment = 0`)."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Second moment risk obstruction proved from scratch in `secondMoment_risk_lower_bound` (Formalization.lean:707-794) and `no_strong_detection_of_second_moment` (:796-844); full Gaussian likelihood-ratio density and overlap reduction proved from scratch in `conditionalMeasure_eq_withDensity` (:315), `mixtureMeasure_eq_withDensity` (:380), `card_cliqueEdges_inter_cliqueOverlap` (:527), and `integral_mixtureDensity_sq` (:531-583); low-degree overlap identity and Conjecture 1 bridged via `lowDegreeSecondMoment` (:1186) and `conjecture1_low_degree_hypothesis` (:3467, invoked at :4069).",
+        "P2: Finite-sample risk bounds for outlier, average, and scan tests all proved from scratch via Mathlib sub-Gaussian tail bounds (`sum_centered_hasSubgaussianMGF` :1930, `outlierTest_risk_le` :2161, `averageTest_risk_le` :2271, `scanTest_risk_le` :2421, `proposition2_outlier` :2433, `proposition2_average` :2502, `proposition2_scan` :2565) with asymptotic vanishing risk (`scanTest_risk_le_target_eventually` :3041, `averageTest_risk_le_target_eventually` :3203, `outlierTest_risk_le_target_eventually` :3323) and poly-time interface (:3445-3456).",
+        "P3: Statistical lower bound verified via convexity (`convexOn_exp_overlapKernel` :866), Hoeffding convex ordering (`hoeffding_vertexOverlap_le_binomial` :897), Finner decoupling (`finner_binomial_pair_bound` :904), Appendix B.3 Eq. (18) (`integral_mixtureDensity_sq_le_exp` :920-991), and exponential control (`exp_sub_one_le_mul_exp` :993, `integral_mixtureDensity_sq_le_exp_unified` :2803-2845; standalone `lemma3_statistical_bound_i/ii` also proved at :1004, :1071).",
+        "P4: Low-degree computational lower bound verified via `C(H,2) ≤ H^2/2` (`cast_choose_le_sq_half` :1261), Hoeffding convex ordering, and Ahle sub-Poissonian moment bound (`ahle_binomial_even_moment` :1275) yielding Appendix B.4 Eq. (19) (`lowDegreeSecondMoment_le_series` :1281-1365), followed by geometric series control (`lowDegreeSeriesTerm_le_unified` :2702, `lowDegreeSeries_le_two_of_unified` :2759) at degree `D_m = ⌈(log C(m,2))^2⌉` (:3905; standalone `lemma4_lowDegree_bound_i/ii` also proved at :1562, :1819).",
+        "P5: Asymptotic polylogarithmic-vs-polynomial assembly verified in `tendsto_log_rpow_mul_rpow_neg` (:2849), `eventually_const_sqrt_log_le_rpow` (:2888), `statThreshold_upper_clique` (:3481), `compThreshold_upper_clique` (:3654), `statThreshold_lower_clique` (:3816), `compThreshold_lower_clique` (:3923), and `theorem1` (:4073-4076)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Lemma 1 replaces Bretagnolle-Huber + Jensen with a direct quadratic minorizer of `min 1 (L x)` yielding risk `≥ 1 - C/4` (`C ≤ 2`) or `≥ C⁻¹` (`C > 2`), which is sharper and completely axiom-free.",
+          "evidence": "Formalization.lean:707-794"
+        },
+        {
+          "summary": "Testing upper bounds use risk schedule `riskTarget m = 1 / (m + 1)` instead of `1 / log m` and `log C(m, k) ≤ k log m` instead of `k log(em/k)` (both listed as replaceable local techniques in P2).",
+          "evidence": "Formalization.lean:2949-2957, 2971, 3041-3407"
+        },
+        {
+          "summary": "Statistical lower bound assembly in `statThreshold_lower_clique` applies the unified bound `integral_mixtureDensity_sq_le_exp_unified` directly to Eq. (18) (`integral_mixtureDensity_sq_le_exp`), bypassing the separate regime split of `lemma3_statistical_bound_i/ii` (which are also proved in the file) and additionally covering critical boundary sequences.",
+          "evidence": "Formalization.lean:2803-2845, 3816-3903"
+        },
+        {
+          "summary": "Low-degree lower bound assembly in `compThreshold_lower_clique` applies the unified Padé lower bound `log(1 + x) ≥ 2x / (x + 2)` (`lowDegreeSeriesTerm_le_unified`, `lowDegreeSeries_le_two_of_unified`) at `D_m = ⌈(log C(m,2))^2⌉` directly to Eq. (19) (`lowDegreeSecondMoment_le_series`), replacing the Case 1 ratio test and Case 2 `log(1+2x) ≥ x` split (though `lemma4_lowDegree_bound_i/ii` are also proved in the file).",
+          "evidence": "Formalization.lean:2702-2801, 3905-4072"
+        },
+        {
+          "summary": "Proposition 1's full Gaussian second-moment identity is proved from scratch (`integral_mixtureDensity_sq`), while the three external inequalities (Hoeffding 1963, Finner 1992, Ahle 2022) are axiomatized directly in their specialized binomial/hypergeometric forms.",
+          "evidence": "Formalization.lean:531-583, 897-908, 1275-1279"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "G1_degree_log_n_vs_log_m_and_missing_floor: passing from D_m = floor((log m)^{1+ε}) to Conjecture 1's D_n ≥ (log n)^{1+ε'}",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G2_implicit_definition_and_range_of_k: informal positive polynomial order and implicit 2 ≤ k_m ≤ m",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G3_critical_boundary_regimes_omitted: critical scales k ~ m^{2/3} and k ~ m^{1/2} excluded by piecewise << / >>",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G4_sign_convention_on_mu: nonzero μ in Section 1.1 vs. μ > 0 in Section 2 Eq. (5) & Proposition 2",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G5_unproved_foundational_statements_in_main_text: Proposition 1 (low-degree half) and Lemma 2 imported without proof (note: full Gaussian second-moment half of Proposition 1 is actually proved from scratch in integral_mixtureDensity_sq)",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "G6_informal_polytime_model_and_conjecture_status: informal poly-time computability on R^n and Conjecture 1",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "G7_small_m_and_delta_dependence_in_lemma_4: m ≥ 3 for D ≥ 1 and δ-dependence of C in Lemma 4(i)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G8_meta_page_span_includes_corollary_1: scoping Theorem 1 (fixed-size clique) separately from optional Corollary 1 (random-size clique)",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_A is a strong, zero-sorry Lean 4 formalization of Theorem 1 that faithfully builds the fixed-size planted-clique Gaussian testing model, proves Lemma 1, Proposition 1's full Gaussian second-moment identity, and all three Proposition 2 testing risk bounds from scratch, and cleanly executes every macro proof pillar (P1–P5) while even extending the thresholds uniformly across the critical boundaries k ~ m^{2/3} and k ~ m^{1/2}. Its sole substantive defect is a localized, call-site-safe precondition omission in `conjecture1_low_degree_hypothesis` (Formalization.lean:3467), which omits `∀ᶠ m in atTop, k m ≤ m` (making the axiom inconsistent for `k m > m`, though `CliqueSequence k` already supplies and satisfies `2 ≤ k m ≤ m` at the sole call site `:4069`), yielding scores of 4 (Medium-High) for Statement & Axiom Faithfulness and 5 (High) for Proof-Route Faithfulness."
+  }
+}

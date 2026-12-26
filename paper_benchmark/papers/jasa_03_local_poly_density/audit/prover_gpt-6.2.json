@@ -1,0 +1,123 @@
+{
+  "paper_id": "jasa03",
+  "paper_label": "JASA 03",
+  "target_theorem": "Theorem 1",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 137.6
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 5609,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Cattaneo, Jansson, and Ma (2020), Simple Local Polynomial Density Estimators, Theorem 1 (Distributional Approximation)",
+    "candidate_id": "cand_C",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Four paper standing assumptions carried faithfully in Theorem_1 are not syntactically invoked by the sharper proof (Type-B benign): kernel symmetry hKSymm, kernel unit-integral normalization hKNorm (positive rescaling of K cancels identically in betaHat, bias, and variance), and global PDF measurability/nonnegativity hDensityMeas/hDensityNonneg (hDensity alone yields law << volume, and local_window_calculus_473f0547 recovers a continuous nonnegative local density g = derivWithin F I via FTC from hCDF and hSmooth).",
+          "evidence": "Main.lean:16,22,25,61-63; ProvedNodes/Node_1430196727_473f0547_b8ae7478.lean:159-174"
+        },
+        {
+          "summary": "Explicit pointwise derivative identification hDensityAt and hDensityEval (f = derivWithin F S at xLimit and eventually at xEval n), redundant membership hEvalMem, and measurability hBetaMeas are standard Lean measure-theory precision matching the paper's one-sided derivative PDF definition and ensuring f(xEval n) is not altered on a Lebesgue null set.",
+          "evidence": "Main.lean:20,32-36"
+        },
+        {
+          "summary": "Support interval assumption hInterval : S.OrdConnected with S = law.support covers all bounded and unbounded intervals (R, [x_L, inf), (-inf, x_U], [x_L, x_U]) matching SA Assumption 1 while preserving Main Paper Assumption 1's weaker local C^{p+1} smoothness and local positivity f(xLimit) > 0.",
+          "evidence": "Main.lean:14,18-20"
+        },
+        {
+          "summary": "Base.lean declares a private Theorem_1 interface stub with sorry while Main.lean provides the compiled, sorry-free proof with zero custom axioms; optional SA extensions (v = 0, v >= 2, joint multivariate CLT, Theorem 2) are omitted as permitted.",
+          "evidence": "Base.lean:70-120; Main.lean:9-475"
+        },
+        {
+          "summary": "Two helper nodes independently prove strict positivity of the min-kernel energy (via Fubini and via integration by parts) and both are used by separate lemmas; this internal duplication is strictly benign.",
+          "evidence": "ProvedNodes/Node_427564989_148f2d35_13ddf761.lean:13; ProvedNodes/Node_831930683_7394ff65_dc4eaa1a.lean:13"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or bypass: Base.lean:14-62 defines lpDensityBasis, lpDensitySlopeVector, lpDensityEDF, lpDensityLoss, lpDensityRegion, lpDensityA, lpDensitya, lpDensityB, and lpDensityEvaluationRegime literally from the paper, and Theorem_1 characterizes betaHat via global weighted least-squares minimization IsMinOn (lpDensityLoss ...) Set.univ (Main.lean:36-37) rather than assuming a closed-form or nonsingular formula.",
+        "Non-vacuous: all hypotheses are jointly satisfied by standard continuous distributions on bounded/unbounded intervals (e.g., Uniform[0,1], Exp(1), N(0,1)), compactly supported kernels including discontinuous uniform and continuous triangular kernels, all p >= 1, MSE-optimal bandwidths h_n = (n+1)^{-1/(2p+1)}, and any measurable WLS minimizer across fixed interior, fixed boundary, and drifting near-boundary sequences.",
+        "All core statistical model objects, smoothness (hSmooth), positivity (hDensityPos), kernel support/nonnegativity/continuity (hKNonneg, hKSupport, hKCont), bandwidth rates (hhPos, hhZero, hRate for n*h^2 -> inf, hOrder for n*h^{2p+1} = O(1)), and evaluation regimes (hRegime) are actively invoked across Main.lean and all 12 ProvedNodes modules.",
+        "The only unused hypotheses in Theorem_1 (hDensityMeas, hDensityNonneg at Main.lean:16; hKSymm at Main.lean:22; hKNorm at Main.lean:25) are benign Type-B standing paper assumptions not required by the sharper proof."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Matrix representation and exact four-term stochastic decomposition proved from WLS first-order optimality hFirstOrder and normal equations hNormal (ProvedNodes/Node_3796555902_929bdffe_cdad34e7.lean:223-305) together with exact algebraic EDF split hDecomp carrying the exact (1 - 1/n) prefactor on L_n and integral projection hProjection (ProvedNodes/Node_1217495403_84593b36_0241c8ad.lean:255-355).",
+        "P2: Gram matrix consistency and asymptotic invertibility across interior, lower-boundary, and upper-boundary regimes proved via local window calculus and affine change-of-variables (ProvedNodes/Node_1430196727_473f0547_b8ae7478.lean:13,219-322; ProvedNodes/Node_3748574993_fe0828bf_c31fb0d5.lean:13), sharpened O(h_n) bias and O((n*h_n)^{-1}) variance bounds (ProvedNodes/Node_1055422161_48f992b1_e9cba6a4.lean:284-355,482-509), and strict positive definiteness/invertibility of S_{p,x} and A(x_n) (ProvedNodes/Node_2416508317_e3e959d2_0f9a9791.lean:49-155; ProvedNodes/Node_1755601311_5ae3e5d3_4b94e302.lean:323-391).",
+        "P3: Leading smoothing bias expansion and leave-in bias negligibility proved via uniform (p+1)-th order Taylor expansion with o(h_n^{p+1}) remainder (ProvedNodes/Node_1430196727_473f0547_b8ae7478.lean:446-555), o(h_n^{p+1}) bias error and O(h_n^{2p+2}/(n*h_n)) variance bound on B_hat_S (ProvedNodes/Node_1055422161_48f992b1_e9cba6a4.lean:391-471,510-533) combined with n*h_n^{2p+1} = O(1) (ProvedNodes/Node_3796555902_929bdffe_cdad34e7.lean:595-606,662-673,827-835), and O(n^{-2}) second-moment bound on leave-in bias D_n (ProvedNodes/Node_1217495403_84593b36_0241c8ad.lean:578-636; ProvedNodes/Node_3796555902_929bdffe_cdad34e7.lean:674-682).",
+        "P4: Exact asymptotic variance and triangular-array CLT for linear term L_n proved via Fubini covariance identity (ProvedNodes/Node_16362754_231d47b7_51612112.lean:13), unified O(h_n^2)-accurate variance expansion for the scalar projected score across all regimes (ProvedNodes/Node_764968569_0bc3f742_af00919a.lean:17), strict positivity of variance V_cal(x_n) > 0 (ProvedNodes/Node_427564989_148f2d35_13ddf761.lean:13; ProvedNodes/Node_831930683_7394ff65_dc4eaa1a.lean:13; ProvedNodes/Node_1755601311_5ae3e5d3_4b94e302.lean:459-490), uniform L^inf score bound hPsiBound and direct Lindeberg check hLind feeding the verified DomainLib Lindeberg-Feller CLT (Main.lean:221-337).",
+        "P5: Degenerate second-order U-statistic remainder bound and Slutsky assembly proved from scratch via ordered degenerate kernel orthogonality (ProvedNodes/Node_3071177484_d5f00de8_178ef4d1.lean:13), establishing both general O((n^2*h_n)^{-1}) and boundary O(n^{-2}) second-moment bounds on R_n (ProvedNodes/Node_1217495403_84593b36_0241c8ad.lean:691-795), perturbation/contraction linearization closing the Gram-substitution gap (ProvedNodes/Node_3796555902_929bdffe_cdad34e7.lean:652-661,715-885), and Slutsky weak-convergence assembly to gaussianReal 0 1 (Main.lean:383-474)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves a scalar triangular-array CLT directly for the projected density score (v = 1) using a uniform L^inf bound to verify Lindeberg's condition directly (Lindeberg sum eventually 0) rather than Cramér-Wold plus the paper's 4th-moment Lyapunov integral calculation.",
+          "evidence": "Main.lean:221-337"
+        },
+        {
+          "summary": "Computes the asymptotic variance of the projected score uniformly across interior and both boundary regimes using equivalent-kernel moment identities (int_J ell = 0, int_J u*ell = 1) and energy positivity identities (via Fubini and integration by parts) instead of expanding all matrix cross-terms separately in three cases.",
+          "evidence": "ProvedNodes/Node_764968569_0bc3f742_af00919a.lean:465-575; ProvedNodes/Node_2416508317_e3e959d2_0f9a9791.lean:178-216; ProvedNodes/Node_427564989_148f2d35_13ddf761.lean:13; ProvedNodes/Node_831930683_7394ff65_dc4eaa1a.lean:13"
+        },
+        {
+          "summary": "Bounds the second moment of the asymmetric ordered double sum sum_{i != j} directly (bounding the reverse cross-term E[K_ij K_ji] <= B via AM-GM) rather than symmetrizing into unordered pairs sum_{i < j} U_ij.",
+          "evidence": "ProvedNodes/Node_3071177484_d5f00de8_178ef4d1.lean:13,118-137"
+        },
+        {
+          "summary": "Uses an explicit matrix-perturbation contraction bound hAbsorb directly on the normal equations instead of inverting G_n via Continuous Mapping Theorem, cleanly handling the vanishing-probability singular-Gram event without fallback definitions.",
+          "evidence": "ProvedNodes/Node_3796555902_929bdffe_cdad34e7.lean:715-755"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Substantial gap in SA Proof of Theorem 1 (Section 7.5) when substituting S_hat_{p,x}^{-1} for [f(x) S_{p,x}]^{-1} in L_hat for interior x (requires O(h) Gram bias rather than Lemma 1's o(1) to control h^{-1/2} * ||S_hat - f S||).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Exact algebraic slip in SA Section 2.2 numerator decomposition omitting -(1/n) L_hat (exact prefactor is (n-1)/n rather than 1).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Factor-of-2 error in the leading variance constant of SA Lemma 4 (2/(n^2 h) vs. 1/(n^2 h)) and unproved cross-term bounds.",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Missing proofs of invertibility of S_{p,x} (A(x)) and strict positivity of V_cal(x), plus minor Assumption 2 and finite-sample measurability/singularity omissions.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Inconsistent p = 0 claim in SA Theorem 1 contradicting n*h^2 -> inf and n*h^{2p+1} = O(1) as well as C^2 smoothness and existence of e_1.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Imprecise Lyapunov fourth-moment derivation in SA Proof of Lemma 3 (SA Section 7.3).",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Minor notational/formulation discrepancies between Main Paper and SA (missing transpose in Gamma_{p,x}, c in [0,1] vs. [0,1), R vs. truncated boundary integration domains, local vs. global smoothness and boundary geometry).",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_C is a complete, zero-sorry, zero-custom-axiom formalization of Cattaneo, Jansson, and Ma (2020) Theorem 1 that faithfully captures the raw-sample WLS local polynomial density estimator, all polynomial orders p >= 1, general bounded and unbounded interval supports, MSE-optimal bandwidth rates n*h^{2p+1} = O(1), and full interior, exact-boundary, and drifting near-boundary adaptivity, while also proving non-degeneracy det(A_n) != 0 and V(x_n) > 0. Every macro proof pillar (P1-P5) is genuinely verified in Lean, and the proof explicitly catches and closes the paper's substantial SA Section 7.5 Gram-substitution gap, missing -(1/n)L_n factor, and missing invertibility/positivity proofs."
+  }
+}

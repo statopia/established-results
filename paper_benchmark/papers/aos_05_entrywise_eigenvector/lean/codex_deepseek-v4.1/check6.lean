@@ -1,0 +1,22 @@
+import Mathlib
+open Matrix
+
+#check Matrix.IsHermitian.eigenvectorUnitary
+#check Matrix.IsHermitian.eigenvectorUnitary_apply
+#check Matrix.IsHermitian.mulVec_eigenvectorBasis
+#check Unitary.coe_star_mul_self
+#check Unitary.coe_mul_star_self
+#check Matrix.unitaryGroup
+#check Matrix.submatrix
+#check Matrix.submatrix_mul
+#check Matrix.submatrix_one
+#check Matrix.submatrix_transpose
+#check Matrix.submatrix_mul_equiv
+#check Matrix.diagonal_submatrix
+#check Matrix.mul_submatrix_one
+#check Matrix.submatrix_transpose
+#check Fin.castLE
+#check Fin.natAdd
+#check Matrix.reindex
+#check Equiv.ofInjective
+#check Matrix.mulVec_submatrix

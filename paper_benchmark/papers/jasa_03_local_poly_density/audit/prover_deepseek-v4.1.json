@@ -1,0 +1,148 @@
+{
+  "paper_id": "jasa03",
+  "paper_label": "JASA 03",
+  "target_theorem": "Theorem 1",
+  "system": "Statopia Prover + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 4,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 4,
+    "custom_axioms": 1,
+    "lines_per_min": 102.0
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 33844,
+    "custom_axiom_count": 1,
+    "custom_axioms_transitive_closure": [
+      "ExternalRevision_73201e3fa3882a65eeac08b6413cc4e6ffe99e2882d1841613000d4a167e342b.citation (ExternalNodes/Node_6541b493aae199e08410.lean:19)"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Cattaneo, Jansson, and Ma (2020), Simple Local Polynomial Density Estimators, Theorem 1 (Distributional Approximation)",
+    "candidate_id": "cand_E",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-scope-minor",
+          "summary": "Omits the drifting near-boundary evaluation-point sequence regime x_n = x_L + c * h_n / x_n = x_U - c * h_n (c in (0, 1)) with asymmetric truncated domains [-c, 1] and [-1, c]. Theorem_1 quantifies over a single fixed evaluation point (x : ℝ), so as h_n -> 0 the active scaled support stabilizes only to the three fixed-point regimes [-1, 1] (interior), [0, 1] (exact lower boundary), and [-1, 0] (exact upper boundary).",
+          "evidence": "Interfaces/Result_r2_051b3c72f835482596bab792cf4058b5.lean:22 (Theorem_1), Base.lean:133, ProvedNodes/Node_3168759830_035da720_392dd60f.lean:34-39 (scaled_support_eventually_interval_035da720)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Standing assumptions hK_symm (kernel symmetry) and hX_ident (implied by hX_law) are faithfully carried in Theorem_1's signature but unused in the sharper Lean proof (benign Type-B).",
+          "evidence": "Interfaces/Result_r2_051b3c72f835482596bab792cf4058b5.lean:34,38,176"
+        },
+        {
+          "summary": "The dependent-type measurability parameter hZ_meas : ∀ n, AEMeasurable (standardizedEstimator ν X p K x h n) μ is required solely to construct lawSequence as a ProbabilityMeasure ℝ and holds automatically from hX_meas, hK_cont, and hK_support.",
+          "evidence": "Interfaces/Result_r2_051b3c72f835482596bab792cf4058b5.lean:47-48"
+        },
+        {
+          "summary": "Base.lean:128-167 declares a private Theorem_1 stub with sorry for interface specification, whereas Interfaces/Result_r2_051b3c72f835482596bab792cf4058b5.lean:17-1022 provides the compiled, zero-sorry proof.",
+          "evidence": "Base.lean:128-167, Interfaces/Result_r2_051b3c72f835482596bab792cf4058b5.lean:17-1022"
+        },
+        {
+          "summary": "Assumption 2 is faithfully formalized without requiring ∫ K = 1 (strictly more general since positive scaling cancels identically in f_hat(x), biasCoeff, and varianceCoeff), using closure (Function.support K) = Set.Icc (-1) 1 and ContinuousOn K (Set.Icc (-1) 1), which allows kernels with jump discontinuities at +/-1 such as the uniform kernel.",
+          "evidence": "Base.lean:150-153, Interfaces/Result_r2_051b3c72f835482596bab792cf4058b5.lean:37-40"
+        },
+        {
+          "summary": "betaHat is defined directly via the normal equations (gramMatrix)⁻¹.mulVec responseVector using Mathlib's Matrix.inv (nonsing_inv), which coincides with the unique WLS minimizer on the asymptotically full-probability event det(gramMatrix) ≠ 0.",
+          "evidence": "Base.lean:83-109, ProvedNodes/Node_688060477_4ecee895_fa1e347b.lean:67-69"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All core statistical model objects and domain assumptions in Interfaces/Result_r2_051b3c72f835482596bab792cf4058b5.lean:17-55 (p >= 1, general bounded/unbounded support ν with local OrdConnected ContDiffOn ℝ (p + 1) CDF, continuous F, f(x) > 0, raw-sample EDF empiricalCDF evaluated at X_k, compactly supported kernel K on [-1, 1], h_n > 0, h_n -> 0, n * h_n^2 -> ∞, and n * h_n^(2p+1) = O(1) without undersmoothing) are faithfully defined in Base.lean:19-125 and genuinely invoked throughout the proof.",
+        "No target conclusion or intermediate asymptotic identity is hardcoded into any definition; the theorem is mathematically true and non-vacuous (e.g., satisfied by h_n = n^(-1/(2p+1)), uniform or triangular kernels, and C^(p+1) densities on bounded or unbounded intervals).",
+        "Standing assumptions hK_symm (Interfaces/Result_r2_051b3c72f835482596bab792cf4058b5.lean:38) and hX_ident (line 34, redundant given hX_law) are carried faithfully in the signature and unused in the proof, which is benign (Type-B)."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ExternalRevision_73201e3fa3882a65eeac08b6413cc4e6ffe99e2882d1841613000d4a167e342b.citation",
+        "location": "ExternalNodes/Node_6541b493aae199e08410.lean:19",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "States the classical 1D Plancherel/Schoenberg Fourier energy-kernel identity: for any g ∈ L¹(ℝ) with support(g) ⊆ [-1, 1] and ∫ g = 0, letting ĝ(ξ) = ∫ g(u) e^{-iξu} du, there exists c₀ > 0 (specifically c₀ = 1/(2π)) such that -(1/2) ∬ |u - v| g(u) g(v) du dv = c₀ ∫ ‖ĝ(ξ)‖² / ξ² dξ ≥ 0, with strict positivity iff ¬(g = 0 a.e.). Completely sound in Lean 4 / Mathlib with no missing integrability or measurability preconditions: the continuous compactly supported antiderivative G(t) = ∫_{-1}^t g(u) du lies in L¹(ℝ) ∩ L²(ℝ) with Ĝ(ξ) = ĝ(ξ)/(iξ) for ξ ≠ 0, so by Plancherel ‖ĝ(ξ)‖²/ξ² = ‖Ĝ(ξ)‖² is Lebesgue integrable with integral 2π ∫ G(t)² dt = -π ∬ |u - v| g(u) g(v), and G ≡ 0 iff g = 0 a.e. by Lebesgue differentiation. Both call sites (ProvedNodes/Node_3002000552_fa317d89_ca65516d.lean:755 and ProvedNodes/Node_2374425895_57af4f65_b2c4aec7.lean:534) prove all hypotheses for piecewise continuous compactly supported g with ∫ g = 0 and ∫ u g(u) = 1/f ≠ 0. Only 1 custom axiom is used in the entire formalization."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "macro_pillars_verified": [
+        "P1: Matrix scaling (gramMatrix = D * mF * D, responseVector = D * respU), normal-equation estimator expansion on det(mF) ≠ 0, and exact Hoeffding decomposition of the empirical-minus-population response into smoothing bias Bs, linear projection P, diagonal leave-in term Dfun (including the exact -(1/n) projection correction), and symmetrized degenerate 2nd-order U-statistic Sfun (ProvedNodes/Node_4123427625_40ebe71d_caba39d3.lean:226-660, ProvedNodes/Node_1654223908_2ddad5be_32f1d4f7.lean:565-650, ProvedNodes/Node_3945624028_260c489a_edc94394.lean:25-110).",
+        "P2: Local Radon-Nikodym density representation of ν on support ν ∩ (x - δ, x + δ), sharpened O_P(h + (nh)^(-1/2)) Gram matrix concentration, positive definiteness and uniform inverse bound of asymptoticA across fixed interior and exact boundary points, P(det(m) = 0) -> 0, and Neumann matrix-inverse perturbation Δ = O_P(h + (nh)^(-1/2)) (ProvedNodes/Node_3289032088_e21047d6_6173ce77.lean, Node_3053307483_b3082e74_32ad6dcd.lean, Node_1721455645_74fd2dd7_261d0241.lean, Node_1949350102_7eee932c_cfa9c75f.lean, Node_1358958808_eba17da5_2f98997e.lean, Node_483861424_95a9e482_135a5f00.lean, Node_688060477_4ecee895_fa1e347b.lean).",
+        "P3: (p+1)-th order Peano Taylor expansion of F on the support, exact leading smoothing bias (n * h^(p+2)) • asymptoticVecA with O(n * h^(2p+3)) variance bound giving o_P(√n * h^(3/2)) remainder under n * h^(2p+1) = O(1), and L² bound on the diagonal leave-in term Dfun (ProvedNodes/Node_763875904_7f04b18c_24ff4020.lean, Node_3229132710_f66b8a4d_d0aa4abf.lean, Node_434943170_d537f9dd_af166dab.lean, Node_1595561631_c07b4881_4c8e9f47.lean, Node_1654223908_2ddad5be_32f1d4f7.lean:749-862).",
+        "P4: Exact Fubini covariance and O(h^4) asymptotic variance expansion Var(Z_{n,0}) = h^3 * V_n + O(h^4) for the projected linear influence summand, strict positivity 0 < c_V ≤ V_n ≤ C_V via reduction to -(f^3/2) ∬ |u - v| g(u) g(v) plus the classical Fourier energy-kernel tool, and triangular-array Lyapunov fourth-moment CLT via Statlib's verified Lindeberg-Feller CLT (ProvedNodes/Node_3525112381_b31b3f97_d05d2cb8.lean, Node_876651760_04d73484_82d6f925.lean, Node_133961620_74f84ef8_658d0d80.lean, Node_3002000552_fa317d89_ca65516d.lean, Node_2374425895_57af4f65_b2c4aec7.lean, Node_4126259943_f5592974_5a9059bd.lean, Interfaces/Result_r2_051b3c72f835482596bab792cf4058b5.lean:473-574).",
+        "P5: Pairwise orthogonality and exact ((n-1)/(2n)) variance calculation for the degenerate second-order U-statistic Sfun giving E[‖Un‖²] ≤ C_U * h_n and o_P(1) scaled contribution under n * h^2 -> ∞, rigorous control of all five remainder terms R1..R5 (including the sharpened Δ_n · P_n interior substitution bound), and Slutsky weak-convergence assembly via verified Statlib slutsky_add (ProvedNodes/Node_1805123318_d1602339_d3bcaa8a.lean, Node_1654223908_2ddad5be_32f1d4f7.lean, Node_3824961346_2f433c89_7e233fef.lean, Node_4123427625_40ebe71d_caba39d3.lean:1420-1913, Interfaces/Result_r2_051b3c72f835482596bab792cf4058b5.lean:575-1022)."
+      ],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "The drifting near-boundary sequence branch (x_n = x_L + c * h_n and x_n = x_U - c * h_n for c in (0, 1), producing asymmetric truncated intervals [-c, 1] and [-1, c]) is omitted across the support-limit and variance-positivity modules, which restrict the limiting interval I to {[-1, 1], [0, 1], [-1, 0]}.",
+          "evidence": "ProvedNodes/Node_3168759830_035da720_392dd60f.lean:34-39, ProvedNodes/Node_1358958808_eba17da5_2f98997e.lean:39-40, ProvedNodes/Node_3002000552_fa317d89_ca65516d.lean:33, ProvedNodes/Node_2374425895_57af4f65_b2c4aec7.lean:31"
+        }
+      ],
+      "minor_local_detours": [
+        {
+          "summary": "Uses an exact Hoeffding decomposition C_n - P_n = Dfun + Sfun and a Cauchy-Schwarz L² bound E[|Dfun|²] = O(h_n) rather than bounding B_hat_LI separately as O_P(n^(-1)); the resulting scaled remainder still vanishes at rate O_P((n * h^2)^(-1/2)).",
+          "evidence": "ProvedNodes/Node_1654223908_2ddad5be_32f1d4f7.lean:565-862"
+        },
+        {
+          "summary": "Proves the scalar triangular-array CLT directly for the projected density score using a uniform L^∞ bound |Z_{n,j}| ≤ C_Z * h_n to verify Lyapunov's fourth-moment condition (O((n * h^2)^(-1)) -> 0) and reduce to Statlib's Lindeberg-Feller CLT, avoiding Cramér-Wold and the paper's 4-fold integral expansion.",
+          "evidence": "Interfaces/Result_r2_051b3c72f835482596bab792cf4058b5.lean:473-574, ProvedNodes/Node_4126259943_f5592974_5a9059bd.lean:105-225"
+        },
+        {
+          "summary": "Establishes strict variance positivity V_cal(x) > 0 by rewriting q' B q = -(f^3/2) ∬ |u - v| g(u) g(v) and applying the single classical Fourier/Plancherel energy-kernel axiom instead of integrating by parts to ∫ G(t)² dt > 0.",
+          "evidence": "ProvedNodes/Node_3002000552_fa317d89_ca65516d.lean:536-775, ProvedNodes/Node_2374425895_57af4f65_b2c4aec7.lean:380-558, ExternalNodes/Node_6541b493aae199e08410.lean:19"
+        },
+        {
+          "summary": "Uses an explicit Neumann-series matrix-inverse perturbation bound (1 + A⁻¹ E)⁻¹ rather than the Continuous Mapping Theorem for matrix inversion.",
+          "evidence": "ProvedNodes/Node_483861424_95a9e482_135a5f00.lean:72-120"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Substantial gap in SA Section 7.5 when substituting S_hat_{p,x}^{-1} for [f(x) S_{p,x}]^{-1} in L_hat for interior x (SA Lemma 1's o(1) deterministic bias is insufficient against the O_P(n^(-1/2)) zeroth coordinate)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Exact algebraic slip in SA Section 2.2 numerator decomposition omitting -(1/n) L_hat",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Factor-of-2 error in the leading variance constant of SA Lemma 4 (2/(n^2 h) vs true 1/(n^2 h)) and unproved cross-terms",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing proofs of positive definiteness/invertibility of S_{p,x} (A(x)) and strict positivity V_cal(x) > 0, plus Assumption 2 support/measurability and singular-Gram convention omissions",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Inconsistent p = 0 claim in SA Theorem 1",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Imprecise Lyapunov fourth-moment 4-fold integral derivation in SA Section 7.3 (Proof of Lemma 3)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Minor notational discrepancies (missing transpose in SA Gamma_{p,x}, local vs global support regularity)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Drifting near-boundary evaluation sequences x_n = x_L + c * h_n / x_n = x_U - c * h_n (c in (0, 1)) from SA Section 1.2 / Main Paper Section 3",
+          "handling": "bypassed_and_missed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_E is a rigorous, compiled, zero-sorry Lean 4 formalization of Cattaneo, Jansson, and Ma (2020) Theorem 1 that faithfully preserves the raw-sample WLS estimator, all polynomial orders p >= 1, general bounded/unbounded supports, non-undersmoothed bandwidth rates (nh^2 -> ∞, nh^(2p+1) = O(1)), exact bias/variance constants, and all five macro proof pillars while catching and fixing the paper's major technical gaps (including the interior S_hat^{-1} L_hat substitution gap, the exact Hoeffding -(1/n) L_hat term, the Lemma 4 factor-of-2 variance slip, and Gram positive definiteness). Its sole retained custom axiom is a sound classical Fourier/Plancherel energy-kernel positivity tool satisfied at both call sites. Both Statement Faithfulness and Proof-Route Faithfulness receive 4 (Medium-High) solely due to one localized scope omission: Theorem_1 fixes the evaluation point (x : ℝ), covering fixed interior and exact lower/upper boundary points while omitting drifting near-boundary sequences x_n = x_L + c * h_n / x_U - c * h_n (c in (0, 1))."
+  }
+}

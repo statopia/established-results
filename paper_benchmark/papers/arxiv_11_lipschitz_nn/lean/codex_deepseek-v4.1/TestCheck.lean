@@ -1,0 +1,10 @@
+import Balanced
+import Serial
+import Mathlib
+#check Matrix.l2_opNorm_mulVec
+#check Matrix.l2_opNorm_conjTranspose
+#check EuclideanSpace.single
+#check EuclideanSpace.norm_single
+#check WithLp.toLp
+#check Pi.norm_def
+#check pi_norm_le_iff_of_nonneg

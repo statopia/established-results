@@ -1,0 +1,110 @@
+{
+  "paper_id": "arxiv11",
+  "paper_label": "arXiv 11",
+  "target_theorem": "Theorem 4.1",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 67.9
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 13827,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Jiaxin Shi, Ziyuan Chen, Jian Huang, and Hansheng Wang (2026), Theorem 4.1 (thm:lnn-holder-approx)",
+    "candidate_id": "cand_A",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "HolderOnCube explicitly includes ContDiffOn ℝ (degree s : ℕ) f (cube d) to specify continuous differentiability through order u = ceil(s) - 1 up to the boundary of [0,1]^d, matching the paper's actual proof requirements and resolving Section 2.1's unstated boundary continuity.",
+          "evidence": "TaylorGrid.lean:58-66"
+        },
+        {
+          "summary": "uniformError is defined via sSup on ℝ, which is non-degenerate (nonempty and bounded above) for every HolderOnCube function and continuous ReLU Network on compact cube d, and is proved from explicit pointwise bounds via uniformError_le_of_pointwise.",
+          "evidence": "ApproximationClass.lean:12-21, GridFinish.lean:38-85"
+        },
+        {
+          "summary": "Three bundled sibling files (PaperMonomial.lean, UnivariateZeroth.lean, Verify.lean) lie outside the 77-file transitive import closure of HolderApproximation.lean and earn zero credit; the transitive closure independently covers all mandatory clauses and regimes (including d = 1 and all k-fold product networks).",
+          "evidence": "HolderApproximation.lean:1-3, HolderApproximation.lean:126-133"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or vacuity: Network, Affine.admissible, masked, spectral, splitFactor, and Network.ssnp implement the exact layerwise ReLU FNN evaluation and submatrix Split Spectral Norm Product rho(f_Theta) = prod_l max_{I in I_l, J in I_{l-1}} ||W^(l)_{I,J}||_op (Network.lean:42-120, Network.lean:253-278); IsSSNN enforces exact hidden depth, width <= W, and ssnp <= G (ApproximationClass.lean:9-10).",
+        "Core smoothness threshold s > d/2 + 1 is genuinely consumed and essential in both zeroth-order and intermediate-order multiscale detail bounds: ZerothOrder.lean:105-126 extracts margin zeta = (1/2) * min (1/2) ((s - d/2 - 1)/d) > 0 to feed DetailEnvelope.lean:27-58 and MixedDifferenceBound.lean:130-187; LowOrderRate.lean:63-75 (intermediateSmoothness) extracts zeta > 0 with 1 + d*(1/2 + zeta) < s to feed LowOrderBounds.lean:17-81, 166-213 and LowOrderCoefficient.lean:79-99, 190-271.",
+        "All mandatory regimes and uniformity quantifiers are active and non-vacuously verified: C >= 1, G >= 1, W > 0 depend only on (d, s) before quantifying over B_0 >= 0, f in HolderOnCube s B_0 f, and D >= 1 (HolderApproximation.lean:126-133); B_0 = 0 is handled by zeroNetwork_correct (GridFinish.lean:33-41) and B_0 > 0 by HolderOnCube.normalize and restore_scale (GridFinish.lean:42-85, ApproximationClass.lean:87-108)."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: SSNP structural calculus (composition Network.lean:345, parallel stacking Parallel.lean:264, layerwise balancing Scale.lean:87-178, constant-shifted depth padding Network.lean:437, balanced residual/serial accumulation Residual.lean:344 and Serial.lean:190-272), normalized sawtooth x^2 network with depth m+1, width 3, SSNP <= sqrt(2e), and error <= 2^{-2(m+2)} (Square.lean:83-402), [0,1]-valued zero-preserving polarization product network (Product.lean:26-220), and binary-tree k-fold product networks (ProductTree.lean:16-197).",
+        "P2: Dyadic grid resolution J = max 1 floor(log_2 D / d) and rate/depth calibrations (Rates.lean:5-130), hat partition of unity sum = 1 and degree-u Taylor quasi-interpolant (TaylorGrid.lean:68-212), Schwarz symmetry of iteratedFDerivWithin on [0,1]^d (TaylorSymmetry.lean:36-117), integral Taylor remainder bound proved from scratch (TaylorRemainder.lean:22-158, CoordinateTaylor.lean:17-85, TaylorMultiIndex.lean:196-241), and three-regime split into r = 0, 1 <= r <= min(u,d), and d+1 <= r <= u (HolderApproximation.lean:10-42).",
+        "P3: Exact SSNP-controlled max/min, tent insertion, multivariate one-sided reset, and multivariate masked tent insertion gadgets (MaxMin.lean:29-189, MaskedTent.lean:83-443), parity-separated lexicographic coefficient scanner and cross-detail branches (ScannerNetwork.lean:125-360, CrossDetailBranch.lean:138-253), Lemma 12 mixed centered-difference bound proved via Krein-Milman on exponentPolytope (MixedDifferenceBound.lean:8-187), detail envelope and Holder cross-detail scaling (DetailEnvelope.lean:27-163, HolderCrossDetail.lean:175-245), tensor-product difference refinement with inactive boundary traces (TensorInterpolation.lean:105-115, EndpointDetail.lean:236-303, RefinementBands.lean:29-114), and serial accumulation over all refinement bands (ZerothOrder.lean:99-210).",
+        "P4: Active-parity endpoint pairing algebra (LowOrderAlgebra.lean:13-70, LowOrderGrouping.lean:20-52, LowOrderExpansion.lean:20-105), inactive-coordinate multiscale detail expansion (LowOrderTerm.lean:82-157), smoothness-budget weighted bounds for both r >= 2 via Lemma 12 and r = 1 via coordinate-segment derivative/MVT bounds including p = 0 for d = 1 (LowOrderBounds.lean:17-213, LowOrderCoefficient.lean:79-271), nodal-hat parity scan and weighted cross-detail product realization (NodalScan.lean:11-119, LowOrderSignals.lean:82-124, LowOrderRealization.lean:13-151), and signed serial accumulation over all active/inactive groups (LowOrderRate.lean:63-182).",
+        "P5: Two-layer exact hat and clipped-ramp preparation (PatchPreparation.lean:57-147), localized Taylor patch factorization into zero-preserving (d+r)-fold product branches (PatchProduct.lean:39-205), uniform-in-K SSNP budget for r >= d+1 and serial grid accumulation (HighOrder.lean:12-175, HighOrderRates.lean:25-111), global Taylor-term assembly (HolderApproximation.lean:66-124), target depth padding to ceil(C D log_2(2D)) and B_0 rescaling/zero-branch handling (GridFinish.lean:8-85, ApproximationClass.lean:23-108)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves both classical external citations from scratch rather than axiomatizing them: Yarotsky's dyadic piecewise-linear squaring identity/remainder and Petersen & Voigtlaender (2018) Lemma A.8 Taylor remainder bound.",
+          "evidence": "Square.lean:243-250, TaylorRemainder.lean:22-158, TaylorMultiIndex.lean:211-241"
+        },
+        {
+          "summary": "Unifies d = 1 into the general multivariate tensor-refinement and support-adapted active-parity frameworks (not importing UnivariateZeroth.lean) and invokes productTree directly rather than Proposition 4.1 (not importing PaperMonomial.lean), both matching replaceable local techniques in paper_spec.json.",
+          "evidence": "ZerothOrder.lean:99-210, LowOrderCoefficient.lean:251-271, PatchProduct.lean:110-125"
+        },
+        {
+          "summary": "Uses mixedDifference_holder (Lemma 12) directly for r >= 2 intermediate-order coefficient bounds instead of cyclic permutations, and uses Mathlib's segment MVT bound for r = 1.",
+          "evidence": "LowOrderBounds.lean:17-81, LowOrderBounds.lean:109-163"
+        },
+        {
+          "summary": "Sets product-tree depth directly to m = ceil(s * J) in ZerothOrder and LowOrderRate to obtain depth <= C * K^d * (J+1) directly for Theorem 4.1 (omitting the optional arbitrary-depth L >= A_d K^d exponential rates of Propositions 4.2-4.3), and combines top-level Taylor terms serially via serialSumIndexed rather than in parallel.",
+          "evidence": "ZerothOrder.lean:182-210, LowOrderRate.lean:95-182, HolderApproximation.lean:97-124"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Exponent typo in Lemma 3.1 (main.tex states error <= 2^{-D} instead of the sharper 2^{-2(D+1)} proved in supp.tex and needed downstream).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Quantifier-order phrasing ambiguity in Theorem 4.1 (placing f and B_0 before existential constants and leaving d >= 1 implicit).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor disconnect between main.tex proof sketch (Proposition 4.1 monomial specialization and parallel sum rho <= sum rho_j) and supp.tex full proof (direct Lemma 4 product tree and balanced M_{d,s} gamma_{d,s}).",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Minor notation inconsistency for non-negative integer multi-indices (N^d vs N_0^d).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unstated boundary continuity through order u in Section 2.1's definition of H^s([0,1]^d, B_0).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor compressed details in supp.tex (shifted coarse initialization identity channels, parallel synchronization of detail scanners, max-block padding/width accounting).",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_A provides an exemplary, completely axiom-free, zero-sorry Lean 4 formalization of Theorem 4.1 across a 77-file transitive closure that matches the paper's exact SSNP functional, Holder class, uniformity quantifiers, and all mandatory regimes without any dead hypotheses or definition bypasses. All five macro proof pillars (P1-P5), including the normalized sawtooth squaring network, Krein-Milman mixed centered-difference bounds, parity-separated lexicographic scanners, active-parity intermediate-order decompositions, and localized high-order patching, are genuinely verified from scratch."
+  }
+}

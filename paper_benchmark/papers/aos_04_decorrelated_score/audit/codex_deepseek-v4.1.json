@@ -1,0 +1,110 @@
+{
+  "paper_id": "aos04",
+  "paper_label": "AoS 04",
+  "target_theorem": "Theorem 3.14",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 42.3
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": null,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Yang Ning and Han Liu (2017), Theorem 3.14",
+    "candidate_id": "cand_D",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "StatModel abstracts the Section 2.1 i.i.d. parametric log-likelihood layer (representing ell as an abstract C^2 random function on (Omega, P beta) rather than (1/n) sum_i (-log f(U_i; beta)), IStar as a symmetric matrix field linked to wStar via wStar_spec without requiring IStar = E[nabla^2 ell] or explicit inversion of I*_{gamma,gamma}, and Omega_0 n as an arbitrary null subset with beta 0 = 0 rather than ||gamma||_0 <= s*). Because Theorem 3.14 and its proof never invoke the i.i.d. sum structure, expectation identity, or sparsity bound directly—while the formalization retains actual Fréchet gradients/Hessians of ell and all Theorem 3.14 objects—this is a strict generalization whose specialization recovers the paper's theorem verbatim.",
+          "evidence": "DecorrelatedScore.lean:581-656"
+        },
+        {
+          "summary": "Uniform positive constants C_1, ..., C_5 from the paper's lesssim bounds in Assumptions 3.9-3.11 and 3.13 are absorbed into the deterministic nonnegative rate sequences eta1..eta5, which is a lossless mathematical equivalence.",
+          "evidence": "DecorrelatedScore.lean:796-815"
+        },
+        {
+          "summary": "Assumptions 3.9-3.11 and 3.13 are expressed via bad-event complement probabilities (M n).pr beta (F_k)^c <= eps rather than 1 - eps <= pr beta F_k; this is equivalent for measurable events and stays completely sound under Mathlib outer measures without requiring measurability of the uncountable-supremum event F4.",
+          "evidence": "DecorrelatedScore.lean:1578-1592"
+        },
+        {
+          "summary": "Uhat is made total on R by assigning 0 when Ihat <= 0 (matching Mathlib's Real.sqrt / division-by-zero semantics); since {Ihat <= 0} is disjoint from Fall where Ihat >= C0/2 > 0 and P(Fall^c) -> 0 uniformly, this fallback cannot affect the limiting CDF.",
+          "evidence": "DecorrelatedScore.lean:840-843"
+        },
+        {
+          "summary": "Carried standing assumptions eta1_vanishes, eta3_vanishes, eta4_vanishes, null_space, measurable_Sest, and measurable_Ihat are not directly invoked in theorem_3_14's proof term (rate_sqrtn suffices for the score remainder, Sstar already evaluates at (0, gammaOf beta), and only UnStar_measurable is needed for complementation in the tail bound). Similarly, rate_sqrtn quantifies over beta in Omega_0 n, which is equivalent whenever Omega_0 n is nonempty and strictly weaker as a hypothesis when Omega_0 n is empty. All are benign Type-B standing conditions.",
+          "evidence": "DecorrelatedScore.lean:597-605, 1568-1573, 1602-1604"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or vacuity: theorem_3_14 (DecorrelatedScore.lean:1832-1987) and theorem_3_14_sup_tendsto (DecorrelatedScore.lean:2013-2035) are non-vacuous and mathematically true, with all score and partial-information quantities built from genuine first and second Fréchet derivatives (pderiv, hess at DecorrelatedScore.lean:28-35) of the C^2 random function ell.",
+        "Every core structural and probabilistic assumption actively enters the proof of theorem_3_14: ell_smooth (line 588) is used in score_error_on_Fgood (line 890); wStar_spec (line 595) is used in IStarQuad_eq_block (line 670); IStar_symm (line 593) is used in Ihat_error_on_F2F5 (line 1208); measurable_Sstar (line 600) is used in UnStar_measurable (line 851) and UnStar_abs_tail_le (line 1374); C0_pos, IStar_lower, F1_bad-F5_bad, CLT, eta2_vanishes, eta5_vanishes, eta1_nonneg-eta5_nonneg, rate_wStar_eta5, rate_eta2_info, and rate_sqrtn are all actively invoked in theorem_3_14 (lines 1832-1987).",
+        "Unused standing fields (eta1_vanishes, eta3_vanishes, eta4_vanishes, null_space at lines 1568-1573; measurable_Sest, measurable_Ihat at lines 597-605) are benign Type-B paper standing/regularity hypotheses; none represent bypassed core domain restrictions.",
+        "supOverT (line 1989) and supUniformError (line 1999) take sSup of sets bounded above by 1 (and nonempty for supOverT via t = 0), so theorem_3_14_sup_tendsto genuinely establishes convergence of the double supremum to 0 without sSup degeneration."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Mean-Value Score Expansion and Uniform Score Approximation — proved from scratch via score_line_derivative_at (DecorrelatedScore.lean:108-180), score_mvt_bound using exists_hasDerivAt_eq_slope (lines 211-253), scoreFun_eq_pderiv / scoreFun_sub (lines 691-716), abs_dot_le_l1_mul_norm (lines 718-725), score_taylor_bound (lines 734-778), score_error_on_Fgood (lines 854-893), and pr_Fgood_compl_le / Fgood_bad_le (lines 933-971, 1606-1639).",
+        "P2: Uniform Weak Convergence of Oracle-Standardized Score Statistic U_n — proved via UnEst_error_on_Fgood (DecorrelatedScore.lean:1036-1083), qBound_le (lines 1681-1703), Phi_lipschitz_diff with exact (2*pi)^(-1/2) constant (lines 296-313), and the uniform additive-shift sandwich against UnStar using A.CLT and Fgood_bad_le (both standalone in UnEst_cdf_abs_le / UniformAssumptions.UnEst_cdf_conv at lines 1085-1155, 1705-1777 and fused directly inside theorem_3_14's Uhat_cdf_abs_le at lines 1378-1552).",
+        "P3: Uniform Consistency and Positive Lower Bound of Partial Information Estimator I_hat_{theta|gamma} — proved via StatModel.IStarQuad_eq_block (DecorrelatedScore.lean:659-680), Ihat_sub_IStarPartial_decomp (lines 1157-1182), Ihat_error_on_F2F5 (lines 1184-1274), infoErrorBound_le (lines 1779-1830), and Ihat_ge_and_ratio_on_Fall proving Ihat >= C0/2 and |1 - normRatio| <= delta^2/2 on Fall (lines 1276-1356).",
+        "P4: Uniform Multiplicative Perturbation (Uniform Slutsky Passage) from U_n to U_hat_n — proved via Uhat_eq_mul_ratio (DecorrelatedScore.lean:1358-1367), Phi_neg_eq_one_sub / exists_two_Phi_neg_small / prob_abs_tail_le_of_cdf / UnStar_abs_tail_le (lines 392-455, 492-557, 1369-1376), Fall_bad_le (lines 1641-1679), Uhat_cdf_abs_le (lines 1378-1552), theorem_3_14 (lines 1832-1987), and theorem_3_14_sup_tendsto (lines 2013-2035)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "theorem_3_14 fuses P2's additive +/- q shift (UnEst vs. UnStar on Fgood) with P4's multiplicative +/- delta shift (Uhat vs. UnEst on Fall minus BadTail) into a single t +/- (delta + q) sandwich inside Uhat_cdf_abs_le and bounds P(|UnEst| >= delta^(-1)) via P(|UnStar| >= 2T) + P(Fgood^c); the standalone Lemma A.1(A.2) theorem UniformAssumptions.UnEst_cdf_conv is also proved in the file but not invoked by theorem_3_14.",
+          "evidence": "DecorrelatedScore.lean:1378-1552, 1705-1777, 1832-1987"
+        },
+        {
+          "summary": "Gaussian tail decay is established via ProbabilityTheory.tendsto_cdf_atBot stdNormal and symmetry/atomlessness of N(0,1) (exists_two_Phi_neg_small, Phi_neg_eq_one_sub) rather than the paper's explicit Mill's ratio upper bound.",
+          "evidence": "DecorrelatedScore.lean:392-455, 492-557"
+        },
+        {
+          "summary": "theorem_3_14 operates directly in epsilon-N form by fixing a strictly positive delta = delta(epsilon) > 0 for each epsilon > 0 rather than choosing a sequence delta_n -> 0+ and passing through lim sup / lim inf.",
+          "evidence": "DecorrelatedScore.lean:1832-1987"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Appendix A.2 (p. 36) defines psi_n dropping the eta_5(n) and eta_2(n) eta_5(n) terms from eq. (A.3), allowing psi_n = 0 and delta_n = 0 when w* = 0 and I*_{theta,gamma} = 0.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Appendix A.2 (eq. A.4 and p. 37) factors U_hat_n - U_n unconditionally without restricting to F^{beta*} where I_hat_{theta|gamma} >= C'/2 > 0, and erroneously claims P(|1 - I_hat^(-1/2) I*^(1/2)| >= delta_n^2) = 0 for large n instead of bounding by P((F^{beta*})^c) -> 0.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Appendix A.2 (p. 37) writes an invalid sup_{delta_n in R} inside lim sup sup_{beta* in Omega_0} P_{beta*}(|U_n| >= delta_n^(-1)) <= 0.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Section 3.2 (Assumptions 3.9-3.13) leaves uniformity of C' <= I*_{theta|gamma} and hidden lesssim constants implicit, and omits explicit C^2 smoothness of ell(0, .) and symmetry of I*.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor cross-reference typos in Section 3.2 ('3.12' for '3.4'), Appendix A.2 ('corollary' for 'theorem'), and Appendix G.1 (citing 'Assumption 3.9-3.12' instead of 3.9-3.11 for F_1 cap ... cap F_4).",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "Candidate cand_D provides a completely axiom-free, sorry-free Lean 4 formalization of Ning and Liu (2017) Theorem 3.14 (in both epsilon-N and double-supremum Tendsto forms) with genuine Fréchet calculus for gradients, Hessians, and the Mean Value Theorem, faithful uniformity quantifiers across growing dimension d_n and null parameter sets Omega_0, and full verification of all four macro proof pillars. Every identified mathematical gap in the paper's Appendix A.2 and Section 3.2—including the incomplete psi_n bound, unguarded I_hat <= 0 event, invalid sup over delta_n, and implicit uniformity/regularity hypotheses—is cleanly caught and fixed. Both Statement & Axiom Faithfulness and Proof-Route Faithfulness merit the top score of 5 (High)."
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "cases": [
+    {
+      "key": "papers/graph-combinatorial-testing",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_742bd711_f389_411c_b5a7_e2b6f3684c98.Base",
+        "ProverJobs.job_742bd711_f389_411c_b5a7_e2b6f3684c98.ExternalNodes.Node_4e38c0b212aeaf238af1",
+        "ProverJobs.job_742bd711_f389_411c_b5a7_e2b6f3684c98.ExternalNodes.Node_db4d645b77957b8d955d",
+        "ProverJobs.job_742bd711_f389_411c_b5a7_e2b6f3684c98.PaperProofInterfaces.Result_r1_732c66f9ca4f4e769a7294c016ea3278",
+        "ProverJobs.job_742bd711_f389_411c_b5a7_e2b6f3684c98.ProvedNodes",
+        "ProverJobs.job_742bd711_f389_411c_b5a7_e2b6f3684c98.ProvedNodes.Node_1272216057_d49a8b8d_684ae34c",
+        "ProverJobs.job_742bd711_f389_411c_b5a7_e2b6f3684c98.ProvedNodes.Node_1545343046_065d0c35_59bf3619",
+        "ProverJobs.job_742bd711_f389_411c_b5a7_e2b6f3684c98.ProvedNodes.Node_1681576105_271d3629_79f12496",
+        "ProverJobs.job_742bd711_f389_411c_b5a7_e2b6f3684c98.ProvedNodes.Node_1712153709_01d4ecf7_43feaada",
+        "ProverJobs.job_742bd711_f389_411c_b5a7_e2b6f3684c98.ProvedNodes.Node_2605843836_b029aa1d_13d3d140",
+        "ProverJobs.job_742bd711_f389_411c_b5a7_e2b6f3684c98.ProvedNodes.Node_3264587819_05e59d49_a00032b3",
+        "ProverJobs.job_742bd711_f389_411c_b5a7_e2b6f3684c98.ProvedNodes.Node_3332907027_e6e75340_e7b8541a",
+        "ProverJobs.job_742bd711_f389_411c_b5a7_e2b6f3684c98.ProvedNodes.Node_3439363468_d184fadf_617d3ee9",
+        "ProverJobs.job_742bd711_f389_411c_b5a7_e2b6f3684c98.ProvedNodes.Node_3907863580_5103f6b4_443625e0",
+        "ProverJobs.job_742bd711_f389_411c_b5a7_e2b6f3684c98.ProvedNodes.Node_4015960675_30c883d1_93a0d2c1",
+        "ProverJobs.job_742bd711_f389_411c_b5a7_e2b6f3684c98.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_742bd711_f389_411c_b5a7_e2b6f3684c98.PaperProofInterfaces.Result_r1_732c66f9ca4f4e769a7294c016ea3278",
+          "declaration": "PaperProofTasks.job_742bd711_f389_411c_b5a7_e2b6f3684c98.Statlib.Imported.Theorem_1",
+          "allowedAxioms": [
+            "PaperProofTasks.job_742bd711_f389_411c_b5a7_e2b6f3684c98.ext_finner_s_inequality_finner_1992_theorem_2_1_db4d645b",
+            "PaperProofTasks.job_742bd711_f389_411c_b5a7_e2b6f3684c98.ext_hoeffding_s_sampling_comparison_hoeffding_1963_4e38c0b2"
+          ]
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "modules": [
+      {
+        "module": "Statlib.StatFoundation.BasicAnalysis.ExponentialBounds",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/BasicAnalysis/ExponentialBounds.olean",
+            "sha256": "a9d127e0b4a9a37147ded5efa046682a06734da3609e7a3a6a41bbf6cc3caf2f",
+            "bytes": 132928
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.RandomVariable.Gaussian.Hermite",
+        "imports": [
+          "Init",
+          "Mathlib.RingTheory.Polynomial.Hermite.Basic",
+          "Mathlib.Analysis.Calculus.Deriv.Polynomial",
+          "Mathlib.Analysis.Calculus.Deriv.Mul",
+          "Mathlib.MeasureTheory.Measure.CharacteristicFunction",
+          "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+          "Statlib.StatFoundation.RandomVariable.Gaussian.Stein"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/RandomVariable/Gaussian/Hermite.olean",
+            "sha256": "40f47dfdd1782b3a60376bca7bc83fb954565f48d2fddd94494c4202ae1607c1",
+            "bytes": 1240976
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.RandomVariable.Gaussian.Standard",
+        "imports": [
+          "Init",
+          "Mathlib.Probability.Distributions.Gaussian.Real",
+          "Mathlib.Analysis.Calculus.Deriv.Basic",
+          "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+          "Mathlib.Algebra.Polynomial.AlgebraMap",
+          "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+          "Mathlib.MeasureTheory.Integral.Pi",
+          "Mathlib.MeasureTheory.SpecificCodomains.Pi"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/RandomVariable/Gaussian/Standard.olean",
+            "sha256": "bec385bd4a9e4f699d2d09b3a40ff09b33a54081549958dee855020859fd4fc2",
+            "bytes": 759056
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.RandomVariable.Gaussian.Stein",
+        "imports": [
+          "Init",
+          "Statlib.StatFoundation.RandomVariable.Gaussian.Standard",
+          "Mathlib.Analysis.Calculus.LineDeriv.Basic",
+          "Mathlib.Analysis.Calculus.LineDeriv.Measurable",
+          "Mathlib.Analysis.BoundedVariation",
+          "Mathlib.MeasureTheory.Integral.Prod"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/RandomVariable/Gaussian/Stein.olean",
+            "sha256": "365f5e13f9d2a1a2a74cf9d2107b6bda4d08130f165018622e09fc406a93b46b",
+            "bytes": 1098776
+          }
+        ]
+      }
+    ]
+  },
+  "leanVersion": "Lean (version 4.28.0-rc1, x86_64-unknown-linux-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+  "mathlibRevision": "5352afccd6866369be9de43f5b7ec47203555f44"
+}

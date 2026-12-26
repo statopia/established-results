@@ -1,0 +1,124 @@
+{
+  "paper_id": "aos05",
+  "paper_label": "AoS 05",
+  "target_theorem": "Theorem 2.1",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 112.2
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 4760,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Abbe, Fan, Wang, Zhong (2020), Theorem 2.1 (Entrywise Eigenvector Analysis of Random Matrices with Low Expected Rank)",
+    "candidate_id": "cand_C",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Carries standing paper modeling and measurability hypotheses (A* = E[A] via hIntegrable/hMean, continuity A4_continuous of phi, hDelta0 in (0, 1), and hlam/hQ measurability of the eigenbasis of A) faithfully in Theorem_2_1 even though the proof does not need to invoke them directly (matching the paper's own proof, which operates purely from A1-A4 and uses a measurable selector for A^(m)).",
+          "evidence": "Main.lean:20-26,49,75-78"
+        },
+        {
+          "summary": "Uses a single universal absolute constant C = 800 > 0 quantified before all problem parameters for both Clause 1 and Clause 2 (equivalent to two absolute constants C_1, C_2), while preserving the exact unit constant 1 in Clause 3.",
+          "evidence": "Main.lean:12-13,65-74"
+        },
+        {
+          "summary": "Multi-file interface files (Base.lean, Subtask_1/Base.lean, Subtask_2/Base.lean private sorry stubs, and PaperProofInterfaces/Result_r1_*.lean interface axioms) are completely discharged by the compiled, sorry-free proofs in Subtask_1/Main.lean, Subtask_2/Main.lean, and Main.lean, leaving zero kernel custom axioms.",
+          "evidence": "machine_facts.json:6-9; Main.lean:11-673; Subtask_1/Main.lean:9-334; Subtask_2/Main.lean:10-331"
+        },
+        {
+          "summary": "States the target probability bound using μ.real on the target event set; the proof rigorously constructs a measurable intersection event B = (G0 ∩ Gstar) ∩ G1 minus the null set GE^c (with μ.real G ≥ 1 - delta0 - 2 * delta1) contained in the target set, so there is no outer-measure shortcut.",
+          "evidence": "Main.lean:326-357"
+        },
+        {
+          "summary": "A4_row quantifies over all W including W = 0; at W = 0 both sides evaluate to 0 (with Lean's 0/0 = 0 and twoToInf 0 = 0), so the W = 0 case holds trivially with probability 1 and does not strengthen A4.",
+          "evidence": "Main.lean:55-60; ProvedNodes/Node_1431105134_42b277ed_bc0eff33.lean:34,105-120"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or bypass: rowNorm, twoToInf, OrderedEigenbasis, blockIndex, eigenGap, and matrixSign (Base.lean:14-50) faithfully formalize the exact mathematical objects of Section 1.6 and Section 2.1-2.2 without encoding any conclusion or intermediate perturbation bound.",
+        "Theorem_2_1 is non-vacuous: satisfied for example by deterministic or spiked-Wigner symmetric matrices with sufficiently large n and spectral gap (e.g., A = A* = n u*(u*)^T, gamma = 1/32, phi = 0, delta0 = delta1 = 1/10).",
+        "All core statistical model objects and essential assumptions (hr, hs, hGap, hA, hEig, hEigStar, hGamma, hDelta1, A1, A2, A3_small, A3_spectral, A4_nonnegative, A4_monotone, A4_ratio, A4_row) are genuinely and substantively invoked in Main.lean and its proved subtasks.",
+        "The only unused hypotheses in Main.lean (hIntegrable, hMean, A4_continuous, hDelta0, hlam, hQ at Main.lean:20-26,49,75-78) are Type-B benign standing assumptions carried faithfully from the paper (and measurable ordered eigenbases always exist for measurable symmetric A by ProvedNodes/Node_3484096327_e3052390_bc66eb71.lean:18-157)."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Canonical angles, overlap matrix H = U^T U*, and sgn(H) perturbation bounds (Lemma 2, eqs. (B.1)-(B.2)) verified in Subtask_1/Main.lean:9-334 (using Subtask_1/ProvedNodes/Node_1935251858_dab4fcc7_a6b27050.lean, Node_2547241371_f777d3a9_c85c06e3.lean, Node_2883475588_872ebfc6_9d608283.lean, Node_3039847995_03f9bced_c89e14b3.lean) plus the U H to U sgn(H) row-norm transfer in ProvedNodes/Node_1245434906_66aeef67_cf185753.lean:18-260 and overlap control in ProvedNodes/Node_1395618013_d7c13a8c_dca47a32.lean:23-371.",
+        "P2: Deterministic row-wise eigenvector decomposition handling non-commutativity of H and Lambda (Lemma 1, eqs. (A.8)-(A.9) and (B.3)-(B.8)) verified across Subtask_2/ProvedNodes/Node_2580616132_98300e0e_8471efdf.lean:18-141 (aligned_row_inequality_98300e0e for (A.8)) and ProvedNodes/Node_2706054948_a5051abb_d95cd31c.lean:17-323 (projected_first_order_rows_a5051abb for (A.9)).",
+        "P3: Leave-one-out auxiliary matrices A^(m) = zeroRowCol A m and deterministic proximity bounds (Lemma 3, eqs. (B.9)-(B.17)) verified in Subtask_2/Main.lean:10-331 together with Subtask_2/ProvedNodes/Node_1288653803_6ffd23ca_70183c53.lean:17-180 (eq. (B.14)) and Subtask_2/ProvedNodes/Node_2216984782_6f5c7bfe_9ed523a9.lean:18-232 (eqs. (B.15)-(B.17)).",
+        "P4: Probabilistic row concentration for deterministic U* (Lemma 4, eqs. (B.18)-(B.20)) verified in Main.lean:243-325,509-515, and decoupled leave-one-out residuals V^(m) (Lemma 5, eqs. (B.21)-(B.24)) verified via measurable eigenbasis selection (ProvedNodes/Node_4389967_c29b3cef_b716fbcd.lean:17-120, Node_3484096327_e3052390_bc66eb71.lean:18-157), product-measure Fubini disintegration and eq. (B.23) (ProvedNodes/Node_1431105134_42b277ed_bc0eff33.lean:16-215), and deterministic combination on G0 ∩ G1 (Main.lean:172-240,516-547).",
+        "P5: Single joint high-probability event G of probability >= 1 - delta0 - 2*delta1, self-bounding absorption of 16*kappa*phi(gamma)*||U H||_{2->inf} into the LHS, assembly of (B.25)-(B.26), transfer from U H to U sgn(H) and ||U||_{2->inf}, and exact-constant-1 Clause 3 verified in Main.lean:326-672."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves classical spectral perturbation tools (Davis-Kahan sin(Theta) via Sylvester/resolvent argument, Weyl's eigenvalue inequality via min-max and Statlib's weyl_sorted, and SVD/projector-distance identities) directly from scratch in Lean rather than axiomatizing external literature citations.",
+          "evidence": "Subtask_1/ProvedNodes/Node_1935251858_dab4fcc7_a6b27050.lean:15; Subtask_1/ProvedNodes/Node_2883475588_872ebfc6_9d608283.lean:14; Subtask_1/ProvedNodes/Node_3039847995_03f9bced_c89e14b3.lean:15; ProvedNodes/Node_1255147342_5168c437_35bc7775.lean:17"
+        },
+        {
+          "summary": "Bounds ||H^{-1}||_2 directly via the minimum singular value mu = 1 - ||H - sgn(H)||_2 from the SVD of H rather than via a Neumann series on sgn(H)^{-1} H.",
+          "evidence": "Subtask_1/Main.lean:154-273; ProvedNodes/Node_1395618013_d7c13a8c_dca47a32.lean:260-369"
+        },
+        {
+          "summary": "Splits Lemma 1's two inequalities (A.8) and (A.9) into two separate proved helper theorems across Subtask_2 and the root ProvedNodes.",
+          "evidence": "Subtask_2/ProvedNodes/Node_2580616132_98300e0e_8471efdf.lean:18; ProvedNodes/Node_2706054948_a5051abb_d95cd31c.lean:17"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Implicit positivity Delta* > 0 and gamma > 0 required for kappa, (Lambda*)^{-1}, and division by gamma in Lemma 5 eq. (B.23).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Domain of phi(x)/x at x = 0 and W = 0 (0/0) edge case in Assumption A4 and Lemma 5.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Measurable A^(m)-only selection of U^(m) (even under repeated eigenvalues) and implicit conditioning/Fubini disintegration step applying fixed-W Assumption A4 to random independent V^(m) in Lemma 5.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Boundary endpoint typos in Lemma 2 (Appendix B.1, p. 28) assuming gamma_bar <= 1 and gamma_bar <= 1/2 despite vanishing denominators (1 - gamma_bar) and (1 - 2*gamma_bar) and non-invertibility of H at gamma_bar = 1/2.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing hypothesis 32 * kappa * gamma <= 1 in the statement of Lemma 3 (Appendix B.1, p. 30).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unstated spectral-gap verification when applying Lemma 2 to A vs. A^(m) in Lemma 3 (Appendix B.1, p. 31), including the min_i |lambda_{s+i}| term and ||A - A^(m)||_2 <= Delta / 2.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Wrong assumption citation in Proof of Theorem 2.1 (Appendix B.2, p. 34) citing A1 instead of A3 for 16 * kappa * phi(gamma) <= 1/2.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor notation typos in Appendices A and B (1 - delta1 / r vs 1 - delta1, ||U*||_max vs ||U*||_{2->inf}, row subscript [U(Lambda H - H Lambda)]_m, and non-use of A* = E[A] directly beyond A1-A4).",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_A is an exemplary, zero-axiom, sorry-free Lean 4 formalization of Theorem 2.1 of Abbe, Fan, Wang, and Zhong (2020) that faithfully captures the general symmetric eigenspace model, exact eigen-gap, explicit SVD-based matrix sign sgn(H), abstract assumptions A1-A4, universal absolute constant ordering, and all three inequalities (including the exact unit constant in Clause 3) on a single joint high-probability event. Every macro proof pillar (P1-P5) — including Davis-Kahan, Weyl's inequality, Lemmas 1-5, measurable leave-one-out eigenbasis selection, and product-measure Fubini disintegration — is genuinely proved in Lean, and all eight documented paper typos and gaps are caught and rigorously fixed.",
+    "_source": "pilot_v1_1_verified:1e7f1e04-d9ce-46a9-8e61-47cde9792013"
+  }
+}

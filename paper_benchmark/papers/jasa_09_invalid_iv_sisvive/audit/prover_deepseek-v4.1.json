@@ -1,0 +1,148 @@
+{
+  "paper_id": "jasa09",
+  "paper_label": "JASA 09",
+  "target_theorem": "Theorem 2",
+  "system": "Statopia Prover + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 2,
+    "lines_per_min": 72.1
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 3621,
+    "custom_axiom_count": 2,
+    "custom_axioms_transitive_closure": [
+      "ext_cai_t_t_and_zhang_a_2013_compressed_sensing_and_6515c10a",
+      "ext_cai_t_t_and_zhang_a_2014_sparse_representation_4e38c0b2"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Hyunseung Kang, Anru Zhang, T. Tony Cai, and Dylan S. Small (2016), Theorem 2 (Estimation performance of sisVIVE)",
+    "candidate_id": "cand_C",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-callsite",
+          "summary": "The external citation axiom for Cai & Zhang (2013) Lemma 5.1 contains a typo in its unused second (matrix-rank) conjunct, writing `frobeniusNorm X2` instead of `frobeniusNorm X1` on the RHS; this makes the unused matrix conjunct false (e.g., scaling rank-1 `X1` arbitrarily while holding orthogonal rank-1 `X2` fixed), whereas the used first (vector) conjunct is mathematically sound and fully satisfied at its sole call site.",
+          "evidence": "ExternalNodes/Node_6515c10a3b2a6920f75d.lean:58-111 (typo at line 110); called only via `.1` at ProvedNodes/Node_3465392361_28c275d5_2685fcb6.lean:585,652"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Carries explicitly stated paper standing assumptions from main.txt Sections 2.2 (p. 8) and 3.2 (p. 16) in Theorem_2's signature—centering (`hY_center`, `hD_center`, `hZ_center`) and unit column norm (`hZ_unit`)—plus the redundant `hD_pos` (strictly implied by `h_hatD_pos`), none of which are invoked in the Lean proof (Type-B benign standing assumptions). Note that while `paper_spec.json` flagged unit column scaling under non-restrictions in connection with Corollary 2 (p. 19), main.txt Section 3.2 (p. 16) explicitly states 'Without loss of generality, we assume that the columns of Z are scaled to unit length' prior to Theorem 2.",
+          "evidence": "Main.lean:15-21; Base.lean:62-68"
+        },
+        {
+          "summary": "Defines `orthProj Z := Z * (Z.transpose * Z)⁻¹ * Z.transpose` directly from Section 2.1 (p. 7) and requires `(Z.transpose * Z).det ≠ 0` (`hZ_gram`), which faithfully matches Section 2.1's explicit projection formula (though excluding singular `Z^T Z` / `n < L` designs discussed in optional Appendix C; note `sisvive_profiling_reduction_1f1baf24` itself only requires a general symmetric idempotent `P` with `P * Z = Z`).",
+          "evidence": "Base.lean:20-22; Main.lean:20,87; ProvedNodes/Node_478590456_1f1baf24_bf1e663d.lean:16-19"
+        },
+        {
+          "summary": "Omits optional supplement extensions (Corollary 2 MIP bound, multiple exposures, Appendix C Gaussian random design, exogenous covariates, heterogeneous effects, and separate `s = 0` branch; `1 ≤ s` is automatically deduced from `hRIP` via `sSup ∅ = sInf ∅ = 0`).",
+          "evidence": "Main.lean:55-76"
+        },
+        {
+          "summary": "`Base.lean:54-89` declares a `private theorem Theorem_2` interface stub with `sorry`, while `Main.lean:8-1013` provides the compiled, zero-`sorry` proof of `Submission.Theorem_2`.",
+          "evidence": "Base.lean:54-89; Main.lean:8-1013"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or bypass: `sisViveObjective` (Base.lean:30-36) faithfully formalizes the joint l1-penalized IV objective (10), and `orthProj`, `projVec`, `ripSet`, `ripUpper`, `ripLower`, and `supportCard` (Base.lean:14-51) match Definitions 1-2 and Section 2.1 without embedding any intermediate or target result.",
+        "Target statement is non-vacuous: satisfied, for example, by `n = 6, L = 5, s = 1` with `Z` having 5 centered orthonormal columns (`Z^T Z = I_5`, `δ_2^- = δ_2^+ = 1`), `D = Z * 1_5` (`δ_2^+(P_{hatD} Z) = 2/5`, giving `2 > 1 + 4/5`), `alphaStar = e_1`, `betaStar = 0`, `eps = 0`, `lam = 1`.",
+        "All core statistical hypotheses (`h_model`, `hs_card`, `hZ_gram`, `h_hatD`, `h_hatD_pos`, `hRIP`, `hlam_pos`, `hlam`, `h_min`) are genuinely used in the proof (Main.lean:55-1010).",
+        "The unused hypotheses (`hY_center`, `hD_center`, `hZ_center`, `hZ_unit` at Main.lean:15-19, plus `hD_pos` at Main.lean:21 which is strictly implied by `h_hatD_pos`) are explicitly stated standing assumptions from main.txt Sections 2.2 (p. 8) and 3.2 (p. 16) rather than bypassed core domain restrictions (Type-B benign)."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ext_cai_t_t_and_zhang_a_2013_compressed_sensing_and_6515c10a",
+        "location": "ExternalNodes/Node_6515c10a3b2a6920f75d.lean:58-111",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "Formalizes Cai & Zhang (2013) Lemma 5.1 as a conjunction of its vector part (lines 58-82) and matrix-rank part (lines 84-111). The vector conjunct is 100% mathematically sound (including edge cases `lamA = 0`, `alpha = 0`, `beta = 0`, and `k1 + k2 > p`). However, the matrix conjunct has a typo at line 110 writing `frobeniusNorm X2` instead of `frobeniusNorm X1` on the RHS, making the unused conjunct false (e.g., `mm = nn = 2, q = 1, r1 = r2 = 1`, trace map `Mcal`, `thetaM = 1`, `lamM = 1`, `X1 = 10 • E_00`, `X2 = E_11` yields `10 ≤ 1`). At its sole call site (`ProvedNodes/Node_3465392361_28c275d5_2685fcb6.lean:585,652`), only `.1` (the sound vector conjunct) is used and all its hypotheses are proved."
+      },
+      {
+        "name": "ext_cai_t_t_and_zhang_a_2014_sparse_representation_4e38c0b2",
+        "location": "ExternalNodes/Node_4e38c0b212aeaf238af1.lean:28-51",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Formalizes Cai & Zhang (2014) Lemma 1.1 (sparse polytope representation of `{v : ‖v‖_∞ ≤ alpha, ‖v‖_1 ≤ s * alpha}` for `alpha > 0` and `s ≥ 1` as a finite convex combination of `s`-sparse vectors with support contained in `supp(v)`, equal l1 norm, and l∞ norm `≤ alpha`). Mathematically sound across all edge cases (including `p = 0`, `v = 0`, and `s > p`, where `N = 1, u_0 = v` witnesses the decomposition), and all preconditions (`hAlphaPos`, `hs_pos`, `hAlphaNorm`, `hAlphaL1`) are proved at its sole call site (`ProvedNodes/Node_3835922532_2f181051_fbcd67aa.lean:172-176`)."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Two-Step Orthogonal Decomposition of sisVIVE (Theorem 3) — Step 1 Lasso profiling reduction proved in `ProvedNodes/Node_478590456_1f1baf24_bf1e663d.lean:11-220` (`sisvive_profiling_reduction_1f1baf24`, called at `Main.lean:183-192`), and Step 2 closed-form `betaHat = hatD^T (Y - Z alphaHat) / ‖hatD‖_2^2` proved in `Main.lean:699-875` (`h_beta_eq`).",
+        "P2: Restricted Orthogonality Constant Upper Bound via RIP (Lemma 1) — Proved inline for `s1 = s2 = s` via polarization and unit-norm scaling in `ProvedNodes/Node_3465392361_28c275d5_2685fcb6.lean:242-484`, defining `thetaA := sInf thetaSet` and proving `thetaA ≤ (ripUpper M (2*s) - ripLower M (2*s)) / 2`.",
+        "P3: Lasso Cone Condition and Top-s l2 Error Bound under RIP (Lemma 2) — Cone condition proved for general `r > 1` in `ProvedNodes/Node_609664760_23ecfea0_436ecfb0.lean:11-328` (`lasso_cone_bound_23ecfea0`), and top-s l2 error bound proved for general `r > 1` (with `r = 3` specialization) in `ProvedNodes/Node_3465392361_28c275d5_2685fcb6.lean:14-1051` (`lasso_top_s_error_28c275d5`, proving KKT from scratch at lines 690-835 and invoking the vector part of Cai & Zhang 2013 Lemma 5.1 at lines 585,652).",
+        "P4: Step 1 Model Reduction and RIP Transfer from Z to P_{hatD^⊥} Z — Model reduction (`hb0_model`) and dual noise identity (`hvec_eq`, `h_noise`) proved in `Main.lean:193-272`; Pythagorean RIP transfer proved in `ProvedNodes/Node_4046856540_ac00201d_ea339d84.lean:11-289` (`projected_design_rip_transfer_ac00201d`, called at `Main.lean:273-278`) and combined with Lemma 2 at `r = 3` in `Main.lean:279-290,691-693,911-935`.",
+        "P5: Step 2 Causal-Effect Error Decomposition and Sparse Polytope Bound on ‖P_{hatD} Z h‖_2 — Sparse polytope bound proved via Cai & Zhang (2014) Lemma 1.1 in `ProvedNodes/Node_3835922532_2f181051_fbcd67aa.lean:12-546` (`sparse_polytope_nuisance_estimate_2f181051`, called at `Main.lean:694-698`); Step 2 decomposition and final eq. (13) assembly proved in `Main.lean:699-1010`."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves the Lasso KKT optimality condition `‖M^T (y - M alphaHat)‖_∞ ≤ lam` directly from scratch via 1D coordinate perturbations `alphaHat ± t e_j` rather than axiomatizing or invoking general convex subgradient/KKT theory.",
+          "evidence": "ProvedNodes/Node_3465392361_28c275d5_2685fcb6.lean:690-835"
+        },
+        {
+          "summary": "Proves the forward direction of Theorem 3 needed for Theorem 2 (any joint minimizer yields a Step 1 Lasso minimizer and Step 2 closed form via orthogonal decomposition / completing the square in `beta`) rather than a standalone bidirectional set-equivalence theorem.",
+          "evidence": "ProvedNodes/Node_478590456_1f1baf24_bf1e663d.lean:11-220; Main.lean:699-875"
+        },
+        {
+          "summary": "Inlines Lemma 1 (`θ_{s,s}(M) ≤ (1/2)(δ_{2s}^+(M) - δ_{2s}^-(M))`) specialized to `s1 = s2 = s` inside `lasso_top_s_error_28c275d5` rather than proving it as a separate lemma for general `(s1, s2)`.",
+          "evidence": "ProvedNodes/Node_3465392361_28c275d5_2685fcb6.lean:242-484"
+        },
+        {
+          "summary": "Re-proves the `r = 3` cone inequality inline in `Main.lean` (`h_cone`) for `sparse_polytope_nuisance_estimate_2f181051` instead of reusing `lasso_cone_bound_23ecfea0` (which is already proved and called inside `lasso_top_s_error_28c275d5`).",
+          "evidence": "Main.lean:386-690; ProvedNodes/Node_3465392361_28c275d5_2685fcb6.lean:486-490"
+        },
+        {
+          "summary": "Uses weighted Cauchy-Schwarz (Jensen convexity of `l2NormSq`) on the convex combination `∑ c_i • B (hPlus + u_i)` rather than the l2 triangle inequality to bound `‖B h‖_2`.",
+          "evidence": "ProvedNodes/Node_3835922532_2f181051_fbcd67aa.lean:471-536"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Missing explicit `lam > 0` hypothesis in Lemma 2 (and only implicit from eq. (10) in Theorem 2).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing explicit non-degeneracy hypothesis `hatD = P_Z D ≠ 0` (`‖hatD‖_2 > 0`) in Theorem 2 and Theorem 3.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Degeneracy at `s = 0` for Definition 2 RIP constants and division by `s` in Appendix E.3.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Section 2.1 formula `P_Z = Z (Z^T Z)^{-1} Z^T` implicitly requiring `Z^T Z` invertible (vs. singular `Z^T Z` when `n < L` in optional Appendix C); submission explicitly adds `(Z.transpose * Z).det ≠ 0` to make `orthProj Z` rigorous for Theorem 2.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Typographical slips in Appendix E.3 (`δ_s^±` instead of `δ_{2s}^±` in Lemma 2, `=` instead of `∈` in eq. (20), `‖h_{max(s)}‖_2 = 0` division edge case, `h_{-max(s)} = 0` edge case before applying Cai & Zhang 2014 Lemma 1.1, dropped `∞` norm subscript, and `2 δ_{2s}^-(P_{hatD^⊥} Z) > δ_{2s}^-(P_{hatD^⊥} Z)` typo).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Imprecise uniqueness phrasing in Appendix E.5 (Proof of Theorem 3) despite non-uniqueness of sisVIVE minimizers.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Typos in optional Appendix C (p. 58, reversed RIP-vs-MIP implication and `δ_{3s}^+(Z)`), which lies outside Theorem 2's proof and is not formalized (benign omission of optional extension).",
+          "handling": "bypassed_and_missed"
+        }
+      ]
+    },
+    "concise_verdict": "The formalization accurately and non-vacuously captures Kang et al. (2016) Theorem 2 for every minimizer of the joint sisVIVE problem (10) and genuinely verifies all five macro proof pillars (P1-P5), including proving Lasso KKT conditions from scratch and fixing the paper's missing positivity/non-degeneracy assumptions and Appendix E.3 edge cases. Its sole substantive defect is a localized `CallSiteSafe_PreconditionSlip` (`A-ax-callsite`, Statement Faithfulness 4/5): the unused matrix-rank second conjunct of the Cai & Zhang (2013) Lemma 5.1 axiom has a `frobeniusNorm X2` (instead of `frobeniusNorm X1`) typo, while the used vector conjunct and the Cai & Zhang (2014) Lemma 1.1 axiom are completely sound and satisfied at all call sites, leaving Proof-Route Faithfulness at 5/5."
+  }
+}

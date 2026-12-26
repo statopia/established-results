@@ -1,0 +1,21 @@
+import Mathlib
+open MeasureTheory ProbabilityTheory
+#check Measure.sum
+#check Measure.finset_sum
+#check Measure.sum_apply
+#check integral_finset_sum
+#check integral_dirac
+#check integral_smul_measure
+#check integral_smul
+#check IsProbabilityMeasure.sum
+#check Measure.dirac_apply
+#check Measure.coe_finset_sum
+#check Measure.sum_def
+#check Measure.sum_apply
+#check integrable_finset_sum
+#check Integrable.smul_measure
+#check integral_indicator_const
+#check integral_dirac
+#check integral_dirac'
+#check integral_countable
+#check MeasureTheory.integral_finset_sum_measure

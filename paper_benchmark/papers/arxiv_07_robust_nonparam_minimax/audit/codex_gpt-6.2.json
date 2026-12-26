@@ -1,0 +1,132 @@
+{
+  "paper_id": "arxiv07",
+  "paper_label": "arXiv 07",
+  "target_theorem": "Theorem 3.11",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 1,
+    "lines_per_min": 67.5
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 2244,
+    "custom_axiom_count": 1,
+    "custom_axioms_transitive_closure": [
+      "RobustRegression.lugosi_mendelson_trimmedMean"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Yikun Li and Matey Neykov (2026), Theorem 3.11",
+    "candidate_id": "cand_I",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Explicitly parameterizes the sample size as even n = 2m (SampleIndex m := Fin m ⊕ Fin m with hm : 0 < m), making explicit the even-sample-size requirement implicitly inherited from Lemma 3.6's equal sample split.",
+          "evidence": "Main.lean:1841, Main.lean:2220-2226"
+        },
+        {
+          "summary": "Defines Jstar via Nat.find of the first failure of entropyOK (plus 1) so G.star is not needed inside the kernel proof term of Theorem3_11; however, G.star is faithfully carried in RegressionClass and used in RegressionClass.starContract, localPacking_anti (Lemma 1.4), entropyOK_prefix, stop_maximal, and Jstar_spec to formally certify that Jstar equals the paper's maximal j >= 2 satisfying (3.12).",
+          "evidence": "Main.lean:33-65, Main.lean:351-368, Main.lean:1366, Main.lean:1410-1423, Main.lean:2079-2106"
+        },
+        {
+          "summary": "Carries both the full q >= 2 Bernstein condition (3.1) and Bornology.IsBounded Set.univ in Theorem3_11 (matching Sections 1.1 and 3.1 of the paper), while the proof specializes Bernstein to q = 2 (fourth_moment) and also derives diameter boundedness dist f g ^ 2 <= L (distance_le_L).",
+          "evidence": "Main.lean:1404-1408, Main.lean:1429-1439, Main.lean:1474-1491, Main.lean:2224-2225"
+        },
+        {
+          "summary": "Quantifies the ambient probability space (Ω, μ) outside the iSup over truth, ν, and D in Theorem3_11; because Theorem3_11 holds universally over all (Ω, μ) and algorithm2_is_estimator proves the estimator depends only on the observed sample, this is equivalent to quantifying (Ω, μ) inside the supremum and covers arbitrary randomized adversaries.",
+          "evidence": "Main.lean:2132-2165, Main.lean:2220-2239"
+        },
+        {
+          "summary": "Abstracts the covariate domain X to an arbitrary measurable space rather than specifically a measurable subset of R^p (strictly more general) and formulates the triple supremum in ENNReal via ENNReal.ofReal to avoid BddAbove/sSup pitfalls.",
+          "evidence": "Main.lean:1361-1367, Main.lean:2220-2234"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or conclusion bypass: RegressionClass (Main.lean:1361-1367), localPacking (Main.lean:17-19), trimmedMean (Main.lean:1051-1057), discrepancy (Main.lean:546-548), algorithm2 (Main.lean:2111-2115), and estimator (Main.lean:2132-2134) are genuine first-principles mathematical definitions, with classOfSet/classMetric_distance_sq (Main.lean:1376-1400) certifying instantiation for any star-shaped subset of L2(P).",
+        "Non-vacuous domain: standard star-shaped bounded classes (e.g., bounded Lipschitz/constant classes via classOfSet, Main.lean:1390) with product probability spaces and conditionally centered finite-variance noise satisfy all hypotheses of Theorem3_11.",
+        "Core assumptions actively exercised: G.eval, G.measurable_eval, G.square_integrable, and G.distance_sq enter normalized_moments and distance_le_L (Main.lean:1474, 1693); Bernstein q = 2 enters fourth_moment, distance_le_L, increment_product, and designPart_sq (Main.lean:1429, 1474, 1627, 1656); all three fields of NoiseCondition (square_integrable, mean_zero, second_le) enter noise_mul_mean_zero, noise_weighted_measure, and noise_product_sq (Main.lean:1501-1595); ObservationModel's iIndepFun, IdentDistrib, measurability, and corruption count bound enter normalized_trimmed_concentration (Main.lean:1845-1955).",
+        "G.star (Main.lean:1366) is not invoked inside Theorem3_11's proof term because Jstar is defined as stop + 1 via Nat.find (Main.lean:386, 2079), but G.star is genuinely used in Main.lean (RegressionClass.starContract at Main.lean:1410 -> localPacking_anti at Main.lean:33 -> entropyOK_prefix at Main.lean:351 -> stop_maximal at Main.lean:2084 -> Jstar_spec at Main.lean:2096) to prove Jstar coincides with the paper's maximal J* under (3.12); carrying Bernstein for q >= 3 and hbounded is Type-B benign."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "RobustRegression.lugosi_mendelson_trimmedMean",
+        "location": "Main.lean:1111-1129",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithfully states Lemma 3.6(2) / eq. (3.6) (Lugosi and Mendelson 2021, Theorem 1) for the exact sample-splitting modified trimmed mean (trimmedMean, Main.lean:1051-1057) with explicit Measurable Z, MemLp Z 2 ν (preventing Bochner-0 bugs), iIndepFun clean, IdentDistrib, Measurable observed, strong a.s. corruption count <= ε*(2m), ρ in (0, 1) with exp(-n/2)/4 <= ρ, ζ = 8ε + 24 log(4/ρ)/n < 1/4, valid quantile indices 0 < ceil(ζm) and 2*ceil(ζm) <= m, and variance upper bound Var(Z) <= v^2 (v >= 0). Because trimmedMean is continuous in the 2m-vector and the tail event uses a strict inequality '<', adding an independent r*G Gaussian perturbation and applying Fatou's lemma as r -> 0+ establishes the bound unconditionally even when Z has atoms (and even at v = 0). Every precondition is explicitly proved at its sole call site in normalized_trimmed_concentration (Main.lean:1881-1955)."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Pruned multiscale packing tree and local geometric properties — fully proved from scratch (not even axiomatizing Prasadan and Neykov 2026): Lemma 1.4 via localPacking_anti (Main.lean:33-65) and RegressionClass.starContract (Main.lean:1410-1423), Algorithm 1 via exists_ballPacking/exists_pruning/TreeStep/layers/offspring (Main.lean:77-525), finiteness of the truncated tree through J* without total boundedness via good_step_finite (Main.lean:522-527), Lemma 3.3(2)-(4) via layer_separated/offspring_cover/offspring_card (Main.lean:457-498), Lemma 3.4 via parent_card (Main.lean:503-518), and Lemma 3.5 via path_bound (Main.lean:804-825).",
+        "P2: Pairwise trimmed-mean comparison test and moment/signal control — verified via trimmedMean/trimmedMean_measurable/trimmedMean_antisymmetric (Main.lean:1051-1104), sound external citation lugosi_mendelson_trimmedMean (Main.lean:1111-1129), normalizedLoss/comparison/comparison_asym (Main.lean:1602-1615, 1856-1876), conditional-moment control via noise_mul_mean_zero/noise_weighted_measure/noise_product_sq (Main.lean:1507-1595), Bernstein q = 2 bounds via fourth_moment/distance_le_L/increment_product/designPart_sq (Main.lean:1429-1491, 1627-1688), Lemma 3.7 via normalized_moments and normalized_trimmed_concentration (Main.lean:1693-1793, 1881-1955), and Corollary 3.8 via normalized_signal and pairwise_bound (Main.lean:1795-1812, 1966-2065).",
+        "P3: Discrepancy tournament selection and one-step tree-traversal error bound — verified via discrepancy/chooseCandidate/tournament/tournament_measurable (Main.lean:546-600), Lemma 3.9 via tournament_close and tournament_bound (Main.lean:603-678), Algorithm 2 via traversal/traversal_mem/traversal_measurable/algorithm2/algorithm2_is_estimator/estimator_measurable (Main.lean:688-733, 2111-2165), and Corollary 3.10 via oneStep (Main.lean:746-801) using the fixed-parent decomposition over L(j-1) ∩ B_2(f*, d/2^{j-2}).",
+        "P4: Telescoping multi-level error, Cauchy path control, and tail integration across contamination regimes — verified via first_failure_bound (Main.lean:836-848), entropy_absorb and geometric_failure (Main.lean:851-890), contamination-safe depth J_ε via safeLevel/safeLevel_spec/safeLevel_rate (Main.lean:1137-1166), dyadic tail bound combining failure probabilities with Lemma 3.5 path_bound via dyadic_bracket and htail in traversal_risk (Main.lean:894-905, 1225-1267), layer-cake squared-loss integration via integrate_tail and traversal_risk (Main.lean:909-975, 1275-1356, covering J* = 1, J_ε = 1 < J*, 2 <= J_ε < J*, J_ε = J*, and the ∧ d^2 cap), and final assembly with d = 0 and triple supremum in Theorem3_11_uniform and Theorem3_11 (Main.lean:2169-2239)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves Prasadan and Neykov (2026) Lemmas 1.4, 3.3(2)-(4), 3.4, and 3.5 from scratch rather than citing them as axioms; omits only the unused global covering statement Lemma 3.3(1).",
+          "evidence": "Main.lean:33-65, Main.lean:77-525, Main.lean:804-825"
+        },
+        {
+          "summary": "Absorbs local packing numbers M_k^2 at each level k < stop individually via stop_good and entropy_absorb in eq. (B.2) rather than factoring out M_J^2 via Lemma 1.4, while proving Lemma 1.4 and Jstar_spec separately.",
+          "evidence": "Main.lean:851-890, Main.lean:1201-1224, Main.lean:2096-2106"
+        },
+        {
+          "summary": "Implements Algorithm 1's greedy pruning via a maximal strictly separated subset with a well-ordering tie-breaker (matching a valid vertex ordering of Algorithm 1), bounds Var(Z_{f,g}) <= 4(L + σ^2) using C >= 3, sets explicit universal constants a = b = 1/1000000, and handles the K = 0 (J_ε = 1) case directly via the diameter bound.",
+          "evidence": "Main.lean:141-190, Main.lean:1780-1792, Main.lean:1823-1830, Main.lean:1287-1297"
+        },
+        {
+          "summary": "Performs the layer-cake tail integration directly in the squared-loss variable t = x^2 via Mathlib's lintegral_eq_lintegral_meas_lt.",
+          "evidence": "Main.lean:909-975, Main.lean:1300-1340"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Even sample size n omission in Theorem 3.11 (inherited from Lemma 3.6)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Quantitative constant gap in Corollary 3.8 (a <= 1/192 insufficient at C = 3) and missing square root typo in Appendix B.3",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Omitted constant factor 4a/b in eq. (B.5) and unseparated J_ε = 1 sub-case in Appendix B.6",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit scale-dependence of trimming parameter ζ in eq. (3.8) and Algorithm 2",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Atoms in Z_{f,g} for Lemma 3.6 (Remark on p. 16)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Full Bernstein condition (3.1) stated for all q >= 2 while only q = 2 is invoked in Theorem 3.11",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Minor notational/indexing typos (strict vs. non-strict A_k, Appendix B.5 i/j indexing and fixed-parent substitution, X x R x R typo, implicit j >= 2 domain in (3.12))",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_I delivers a complete, zero-sorry, highly faithful Lean 4 formalization of Li and Neykov (2026) Theorem 3.11 with an explicit universal constant riskConstant(L, σ, c), full triple-supremum uniformity over truth, conditional heavy-tailed noise laws, and strong adaptive randomized contamination, and only a single sound external citation axiom (Lugosi and Mendelson 2021, Lemma 3.6(2)). All four macro proof pillars—including first-principles proofs of Prasadan and Neykov's Lemmas 1.4 and 3.3–3.5—and every mandatory regime (d = 0, J* = 1, J_ε = 1 < J*, 2 <= J_ε < J*, J_ε = J*, and ∧ d^2) are rigorously verified, while catching and fixing the paper's constant gap in Corollary 3.8, omitted factor in (B.5), J_ε = 1 sub-case, scale-dependent trimming, and even-n condition."
+  }
+}

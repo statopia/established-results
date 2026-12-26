@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "key": "papers/robust-nonparam-minimax",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.Base",
+        "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.ExternalNodes.Node_f9016d0889b0c03e9436",
+        "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.PaperProofInterfaces.Result_r1_c6d5db0a450b4f45a15cdc2c1b324c14",
+        "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.ProvedNodes",
+        "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.ProvedNodes.Node_1039868189_dc09e50a_434b7ae4",
+        "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.ProvedNodes.Node_1302410938_c59e6dca_dfda881b",
+        "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.ProvedNodes.Node_1724128689_f4e6798a_eefb272c",
+        "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.ProvedNodes.Node_2991585997_ed3fa270_571e62e5",
+        "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.ProvedNodes.Node_3119558100_8f68640d_d4c683d5",
+        "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.ProvedNodes.Node_3141177484_c0f19adf_e058bba7",
+        "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.ProvedNodes.Node_3560602273_31715d19_129d5fe7",
+        "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.ProvedNodes.Node_3855306337_8155aedf_f951795f",
+        "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.ProvedNodes.Node_4144479551_b10526b3_1bf32a3c",
+        "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.ProvedNodes.Node_525414090_3ae8f67a_e001dc78",
+        "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.ProvedNodes.Node_928994437_865d9076_9e62a956",
+        "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.ProvedNodes.Node_958209513_d07101a8_c07af6a9",
+        "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_40774991_8031_4d53_b4c5_0158325368a5.PaperProofInterfaces.Result_r1_c6d5db0a450b4f45a15cdc2c1b324c14",
+          "declaration": "PaperProofTasks.job_40774991_8031_4d53_b4c5_0158325368a5.Statlib.Imported.Theorem_3_11",
+          "allowedAxioms": [
+            "PaperProofTasks.job_40774991_8031_4d53_b4c5_0158325368a5.ext_lemma_3_6_trimmed_mean_lugosi_and_mendelson_2021_f9016d08"
+          ]
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "modules": []
+  },
+  "leanVersion": "Lean (version 4.28.0-rc1, x86_64-unknown-linux-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+  "mathlibRevision": "5352afccd6866369be9de43f5b7ec47203555f44"
+}

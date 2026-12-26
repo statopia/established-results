@@ -1,0 +1,172 @@
+{
+  "paper_id": "arxiv04",
+  "paper_label": "arXiv 04",
+  "target_theorem": "Theorem 3.2",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 7,
+    "lines_per_min": 55.4
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 1632,
+    "custom_axiom_count": 7,
+    "custom_axioms_transitive_closure": [
+      "SkewFactors.baiSilverstein_semicircle",
+      "SkewFactors.baiYin_norm",
+      "SkewFactors.isotropic_local_law",
+      "SkewFactors.rank_inequality",
+      "SkewFactors.rouche_factored",
+      "SkewFactors.semicircle_transform",
+      "SkewFactors.weyl"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Anna Bykhovskaya, Tomas Espana, and Jianqing Fan (2026), Skew-Symmetric Factor Models, Theorem 3.2",
+    "candidate_id": "cand_H",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-classical",
+          "summary": "Axiomatizes four standard provable classical linear-algebra and complex-analysis theorems forming core proof steps rather than proving them: rank_inequality (Bai-Silverstein Theorem A.43 / Cauchy interlacing), weyl (Weyl's Hermitian eigenvalue inequality), semicircle_transform (analyticity, quadratic equation, and modulus bound of the explicit semicircle Stieltjes integral), and rouche_factored (classical Rouché theorem in factored form). All four are soundly stated and satisfied at every call site.",
+          "evidence": "SkewSymmetric.lean:324-339,356-366 (SkewFactors.rank_inequality, SkewFactors.weyl, SkewFactors.semicircle_transform, SkewFactors.rouche_factored)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Matrix dimension is indexed as Dim r n = Fin (n + (2*r+1)) (starting at 2r+1 rather than 2r), with noise normalization 1/sqrt(n+(2*r+1)) and empirical spectral tail normalization 1/(n+(2*r+1)) matching the true matrix size; omitting the single finite index N = 2r leaves all n -> infinity limits unchanged and cleanly supports r = 0.",
+          "evidence": "SkewSymmetric.lean:15,52-54,313-315"
+        },
+        {
+          "summary": "Eigenvalues are zero-indexed (eigen ... j.val for j.val < m s σ and eigen ... (m s σ + k - 1) for k >= 1), matching 1-based λ_1,...,λ_m and λ_{m+k}; exact deterministic spectral symmetry and lower-edge limits are formalized separately in H_eig_symmetry, lowerEigen_eq_neg, and Theorem_3_2_lower_edge on the same full-measure event.",
+          "evidence": "SkewSymmetric.lean:93-107,1502-1505,1585-1627"
+        },
+        {
+          "summary": "isotropic_local_law is stated directly for the 1/sqrt(N) normalization W, general noise scale σ > 0, and both half-planes z.im != 0 at fixed nonreal z (strictly weaker in spectral parameter than the uniform D_n(tau,L) law of Bloemendal et al. Theorem 2.14, while absorbing the trivial sqrt(N/(N-1)) scaling and Hermitian conjugation symmetries).",
+          "evidence": "SkewSymmetric.lean:345-351"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All fields of Noise (law, probability, entry, measurable_entry, independent, distribution, mean, variance, fourth) and hσ : 0 < σ are genuinely used across the truncation proofs (fourth_memLp through finite_fourth_limit) and random-matrix inputs (SkewSymmetric.lean:19-29,1120-1415,1544-1583).",
+        "All fields of Signal (θ, positive, ordered, u, v, uu, vv, uv) are genuinely used in U_isometry (orthonormality of U), perturb_eq (perturb = i*S), F_factorization, location_mono, target_antitone, and H_eig_symmetry (SkewSymmetric.lean:36-45,140-207,699-719,1006-1028,1423-1505).",
+        "No target conclusion or intermediate eigenvalue formula is hardcoded: H = W + U*Θ*Uᴴ is proved equal to i*(E_n/sqrt(N) + S_n) (perturb_eq at SkewSymmetric.lean:181-199), and eigen/lowerEigen read Mathlib's Matrix.IsHermitian.eigenvalues₀ directly (SkewSymmetric.lean:93-101,1608-1610).",
+        "Non-vacuous: Dim r n has cardinality n + 2r + 1 > 2r so orthonormal real families in Signal r exist for every r >= 0 and n >= 0, and standard i.i.d. product spaces satisfy Noise μ σ for any σ > 0 and finite-fourth-moment law."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "SkewFactors.baiSilverstein_semicircle",
+        "location": "SkewSymmetric.lean:311-315",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Sound specialization of Bai & Silverstein (2010, Theorem 2.5) to the zero-diagonal Hermitian Wigner matrix W_n = i E_n / sqrt(N) from an infinite i.i.d. array with mean 0, variance σ^2 > 0, and finite 4th moment; scDensity has exact variance-σ^2 semicircle density and every t ∈ ℝ is a continuity point of the semicircle CDF."
+      },
+      {
+        "name": "SkewFactors.baiYin_norm",
+        "location": "SkewSymmetric.lean:318-321",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Sound specialization of Bai (1999, Theorem 2.12) / Bai & Silverstein (2010, Theorem 5.2): under Noise μ σ (mean 0, variance σ^2 > 0, finite 4th moment, infinite i.i.d. array, zero diagonal), the spectral norm ‖W_n‖ = max |λ_j(W_n)| converges almost surely to 2σ."
+      },
+      {
+        "name": "SkewFactors.rank_inequality",
+        "location": "SkewSymmetric.lean:324-326",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Sound deterministic matrix rank perturbation inequality (Bai & Silverstein 2010, Theorem A.43 / Lemma A.3): countAbove (eig hA) t <= countAbove (eig hB) t + (A - B).rank holds for all N >= 0, Hermitian A, B, and t ∈ ℝ without ℕ-subtraction underflow."
+      },
+      {
+        "name": "SkewFactors.weyl",
+        "location": "SkewSymmetric.lean:330-332",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Sound classical Weyl eigenvalue perturbation inequality |eig hA j - eig hB j| <= ‖A - B‖ for L2 operator norm (Matrix.Norms.L2Operator) and decreasingly ordered eigenvalues of N x N Hermitian matrices."
+      },
+      {
+        "name": "SkewFactors.semicircle_transform",
+        "location": "SkewSymmetric.lean:336-339",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Sound classical properties of the Cauchy integral sc σ z = ∫ (scDensity σ x)/(x - z) dx on rightDomain σ = {z | 2σ < Re z}: analyticity, quadratic identity σ^2 m^2 + z m + 1 = 0, and strict Joukowsky bound ‖sc σ z‖ < 1/σ (valid on all of ℂ \\ [-2σ, 2σ], hence on rightDomain σ)."
+      },
+      {
+        "name": "SkewFactors.isotropic_local_law",
+        "location": "SkewSymmetric.lean:345-351",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Sound specialization of Erdős et al. (2013b, Theorem 2.3) and Bloemendal et al. (2014, Theorem 2.14) under AllMoments e (all polynomial moments integrable on e.law), deterministic isometric columns (V n)ᴴ * V n = 1, fixed z with z.im != 0, and ε > 0: since W_n = sqrt((N-1)/N) W_n^{std} shifts G_n(z) = c_N^{-1} G_n^{std}(c_N^{-1} z) by O(N^{-1}) deterministically and the isotropic error is O_≺(N^{-1/2}) at fixed |Im z| > 0 (with Im z < 0 by Hermitian conjugation), tail probabilities are summable in n."
+      },
+      {
+        "name": "SkewFactors.rouche_factored",
+        "location": "SkewSymmetric.lean:356-366",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Sound classical Rouché theorem in factored form: f, g are AnalyticOnNhd and nonvanishing on closedBall c R (R > 0), and strict inequality ‖G - F‖ < ‖F‖ on sphere c R forces nonvanishing on the boundary and equal zero counts (with multiplicity) inside open ball c R."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Hermitian rank-2r factorization U_isometry (SkewSymmetric.lean:140-179) and perturb_eq (181-199), exact spectral symmetry H_transpose_neg / eig_multiset_neg / eig_symmetry / H_eig_symmetry / lowerEigen_eq_neg (1430-1505,1611-1616), and Lemma A.1 determinant identity determinant_identity / shift_det_product / finite_factorization (121-131,235-253,797-810).",
+        "P2: Bulk semicircle law and noise norm via baiSilverstein_semicircle (311-315) and baiYin_norm (318-321), positive semicircle tail mass scTail_pos (939-971), and finite-rank transfer to H_n via rank_perturb (218-222), rank_inequality (324-326), and bulk_lower (974-1003).",
+        "P3: Borel-Cantelli upgrade local_law_pointwise / local_law_matrix (371-397), resolvent invertibility/norm/identity/Lipschitz bounds resolvent_unit through compressed_lipschitz (400-465), compact uniform resolvent convergence via finite cover with nearby nonreal test points nearby_nonreal / uniform_compression (473-578), and compact uniform determinant convergence uniform_determinant (593-615); Lemma A.10 is also proved in compact_exclusion / eigenvalue_exclusion (618-636,1507-1526).",
+        "P4: Exact zero/multiplicity factorization of F on rightDomain σ via F_product / sc_ne_zero / one_add_sc_ne / one_sub_sc_ne / factor_analytic_nonzero / F_factorization (638-741), operator norm bound norm_H_le / choose_L (875-893), Rouché zero counting on disks with real diameter (t, L) via rouche_count_disk / threshold_count (828-926), and bulk-edge sticking + countable squeeze all_moments_squeeze / all_moments_limit (1049-1117).",
+        "P5: Full variance-preserving truncation cut / trunc / cutSD_tendsto / Noise.transform / truncatedNoise / truncated_allMoments / errorSD_tendsto / differenceNoise (1120-1370), Bai-Yin norm limit on the difference array including the zero-variance branch zero_noise_norm / truncation_norm (1379-1415), simultaneous full-measure event truncation_common_event (1529-1541), and Weyl perturbation limit finite_fourth_limit / Theorem_3_2 / Theorem_3_2_lower_edge (1417-1421,1544-1627)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Carries general σ > 0 directly throughout instead of reducing to σ = 1 first (explicitly listed as a replaceable local technique in P1).",
+          "evidence": "SkewSymmetric.lean:298-351,638-741"
+        },
+        {
+          "summary": "Bypasses Lemma A.7(ii) (m_n -> m_sc via C_b(ℝ) cutoff) because isotropic_local_law compares M_n directly to sc σ z • 1, avoiding the paper's redundant m_sc -> m_n -> m_sc round-trip between Proposition A.8 and Lemma A.9.",
+          "evidence": "SkewSymmetric.lean:345-397"
+        },
+        {
+          "summary": "Replaces Proposition A.8's microscopic z_n = x + i n^{-α} approximation on D_n(τ, L) (and Remark 2.6 lattice-Lipschitz) with fixed nonreal test points nearby_nonreal combined with the macroscopic resolvent Lipschitz bound compressed_lipschitz inside uniform_compression; also folds the 1/sqrt(N) vs 1/sqrt(N-1) scaling and Im z < 0 conjugation into isotropic_local_law.",
+          "evidence": "SkewSymmetric.lean:345-351,444-578"
+        },
+        {
+          "summary": "Establishes uniform determinant convergence via uniform continuity of det on a compact matrix ball rather than an explicit Lipschitz constant C_K (explicitly listed as a replaceable local technique in P3).",
+          "evidence": "SkewSymmetric.lean:593-615"
+        },
+        {
+          "summary": "Uses exact algebraic factorization F_factorization on rightDomain σ and a single Rouché disk with real diameter (t, L) (threshold_count) to handle both outlier multiplicity counting and upper spectral exclusion simultaneously, rather than separate small disks D_ℓ around each ρ_ℓ^⋆ plus invoking Lemma A.10 on K_ε (although Lemma A.10 is also independently proved in eigenvalue_exclusion).",
+          "evidence": "SkewSymmetric.lean:699-741,828-926,1507-1526"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Cross-reference typo in Proposition A.8 (p. 28) referring to '(14)' instead of the Proposition A.8 claim.",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Closed vs. open interval typo in Appendix B.1 (p. 32) writing I_ℓ = D_ℓ ∩ ℝ = (ρ_ℓ^⋆ - η, ρ_ℓ^⋆ + η) for a closed disk D_ℓ.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Omitted nested infinite-array coupling in Assumption A.6 (pp. 26-27) when Lemma A.7 invokes Bai & Silverstein Theorems 2.5 and 5.2.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor notational/edge-case imprecisions: malformed '≺ ... -> 0' and implicit n-dependence in Prop A.8, complex C_b(ℝ) cutoff in Lemma A.7(ii), unstated absence of non-real zeros of F in Appendix B.1, and implicit r >= 1 in 'L > 2 + θ_1'.",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_H provides a mathematically true, non-vacuous, zero-sorry Lean 4 formalization of Theorem 3.2 (including exact spectral symmetry, lower-edge limits, arbitrary multiplicities, critical spikes, general σ > 0, and finite fourth moments) that faithfully verifies all five macro proof pillars P1-P5 (Proof-Route Faithfulness: 5/5). All seven custom axioms are mathematically sound and call-site-satisfied, and the only substantive fidelity deduction is Minor-Localized (`A-ax-classical`, Statement & Axiom Faithfulness: 4/5) for axiomatizing four standard provable classical tools (rank_inequality, weyl, semicircle_transform, and rouche_factored) alongside the three deep external random-matrix citations."
+  }
+}

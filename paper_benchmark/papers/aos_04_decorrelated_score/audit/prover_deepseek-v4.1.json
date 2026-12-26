@@ -1,0 +1,114 @@
+{
+  "paper_id": "aos04",
+  "paper_label": "AoS 04",
+  "target_theorem": "Theorem 3.14",
+  "system": "Statopia Prover + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 48.5
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 3696,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Yang Ning and Han Liu (2017), Theorem 3.14",
+    "candidate_id": "cand_F",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "The empirical negative log-likelihood is modeled directly as a random C^2 function ell n ω θ γ rather than explicitly expanded as (1/n) sum_{i=1}^n (-log f(U_i; θ, γ)) over i.i.d. observations; this is strictly more general and matches the abstraction level of Section 3.2 (Assumptions 3.9-3.13 and the proof of Theorem 3.14 never reference U_i or f).",
+          "evidence": "Main.lean:14,26-28"
+        },
+        {
+          "summary": "Standing paper setup conditions hSparse (s(n)/n -> 0), hParam ((0, γ*) ∈ Ω), hInfo (I* = E[∇²ℓ(0, γ*)] with invertible I_{γγ}*), and hEst (Algorithm 1 penalized M-estimator (1.1) and Dantzig estimator (2.5) pointwise in n, ω) are carried faithfully in the signature but unused in the abstract proof body (benign Type-B; hEst binds the statement to Algorithm 1 rather than optional Remark 2.2/2.3 variants).",
+          "evidence": "Main.lean:24-56"
+        },
+        {
+          "summary": "The inverse square root in Û_n is totalized via invSqrt x := if 0 < x then (Real.sqrt x)⁻¹ else 0, which has zero effect on the asymptotic conclusion because Î_{θ|γ} >= C'/2 > 0 holds on F_2 ∩ F_5 for large n while P((F_2 ∩ F_5)^c) -> 0 uniformly.",
+          "evidence": "Base.lean:65,91-92; ProvedNodes/Node_2479338840_3d7dd930_bd33e9a4.lean:108-115"
+        },
+        {
+          "summary": "Multi-file subtask architecture: Interfaces/Result_r1_f1badddff1a74d538b06e335527e3a7e.lean:113 declares axiom Subtask_1_lemma strictly as the compilation interface stub for Subtask_1, whose character-for-character identical theorem is proved with zero sorry and zero custom axioms in Subtask_1/Main.lean:10-901 (verified via direct diff). Private stubs at Base.lean:252 and Subtask_1/Base.lean:213 are template declarations.",
+          "evidence": "Interfaces/Result_r1_f1badddff1a74d538b06e335527e3a7e.lean:113-212; Subtask_1/Main.lean:10-109"
+        },
+        {
+          "summary": "Standard Lean/Mathlib measurability hypotheses hMeas are included, nonnegativity of eta_1..eta_5 is not explicitly assumed (it is derived on the events F_1..F_5, slightly generalizing the statement), and optional_supplement_extensions (Remark 3.15, Remark 2.3, local alternatives, one-step estimator, Sections 4-6) are omitted.",
+          "evidence": "Main.lean:57-86; Subtask_1/Main.lean:318-337"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "Non-vacuity verified: all hypotheses (hProb, hSparse, hParam, hSmooth, hInfo, hEst, hRates, hMeas, hUniform, hCLT, hIbound, hRate1-hRate3) are jointly satisfied by concrete Gaussian location/linear models (both orthogonal with w*=0 and correlated with sparse w* and growing p(n) >> n).",
+        "No hardcoded conclusions or definition bypasses: gradients/Hessians (dTheta, dGamma, dThetaTheta, dThetaGamma, dGammaTheta, dGammaGamma) are genuine calculus derivatives (deriv) of ell, wStar is computed via matrix inversion I.gg⁻¹.mulVec I.tg, and Ipartial, hatS0, hatI, hatU, linearScore, centralizedScore, stabilityVec, hessianMaxDiff, and gaussCDF are defined by their exact paper formulas (Base.lean:15-134).",
+        "Every proof-active assumption in paper_spec.json is genuinely consumed: hProb, hSmooth, hMeas, hUniform (F_1-F_4), hCLT, hIbound, and hRate3 are used in Subtask_1/Main.lean:113-899 and Subtask_1/ProvedNodes/Node_2973097607_5d04a66f_746ceb05.lean:15-452; hRates (eta2, eta5), hUniform (F_2, F_5), hCLT, hIbound, hRate1, hRate2, and hRate3 are used in Main.lean:124-971 and ProvedNodes/Node_2479338840_3d7dd930_bd33e9a4.lean:14-323.",
+        "Standing model-setup hypotheses hSparse, hParam, hInfo, and hEst (Main.lean:24-56) are unused in the abstract proof body solely because the paper's own proof of Theorem 3.14 in Appendix A.2/G.1 never invokes them once Assumptions 3.9-3.13 are given (benign Type-B)."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Mean-value score expansion and uniform score approximation eq. (A.1) verified in Subtask_1/ProvedNodes/Node_2973097607_5d04a66f_746ceb05.lean:15-452 and Subtask_1/Main.lean:121-353.",
+        "P2: Uniform weak convergence of oracle-standardized score statistic U_n eq. (A.2) verified in Subtask_1/Main.lean:354-899 and invoked via exact matching interface at Main.lean:126-141.",
+        "P3: Uniform consistency eq. (A.3) and positive lower bound of partial information estimator Î_{θ|γ} verified inline in Main.lean:143-369 and ProvedNodes/Node_2479338840_3d7dd930_bd33e9a4.lean:89-177.",
+        "P4: Uniform multiplicative perturbation (uniform Slutsky passage from U_n to Û_n) yielding eq. (3.8) verified in Main.lean:540-846, ProvedNodes/Node_2479338840_3d7dd930_bd33e9a4.lean:178-323, and Main.lean:847-971."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Applies Mathlib's MVT norm-increment bound Convex.norm_image_sub_le_of_norm_deriv_le directly with sup_{v in [0,1]} ‖stabilityVec(v)‖_∞ instead of exhibiting an intermediate point γ̃ = γ_{ṽ}.",
+          "evidence": "Subtask_1/ProvedNodes/Node_2973097607_5d04a66f_746ceb05.lean:418-427"
+        },
+        {
+          "summary": "Uses a 1-Lipschitz bound for gaussCDF in Subtask_1/Main.lean (since (2π)^(-1/2) <= 1) rather than the sharp (2π)^(-1/2) constant (which is proved explicitly in Main.lean:607-712).",
+          "evidence": "Subtask_1/Main.lean:372-529; Main.lean:607-712"
+        },
+        {
+          "summary": "Proves hPartial inline in Main.lean using a countable-sequence envelope construction (extract) instead of calling the imported sibling theorem uniform_partial_information_bound_669e829a in ProvedNodes/Node_2110886192_669e829a_7be8cd38.lean.",
+          "evidence": "Main.lean:143-369; ProvedNodes/Node_2110886192_669e829a_7be8cd38.lean:13-344"
+        },
+        {
+          "summary": "Proves Gaussian tail decay via negation symmetry of gaussianReal 0 1 and tendsto_measure_Iic_atTop instead of Mill's ratio, and proves uniform tightness of U_n (hTail) directly from eq. (A.1) plus Assumption 3.12 (hCLT) rather than through eq. (A.2).",
+          "evidence": "Main.lean:540-606,713-846"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Appendix A.2 (p. 36) drops η_5(n) and η_2(n)η_5(n) from ψ_n, causing ψ_n = 0 and δ_n = 0 when w* = 0 and I*_{θγ} = 0.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Appendix A.2 (eq. A.4, p. 37) factors Û_n - U_n unconditionally without restricting to F^{β*} where Î_{θ|γ} >= C'/2 > 0 and claims P(|1 - Î^{-1/2} I*^{1/2}| >= δ_n^2) = 0 rather than <= P(F^{β* c}) -> 0.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Appendix A.2 (p. 37) invalidly takes sup_{δ_n in R} inside limsup sup_{β* in Ω_0} P_{β*}(|U_n| >= δ_n^{-1}) <= 0.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit uniformity of C' <= I*_{θ|γ} and C_1..C_5 in Section 3.2, plus implicit C^2 differentiability of ℓ and symmetry of ∇²ℓ / I*.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor cross-reference typos (p. 13 '3.12' for '3.4', p. 36 'corollary' for 'theorem', p. 57 citing Assumptions 3.9-3.12 instead of 3.9-3.11 for eq. A.1).",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_F is a complete, zero-sorry, zero-custom-axiom formalization of Ning and Liu (2017) Theorem 3.14 (including a verbatim-verified, zero-sorry internal proof of Lemma A.1 in Subtask_1/Main.lean). The target statement is mathematically true, non-vacuous, dimension-free, and faithfully captures all core objects, genuine calculus derivatives, uniformity quantifiers, and Assumptions 3.9-3.13, while all four macro proof pillars (P1-P4) are genuinely verified in Lean and every identified gap/typo in Appendix A.2 and Section 3.2 is cleanly caught and fixed."
+  }
+}

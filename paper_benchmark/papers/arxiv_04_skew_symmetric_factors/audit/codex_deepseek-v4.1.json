@@ -1,0 +1,194 @@
+{
+  "paper_id": "arxiv04",
+  "paper_label": "arXiv 04",
+  "target_theorem": "Theorem 3.2",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 4,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 4,
+    "custom_axioms": 5,
+    "lines_per_min": 25.6
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 5571,
+    "custom_axiom_count": 5,
+    "custom_axioms_transitive_closure": [
+      "SkewSymmetricFactors.FactorModel.baiSilverstein_cdf",
+      "SkewSymmetricFactors.FactorModel.baiSilverstein_edges",
+      "SkewSymmetricFactors.FactorModel.baiSilverstein_rank_cdf",
+      "SkewSymmetricFactors.FactorModel.baiYin_skew_norm_limit",
+      "SkewSymmetricFactors.FactorModel.erdosBloemendal_isotropic_local_law"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Anna Bykhovskaya, Tomas Espana, and Jianqing Fan (2026), Skew-Symmetric Factor Models, Theorem 3.2",
+    "candidate_id": "cand_I",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-scope-minor",
+          "summary": "Omits exact deterministic spectral symmetry (λ_{n-j+1} = -λ_j) and the resulting lower-edge limits (λ_{n-j+1} → -(θ_j + σ^2/θ_j) for 1 ≤ j ≤ m and λ_{n-m-k+1} → -2σ for fixed k ≥ 1), which are stated in Theorem 3.2 and listed as mandatory core clause 5 in paper_spec.json.",
+          "evidence": "SkewSymmetricFactors.lean:5468-5477 (theorem_3_2)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Uses 0-indexed UpperPair := {p : ℕ × ℕ // p.1 < p.2} and Fin r for signal strengths while lam translates 1-based paper indices via j - 1 (defaulting out-of-range indices to 0, irrelevant under atTop); theorem_3_2 quantifies over j.val + 1 (for σ < θ j) and m + k (for 1 ≤ k), matching 1 ≤ j ≤ m and m + k exactly.",
+          "evidence": "SkewSymmetricFactors.lean:574, 598-608, 1271-1277, 5468-5477"
+        },
+        {
+          "summary": "Declares an unused axiom baiSilverstein_stieltjes for Lemma A.7(ii), which is never referenced anywhere in the file and is absent from theorem_3_2's transitive closure (machine_facts.json); carries zero penalty under Rule 5.",
+          "evidence": "SkewSymmetricFactors.lean:2392-2394"
+        },
+        {
+          "summary": "Axiomatizes exactly one classical tool (baiSilverstein_rank_cdf, corresponding to Bai & Silverstein 2010 Theorem A.43 / Lemma A.3 cited without proof in the paper), while proving Weyl's inequality, the matrix determinant lemma, and Rouché's theorem from scratch (0 penalty; threshold is 3+ classical tools).",
+          "evidence": "SkewSymmetricFactors.lean:2397-2399"
+        },
+        {
+          "summary": "Proves the optional general-D extension of Lemma A.10 (eigenvalue_exclusion_D); omitting optional Remark 2.3, inverse estimator eq. (4), and Corollary 3.3 is strictly benign.",
+          "evidence": "SkewSymmetricFactors.lean:2878-2932"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "Non-vacuous and free of definition hardcoding: FactorModel bundles NoiseAssumptions (σ > 0, infinite i.i.d. centered array ε with variance σ^2 and finite fourth moment, SkewSymmetricFactors.lean:586-596) and SignalAssumptions (deterministic r, positive antitone θ allowing multiplicities and critical spikes, and deterministic n-dependent orthonormal (u_j, v_j) for 2r ≤ n, SkewSymmetricFactors.lean:598-608); En, Wn, Sn, iSn, Hn, and lam are constructed faithfully from these primitives (SkewSymmetricFactors.lean:619-717, 1090-1277).",
+        "All core hypotheses are actively used: fourth_integrable drives dominated convergence in truncMean_tendsto_zero, truncSecond_tendsto_one, truncTau_tendsto_zero, and integrable_truncDiff_fourth (SkewSymmetricFactors.lean:4629-5092); θ_pos and θ_antitone drive zero exclusion and rank counting in spikeH_ne_zero and outlier_and_upper_event (SkewSymmetricFactors.lean:3436, 4215-4254); hu_orthonormal, hv_orthonormal, and huv_orthogonal prove Unᴴ * Un = 1 (SkewSymmetricFactors.lean:916-937), which underpins colVec_norm_eq_one, Mn_tendsto_entry, Mn_norm_sub_le, and iSn_norm_le; σ_pos drives positive eigenvalue rescaling in unitScaleModel and theorem_3_2 (SkewSymmetricFactors.lean:5268-5570)."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "SkewSymmetricFactors.FactorModel.baiSilverstein_cdf",
+        "location": "SkewSymmetricFactors.lean:2336",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "States almost-sure convergence of esdCdf (M.Wn n ω) x to semicircleCdf x for all x ∈ ℝ simultaneously under M.Normalized (σ = 1 and all moments finite on a single infinite i.i.d. array). Verified that semicircleCdf (SkewSymmetricFactors.lean:2233) has exact derivative (2π)^(-1)√(4-x^2) on (-2,2) with values 0 at -2 and 1 at 2; faithfully encodes Bai & Silverstein (2010, Theorem 2.5)."
+      },
+      {
+        "name": "SkewSymmetricFactors.FactorModel.baiSilverstein_edges",
+        "location": "SkewSymmetricFactors.lean:2342",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "States almost-sure convergence ξ_1(W_n) → 2 and ξ_n(W_n) → -2 under M.Normalized. All moments exist (in particular finite 4th moment), entries are nested from one infinite i.i.d. centered variance-1 array, and [IsProbabilityMeasure μ] is in scope; faithfully encodes Bai & Silverstein (2010, Theorem 5.2)."
+      },
+      {
+        "name": "SkewSymmetricFactors.FactorModel.baiSilverstein_rank_cdf",
+        "location": "SkewSymmetricFactors.lean:2397",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "States |esdCdf Q hQ x - esdCdf R hR x| ≤ rank(Q - R) / n for n × n complex Hermitian matrices Q, R and all x ∈ ℝ. Sound even at n = 0 (0 ≤ 0); faithfully encodes Bai & Silverstein (2010, Theorem A.43) / Lemma A.3."
+      },
+      {
+        "name": "SkewSymmetricFactors.FactorModel.erdosBloemendal_isotropic_local_law",
+        "location": "SkewSymmetricFactors.lean:2446",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "States that under M.Normalized, for fixed x ∉ [-2, 2] and deterministic eventually-unit sequences v_n, w_n ∈ ℂ^n, w_n^* G_n(x) v_n - m_sc(x) w_n^* v_n → 0 a.s. Mathematically sound across all of ℂ \\ [-2, 2] (branch of msc verified in all quadrants and real exterior; atTop makes finite-n non-invertibility harmless) and a valid consequence of Erdős et al. (2013b, Thm 2.3) and Bloemendal et al. (2014, Thm 2.14 & Remark 2.6), though it packages the post-Borel–Cantelli, √n-scaled, full-ℂ \\ [-2, 2] conclusion directly and thereby shortcuts Proposition A.8 (logged in Proof-Route Faithfulness)."
+      },
+      {
+        "name": "SkewSymmetricFactors.FactorModel.baiYin_skew_norm_limit",
+        "location": "SkewSymmetricFactors.lean:4914",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "States ‖WOf η n ω‖ → 2τ a.s. (spectral norm) for any infinite i.i.d. measurable real upper-triangular array η with mean 0, variance τ^2 (τ > 0), and finite fourth moment (which implies L^1 and L^2 integrability on a probability space, avoiding Bochner 0-default bugs). Faithfully encodes Bai (1999, Theorem 2.12); the degenerate τ = 0 case is proved directly in truncDiff_norm_limit (SkewSymmetricFactors.lean:4940-4969)."
+      },
+      {
+        "name": "SkewSymmetricFactors.FactorModel.baiSilverstein_stieltjes",
+        "location": "SkewSymmetricFactors.lean:2392",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "UNUSED by theorem_3_2 (absent from machine_facts.json transitive closure). States m_n(x) → m_sc(x) a.s. for all x ∉ [-2, 2] under M.Normalized; mathematically true (Lemma A.7(ii)), though in the paper it is proved from Bai & Silverstein Thms 2.5 and 5.2 rather than cited directly."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "macro_pillars_verified": [
+        "P1 (mostly verified): Scale reduction σ > 0 → σ = 1 with full positive-scaling proof for ordered eigenvalues (eigenvalues₀_smul_pos, unitScaleModel, theorem_3_2 at SkewSymmetricFactors.lean:5268-5570), Hermitian rank-2r factorization iSn = Un * Theta * Unᴴ with Unᴴ * Un = 1 and rank ≤ 2r (SkewSymmetricFactors.lean:909-1184), and matrix determinant lemma (det_perturbation_formula, det_Hn_sub_eq, SkewSymmetricFactors.lean:1186-1267); only deterministic spectral symmetry λ_{n-j+1} = -λ_j is omitted.",
+        "P2 (mostly verified): Semicircle bulk convergence for H_n via rank inequality (esdCdf_Hn_tendsto, SkewSymmetricFactors.lean:2401-2442) and noise spectral-norm limit ‖W_n‖ → 2 from extreme eigenvalues (norm_Wn_tendsto_two, SkewSymmetricFactors.lean:2373-2389); Lemma A.7(ii) (m_n → m_sc) is bypassed because Mn_tendsto_entry targets m_sc directly.",
+        "P3 (partially verified — Lemma A.9 and Lemma A.10 fully proved, Prop. A.8 shortcut): Full proofs of compact-set uniform resolvent Lipschitz bounds (Mn_compact_lipschitz, SkewSymmetricFactors.lean:2527-2597), dense-sequence plus finite-subcover uniform convergence of M_n to m_sc I_{2r} (Mn_uniform_tendsto, SkewSymmetricFactors.lean:2619-2711), uniform determinant convergence (det_uniform_tendsto, SkewSymmetricFactors.lean:2714-2816), and eigenvalue exclusion for general D (eigenvalue_exclusion_D, SkewSymmetricFactors.lean:2878-2932).",
+        "P4 (fully verified): Complete analytic and algebraic characterization of m_sc and limitingDet including exact multiplicity factorization and absence of non-real zeros on {Re z > 2} (SkewSymmetricFactors.lean:16-570, 974-1085), Rouché's theorem proved from scratch via logarithmic-derivative circle integrals (circleIntegral_logDeriv_eq_of_close, rouche_eigenvalue_count, SkewSymmetricFactors.lean:3056-3844), spectral norm containment and exclusion on K_ε (outlier_and_upper_event, SkewSymmetricFactors.lean:3999-4265), and bulk-edge sticking for all fixed k ≥ 1 and all m ∈ {0, ..., r} via semicircleCdf_lt_one_of_lt_two (normalized_outliers_and_edge, SkewSymmetricFactors.lean:2239-2311, 4267-4460).",
+        "P5 (fully verified): Weyl's perturbation inequality proved from scratch via min-max subspace intersection (weyl_half, weyl_bound, SkewSymmetricFactors.lean:2130-2222), variance-preserving L^4-dominated truncation (truncMean/truncVar/truncStd/truncEps/truncTau, SkewSymmetricFactors.lean:4510-5092), both τ_L > 0 and τ_L = 0 cases of Lemma A.11 (truncDiff_norm_limit, SkewSymmetricFactors.lean:4925-4969), and countable-intersection Weyl transfer to finite fourth moment (normalized_outliers_and_edge_of_fourth, SkewSymmetricFactors.lean:5135-5246)."
+      ],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "Localized shortcut at entry of P3 (Proposition A.8): erdosBloemendal_isotropic_local_law directly posits the post-Borel–Cantelli, √n-normalized, pointwise ℂ \\ [-2, 2] limit w_n^* G_n(x) v_n - m_sc(x) w_n^* v_n → 0 a.s., skipping Proposition A.8's internal proof (W_n^{std} = i E_n / √(n-1) variance normalization, Borel–Cantelli on the D_n(τ, L) simultaneous supremum tail bound, real-axis z_n = x + i n^{-α} resolvent bridge, W_n^{std} → W_n resolvent bridge, and Im(x) < 0 Hermitian conjugation).",
+          "evidence": "SkewSymmetricFactors.lean:2446-2452 (P3 / Proposition A.8)"
+        },
+        {
+          "summary": "Omission of spectral symmetry (λ_{n-j+1} = -λ_j) and lower-edge eigenvalue limits in P1 and theorem_3_2.",
+          "evidence": "SkewSymmetricFactors.lean:5468-5477 (P1 / Theorem 3.2)"
+        },
+        {
+          "summary": "Lemma A.7(ii) (m_n(x) → m_sc(x) via bounded continuous cutoff f_x ∈ C_b(ℝ)) is declared as an unused axiom (baiSilverstein_stieltjes) and not proved, being rendered unnecessary for theorem_3_2 by directly targeting m_sc(x) in Mn_tendsto_entry.",
+          "evidence": "SkewSymmetricFactors.lean:2392-2394, 2454-2492 (P2 / Lemma A.7(ii))"
+        }
+      ],
+      "minor_local_detours": [
+        {
+          "summary": "Uses exact algebraic factorization (1 + θ m_sc(z))(m_sc(z) + z - θ^{-1}) = z - (θ + θ^{-1}) to factor F(z) = (z - ρ(θ_j))^{k_j} · spikeH_j(z) and establish zero order k_j without differentiating m_sc.",
+          "evidence": "SkewSymmetricFactors.lean:324-360, 1048-1085"
+        },
+        {
+          "summary": "Proves Rouché's root-counting step directly via logarithmic-derivative circle integrals using Complex.log (g/f) on Complex.slitPlane and explicit polynomial root factorization detPoly.",
+          "evidence": "SkewSymmetricFactors.lean:3056-3410"
+        },
+        {
+          "summary": "Proves uniform determinant convergence in Lemma A.9(21) via uniform continuity of Matrix.det on compact closed matrix balls rather than an explicit Lipschitz constant C_K.",
+          "evidence": "SkewSymmetricFactors.lean:1596-1616, 2714-2811"
+        },
+        {
+          "summary": "Proves Weyl's perturbation inequality from scratch via subspace dimension intersection rather than axiomatizing it.",
+          "evidence": "SkewSymmetricFactors.lean:2130-2222"
+        },
+        {
+          "summary": "Proves τ_L → 0 directly in L^2 via dominated convergence with dominating function 25(1 + |ξ|^4) instead of bounding ‖ε̃^{(L)} - ε‖_{L^4}.",
+          "evidence": "SkewSymmetricFactors.lean:5030-5092"
+        },
+        {
+          "summary": "Bounds ‖i S_n‖ ≤ 2 ∑ |θ_j| instead of the sharper ‖i S_n‖ = θ_1, which still yields a valid finite spectral envelope L and works uniformly for r = 0.",
+          "evidence": "SkewSymmetricFactors.lean:3927-3995"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Cross-reference typo in Proposition A.8 (p. 28: 'We now prove (14)' referring to the definition of W_n^{std} and G_n^{std} instead of Proposition A.8's claim).",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Closed vs. open disk/interval typo in Appendix B.1 (p. 32: closed disk D_ℓ yet open interval I_ℓ = (ρ_ℓ^⋆ - η, ρ_ℓ^⋆ + η) needed for compactness of K_ε and Rouché exclusion on ∂D_ℓ).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Omitted nested infinite-array coupling in Assumption A.6 (pp. 26–27) when Lemma A.7 cites Bai & Silverstein (2010, Theorems 2.5 and 5.2).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor imprecision (i) in Proposition A.8: Eq. (15) appends '→ 0' to ≺, and n-dependence of unit vectors v, w and n ≥ 2 for W_n^{std} are implicit.",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Minor imprecision (ii) in Lemma A.7(ii): applying real C_b(ℝ) weak convergence to complex-valued f_x(t) = (t - x)^{-1}.",
+          "handling": "bypassed_and_missed"
+        },
+        {
+          "paper_issue": "Minor imprecision (iii) in Appendix B.1: assuming disks D_ℓ contain no complex zeros of F other than ρ_ℓ^⋆ without proving F has no non-real zeros.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor imprecision (iv) in Appendix B.1: 'Fix L > 2 + θ_1' implicitly assuming r ≥ 1.",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_I is a mathematically sound, zero-sorry 5,571-line formalization of the upper-edge BBP phase transition of Theorem 3.2 in full Assumption 2.1/2.2 generality (arbitrary σ > 0, finite fourth moment, arbitrary multiplicities, critical spikes, and n-dependent orthonormal directions), with all five active custom axioms mathematically true and matching cited random-matrix literature, while proving Rouché's theorem, Weyl's inequality, Lemmas A.1/A.9/A.10/A.11, and scale reduction from scratch. It falls short of full 5/5 fidelity only because theorem_3_2 omits spectral symmetry λ_{n-j+1} = -λ_j and the lower-edge limits (A-scope-minor), and erdosBloemendal_isotropic_local_law packages the post-Borel–Cantelli pointwise limit directly, shortcutting Proposition A.8 (and bypassing Lemma A.7(ii))."
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "paper_id": "arxiv08",
+  "paper_target": "Adam Quinn Jaffe, Congwei Yang, Nicolás García Trillos, and Bodhisattva Sen (2026), Theorem 3.13 (Hellinger–Kantorovich Cramér–Rao lower bound)",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "Parametric statistical model P = {P_θ : θ ∈ Θ} ⊆ P_{2,ac}(ℝ^d) on observation space ℝ^d (d ≥ 1) indexed by an open parameter set Θ ⊆ ℝ^p (p ≥ 1), where P_{2,ac}(ℝ^d) denotes Borel probability measures on ℝ^d with finite second moment that are absolutely continuous with respect to d-dimensional Lebesgue measure L^d.",
+      "i.i.d. sample X_1, ..., X_n ~ P_θ of arbitrary finite sample size n ≥ 1, with joint product distribution P_θ^{⊗n} on (ℝ^d)^n ≅ ℝ^{dn}.",
+      "Interpolation weight λ ∈ [0, 1] governing the Hellinger–Kantorovich (HK_λ) geometry, interpolating between pure transport / Wasserstein (λ = 0) and pure source / Hellinger–Fisher–Rao (λ = 1).",
+      "Weak transport-source PDE (HK_λ) (Section 2.1, eq. (6)): ∂_t μ_t + (1 - λ) div(v_t μ_t) = λ ξ_t μ_t, meaning that for every test function f ∈ C_c^∞(ℝ^m), t ↦ ∫ f dμ_t is absolutely continuous on [0, 1] and (d/dt) ∫ f dμ_t = (1 - λ) ∫ (∇f)^⊤ v_t dμ_t + λ ∫ f ξ_t dμ_t for Lebesgue-a.e. t ∈ [0, 1].",
+      "Weighted energy seminorm/norm ||ϕ||_{H_λ^1(μ)}^2 := ∫ (λ |ϕ̃|^2 + (1 - λ) ||∇ϕ̃||^2) dμ (eq. (8)) and function space H_λ^1(μ) (Definition 2.3) of functions ϕ on supp(μ) (or ℝ^m) admitting a locally Lipschitz representative ϕ̃ ∈ Lip_{loc}(ℝ^m) with ϕ̃ = ϕ μ-a.e. and finite H_λ^1(μ) energy (with ∇ϕ̃ uniquely determined μ-a.e. by Remark E.2).",
+      "HK_λ tangent space Tan_μ^{HK_λ}(M_+(ℝ^m)) := closure of {(ϕ, ∇ϕ) : ϕ ∈ C_c^∞(ℝ^m)} under ||·||_{H_λ^1(μ)} (eq. (9)), dynamic HK_λ metric d_{HK_λ} on P_2(ℝ^m) (Definition 2.2), and 2-absolutely continuous curve space AC_λ^2 := AC^2(P_2(ℝ^m), d_{HK_λ}) (Section 2.3).",
+      "HK_λ score function ϕ_{θ,λ} = (ϕ_{θ,λ,1}, ..., ϕ_{θ,λ,p}) : ℝ^d → ℝ^p of an HK_λ regular model (Definition 3.1), with Jacobian convention Dϕ_{θ,λ}(x) ∈ ℝ^{p×d} having ℓ-th row ∇_x ϕ_{θ,λ,ℓ}(x)^⊤ (Definition 3.11) and centering convention E_θ[ϕ_{θ,λ}(X)] = 0 (Remark 3.2).",
+      "HK_λ information matrix I_λ(θ) := λ E_θ[ϕ_{θ,λ}(X) ϕ_{θ,λ}(X)^⊤] + (1 - λ) E_θ[Dϕ_{θ,λ}(X) (Dϕ_{θ,λ}(X))^⊤] ∈ ℝ^{p×p} (symmetric PSD), and Pareto variance/sensitivity matrices V_λ(θ) := I_λ(θ)^{-1} E_θ[ϕ_{θ,λ}(X) ϕ_{θ,λ}(X)^⊤] I_λ(θ)^{-1} and S_λ(θ) := I_λ(θ)^{-1} E_θ[Dϕ_{θ,λ}(X) (Dϕ_{θ,λ}(X))^⊤] I_λ(θ)^{-1} whenever I_λ(θ) is invertible (satisfying λ V_λ(θ) + (1 - λ) S_λ(θ) = I_λ(θ)^{-1}, Definition 3.11).",
+      "Estimator T_n : (ℝ^d)^n → ℝ^p in class T_n (Definition 3.12) with variance matrix Var_θ(T_n) := E_θ[(T_n - θ)(T_n - θ)^⊤] ∈ ℝ^{p×p} and sensitivity matrix Sen_θ(T_n) := E_θ[∑_{i=1}^n D_{x_i} T_n (D_{x_i} T_n)^⊤] ∈ ℝ^{p×p}, where D_{x_i} T_n ∈ ℝ^{p×d} is the a.e.-defined Jacobian of T_n w.r.t. x_i (Definition 3.11).",
+      "Loewner positive semidefinite partial order ⪰ on symmetric p × p matrices: A ⪰ B iff A - B is positive semidefinite (a^⊤ (A - B) a ≥ 0 for all a ∈ ℝ^p)."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "0 ≤ λ ≤ 1 (full closed interval for the main bound (20); 0 < λ < 1 for the Pareto tradeoff implications).",
+      "Θ ⊆ ℝ^p is open (p ≥ 1) and P = {P_θ : θ ∈ Θ} ⊆ P_{2,ac}(ℝ^d) (d ≥ 1), so every P_θ has finite second moment and is absolutely continuous w.r.t. Lebesgue measure.",
+      "P is HK_λ regular (Definition 3.1): there exist ϕ_{θ,λ,1}, ..., ϕ_{θ,λ,p} ∈ H_λ^1(P_θ) such that for every θ ∈ Θ and h ∈ ℝ^p with θ + th ∈ Θ for all t ∈ [0, 1]: (i) t ↦ ||ϕ_{θ+th,λ,j}||_{H_λ^1(P_{θ+th})}^2 is locally integrable for each 1 ≤ j ≤ p; (ii) there is a unique weak-sense solution {ϕ_t}_{0≤t≤1} to ∂_t P_{θ+th} + (1 - λ) div(∇ϕ_t P_{θ+th}) = λ ϕ_t P_{θ+th} (eq. (13)) up to zero H_λ^1(P_{θ+th}) norm for a.e. t; (iii) this unique solution has the linear form ϕ_t = ∑_{j=1}^p h_j ϕ_{θ+th,λ,j}. (With joint measurability of (t, x) ↦ (ϕ_t(x), ∇ϕ_t(x)) implicitly used via Proposition 2.6 and Theorem 2.8, and centering E_θ[ϕ_{θ,λ}(X)] = 0 per Remark 3.2.)",
+      "Continuity of score second moments on Θ: the matrix-valued maps ϑ ↦ E_ϑ[ϕ_{ϑ,λ}(X) ϕ_{ϑ,λ}(X)^⊤] and ϑ ↦ E_ϑ[Dϕ_{ϑ,λ}(X) Dϕ_{ϑ,λ}(X)^⊤] are continuous (and in particular finite) on Θ.",
+      "Estimator regularity T_n ∈ T_n (Definition 3.12): T_n : (ℝ^d)^n → ℝ^p is locally Lipschitz on (ℝ^d)^n, unbiased for θ at every θ ∈ Θ (E_θ[T_n(X_1, ..., X_n)] = θ for all θ ∈ Θ), and the matrix-valued maps θ ↦ Var_θ(T_n) and θ ↦ Sen_θ(T_n) are continuous (and hence finite) on Θ.",
+      "Pointwise non-singularity of information: θ ∈ Θ is a point at which I_λ(θ) is invertible (hence symmetric positive definite)."
+    ],
+    "uniformity_quantifiers": [
+      "Universal over arbitrary observation dimension d ≥ 1, arbitrary parameter dimension p ≥ 1, and arbitrary finite sample size n ≥ 1 (exact non-asymptotic finite-sample lower bound with exact prefactor 1/n, no asymptotic threshold N_0 and no dimension-dependent constant).",
+      "Main matrix Loewner bound (20) holds universally over all λ ∈ [0, 1] (including endpoints λ = 0 and λ = 1 as well as 0 < λ < 1) for any HK_λ regular model satisfying the continuity hypotheses; the Pareto tradeoff implications hold universally over all λ ∈ (0, 1).",
+      "Universal over all open sets Θ ⊆ ℝ^p, all qualifying models P ⊆ P_{2,ac}(ℝ^d), all estimators T_n ∈ T_n, and all θ ∈ Θ such that I_λ(θ) is invertible (invertibility is pointwise at θ, not required globally on Θ).",
+      "Loewner inequality holds simultaneously across all quadratic test vectors a ∈ ℝ^p (a^⊤ [λ Var_θ(T_n) + (1 - λ) Sen_θ(T_n)] a ≥ (1/n) a^⊤ I_λ(θ)^{-1} a for every a ∈ ℝ^p); in the proof, the local segment length ε > 0 and vanishing sequence t_k ↓ 0 may depend on θ, a, b, T_n."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "Clause 1 (Main HK_λ Cramér–Rao Loewner lower bound, eq. (20), full regime 0 ≤ λ ≤ 1, general d, p, n ≥ 1): For every T_n ∈ T_n and θ ∈ Θ with I_λ(θ) invertible, λ Var_θ(T_n) + (1 - λ) Sen_θ(T_n) ⪰ (1/n) (I_λ(θ))^{-1}, recovering the Wasserstein–Cramér–Rao bound at λ = 0 and the classical Cramér–Rao bound at λ = 1.",
+      "Clause 2a (Interior Pareto tradeoff — variance constraint implies sensitivity lower bound, 0 < λ < 1, general d, p, n ≥ 1): If Var_θ(T_n) ⪯ (1/n) V_λ(θ), then Sen_θ(T_n) ⪰ (1/n) S_λ(θ).",
+      "Clause 2b (Interior Pareto tradeoff — sensitivity constraint implies variance lower bound, 0 < λ < 1, general d, p, n ≥ 1): If Sen_θ(T_n) ⪯ (1/n) S_λ(θ), then Var_θ(T_n) ⪰ (1/n) V_λ(θ)."
+    ],
+    "optional_supplement_extensions": [
+      "Corollary 3.14 (main text): Trace / MSE-vs-trace-sensitivity constrained minimization bounds v_λ(θ) ≤ inf tr(n Var_θ(T_n)) and s_λ(θ) ≤ inf tr(n Sen_θ(T_n)) for 0 < λ < 1.",
+      "Corollary 3.15 and Corollary 3.16 (main text): Generalization to unbiased estimation of a C^1 function χ : Θ → ℝ^q and asymptotic lower bounds for biased estimator sequences with Dχ_n(θ) → Dχ(θ).",
+      "Section 3.3 (Corollary 3.18, Lemma 3.19, Lemma 3.20, Proposition D.2): Univariate (p = 1) asymptotic variance-sensitivity diagrams D(θ), D̃(θ), Pareto front B(θ), convexity of λ ↦ I_λ(θ) and concavity of λ ↦ I_λ(θ)^{-1}, tangent-line formulas for V_λ(θ), S_λ(θ), convexity and slope -λ/(1 - λ) of B(θ), and Poincaré inequality region bound.",
+      "Section 2.2–2.3 and Section 3.1 auxiliary metric results not strictly needed for Theorem 3.13 itself: metric comparison d_{HK_λ} ≤ min(λ^{-1/2} d_H, (1-λ)^{-1/2} d_W) (Lemma 2.5), inclusion AC_0^2 ∪ AC_1^2 ⊆ AC_λ^2 (Proposition 2.7), uniqueness of PDE solutions under DQM or DWS for p = 1 (Proposition 3.3), unconstrained dynamic metric formulation (Lemma D.1), and tangent-space isometric identifications (Lemma E.1).",
+      "Section 4 (Theorem 4.3, Lemma 4.7, Theorem 4.8, Proposition 4.15, Corollary 4.17): Asymptotic sensitivity of general Z-estimators, HK_λ information identity E_{θ_0}[D_θ ϕ_{θ_0,λ}(X)] = -I_λ(θ_0), asymptotic Pareto efficiency of HK_λ Z-estimators (HKZE), and extremal λ ∈ {0, 1} optimality / impossibility results.",
+      "Appendix A (Definition A.1, Theorem A.2, Definition A.3): Static Kantorovich-type and cone formulations of d_{HK_λ}, Brenier-like optimal transport–growth pair theorem, and differentiability in the HK sense (DHKS).",
+      "Appendix B (Propositions B.1 and B.3): Nonexistence of a fixed parametric model with Huber estimating functions as HK_λ scores for all λ, and worst-case relative scalarized efficiency (≈ 0.954) of Huber M-estimators in the Laplace location family.",
+      "Appendix C and Examples 3.5, 3.7–3.10, 4.9–4.14: Verification of HK_λ regularity and explicit formulas for Laplace location, uniform scale, Gaussian location-scale, Gaussian correlation, and Pareto index families."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "A.e. Gradient Well-Definedness and Tangent-Space / AC_λ^2 Bridge",
+      "paper_location": "Section 2.2–2.3 (Definitions 2.2–2.3, Propositions 2.4 and 2.6) and Appendix E (Remark E.2, Proof of Proposition 2.4)",
+      "description": "Establishes via Rademacher and Lebesgue density theorems (Remark E.2) that for μ ∈ P_{2,ac}(ℝ^m), the a.e. gradient ∇ϕ̃ of a locally Lipschitz representative of ϕ ∈ H_λ^1(μ) is uniquely defined μ-a.e., making ||ϕ||_{H_λ^1(μ)} and Dϕ_{θ,λ} well-defined. Then proves Proposition 2.4 ({(ϕ, ∇ϕ) : ϕ ∈ H_λ^1(μ)} ⊆ Tan_μ^{HK_λ}(M_+(ℝ^m))) by cutoff and mollification (plus arctan value truncation when λ = 0), allowing Proposition 2.6 to identify finite-action H_λ^1 weak solutions of (HK_λ) as AC_λ^2 curves.",
+      "replaceable_local_techniques": [
+        "The specific piecewise-linear radial cutoff χ_R and arctan truncation in Proposition 2.4 may be replaced by any smooth compactly supported cutoff family and standard clamping/truncation.",
+        "Because the proof of Theorem 2.8 in Appendix E.1 only actually uses the weak transport-source equation (6), finite space-time action, μ_t ≪ L^m, and uniform total-mass boundedness (automatic for probability measures), a Lean proof of Theorem 3.13 can bypass the metric d_{HK_λ}, tangent-space completion Tan_μ^{HK_λ} (Proposition 2.4), and AC_λ^2 equivalence (Proposition 2.6) altogether while retaining the weak-PDE formulation and Remark E.2."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "Extension of Weak Transport-Source Equation Beyond C_c^∞ to Locally Lipschitz Test Functions (Theorem 2.8)",
+      "paper_location": "Section 2.4 (Theorem 2.8) and Appendix E.1 (Proof of Theorem 2.8)",
+      "description": "Extends the weak formulation (6) from C_c^∞(ℝ^m) to any locally Lipschitz f : ℝ^m → ℝ satisfying ∫ |f| dμ_t < ∞ for all t, f ∈ L^2(γ), and ∇f ∈ L^2(γ; ℝ^m) (where dγ = dμ_t dt), concluding that t ↦ ∫ f dμ_t is absolutely continuous with a.e. derivative (1 - λ) ∫ ∇f · v_t dμ_t + λ ∫ f ξ_t dμ_t. Step 1 handles compactly supported globally Lipschitz f via mollification f_n = f * η_{ε_n} ∈ C_c^∞ (using uniform convergence, Lip(f_n) ≤ Lip(f), ∇f_n = (∇f) * η_{ε_n} → ∇f γ-a.e. via commutation of weak derivatives with mollification and Lebesgue differentiation, DCT in L^2(γ), and Cauchy–Schwarz to pass to the limit in the integrated weak PDE). Step 2 handles general locally Lipschitz f via radial cutoffs f_R = f χ_R, proving f_R → f and ∇f_R → ∇f in L^2(γ) using ||f ∇χ_R||_{L^2(γ)} ≤ R^{-1}||f||_{L^2(γ)} → 0, passing to the limit via DCT and Cauchy–Schwarz, and deducing absolute continuity from the integral representation with an L^1 integrand.",
+      "replaceable_local_techniques": [
+        "Any standard smooth compactly supported mollifier kernel and any smooth cutoff family χ_R with 0 ≤ χ_R ≤ 1, χ_R = 1 on B_R, ||∇χ_R|| ≤ C/R can replace the specific kernel and piecewise-linear radial cutoff.",
+        "Any equivalent approximation of locally Lipschitz W^{1,2}(γ) functions by C_c^∞ functions in the weighted space-time H^1(γ) norm (or, at λ = 0 only, the superposition principle of [AGS08, Theorem 8.2.1]) can replace Steps 1–2."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Tensorization of the 1-Sample Transport-Source Equation to the n-Sample Product Curve and Score Centering",
+      "paper_location": "Section 2.1 (eq. (7)), Section 3.1 (Definition 3.1, Remark 3.2), and Appendix D.2 (Proof of Theorem 3.13, p. 59)",
+      "description": "For fixed θ ∈ Θ and direction b ∈ ℝ^p, selects ε > 0 so θ_t := θ + tb ∈ Θ for t ∈ [0, ε]. From HK_λ regularity (where ϕ_t = b^⊤ ϕ_{θ_t,λ} solves the 1-sample weak PDE on ℝ^d), tensorizes to the n-fold i.i.d. product measure curve t ↦ P_{θ_t}^{⊗n} on (ℝ^d)^n with additive product potential Φ_t(x_1, ..., x_n) = ∑_{i=1}^n b^⊤ ϕ_{θ_t,λ}(x_i) (whose x_i-gradient is (Dϕ_{θ_t,λ}(x_i))^⊤ b) and finite space-time action guaranteed by the continuity hypotheses. Uses score centering E_{θ_t}[b^⊤ ϕ_{θ_t,λ}(X)] = 0 (for a.e. t when λ > 0 via mass conservation eq. (7) / Theorem 2.8 applied to f ≡ 1; unused when λ = 0) so that independent cross terms vanish and ||Φ_t||_{H_λ^1(P_{θ_t}^{⊗n})}^2 = n b^⊤ I_λ(θ_t) b.",
+      "replaceable_local_techniques": [
+        "Tensorization of the weak PDE from C_c^∞(ℝ^d) to C_c^∞((ℝ^d)^n) (asserted without proof in the paper) can be proved via induction on n / product rule for absolutely continuous functions on factorized test functions ∏_{i=1}^n f_i(x_i) followed by C^1-density of finite sums of tensor products on compact boxes (Stone–Weierstrass, Bernstein/polynomial approximation, or tensor-product mollification).",
+        "Centering for λ > 0 along θ_t can be derived directly by applying Theorem 2.8 to f ≡ 1 (or directly testing (6) with radial cutoffs χ_R → 1) rather than relying on the a.e.-θ wording of Remark 3.2."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Differentiation of Unbiasedness Along θ_t and Weighted Cauchy–Schwarz Bound at a.e. t",
+      "paper_location": "Appendix D.2 (Proof of Theorem 3.13, p. 59)",
+      "description": "For arbitrary a, b ∈ ℝ^p and T_n ∈ T_n, verifies that f := a^⊤ T_n is locally Lipschitz and meets Theorem 2.8(i)–(iii) on [0, ε] using unbiasedness E_{θ_t}[T_n] = θ_t and continuity of Var_{θ_t}(T_n) and Sen_{θ_t}(T_n). Differentiating E_{θ_t}[a^⊤ T_n] = a^⊤ θ_t via Theorem 2.8 and shifting T_n to T_n - θ_t using score centering yields, for a.e. t ∈ (0, ε), a^⊤ b = λ E_{θ_t}[a^⊤ (T_n - θ_t) ∑_i b^⊤ ϕ_{θ_t,λ}(X_i)] + (1 - λ) E_{θ_t}[∑_i a^⊤ D_{x_i} T_n (Dϕ_{θ_t,λ}(X_i))^⊤ b]. Applying weighted Cauchy–Schwarz (using only gradient terms at λ = 0 and only scalar terms at λ = 1) and i.i.d. independence + centering gives (a^⊤ b)^2 ≤ a^⊤ [λ Var_{θ_t}(T_n) + (1 - λ) Sen_{θ_t}(T_n)] a · n b^⊤ I_λ(θ_t) b for Lebesgue-a.e. t ∈ (0, ε).",
+      "replaceable_local_techniques": [
+        "Weighted Cauchy–Schwarz can equivalently be proved via Cauchy–Schwarz in the weighted product semi-inner-product space (λ L^2 ⊕ (1-λ) L^2), via separate L^2 Cauchy–Schwarz on the two terms plus the two-term inequality (λ√(uv) + (1-λ)√(UV))^2 ≤ (λu + (1-λ)U)(λv + (1-λ)V), or by minimizing the nonnegative quadratic E_{θ_t}[λ(U - cV)^2 + (1-λ)∑_i ||W_i - cZ_i||^2] over c ∈ ℝ."
+      ]
+    },
+    {
+      "pillar_id": "P5",
+      "name": "Limit Passage t_k ↓ 0, Matrix Loewner Cramér–Rao Inequality, and Pareto Tradeoff Deduction",
+      "paper_location": "Appendix D.2 (Proof of Theorem 3.13, pp. 59–60)",
+      "description": "Selects a sequence t_k ↓ 0 inside the full-measure subset of (0, ε) where the a.e. inequality holds and passes to the limit k → ∞ using continuity of ϑ ↦ Var_ϑ(T_n), Sen_ϑ(T_n), and I_λ(ϑ) to obtain (a^⊤ b)^2 ≤ a^⊤ [λ Var_θ(T_n) + (1 - λ) Sen_θ(T_n)] a · n b^⊤ I_λ(θ) b at θ. Sets b = I_λ(θ)^{-1} a and uses positive definiteness of invertible symmetric I_λ(θ) (dividing by a^⊤ I_λ(θ)^{-1} a > 0 for a ≠ 0) to deduce the Loewner matrix bound (20). For 0 < λ < 1, substitutes I_λ(θ)^{-1} = λ V_λ(θ) + (1 - λ) S_λ(θ) into (20) and rearranges to (1 - λ)(n Sen_θ(T_n) - S_λ(θ)) ⪰ λ(V_λ(θ) - n Var_θ(T_n)) to obtain both Pareto tradeoff implications.",
+      "replaceable_local_techniques": [
+        "Extracting t_k ↓ 0 from a full-measure set can be replaced by averaging the a.e. inequality over (0, δ) and letting δ ↓ 0, or invoking density of co-null sets in (0, ε).",
+        "Substituting b = I_λ(θ)^{-1} a can equivalently be formulated via a block-matrix Schur complement PSD argument on the joint covariance/sensitivity Gram matrix of (T_n - θ, ∑_i ϕ_{θ,λ}(X_i))."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "Rademacher theorem (differentiability Lebesgue-a.e. of locally Lipschitz functions on ℝ^m)",
+      "role_in_proof": "Used in Remark E.2, Proposition 2.4, Theorem 2.8, and Definition 3.11 to guarantee a.e. existence of ∇ϕ̃ for ϕ ∈ H_λ^1(μ) and D_{x_i} T_n for locally Lipschitz estimators T_n, with ||∇g|| ≤ Lip(g) a.e.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Lebesgue density theorem",
+      "role_in_proof": "Used alongside Rademacher theorem in Remark E.2 to prove that any two locally Lipschitz representatives of ϕ ∈ H_λ^1(μ) agreeing on supp(μ) have identical gradients μ-a.e. when μ ≪ L^m.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "[Leo17, proof of Lemma 11.25 and Theorem C.16(ii)] (Leoni, A First Course in Sobolev Spaces, 2nd ed., 2017)",
+      "role_in_proof": "Cited in Proposition 2.4 (Case 1, Step 1) and Theorem 2.8 (Step 1, Claim 3) for commutation of weak differentiation with mollification (∂_j (f * η_ε) = (∂_j f) * η_ε) and a.e. convergence of mollifications at Lebesgue points.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "[LMS18, Theorems 8.16 and 8.17] and [Fle23, Proposition 3.1] (Liero–Mielke–Savaré 2018; Fleißner 2023)",
+      "role_in_proof": "Cited in Proposition 2.6 (and Lemma D.1) to characterize AC_λ^2 curves for 0 < λ < 1 as finite-action solutions of the weak transport-source equation (HK_λ) with tangent velocity/source pairs in Tan_{μ_t}^{HK_λ}(M_+(ℝ^m)) and establish uniqueness of tangent fields.",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "[AGS08, Sections 8.1, 8.3, 8.4; Theorem 8.3.1 and Lemma 8.4.2] (Ambrosio–Gigli–Savaré 2008)",
+      "role_in_proof": "Cited in Section 2.1, Proposition 2.6, and Lemma D.1 for the λ = 0 (Wasserstein / continuity equation) characterization of AC_0^2 curves and tangent-space uniqueness.",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "[GM17, Section 2.2] (Gallouët–Monsaingeon 2017)",
+      "role_in_proof": "Cited in Section 2.1 and Proposition 2.6 for the λ = 1 (Hellinger / pure source equation) characterization of AC_1^2 curves.",
+      "depth": "deep_external_literature"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "Unproved tensorization step in the proof of Theorem 3.13 (Appendix D.2, p. 59): the proof asserts without proof or supporting lemma that HK_λ regularity and tensorization imply that the product curve t ↦ P_{θ_t}^{⊗n} lies in AC_λ^2 with product potential (x_1, ..., x_n) ↦ ∑_{i=1}^n b^⊤ ϕ_{θ_t,λ}(x_i). A complete proof requires establishing that the product measure satisfies the weak PDE (6) against all f ∈ C_c^∞((ℝ^d)^n) (e.g., via product rule on factorized test functions and C^1-density of finite sums of tensor products on compact boxes) and verifying finite energy using score centering when λ > 0.",
+    "Omitted joint measurability requirement in Definition 3.1: Proposition 2.6 and the space-time integrals in Theorem 2.8 require (t, x) ↦ (ϕ_t(x), ∇ϕ_t(x)) to be jointly measurable (which the authors explicitly verify in every concrete model in Appendix C.1–C.5), yet Definition 3.1 omits joint measurability from the formal definition of HK_λ regularity.",
+    "Informal centering derivation and measure-zero line-segment subtlety (eq. (7), Remark 3.2, and proof of Theorem 3.13): eq. (7) only formally derives total-mass conservation by approximating f ≡ 1 with C_c^∞ functions, and Remark 3.2 claims E_θ[ϕ_{θ,λ}(X)] = 0 for a.e. θ when 0 < λ ≤ 1. For p ≥ 2, a 1D line segment {θ + tb : t ∈ (0, ε)} has p-dimensional Lebesgue measure zero, so a.e.-θ centering does not imply a.e.-t centering along θ_t. However, applying Theorem 2.8 directly to the constant test function f ≡ 1 along the 1D path t ↦ P_{θ_t} rigorously yields E_{θ_t}[b^⊤ ϕ_{θ_t,λ}(X)] = 0 for Lebesgue-a.e. t ∈ (0, ε) whenever λ > 0 (and centering is unnecessary at λ = 0 for Theorem 3.13).",
+    "Minor definitional imprecisions in Definition 2.3 and Definition 3.1: Definition 2.3 defines H_λ^1(μ) on domain supp(μ) whereas Definition 3.1 writes ϕ_{θ,λ,j} : ℝ^d → ℝ in H_λ^1(P_θ); Definition 3.1(i) requires local integrability on the compact interval [0, 1] (equivalent to integrability on [0, 1]) while Theorem 3.13 works on [0, ε] without explicitly rescaling via h = εb; Definition 3.1(ii) asserts uniqueness of weak-sense solutions to (13) without explicitly stating that competing solutions must be finite-action H_λ^1(P_{θ+th}) / tangent-space potentials (necessary to rule out divergence-free perturbations).",
+    "Non-sharp continuity and geometric hypotheses at extremal λ ∈ {0, 1}: Theorem 3.13 assumes continuity (hence finiteness) of BOTH ϑ ↦ E_ϑ[ϕ_{ϑ,λ} ϕ_{ϑ,λ}^⊤] and ϑ ↦ E_ϑ[Dϕ_{ϑ,λ} Dϕ_{ϑ,λ}^⊤] for all 0 ≤ λ ≤ 1, even though H_0^1(P_ϑ) does not require ϕ_{ϑ,0} ∈ L^2(P_ϑ) (e.g., Pareto index for 2 < θ ≤ 4 in Example 4.14) and H_1^1(P_ϑ) does not require ∇ϕ_{ϑ,1} ∈ L^2(P_ϑ), and the proof only uses continuity of I_λ(ϑ). Likewise, Theorem 2.8 states {μ_t} ∈ AC_λ^2 as a hypothesis, whereas its proof in Appendix E.1 only uses the weak PDE (6), finite space-time action, μ_t ≪ L^m, and uniform total-mass boundedness (trivial for probability measures).",
+    "Minor typos in Appendix E.1 (Proof of Theorem 2.8): the proof writes ℝ^d, ε_n^{-d}, and L^d throughout even though Theorem 2.8 is stated on ℝ^m; and in Step 1 Claim 1 (p. 74), ||f_n - f||_∞ ≤ L ε_n silently drops the factor C_η := ∫ |z| η(z) dz from the preceding line (valid since supp(η) ⊂ B(0, 1) and ∫ η = 1 imply C_η ≤ 1)."
+  ]
+}

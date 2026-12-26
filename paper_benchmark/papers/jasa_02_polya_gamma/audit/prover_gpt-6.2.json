@@ -1,0 +1,111 @@
+{
+  "paper_id": "jasa02",
+  "paper_label": "JASA 02",
+  "target_theorem": "Theorem 1",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 4,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 4,
+    "custom_axioms": 0,
+    "lines_per_min": 26.7
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 743,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Nicholas G. Polson, James G. Scott, and Jesse Windle (2013), Theorem 1",
+    "candidate_id": "cand_A",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Theorem_1 literally reflects the paper's phrasing ('Let p(ω) denote the density of ω ~ PG(b, 0)') by taking p along with hp_meas, hp_nonneg, and hp_density as hypotheses rather than bundling ∃ p into the conclusion; the statement is mathematically true and non-vacuous for every b > 0, and the missing existence proof for p is accounted for under Proof-Route Faithfulness (P1) rather than double-penalized here.",
+          "evidence": "Main.lean:9-14"
+        },
+        {
+          "summary": "Base.lean declares a private Theorem_1 interface stub with sorry while Main.lean provides the compiled, sorry-free proof with zero custom axioms; Base.lean imports verified infrastructure DomainLib for gammaMeasure/gammaPDF without adding custom axioms.",
+          "evidence": "Base.lean:5,24-42; Main.lean:9-222"
+        },
+        {
+          "summary": "Optional supplement/downstream extensions outside Theorem 1 (Section 3.1 Gibbs sampler, Section 2.3 Jacobi-theta density/moments/convolution, Section 4 sampler, Supplement S1-S6) are omitted, which is strictly benign.",
+          "evidence": "Main.lean:9-24"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition bypass or conclusion hardcoding: polyaGammaMeasure b c (Base.lean:15-20) faithfully implements Definition 1 Eq. (1) as the pushforward of Measure.infinitePi (fun _ => gammaMeasure b 1) under (1 / (2 * π^2)) * ∑' n, g n / ((n + 1/2)^2 + c^2 / (4 * π^2)).",
+        "No dead hypotheses: every parameter and assumption of Theorem_1 (b, hb : 0 < b, p, hp_meas, hp_nonneg, hp_density, psi) is actively used in Main.lean:26-222 and ProvedNodes/Node_2353359145_528fe385_b7f05162.lean:13-219.",
+        "Non-vacuous: for every b > 0, polyaGammaMeasure b 0 genuinely admits a smooth Lebesgue density on (0, ∞) (convolution of g_0 / d_0(0) with the independent nonnegative remainder series), though Lean does not prove existence of p (Main.lean:9-14)."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "macro_pillars_verified": [
+        "P1 (partial): Construction of PG(b, c) via Definition 1 infinite gamma series (Base.lean:15-20), a.s. convergence via Tonelli and finite Gamma mean Γ(b+1)/Γ(b), IsProbabilityMeasure, and support on [0, ∞) (ProvedNodes/Node_2353359145_528fe385_b7f05162.lean:72-167)",
+        "P2: Unit-rate Gamma Laplace transform (1 + s)^(-b) (ProvedNodes/Node_4095286177_795f9e7f_5be9dcf4.lean:13-59) and infinite-product Laplace transform of the Definition 1 series for all b > 0, c ∈ ℝ, t ≥ 0 via Dominated Convergence and iIndepFun_infinitePi (ProvedNodes/Node_2353359145_528fe385_b7f05162.lean:168-219)",
+        "P3: Weierstrass infinite product for cosh(z) for all z ∈ ℝ proved from scratch via Euler's sine product (ProvedNodes/Node_1759856597_f5622d7c_217f7160.lean:13-98), closed-form evaluation L 0 (ψ^2 / 2) = cosh^(-b)(ψ / 2) (Main.lean:45-64), and product-ratio tilting identity L ψ t = L 0 (t + ψ^2 / 2) / L 0 (ψ^2 / 2) for all t ≥ 0 (Main.lean:66-88)",
+        "P4: Algebraic factorization 1 + e^ψ = 2 e^(ψ/2) cosh(ψ/2) and fundamental scale-mixture integral identity Eq. (7) for all b > 0, a ∈ ℝ, ψ ∈ ℝ (Main.lean:114-147)",
+        "P5: Positivity and finiteness of normalizer, integrability of tilted density, Laplace transform of tilted density (Main.lean:148-222), and uniqueness of Laplace transforms on [0, ∞) proved from scratch via Stone-Weierstrass on [0, 1] (ProvedNodes/Node_2472242886_1a338fd8_784a47ed.lean:13-123) identifying (ω | ψ) ~ PG(b, ψ)"
+      ],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "Omits the Lebesgue-density-existence / absolute-continuity component of P1 (and unconditional strict positivity PG(b, c) {0} = 0, proving only PG(b, c) (Iio 0) = 0): instead of proving from Definition 1 that PG(b, 0) admits a Lebesgue density p on (0, ∞) (e.g., via splitting off g_0 / d_0(0)), Theorem_1 takes (p, hp_meas, hp_nonneg, hp_density) as unproved hypotheses.",
+          "evidence": "P1; Main.lean:9-14; ProvedNodes/Node_2353359145_528fe385_b7f05162.lean:161-167"
+        }
+      ],
+      "minor_local_detours": [
+        {
+          "summary": "Proves Weierstrass's infinite product for cosh(z) from scratch via Mathlib's Complex.tendsto_euler_sin_prod and even/odd index splitting of sinh(2z)/(2 sinh z) rather than axiomatizing Weierstrass factorization.",
+          "evidence": "ProvedNodes/Node_1759856597_f5622d7c_217f7160.lean:13-98"
+        },
+        {
+          "summary": "Proves Laplace-transform uniqueness on [0, ∞) from scratch (using only integer points t ∈ ℕ) via mapping x ↦ e^(-x) onto [0, 1] and Stone-Weierstrass on C([0, 1], ℝ) rather than axiomatizing Laplace inversion.",
+          "evidence": "ProvedNodes/Node_2472242886_1a338fd8_784a47ed.lean:13-123"
+        },
+        {
+          "summary": "In Eq. (6) (P3/P5), proves L ψ t = L 0 (t + ψ^2 / 2) / L 0 (ψ^2 / 2) directly by dividing finite partial products A 0 (t + q) N / A 0 q N = A ψ t N and taking N → ∞, avoiding the paper's redundant round-trip conversion through cosh^b(c/2) / cosh^b(√((c^2/2 + t)/2)) while still proving Weierstrass's cosh product for all z ∈ ℝ and Eq. (3) at t = ψ^2 / 2.",
+          "evidence": "Main.lean:45-88"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Typo in Eq. (3) (Section 2.1, p. 4) misprinting ∏_{i=1}^t instead of ∏_{k=1}^∞",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing a.s. convergence proof for the Definition 1 infinite gamma series (Section 1, Eq. (1))",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unproved existence of Lebesgue density p(ω | b, 0) on (0, ∞) from Definition 1 (Sections 2.2 and 3.1)",
+          "handling": "bypassed_and_missed"
+        },
+        {
+          "paper_issue": "Unstated domain t ≥ 0 and omitted limit interchange (DCT) in Laplace transform Eqs. (3) and (6)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit quantifier on ψ ∈ ℝ, handling ψ ≤ 0 via cosh evenness, and missing closing parenthesis in Theorem 1 (Section 3.1, p. 7)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Downstream typos in Section 3.1 Bayesian logistic regression Gibbs sampler derivation (outside Theorem 1, optional extension)",
+          "handling": "bypassed_and_missed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_A is an exceptionally clean, zero-axiom formalization of Polson, Scott, and Windle (2013) Theorem 1 that faithfully defines PG(b, c) via Definition 1, covers the full real parameter regime (b > 0, a ∈ ℝ, ψ ∈ ℝ), and proves a.s. convergence, the infinite-product Laplace transform, Weierstrass's cosh product, and Laplace-transform uniqueness on [0, ∞) completely from scratch. Its sole localized omission is in Pillar P1: rather than proving from Definition 1 that PG(b, 0) admits a Lebesgue density on (0, ∞) (and unconditional strict positivity PG(b, c) {0} = 0), Theorem_1 takes existence of the density p (hp_density) as an unproved hypothesis, yielding Statement Faithfulness 5 (High) and Proof-Route Faithfulness 4 (Medium-High)."
+  }
+}

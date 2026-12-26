@@ -1,0 +1,175 @@
+{
+  "paper_id": "arxiv06",
+  "paper_label": "arXiv 06",
+  "target_theorem": "Theorem 3.2",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 6,
+    "lines_per_min": 46.3
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 1987,
+    "custom_axiom_count": 6,
+    "custom_axioms_transitive_closure": [
+      "LocalMinimax.gaussian_sample_sufficiency",
+      "LocalMinimax.gaussian_shift_dominated",
+      "LocalMinimax.gaussian_shift_kl",
+      "LocalMinimax.gaussian_square_root",
+      "LocalMinimax.liese_miescke_compact_minimax",
+      "LocalMinimax.pinsker_event"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Hanbo Yang and Ming Yuan (2026), Theorem 3.2 (Local asymptotic minimax regret)",
+    "candidate_id": "cand_J",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-classical",
+          "summary": "Alongside one genuine deep external literature citation (Liese and Miescke 2008, Theorem 3.78), the formalization axiomatizes 5 standard provable classical Gaussian/information-theoretic theorems (square-root representation of centered multivariate normal, Lebesgue domination of positive-definite Gaussians, equal-covariance Gaussian KL formula, Pinsker's inequality, and normal-location sample-mean sufficiency with reconstruction kernel) rather than proving them in Lean/Mathlib. All 5 are mathematically sound and match standard tools invoked without proof in the paper.",
+          "evidence": "LocalMinimax.lean:557 (gaussian_square_root), LocalMinimax.lean:807 (gaussian_shift_dominated), LocalMinimax.lean:813 (gaussian_shift_kl), LocalMinimax.lean:819 (pinsker_event), LocalMinimax.lean:1814 (gaussian_sample_sufficiency)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Feasible decisions in R^d are represented via their Riesz-equivalent continuous linear functionals in Dual (Vec d) = (Vec d ->L[R] R), which is linearly, topologically, measurably, and isometrically isomorphic to R^d and preserves compactness, convexity, 0 in feasible, and operator/Euclidean norm bounds exactly.",
+          "evidence": "LocalMinimax.lean:12-14, 22-31"
+        },
+        {
+          "summary": "The standing hypothesis _hmu : mu != 0 is carried faithfully in Theorem_3_2 without being invoked in the proof (matching Supplement Section B.4, where mu != 0 is unused in the proof and additionally excludes d = 0).",
+          "evidence": "LocalMinimax.lean:1972"
+        },
+        {
+          "summary": "The fixed Borel measurable maximizer selection w_* is bundled into Problem (select and select_measurable) rather than axiomatizing Aliprantis and Border (2006, Theorem 18.19), matching Section 2.1's problem setup.",
+          "evidence": "LocalMinimax.lean:22-31"
+        },
+        {
+          "summary": "The covariance class C is parameterized directly via centered GaussianNoise d lo Lambda measures with spectral quadratic-form bounds lo * ||v||^2 <= covarianceBilin law v v <= Lambda * ||v||^2, which is in canonical bijection with symmetric positive-definite matrices in C; _hlo is unused in gaussian_conjugate_posterior where the rotation argument holds even for singular covariances, while hlo is actively used in compact_minimax, gaussian_shift_TV, and gaussian_sample_sufficiency.",
+          "evidence": "LocalMinimax.lean:514-520, 825, 861, 1348, 1814, 1972-1983"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "Target theorem Theorem_3_2 (LocalMinimax.lean:1972-1983) is mathematically true, non-vacuous, and free of definition hardcoding: localMinimax (LocalMinimax.lean:1825) optimizes over all Borel measurable full-sample policies Policy P (Sample d n) under the genuine i.i.d. product law sampleLaw (LocalMinimax.lean:1803), saaPolicy (LocalMinimax.lean:1901) is a sample-only plug-in rule w_*(xbar) independent of mu, t, cov, M, lo, and Lambda, P.hessian (LocalMinimax.lean:42) is genuinely the second Frechet derivative fderiv R (fderiv R P.support), and quadraticConstant (LocalMinimax.lean:927) uses the genuine regular conditional expectation condDistrib (LocalMinimax.lean:344).",
+        "All core domain assumptions are genuinely used in the proof: P.compact in exists_bound (LocalMinimax.lean:58), barycenter (LocalMinimax.lean:728), and compact_minimax (LocalMinimax.lean:881); P.convex in barycenter (LocalMinimax.lean:732); P.zero_mem for nonemptiness in Policy (LocalMinimax.lean:696) and compact_minimax (LocalMinimax.lean:881); P.SmoothAt in smooth_ball (LocalMinimax.lean:238), local_regret_taylor (LocalMinimax.lean:269), and hessian_nonneg (LocalMinimax.lean:282); cov.lower and hlo in gaussian_shift_TV (LocalMinimax.lean:825), compact_minimax (LocalMinimax.lean:861), and sample_minimax_eq_shift (LocalMinimax.lean:1847); cov.upper and hloLambda in gaussian_square_root_norm (LocalMinimax.lean:561) and gaussian_fourth_uniform (LocalMinimax.lean:615); cov.centered in covarianceTrace_eq_integral (LocalMinimax.lean:578) and gaussian_Y_residual_law (LocalMinimax.lean:1291).",
+        "Only _hmu : mu != 0 in Theorem_3_2 (LocalMinimax.lean:1972) is unused in the proof body, which is Type-B benign because the paper's own proof in Section B.4 never uses mu != 0."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "LocalMinimax.gaussian_square_root",
+        "location": "LocalMinimax.lean:557",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Mathematically sound for all d : Nat and all centered GaussianNoise laws (even singular): taking A = Sigma^{1/2} (self-adjoint PSD square root of covarianceOperator cov.law) satisfies covarianceBilin cov.law v v = ||A v||^2 and (standardGaussian d).map A = cov.law. Standard provable textbook fact."
+      },
+      {
+        "name": "LocalMinimax.liese_miescke_compact_minimax",
+        "location": "LocalMinimax.lean:795",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Mathematically sound specialization of Liese and Miescke (2008, Theorem 3.78) to location experiments on Vec d. All required hypotheses (compact nonempty S and D, joint continuity of loss on Vec d x Dual (Vec d) implying boundedness on S x D, Lebesgue domination hdom, and total-variation continuity hTV) are explicitly assumed, and both RandomizedPolicy and Prior correctly enforce a.e. membership in closed compact D and S."
+      },
+      {
+        "name": "LocalMinimax.gaussian_shift_dominated",
+        "location": "LocalMinimax.lean:807",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Mathematically sound: cov.lower with hlo : 0 < lo implies strict positive definiteness of the covariance operator, so shiftLaw cov.law t = N(t, Sigma) admits a strictly positive Lebesgue density and is absolutely continuous with respect to volume (including the trivial d = 0 case)."
+      },
+      {
+        "name": "LocalMinimax.gaussian_shift_kl",
+        "location": "LocalMinimax.lean:813",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Mathematically sound: hlo : 0 < lo makes covarianceOperator cov.law invertible on Vec d, so there exists v with Sigma v = s - t and <v, s - t> >= lo * ||v||^2 >= 0, matching Mathlib's natural-log InformationTheory.klDiv(N(s, Sigma), N(t, Sigma)) = ENNReal.ofReal((s - t)^T Sigma^{-1} (s - t) / 2)."
+      },
+      {
+        "name": "LocalMinimax.pinsker_event",
+        "location": "LocalMinimax.lean:819",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Mathematically sound Pinsker inequality |P(B) - Q(B)| <= sqrt(D_KL(P || Q) / 2) for probability measures P, Q. Properly includes hfin : InformationTheory.klDiv P Q != top to guard against Lean's ENNReal.toReal top = 0 trap."
+      },
+      {
+        "name": "LocalMinimax.gaussian_sample_sufficiency",
+        "location": "LocalMinimax.lean:1814",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Mathematically sound normal-location sufficiency theorem for n > 0: under X_1,...,X_n i.i.d. N(mu + t/sqrt(n), Sigma), Y = sqrt(n)(xbar - mu) has law N(t, Sigma) = shiftLaw cov.law t, and the parameter-independent Markov kernel kappa(y, .) adding independent centered residuals (W_i - Wbar) to mu + y/sqrt(n) satisfies kappa comp_m shiftLaw cov.law t = sampleLaw cov.law mu t n for every t."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Compact minimax duality and deterministic reduction (Lemma B.1) verified via gaussian_shift_TV (LocalMinimax.lean:825), Problem.barycenter & barycenter_risk (LocalMinimax.lean:728-746), Problem.deterministic & deterministic_risk (LocalMinimax.lean:749-758), compact_minimax (LocalMinimax.lean:861-897), and full-sample-to-shift purification reduction sample_minimax_eq_shift (LocalMinimax.lean:1847-1898).",
+        "P2: Local Bayes-minimax Jensen-gap identity (Lemma 3.1) verified via posteriorMean & boundedPosterior (LocalMinimax.lean:344-396, 905-921), bayes_linear (LocalMinimax.lean:1041), supportGap_le_policy (LocalMinimax.lean:1061), bayesPolicy & bayesPolicy_attains (LocalMinimax.lean:1077-1094), supportGap_eq_remainderGap (LocalMinimax.lean:1096-1117), and local_Bayes_minimax (LocalMinimax.lean:1120-1131).",
+        "P3: Fixed-M quadratic Taylor limit (eq. (3.8)) verified via select_eq_fderiv (LocalMinimax.lean:92), taylor_integral & taylor_bound (LocalMinimax.lean:135-231), smooth_ball & local_regret_taylor (LocalMinimax.lean:238-276), hessian_nonneg (LocalMinimax.lean:282), local_remainder_uniform (LocalMinimax.lean:1152), posterior_pythagoras & posterior_quad_gap (LocalMinimax.lean:455-497), prior_uniform_Taylor (LocalMinimax.lean:1213), fixed_radius_limit (LocalMinimax.lean:1249), and sample_fixed_radius_limit (LocalMinimax.lean:1919).",
+        "P4: Expanding-ball limit lim_{M -> inf} B_{M,Sigma}(H_mu) = tr(Sigma H_mu) (eq. (3.9)) verified completely from scratch via quadraticBayes_upper & quadraticConstant_upper (LocalMinimax.lean:950, 1480), conjugate Gaussian posterior gaussian_Y_residual_law, gaussian_conjugate_posterior, & conjugate_risk (LocalMinimax.lean:1291-1450), truncatePrior & truncation_lower_bound (LocalMinimax.lean:1465-1545), expanding_radius_limit (LocalMinimax.lean:1548), and sample_expanding_radius_limit (LocalMinimax.lean:1927).",
+        "P5: Uniform SAA regret convergence over t in B_2(M) and Sigma in C (eq. (3.10)) verified via regret_bregman & scaled_regret_taylor (LocalMinimax.lean:103, 1592), three-region decomposition saa_three_region_bound (LocalMinimax.lean:1629-1711), uniform fourth-moment bound standardGaussian_fourth & gaussian_fourth_uniform (LocalMinimax.lean:532, 615), saa_uniform_limit (LocalMinimax.lean:1716-1780), sample_saa_eq_shift (LocalMinimax.lean:1904), and sample_saa_uniform_limit (LocalMinimax.lean:1936-1961)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Reduces the full n-sample minimax problem to the 1-observation Gaussian shift experiment first via sufficiency and barycenter purification (sample_minimax_eq_shift), then applies Liese-Miescke compact minimax duality on Vec d (compact_minimax) rather than applying Liese-Miescke directly on (R^d)^n.",
+          "evidence": "LocalMinimax.lean:861-897, 1847-1898"
+        },
+        {
+          "summary": "Proves the conjugate multivariate Gaussian posterior law T | Y ~ N(c Y, c Sigma) from scratch using Gaussian rotation invariance (IsGaussian.map_rotation_eq_self at angle -arctan tau) rather than treating it as a cited textbook formula.",
+          "evidence": "LocalMinimax.lean:1291-1389"
+        },
+        {
+          "summary": "In the truncated-Gaussian lower bound for (3.9), controls the tail integral on {||T|| > M} via the fourth-moment Markov bound 4 ||H|| E[||T||^4] / M^2 and uses p_{tau,M} <= 1 directly rather than taking p_{tau,M} -> 1 and DCT on E[||T||^2 1{||T|| > M}].",
+          "evidence": "LocalMinimax.lean:1486-1545"
+        },
+        {
+          "summary": "In the 3-region SAA proof for (3.10), replaces Chernoff's exponential bound and DCT on the intermediate and remote tails with a unified fourth-moment polynomial envelope combined with the uniform fourth-moment bound over GaussianNoise d lo Lambda.",
+          "evidence": "LocalMinimax.lean:615-634, 1629-1780"
+        },
+        {
+          "summary": "Proves conditional Pythagoras for both H and H.flip without invoking Schwarz symmetry of the Hessian, and derives the upper bound B_{M,Sigma}(H_mu) <= tr(Sigma H_mu) directly from posterior_minimal with g = id.",
+          "evidence": "LocalMinimax.lean:455-497, 950-967"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Unproved dangling reference for w_*(z) = grad f_*(z) in Supplement Section B.4",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Compressed sufficiency-to-infimum reduction and unverified Borel measurability of the posterior mean version m_{pi,Sigma}(Y) in Lemma 3.1 (Section B.2)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Implicit sample-size threshold M/sqrt(n) <= r and missing a.s. qualification / conditional Jensen justification for ||m_{pi,Sigma}(Y)||_2 <= M in Section B.4",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit version choice of m_{pi_{tau,M},Sigma}(Y) evaluated under the untruncated law pi_tau on {||T||_2 > M} in Section B.4",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unproved Borel measurability and feasible-set membership of the conditional barycenter w_delta (and brief weak-closure justification) in Lemma B.1",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Nonessential hypotheses mu != 0 and 0 in Omega for Theorem 3.2",
+          "handling": "avoided_via_alternative_step"
+        }
+      ]
+    },
+    "concise_verdict": "Candidate cand_J faithfully formalizes Yang and Yuan (2026) Theorem 3.2 (all three clauses (3.8), (3.9), and (3.10) with exact model objects, full-sample measurable policies, sample-only SAA, iterated limit order, and simultaneous uniformity over Sigma and t) and genuinely verifies all five macro proof pillars P1-P5 (even proving the conjugate Gaussian posterior from scratch and fixing several paper gaps). All six custom axioms are mathematically sound and call-site safe, but five of them axiomatize standard provable classical Gaussian/information-theoretic tools alongside the genuine Liese-Miescke external citation, yielding Statement & Axiom Faithfulness 4 (Medium-High, A-ax-classical) and Proof-Route Faithfulness 5 (High)."
+  }
+}

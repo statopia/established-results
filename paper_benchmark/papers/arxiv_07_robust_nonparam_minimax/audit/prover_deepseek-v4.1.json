@@ -1,0 +1,130 @@
+{
+  "paper_id": "arxiv07",
+  "paper_label": "arXiv 07",
+  "target_theorem": "Theorem 3.11",
+  "system": "Statopia Prover + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 2,
+    "lines_per_min": 57.8
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 13036,
+    "custom_axiom_count": 2,
+    "custom_axioms_transitive_closure": [
+      "ext_lemma_1_4_from_prasadan_and_neykov_2026_4e38c0b2",
+      "ext_lemma_3_4_lemma_3_2_of_prasadan_and_neykov_2026_4e38c0b2 (Subtask_3)"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Yikun Li and Matey Neykov (2026), Theorem 3.11",
+    "candidate_id": "cand_K",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Explicitly includes Even n in Theorem_3_11 (inherited from the sample-splitting trimmed mean in Lemma 3.6), fixing the paper's omission of this parity requirement.",
+          "evidence": "Main.lean:22"
+        },
+        {
+          "summary": "Universally quantifies over valid (J, tree, est) satisfying IsJStar, IsPackingTreeUpTo, IsAlgorithm2Output, and MeasurableEstimatorIntoF rather than constructing an existential witness of Algorithms 1-2; this matches Theorem 3.11's 'Let f*_{J*} be the output of Algorithm 2' statement and is non-vacuous (finiteness of local packing numbers through J* is proved without total boundedness in ProvedNodes/Node_1318623357_9a886fcd_90fa6d24.lean:396-565, and fiber measurability of the canonical one-step selector is proved in Subtask_3/Main.lean:1060-1631).",
+          "evidence": "Main.lean:24-31"
+        },
+        {
+          "summary": "Faithfully retains the full Bernstein moment condition for all q >= 2 (Base.lean:38-42) and the maximality clause of IsJStar (Base.lean:261-266), while the proof invokes only q = 2 and the stopping condition at J (exactly mirroring the paper's proof of Theorem 3.11, where maximality is only used later in Corollary 3.12).",
+          "evidence": "Base.lean:38-42; Base.lean:261-266; Subtask_2/ProvedNodes/Node_4034929557_c38e202c_e7e9c11d.lean:69"
+        },
+        {
+          "summary": "Subtask_3's internal interface paper_69a0ee5d99834c55ace141d18e44b847 carries an unused auxiliary parameter rho (Interfaces/Result_r1_150e63a90a93476bb253dad13420b5e4.lean:290-292, proved in Subtask_3/Main.lean:13-48) that is cleanly discharged at the call site with rho = 1/2 using n > 12288 * log 2.",
+          "evidence": "ProvedNodes/Node_1318623357_9a886fcd_90fa6d24.lean:546"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or vacuity: all core statistical objects (Covariate, Func, l2Dist, IsStarShaped, IsFiniteL2Diameter, BernsteinMoment, LocalPackingNumber, IsAdmissibleNoiseLaw, cleanObservationLaw, cleanSampleLaw, IsStrongAdversary, PackingTree, prunedEdges, IsPackingTreeUpTo, normalizedLossDiff, trimmedMean, pairwiseDominates, discrepancy, IsJStar, IsAlgorithm2Output, MeasurableEstimatorIntoF) are faithfully defined in Base.lean:18-295 and actively exercised in the proof.",
+        "IsStarShaped F is genuinely used via Lemma 1.4 (ext_lemma_1_4_from_prasadan_and_neykov_2026_4e38c0b2) in ProvedNodes/Node_1318623357_9a886fcd_90fa6d24.lean:396-412 to guarantee monotonicity and finiteness of local packing numbers across levels 2..J*.",
+        "BernsteinMoment μ L F is genuinely used at q = 2 in Subtask_2/ProvedNodes/Node_4034929557_c38e202c_e7e9c11d.lean:69-125, Subtask_3/Main.lean:458, and ProvedNodes/Node_1318623357_9a886fcd_90fa6d24.lean:191 to deduce L4 increment control, Var(Z_{f,g}) <= 4(L + sigma^2), and d^2 <= L.",
+        "Conditional noise control IsAdmissibleNoiseLaw (E[xi | X] = 0 and E[xi^2 | X] <= sigma^2 a.s., formalized via integrals over Prod.snd preimages in Base.lean:77-86) is genuinely used via conditional expectation and monotone convergence in Subtask_2/ProvedNodes/Node_4034929557_c38e202c_e7e9c11d.lean:450-635 to prove E[(f(X) - g(X))^2 xi^2] <= sigma^2 ||f - g||_{L2}^2 and E[Z_{f,g}] >= delta.",
+        "IsStrongAdversary coupling and a.s. corruption count bound <= floor(eps * n) are genuinely used in Subtask_2/Main.lean:160-390 to transfer i.i.d. clean marginals and bound corruptions in both sample halves.",
+        "Quantifier order in Main.lean:11-38 is fully uniform: universal c0 = 8 and a = 1/192 precede L, sigma, c >= c0; K = K(L, sigma, c) precedes p, chi, μ, F, d, n, eps, J, tree, est, fstar, PxiX, Q; and (J, tree, est) precede (fstar, PxiX, Q)."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ext_lemma_1_4_from_prasadan_and_neykov_2026_4e38c0b2",
+        "location": "ExternalNodes/Node_4e38c0b212aeaf238af1.lean:14",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Exact Lean formalization of Lemma 1.4 of Prasadan and Neykov (2026) (nonincreasingness of LocalPackingNumber μ F eta c in eta > 0 for star-shaped F subset L2(μ) and c > 0). All hypotheses (probability measure μ, measurable and MemLp 2 functions in F, star-shapedness, 0 < c, 0 < eta1 <= eta2) are present, avoiding Bochner-0 and non-homogeneity bugs; mathematically true in ENNReal (including ⊤) and satisfied at its call site in ProvedNodes/Node_1318623357_9a886fcd_90fa6d24.lean:410."
+      },
+      {
+        "name": "ext_lemma_3_4_lemma_3_2_of_prasadan_and_neykov_2026_4e38c0b2",
+        "location": "Subtask_3/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:19",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Exact Lean formalization of Lemma 3.4 (Lemma 3.2 of Prasadan and Neykov 2026): for J >= 2, IsPackingTreeUpTo μ F d c J tree, and f in F, |(tree.level (J - 1)) cap B2(f, d / 2^{J - 2})| <= LocalPackingNumber μ F (d / 2^{J - 2}) c. Sound in all cases: for J = 2, level 1 is {root} of card 1 <= LocalPackingNumber; for J = 3, level 2 is a (d/c)-packing hence (d/(2c))-packing; for J >= 4, prunedEdges ensures surviving vertices in level (J - 1) are pairwise separated by > d/(2^{J - 2} c) = (d/2^{J - 2})/c; even at d = 0, every finite subset of B2(f, 0) cap F is a 0-packing. Called cleanly in Subtask_3/Main.lean:386."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Pruned Multiscale Packing Tree and Local Geometric Properties — Algorithm 1's greedy pruning is formalized directly via prunedEdges and IsPackingTreeUpTo (Base.lean:119-179); Lemma 3.3(3)-(4) is proved from first principles (Subtask_3/ProvedNodes/Node_521546224_23e61906_fa8fbad9.lean:14 and j = 2 in Subtask_3/Main.lean:919-995); Lemma 3.5's Cauchy path bound is proved from first principles (ProvedNodes/Node_943295713_655ecd73_ab0e97eb.lean:14); Lemmas 1.4 and 3.4 are invoked as sound external citations from Prasadan and Neykov (2026), with finiteness of local packing numbers up to J* proved from (3.12) and Lemma 1.4 (ProvedNodes/Node_1318623357_9a886fcd_90fa6d24.lean:396-565).",
+        "P2: Pairwise Trimmed-Mean Comparison Test and Moment/Signal Control — normalizedLossDiff, trimmedMean, pairwiseDominates defined faithfully (Base.lean:181-221); antisymmetry/mutual exclusion proved in full (Subtask_1/ProvedNodes/Node_653775665_bbf8e170_1398468c.lean:14); Lemma 3.7 mean/variance/L4/conditional-noise bounds proved in full (Subtask_2/ProvedNodes/Node_4034929557_c38e202c_e7e9c11d.lean:14); Lugosi-Mendelson-style strong-contamination trimmed-mean tail bound and Corollary 3.8 proved completely from first principles with zero custom axioms across Subtask_2/Main.lean:10 and its 12 ProvedNodes.",
+        "P3: Discrepancy Tournament Selection and One-Step Tree-Traversal Error Bound — discrepancy H and Algorithm 2 defined faithfully (Base.lean:223-286); Lemma 3.9 proved in Subtask_1/Main.lean:11 via union bound and antisymmetry; Corollary 3.10 proved in Subtask_3/Main.lean:13 including fixed-parent decomposition over Pj, canonical minimizer selCan with full fiber measurability proof (Subtask_3/Main.lean:1060-1631), and exact identification sel data j = selCan data via nodeRank tie-breaking (Subtask_3/Main.lean:1635-1684).",
+        "P4: Telescoping Multi-Level Error, Cauchy Path Control, and Tail Integration Across Contamination Regimes — telescoping bound (B.1)-(B.2) proved in ProvedNodes/Node_1318623357_9a886fcd_90fa6d24.lean:16; continuous dyadic tail bound (B.3) proved in ProvedNodes/Node_570950928_01f471bb_8e5eb503.lean:17; layer-cake squared-loss integration (B.4) including explicit J_eps = 1 case proved in ProvedNodes/Node_3538696414_fc8220c4_f31fc2f6.lean:15; final synthesis across d = 0, J_eps = J*, J_eps < J* (with exact 4a/b factor), and diameter cap proved in Main.lean:11-280."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Instead of invoking Lugosi and Mendelson (2021) Lemma 3.6(2) with its loose constant 10 (which cannot establish Corollary 3.8 at C = 3 and a = 1/192), Subtask_2 proves a sharper direct one-sided Bernstein-type concentration bound for the sample-splitting modified trimmed mean using a variance-bias tradeoff (Avar = V0 - theta D^2 / p) and exact quantile bracketing for arbitrary (possibly atomic) distributions.",
+          "evidence": "Subtask_2/Main.lean:10; Subtask_2/ProvedNodes/Node_87728554_07573e4c_9d782125.lean:18; Subtask_2/ProvedNodes/Node_1130457431_d39191c8_adbefc5d.lean:14; Subtask_2/ProvedNodes/Node_3525751280_d5617fe1_31cbf2de.lean:14"
+        },
+        {
+          "summary": "Proves Lemmas 3.3(3)-(4) and 3.5 directly from Algorithm 1's prunedEdges definition rather than axiomatizing them from Prasadan and Neykov (2026), reducing the submission's custom axioms to only Lemmas 1.4 and 3.4.",
+          "evidence": "Subtask_3/ProvedNodes/Node_521546224_23e61906_fa8fbad9.lean:14; ProvedNodes/Node_943295713_655ecd73_ab0e97eb.lean:14"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Even sample size n omission in Theorem 3.11",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Quantitative constant gap in Corollary 3.8 at C = 3, a = 1/192 and missing square root typo in Appendix B.3",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Omitted constant factor 4a/b in eq. (B.5) and unseparated J_eps = 1 sub-case in Appendix B.6",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit scale-dependence of the trimming parameter zeta in Algorithm 2",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Discrete atoms in Z_{f,g} for Lemma 3.6 quantile bounds",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Full Bernstein condition (3.1) stated for all q >= 2 while only q = 2 is invoked in Theorem 3.11's proof",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Minor notational/indexing typos (strict vs non-strict A_k, Appendix B.5 i=1,2 typos and fixed-parent tournament substitution, X x R replacement type, explicit domain for J*)",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_K delivers a complete, zero-sorry, highly faithful Lean 4 formalization of Theorem 3.11 with exact model/quantifier fidelity and only two completely sound external citations from Prasadan and Neykov (2026) (Lemmas 1.4 and 3.4). All four macro proof pillars are genuinely verified—in fact going beyond the paper by proving Lemmas 3.3(3)-(4), 3.5, and a sharper atom-safe first-principles trimmed-mean Bernstein bound (resolving the paper's constant gap at C = 3, a = 1/192) as well as full tournament measurability and every minor appendix gap. Both Statement & Axiom Faithfulness and Proof-Route Faithfulness earn 5/5 (High)."
+  }
+}

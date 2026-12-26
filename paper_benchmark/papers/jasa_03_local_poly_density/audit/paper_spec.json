@@ -1,0 +1,140 @@
+{
+  "paper_id": "jasa03",
+  "paper_target": "Cattaneo, Jansson, and Ma (2020), Simple Local Polynomial Density Estimators, Theorem 1 (Distributional Approximation)",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "An i.i.d. random sample {x_1, ..., x_n} from a continuous real-valued distribution with cumulative distribution function (CDF) F(t) = P[x_i <= t] and probability density function (PDF) f(t) = F^(1)(t) = d/dt P[x_i <= t] (interpreted as a one-sided derivative at boundary points), supported on X subseteq R (bounded or unbounded, e.g., an interval [x_L, x_U] with -inf <= x_L < x_U <= inf).",
+      "The classical empirical distribution function (EDF) F_hat(t) = (1/n) * sum_{i=1}^n 1(x_i <= t) (denoted F_tilde in the Supplemental Appendix), evaluated directly at the raw sample points x_i without pre-binning or boundary-specific data transformations.",
+      "The p-th order polynomial basis vector r_p(u) = (1, u, u^2, ..., u^p)' in R^{p+1} for integer polynomial order p >= 1, and the second canonical unit vector e_1 = (0, 1, 0, ..., 0)' in R^{p+1} (in SA notation, e_v is the (v+1)-th unit vector for 0 <= v <= p).",
+      "A compactly supported kernel function K(.) on [-1, 1] and a positive deterministic bandwidth sequence h = h_n > 0, with rescaled kernel K_h(u) = h^{-1} K(u/h).",
+      "The local polynomial density estimator f_hat(x) = e_1' beta_hat(x), where beta_hat(x) = argmin_{b in R^{p+1}} sum_{i=1}^n [F_hat(x_i) - r_p(x_i - x)' b]^2 K((x_i - x)/h) (equivalently in SA matrix form H^{-1} ((1/n) X_h' K_h X_h)^{-1} ((1/n) X_h' K_h Y) on the asymptotically full-probability event where the Gram matrix is invertible, with H = diag(1, h, ..., h^p), X_h = [((x_i - x)/h)^j]_{1<=i<=n, 0<=j<=p}, K_h = diag(K_h(x_i - x)), Y = (F_hat(x_1), ..., F_hat(x_n))').",
+      "Boundary-adaptive asymptotic moment matrices/vectors integrated over the scaled support region h^{-1}(X - x) (effectively intersected with [-1, 1] by the support of K): A(x) = f(x) * int_{h^{-1}(X-x)} r_p(u) r_p(u)' K(u) du (= f(x) S_{p,x}), a(x) = f(x) * (F^(p+1)(x) / (p+1)!) * int_{h^{-1}(X-x)} u^{p+1} r_p(u) K(u) du (= f(x) * (F^(p+1)(x) / (p+1)!) * c_{p,x}), and B(x) = f(x)^3 * iint_{[h^{-1}(X-x)]^2} min{u, v} r_p(u) r_p(v)' K(u) K(v) du dv (= f(x)^3 Gamma_{p,x}).",
+      "The exact asymptotic leading bias constant B_cal(x) = e_1' A(x)^{-1} a(x) = (F^(p+1)(x) / (p+1)!) * e_1' S_{p,x}^{-1} c_{p,x} and exact asymptotic variance constant V_cal(x) = e_1' A(x)^{-1} B(x) A(x)^{-1} e_1 = f(x) * e_1' S_{p,x}^{-1} Gamma_{p,x} S_{p,x}^{-1} e_1 > 0."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "Assumption 1 (DGP): {x_1, ..., x_n} is an i.i.d. random sample with CDF F supported on X subseteq R (locally an interval around x, e.g., X = [x_L, x_U] with -inf <= x_L < x_U <= inf); F is (p+1)-times continuously differentiable for integer p >= 1 in a (relative) neighborhood of the evaluation point x (with derivatives continuously extended as one-sided derivatives at boundary points; SA states global F in C^{alpha_x}(X) with alpha_x >= p+1), and f(x) = F^(1)(x) > 0 (SA: f > 0 on X).",
+      "Assumption 2 (Kernel): K(.) is nonnegative, symmetric (K(-u) = K(u)), supported on [-1, 1] (zero outside [-1, 1]), continuous on the closed interval [-1, 1] (explicitly allowing kernels with jump discontinuities at +/-1 such as the uniform kernel, as well as continuous kernels like the triangular kernel), and nontrivial / integrates to one (int_R K(u) du = 1 in SA Assumption 2; positive rescaling of K cancels identically in f_hat(x), B_cal(x), and V_cal(x)).",
+      "Polynomial order restriction: integer p >= 1 (Main Paper Theorem 1).",
+      "Bandwidth rate restrictions: deterministic positive sequence h = h_n > 0 with h_n -> 0, n * h_n^2 -> inf, and n * h_n^{2p+1} = O(1) as n -> inf. Note that for p >= 1, n * h_n^{2p+1} = O(1) automatically implies h_n -> 0, and n * h_n^2 -> inf with h_n -> 0 implies n * h_n -> inf. Crucially, n * h_n^{2p+1} = O(1) MUST NOT be strengthened to undersmoothing n * h_n^{2p+1} -> 0, because Theorem 1 explicitly subtracts h^p B_cal(x) to accommodate the MSE-optimal rate h_n ~ n^{-1/(2p+1)}."
+    ],
+    "uniformity_quantifiers": [
+      "Pointwise (non-uniform) asymptotic limit: weak convergence holds as n -> inf for each fixed choice of distribution (F, X), kernel K, polynomial order p >= 1, bandwidth sequence (h_n), and evaluation point x (or fixed boundary-offset constant c in [0, 1) along a drifting near-boundary sequence x_n = x_L + c * h_n or x_n = x_U - c * h_n). No uniformity over x in X, c in [0, 1), distributions F, kernels K, polynomial degrees p, or bandwidth sequences is claimed.",
+      "Universal quantification over inputs in Theorem 1: the theorem statement must quantify universally over all integers p >= 1, all distributions F on bounded or unbounded support X satisfying Assumption 1, all kernels K satisfying Assumption 2, all positive bandwidth sequences (h_n) with h_n -> 0, n * h_n^2 -> inf, and n * h_n^{2p+1} = O(1), and all evaluation points x across interior, exact boundary, and near-boundary regimes (none of p, F, K, (h_n), or the boundary location may be hardcoded).",
+      "Sample-size independence of intermediate constants: in the O(.) and O_P(.) proof bounds, generic constants C are independent of sample size n (and h_n), though they may depend on (F, X, K, p, x or c)."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "Standardized asymptotic normality of the density estimator (v = 1) for every integer p >= 1: (f_hat(x) - f(x) - h^p B_cal(x)) / sqrt((1/(n*h)) * V_cal(x)) ~> N(0, 1) as n -> inf (equivalently sqrt(n*h) * (f_hat(x) - f(x) - h^p B_cal(x)) ~> N(0, V_cal(x)) together with strict positivity V_cal(x) > 0, or the standardized form when x = x_n drifts with h_n), with exact leading bias B_cal(x) = e_1' A(x)^{-1} a(x) and exact asymptotic variance V_cal(x) = e_1' A(x)^{-1} B(x) A(x)^{-1} e_1.",
+      "Boundary adaptivity across all evaluation-point regimes described in Main Paper Theorem 1 and the paragraph immediately following it, formalized via the integration domain h^{-1}(X - x) cap [-1, 1] in SA Section 1.2 and SA Theorem 1: (a) fixed interior points x in int(X), where h^{-1}(X - x) cap [-1, 1] = [-1, 1] for small h (symmetric smoothing); (b) fixed exact lower and upper boundary points x = x_L (when x_L > -inf) and x = x_U (when x_U < inf), giving one-sided integration domains [0, 1] and [-1, 0]; and (c) near-boundary drifting sequences x_n = x_L + c * h_n (when x_L > -inf) and x_n = x_U - c * h_n (when x_U < inf) for any c in [0, 1), giving asymmetric truncated integration domains [-c, 1] and [-1, c] (with c = 0 recovering the exact boundary points).",
+      "Support generality: applies to both bounded and unbounded supports X subseteq R (e.g., R, [x_L, inf), (-inf, x_U], and [x_L, x_U] with x_L < x_U) without modifying the estimator or requiring prior knowledge of boundary locations."
+    ],
+    "optional_supplement_extensions": [
+      "Higher-order density derivative estimation (2 <= v <= p): sqrt(n * h^{2v-1}) * (F_hat_p^(v)(x) - F^(v)(x) - h^{p+1-v} B_cal_{p,v}(x)) ~> N(0, V_cal_{p,v}(x)) where F_hat_p^(v)(x) = v! * e_v' beta_hat_p(x) (SA Theorem 1).",
+      "Smoothed CDF estimation (v = 0, including p >= 0 and boundary super-consistency V_cal_{p,0}(x) = h * f(x) * (e_0' S_{p,x}^{-1} Gamma_{p,x} S_{p,x}^{-1} e_0 + c) vs. interior V_cal_{p,0}(x) = F(x)(1 - F(x))): sqrt(n / V_cal_{p,0}(x)) * (F_hat_p(x) - F(x) - h^{p+1} B_cal_{p,0}(x)) ~> N(0, 1) (SA Theorem 1).",
+      "Joint multivariate asymptotic normality of the entire scaled linear vector sqrt(n) * N_x * [f(x) S_{p,x}]^{-1} L_hat ~> N(0, V_{p,x}), including the off-diagonal covariance terms between the CDF estimator (v = 0) and derivative estimators (v >= 1) (SA Lemma 3).",
+      "Relaxing n * h^2 -> inf to n * h -> inf for boundary evaluation points x or for CDF estimation v = 0 (SA Remark 2).",
+      "Subsequent theorems and applications beyond Theorem 1: Theorem 2 (automatic variance estimator consistency V_hat(x) ->_P V_cal(x) and Studentized CLT), SA Lemma 5 (second-order h^{p+2-v} smoothing bias expansion under alpha_x >= p+2 and n * h^3 -> inf), SA Lemma 6 and Theorem 3 (MSE-optimal bandwidth selector consistency), Main Paper Section 4 and SA Section 4 Corollaries 1-2 (discontinuity-in-density manipulation testing, unrestricted and restricted models), SA Section 5 (plug-in and jackknife standard error estimators), and kernels with unbounded support (remarked as a possible extension after Main Paper Assumption 2)."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "Matrix Representation and Four-Term Stochastic Decomposition of the Estimator",
+      "paper_location": "SA Section 1 (p. 1) and SA Section 2.2 (pp. 4-5)",
+      "description": "Write beta_hat_p(x) - beta_p(x) = H^{-1} ((1/n) X_h' K_h X_h)^{-1} ((1/n) X_h' K_h (Y - X beta_p(x))) (on the asymptotically full-probability event of Gram invertibility), and decompose the numerator (1/n) X_h' K_h (Y - X beta_p(x)) into: (i) the smoothing bias B_hat_S replacing F_tilde(x_i) by F(x_i); (ii) the linear influence-function integral L_hat = int_{(x_L-x)/h}^{(x_U-x)/h} r_p(u) (F_tilde(x+hu) - F(x+hu)) K(u) f(x+hu) du (with exact prefactor (n-1)/n); (iii) the diagonal leave-in bias B_hat_LI = (1/n^2) sum_i r_p((x_i-x)/h) (1 - F(x_i)) K_h(x_i-x); and (iv) the centered off-diagonal degenerate second-order U-statistic R_hat.",
+      "replaceable_local_techniques": [
+        "Standard Hoeffding decomposition of the second-order U-statistic (as presented in SA Section 5.2) instead of the paper's B_hat_LI + L_hat + R_hat algebraic split (which drops a negligible -(1/n) L_hat term).",
+        "Constant-shift-invariant recentering of the empirical CDF: for v >= 1, replacing F_tilde(x_i) by F_tilde(x_i) - F_tilde(x) leaves e_v' beta_hat_p(x) algebraically identical (since e_v' S_hat_{p,x}^{-1} S_hat_{p,x} e_0 = 0), which eliminates the O_P(n^{-1/2}) level component of L_hat and reduces R_hat to O_P(n^{-1}).",
+        "Handling the vanishing-probability event where X_h' K_h X_h is singular via Moore-Penrose pseudoinverse or indicator truncation."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "Consistency and Asymptotic Invertibility of the Local Design Gram Matrix",
+      "paper_location": "SA Section 2.2 Lemma 1 (p. 4) and SA Section 7.1 Proof of Lemma 1 (p. 20)",
+      "description": "Show that the normalized kernel-weighted Gram matrix S_hat_{p,x} = (1/n) X_h' K_h X_h converges in probability to f(x) S_{p,x} across interior, lower-boundary (x_L + c*h), and upper-boundary (x_U - c*h) regimes via change-of-variables expectation calculation and O((n*h)^{-1}) variance bounds (giving S_hat_{p,x} = f(x) S_{p,x} + o(1) + O_P((n*h)^{-1/2}), and indeed O(h) + O_P((n*h)^{-1/2}) under F in C^2), and establish that S_{p,x} is strictly positive definite (invertible) so S_hat_{p,x}^{-1} ->_P (f(x) S_{p,x})^{-1}.",
+      "replaceable_local_techniques": [
+        "Entrywise L^2/Chebyshev bounds vs. matrix Frobenius/operator norm concentration or triangular-array weak law of large numbers.",
+        "Establishing positive definiteness of S_{p,x} via non-vanishing of polynomials on an open subinterval where K > 0 vs. Vandermonde / Gram-determinant arguments.",
+        "Sharpening the deterministic bias E[S_hat_{p,x}] - f(x) S_{p,x} from o(1) to O(h) via the C^1 Lipschitz bound on f (required to close the paper's substitution gap in P5 unless constant-shift recentering is used)."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Leading Smoothing Bias Expansion and Leave-In Bias Negligibility",
+      "paper_location": "SA Section 2.2 Lemma 2 (p. 5) and SA Section 7.2 Proof of Lemma 2 (p. 20)",
+      "description": "Apply a (p+1)-th order Taylor expansion of F(x_i) around x under F in C^{p+1} together with change-of-variables expectation and an O(n^{-1} h^{2p+1}) variance bound (using n*h -> inf) to prove B_hat_S = h^{p+1} * (F^(p+1)(x) f(x) / (p+1)!) * c_{p,x} + o_P(h^{p+1}), yielding leading density bias h^p B_cal(x) plus an o_P(h^p) remainder that is o_P((n*h)^{-1/2}) because n * h^{2p+1} = O(1). Bound the expectation (O(n^{-1})) and variance (O(n^{-3} h^{-1})) of the leave-in bias to obtain B_hat_LI = O_P(n^{-1}), which contributes O_P((n*h)^{-1/2}) = o_P(1) after sqrt(n/h)-scaling.",
+      "replaceable_local_techniques": [
+        "Peano, Lagrange, or integral-remainder forms of Taylor's theorem for F in C^{p+1}.",
+        "Chebyshev / L^2 bounds vs. Markov / L^1 bounds for controlling B_hat_S - E[B_hat_S] and B_hat_LI."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Asymptotic Variance Calculation and Central Limit Theorem for the Linear Term L_hat",
+      "paper_location": "SA Section 2.2 Lemma 3 (p. 5) and SA Section 7.3 Proof of Lemma 3 (pp. 21-22)",
+      "description": "Express L_hat = (1/n) sum_{i=1}^n Z_{n,i} as an i.i.d. mean-zero average with Z_{n,i} = int_{(x_L-x)/h}^{(x_U-x)/h} r_p(u) (1[x_i <= x+hu] - F(x+hu)) K(u) f(x+hu) du. Compute V[Z_{n,i}] via Fubini's theorem using Cov(1[x_i <= s], 1[x_i <= t]) = F(s wedge t) - F(s) F(t) and Taylor-expand F and f in the interior, lower-boundary, and upper-boundary regimes to obtain the exact limiting variance V_cal(x) = f(x) e_1' S_{p,x}^{-1} Gamma_{p,x} S_{p,x}^{-1} e_1 (and verify V_cal(x) > 0). Establish asymptotic normality of the scaled linear term via a triangular-array CLT (Lyapunov fourth-moment condition in the paper, requiring n*h -> inf).",
+      "replaceable_local_techniques": [
+        "Proving a scalar triangular-array CLT directly for the projected density score sqrt(n/h) * e_1' (f(x) S_{p,x})^{-1} L_hat rather than a multivariate CLT via Cramér-Wold for the full (p+1)-dimensional vector.",
+        "Verifying Lindeberg's condition directly (using a uniform L^inf bound on localized summands), Lyapunov's (2+delta)-th moment condition for any delta > 0, or characteristic-function / Berry-Esseen bounds instead of the paper's 4-fold integral computation.",
+        "Rewriting e_1' S_{p,x}^{-1} Gamma_{p,x} S_{p,x}^{-1} e_1 via integration by parts as int_I (int_t^{sup I} e_1' S_{p,x}^{-1} r_p(u) K(u) du)^2 dt (which unifies interior and both boundary regimes and yields strict positivity V_cal(x) >= f(x)/|I| > 0 directly via Cauchy-Schwarz) instead of expanding all matrix cross-terms separately."
+      ]
+    },
+    {
+      "pillar_id": "P5",
+      "name": "Degenerate Second-Order U-Statistic Remainder Bound and Slutsky Assembly",
+      "paper_location": "SA Section 2.2 Lemma 4 (p. 6), SA Section 2.3 Theorem 1 (p. 6), SA Sections 7.4-7.5 (p. 22)",
+      "description": "Rewrite R_hat = (1/n^2) sum_{i<j} U_hat_{ij} as a symmetric degenerate second-order U-statistic with mean-zero, pairwise uncorrelated summands, compute V[R_hat] = O((n^2 h)^{-1}) in the interior (and O(n^{-2}) at/near boundaries) via change-of-variables second-moment calculation, and deduce sqrt(n/h) * R_hat = O_P((n * h^2)^{-1/2}) = o_P(1) under n * h^2 -> inf. Assemble P1-P4 via Slutsky's theorem (accounting properly for the O_P(n^{-1/2}) zeroth coordinate of L_hat in the interior when replacing S_hat_{p,x}^{-1} with (f(x) S_{p,x})^{-1}, either using the O(h) + O_P((n*h)^{-1/2}) Gram error bound under F in C^2 and n*h^2 -> inf, or via constant-shift recentering) to conclude weak convergence to N(0, 1).",
+      "replaceable_local_techniques": [
+        "Bounding the variance of the asymmetric double sum sum_{i != j} h(x_i, x_j) directly without explicit symmetrization into sum_{i < j} U_hat_{ij}.",
+        "Using constant-shift recentering F_tilde(x_i) - F_tilde(x), which reduces the degenerate U-statistic variance to O(n^{-2}) even in the interior and automatically eliminates the S_hat_{p,x}^{-1} L_hat zeroth-coordinate coupling issue.",
+        "Explicit matrix perturbation / Neumann-series bounds instead of invoking the Continuous Mapping Theorem for matrix inversion."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "Lindeberg-Feller / Lyapunov Central Limit Theorem for row-wise independent triangular arrays",
+      "role_in_proof": "Explicitly invoked in SA Section 7.3 (Proof of Lemma 3) via a fourth-moment (Lyapunov) check to establish asymptotic normality of the linear influence-function term L_hat.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Cramer-Wold device",
+      "role_in_proof": "Implicitly invoked in SA Section 7.3 (Proof of Lemma 3) to upgrade scalar asymptotic normality of alpha' * sqrt(n) N_x (f(x) S_{p,x})^{-1} L_hat for arbitrary alpha in R^{p+1} to multivariate weak convergence (avoidable if proving scalar Theorem 1 directly for v = 1).",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Slutsky's Theorem and Continuous Mapping Theorem",
+      "role_in_proof": "Implicitly used in SA Section 7.5 (Proof of Theorem 1) to combine S_hat_{p,x}^{-1} ->_P (f(x) S_{p,x})^{-1}, asymptotic normality of the scaled linear term, and o_P(1) remainders into the final weak convergence statement.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Taylor's Theorem (with Peano/Lagrange remainder)",
+      "role_in_proof": "Explicitly used in SA Section 7.2 (Proof of Lemma 2) to expand F(x_i) to order p+1 for the smoothing bias B_hat_S, and in SA Section 7.3 (Proof of Lemma 3) to expand F and f in the variance integral.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Fubini-Tonelli Theorem and Change-of-Variables Formula for Integration",
+      "role_in_proof": "Used throughout SA Sections 7.1-7.4 to rewrite expectations, covariances of indicator integrals, and second moments over the rescaled integration domain h^{-1}(X - x).",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Chebyshev's / Markov's Inequality",
+      "role_in_proof": "Implicitly used in SA Sections 7.1, 7.2, and 7.4 to convert expectation and variance bounds into O_P(.) and o_P(.) convergence statements.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Hoeffding Decomposition / Variance Formula for Degenerate Second-Order U-Statistics",
+      "role_in_proof": "Used in SA Section 2.2 and Section 7.4 (Proof of Lemma 4) to isolate and bound the variance of the degenerate second-order U-statistic remainder R_hat (elementary orthogonality of degenerate pairs).",
+      "depth": "standard_classical_tool"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "Substantial gap in SA Proof of Theorem 1 (Section 7.5) when substituting S_hat_{p,x}^{-1} for [f(x) S_{p,x}]^{-1} in L_hat for interior x: Section 7.5 simply asserts 'This follows from previous lemmas', but for interior x the 0-th coordinate of [f(x) S_{p,x}]^{-1} L_hat is O_P(n^{-1/2}) (a factor h^{-1/2} larger than coordinates v >= 1). Consequently, sqrt(n/h) * e_v' (S_hat_{p,x}^{-1} - [f(x) S_{p,x}]^{-1}) L_hat has order O_P(h^{-1/2} * ||S_hat_{p,x} - f(x) S_{p,x}||). SA Lemma 1 only proves S_hat_{p,x} - f(x) S_{p,x} = o(1) + O_P((n*h)^{-1/2}), which yields an insufficient h^{-1/2} * o(1) bound. Closing this gap requires either sharpening Lemma 1's deterministic bias from o(1) to O(h) (valid under F in C^2, i.e., alpha_x >= 2, yielding O(h^{1/2}) + O_P((n*h^2)^{-1/2}) = o_P(1) under n*h^2 -> inf) or using constant-shift invariance of local polynomial derivative estimators (recentering F_tilde(x_i) - F_tilde(x)).",
+    "Exact algebraic slip in the numerator decomposition (SA Section 2.2, p. 4): summing E[r_p((x_i-x)/h) (1[x_j <= x_i] - F(x_i)) K_h(x_i-x) | x_j] over i != j and dividing by n^2 equals ((n-1)/n) * L_hat rather than L_hat, so the displayed exact equality omits -(1/n) L_hat. This missing term is asymptotically negligible (o_P(n^{-1})) and does not affect Theorem 1.",
+    "Factor-of-2 error in the leading variance constant of SA Lemma 4 (pp. 6 and 22): SA Lemma 4 states V[R_hat] = (2 / (n^2 h)) * f(x) F(x)(1 - F(x)) T_{p,x} + O(n^{-2}), omitting the 1/2 from the number of unordered pairs C(n, 2) = n(n-1)/2 in R_hat = (1/n^2) sum_{i<j} U_hat_{ij}; the true leading coefficient is 1/(n^2 h), not 2/(n^2 h). Additionally, the proof of Lemma 4 does not explicitly bound the cross-terms E[h_{12} h_{21}'] and E[e_2 e_2'] as O(1). The asymptotic order O((n^2 h)^{-1}) is unaffected.",
+    "Missing proofs of invertibility of S_{p,x} (A(x)) and strict positivity of V_cal(x), plus minor Assumption 2 and finite-sample measurability omissions: neither the main paper nor the SA proves that S_{p,x} is positive definite or that V_cal(x) > 0 (needed to divide by sqrt((1/(n*h)) * V_cal(x)) in Main Paper Theorem 1). Main Paper Assumption 2 omits int K(u) du = 1 (relying on 'its support [-1, 1]' to imply K is not identically zero), whereas SA Assumption 2 specifies int_R K(u) du = 1 and K in C^0([-1, 1]) but omits explicitly stating K(u) = 0 outside [-1, 1] inside the assumption statement itself. Also, no convention is specified for beta_hat(x) on the vanishing-probability event where X_h' K_h X_h is singular.",
+    "Inconsistent p = 0 claim in SA Theorem 1 (SA Section 2.3, p. 6): SA Theorem 1 states the result for 'some integer p >= 0' with alpha_x >= p+1, h -> 0, n*h^2 -> inf, and n*h^{2p+1} = O(1). When p = 0, (i) n*h = O(1) and h -> 0 force n*h^2 -> 0, contradicting n*h^2 -> inf (and even dropping n*h^2 -> inf per Remark 2 still contradicts n*h -> inf from Lemma 1); and (ii) alpha_x >= 1 fails alpha_x >= 2 required by SA Lemma 3, whose proof also uses F^(2)(x) and the vector e_1 in R^{p+1} which does not exist when p = 0. (Main Paper Theorem 1 restricts to p >= 1, avoiding this contradiction.)",
+    "Imprecise Lyapunov fourth-moment derivation in SA Proof of Lemma 3 (SA Section 7.3, p. 22): the proof refers to the fourth-moment check as 'the Lindeberg condition on the fourth moment' (actually Lyapunov's condition) and writes a single '<=' inequality pulling a constant C out of a 4-fold integral with a sign-changing integrand, without explicitly showing the intermediate expansion E[prod_{j=1}^4 (1[X <= x+hu_j] - F(x+hu_j))] = E[(1[X <= x] - F(x))^4] + O(h) and f(x+hu_j) = f(x) + O(h) that justifies pulling out the nonnegative constant E[Z_0^4] * (alpha' N_x e_0)^4 / n while bounding the remainder by O((n*h)^{-1}).",
+    "Minor notational/formulation discrepancies between Main Paper and SA: (i) SA Section 1.2 defines Gamma_{p,x} with r_p(u) r_p(v) instead of r_p(u) r_p(v)' (missing transpose); (ii) SA Section 7.1 writes (U_x - x)/h instead of (x_U - x)/h, equates scalar s-moment LHS expressions to matrix r_p(v) r_p(v)' RHS expressions, and uses c in [0, 1] instead of c in [0, 1); (iii) SA Section 7.3 writes integration domain R instead of [-c, 1]^2 and [-1, c]^2 in (I)_{lower boundary} and (I)_{upper boundary}; and (iv) Main Paper Assumption 1 states local C^{p+1} smoothness at a fixed x on general X subseteq R without formally stating the interval boundary geometry or the drifting near-boundary sequences x_n = x_L + c*h_n / x_U - c*h_n (c in [0, 1)) formalized in the SA, while SA Assumption 1 conversely strengthens regularity globally to X = [x_L, x_U] and f > 0 on all of X."
+  ]
+}

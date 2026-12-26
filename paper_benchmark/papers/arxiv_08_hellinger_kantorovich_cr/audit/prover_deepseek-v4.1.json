@@ -1,0 +1,58 @@
+{
+  "paper_id": "arxiv08",
+  "paper_label": "arXiv 08",
+  "target_theorem": "Theorem 3.13",
+  "system": "Statopia Prover + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 58.9
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 59915,
+    "custom_axiom_count": 2,
+    "custom_axioms_transitive_closure": [
+      "ExternalRevision_ee6eaf32be4653d3222a2d212d20614ae14f7c9cf4f8334baa9a8c4ce35907e0.citation (Subtask_1/ExternalNodes/Node_0200c4ee6f6e18e19373.lean:50)",
+      "ExternalRevision_3288312300d98705f1e482d95de3c0da34efe52895a7cd409c68bedc829ceac3.citation (Subtask_1/ExternalNodes/Node_09d644dca8f0a8aeedfc.lean:11)"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Adam Quinn Jaffe, Congwei Yang, Nicolás García Trillos, and Bodhisattva Sen (2026), Theorem 3.13 (Hellinger–Kantorovich Cramér–Rao lower bound)",
+    "candidate_id": "cand_L",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": []
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true
+    },
+    "axiom_audit": [
+      {
+        "name": "ExternalRevision_ee6eaf32be4653d3222a2d212d20614ae14f7c9cf4f8334baa9a8c4ce35907e0.citation",
+        "location": "Subtask_1/ExternalNodes/Node_0200c4ee6f6e18e19373.lean:50",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "unused_by_root": true
+      },
+      {
+        "name": "ExternalRevision_3288312300d98705f1e482d95de3c0da34efe52895a7cd409c68bedc829ceac3.citation",
+        "location": "Subtask_1/ExternalNodes/Node_09d644dca8f0a8aeedfc.lean:11",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "unused_by_root": true
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_omissions_or_bypasses": []
+    },
+    "concise_verdict": "Complete, zero-sorry, 5/5 formalization of Theorem 3.13 across all d, p, n and 0 <= lambda <= 1 (and 0 < lambda < 1 Pareto tradeoffs); verifies all five macro pillars (P1-P5) and proves mollification and Rademacher directly from Mathlib in Theorem_3_13's own active call graph, so Theorem_3_13 uses 0 custom axioms in the Lean kernel transitive closure (both sound Subtask_1 axioms are in unusedByRootByConsumer)."
+  }
+}

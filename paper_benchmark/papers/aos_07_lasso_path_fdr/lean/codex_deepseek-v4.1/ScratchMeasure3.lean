@@ -1,0 +1,19 @@
+import Mathlib
+open MeasureTheory ProbabilityTheory
+#check integral_add_measure
+#check integral_finset_sum_measure
+#check integrable_dirac
+#check Measure.add_apply
+#check Measure.smul_apply
+#check Measure.coe_add
+#check Measure.coe_smul
+#check measure_univ
+#check ENNReal.ofReal_add
+#check ENNReal.toReal_ofReal
+#check integral_smul_measure
+#check integral_dirac
+#check Measure.dirac_apply_of_mem
+#check Measure.dirac_apply'
+#check Integrable.add_measure
+#check integrable_add_measure
+#check ContinuousAt.integral_comp

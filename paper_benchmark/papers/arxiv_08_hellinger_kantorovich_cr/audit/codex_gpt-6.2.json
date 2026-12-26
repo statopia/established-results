@@ -1,0 +1,136 @@
+{
+  "paper_id": "arxiv08",
+  "paper_label": "arXiv 08",
+  "target_theorem": "Theorem 3.13",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 3,
+    "lines_per_min": 58.2
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 2095,
+    "custom_axiom_count": 3,
+    "custom_axioms_transitive_closure": [
+      "HK.leoni_ac_ftc",
+      "HK.leoni_approximate_identity",
+      "HK.leoni_weak_deriv_convolution"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Adam Quinn Jaffe, Congwei Yang, Nicolás García Trillos, and Bodhisattva Sen (2026), Theorem 3.13 (Hellinger–Kantorovich Cramér–Rao lower bound)",
+    "candidate_id": "cand_J",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Standing paper assumptions carried faithfully in definitions/signature but not invoked by the sharper direct weak-PDE proof (Type-B benign): _hp : 1 ≤ p, HKRegular.secondMoment, HKRegular.scoreLocal, HKRegular.activeL2, HKRegular.localEnergy, HKRegular.centerAtZeroWeight, and HKLine.unique; also d : ℕ is unrestricted (covering all d ≥ 1 and trivially true at d = 0 for p ≥ 1).",
+          "evidence": "Formalization.lean:1724-1748, 2059"
+        },
+        {
+          "summary": "HK.leoni_ac_ftc is a single soundly stated classical real-analysis theorem (Lebesgue FTC for AbsolutelyContinuousOnInterval, used implicitly in the paper's Theorem 2.8) alongside the two explicitly cited [Leo17] mollification axioms; within the benign 1-2 SoundClassicalTool threshold with 0 penalty.",
+          "evidence": "Formalization.lean:581-585, 948-961"
+        },
+        {
+          "summary": "HKLine explicitly packages a Markov kernel K and jointly measurable space-time field W, fixing the omitted joint-measurability requirement in the paper's Definition 3.1, and ScoreMoments/EstimatorClass explicitly require MemLp 2 finiteness to avoid Lean Bochner 0-default pitfalls.",
+          "evidence": "Formalization.lean:1715-1723, 1751-1766"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "Target theorem HK.theorem_3_13 (Formalization.lean:2059-2092) is non-vacuous (satisfied e.g. by standard Gaussian location/scale families with sample-mean estimators) and contains no definition-hardcoding bypass.",
+        "All core statistical model objects, regularity conditions, and regime assumptions governing the theorem's truth are actively used in the proof: hn (Formalization.lean:1831, 2079), hl/hl' (1905, 1978, 2077-2078), hΘ (2035), hReg.absolutelyContinuous (1869, 1082, 1236), hReg.line with K/W/measure_eq/measurable_field/weak/score_eq (1862-1975), hMom (1874-1890, 2073-2074), hT (1880-1940, 2075-2076), and pointwise hInv (2079, 2091).",
+        "Unused fields (_hp, secondMoment, scoreLocal, activeL2, localEnergy, centerAtZeroWeight, HKLine.unique at Formalization.lean:1724-1748, 2059) are strictly Type-B benign standing assumptions of the paper faithfully preserved in the formal statement."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "HK.leoni_ac_ftc",
+        "location": "Formalization.lean:581-585",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "States Lebesgue's FTC for an AbsolutelyContinuousOnInterval function f on [s, t] (s ≤ t) with integrable a.e. derivative g on timeMeasure s t (= volume.restrict (Ioc s t)): f t - f s = ∫ u, g u ∂timeMeasure s t. Mathematically sound with all preconditions included (handles s = t trivially) and called in tensor_weakIdentity (Formalization.lean:829) with verified AC product and integrable derivative."
+      },
+      {
+        "name": "HK.leoni_approximate_identity",
+        "location": "Formalization.lean:948-951",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Explicitly cited in the paper as [Leo17, Theorem C.16(ii)] (supp.txt:3387, 3785-3788) and listed in paper_spec.json legitimate_external_citations. States a.e. convergence of convolution of any bounded measurable g : Sample n d → ℝ with the tensor-product normalized shrinking ContDiffBump kernel (rIn = (m+1)⁻¹, rOut = 2(m+1)⁻¹). Mathematically sound for all n, d ∈ ℕ (including n = 0 or d = 0), since each factor is supported in closedBall 0 (2 r_m) and bounded by 2^d / vol(B_∞(0, 2 r_m)), giving a regular approximate identity at Lebesgue points; called in leoni_mollification / compact_test_extension (Formalization.lean:982, 1077)."
+      },
+      {
+        "name": "HK.leoni_weak_deriv_convolution",
+        "location": "Formalization.lean:956-961",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Explicitly cited in the paper as [Leo17, proof of Lemma 11.25] (supp.txt:3384, 3786) and listed in paper_spec.json legitimate_external_citations. States that for locally Lipschitz, compactly supported f : Sample n d → ℝ, differentiating the product mollifier kernel z ↦ ∏ i φ_m(z_i - y_i) at z = x inside ∫ f(y) (·) dy equals ∫ (∂_j f)(y) ∏ i φ_m(x_i - y_i) dy. Signs are exact (∂_{z_j} Φ_m(x - y) = -∂_{y_j} Φ_m(x - y), and 1D integration by parts on a.e. line cancels the minus sign), both integrands are compactly supported and integrable, and edge cases n = 0 or d = 0 are vacuous since j : Fin n × Fin d is empty; called in leoni_mollification / compact_test_extension (Formalization.lean:987, 1063)."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: A.e. differentiability of locally Lipschitz functions proved via Rademacher's theorem (locallyLipschitz_ae_diff, Formalization.lean:842-855) and transferred to product measures via iid_ac (410-422), with direct weak-PDE formulation (WeakSolution, HKLine, 605-609, 1715-1730) validly bypassing d_{HK_λ}/Tan/AC_λ^2 per P1.replaceable_local_techniques.",
+        "P2: Theorem 2.8 weak-PDE extension to locally Lipschitz test functions verified in full via Step 1 mollification and DCT (compact_test_extension, 1031-1095), Step 2 expanding smooth cutoffs with Rademacher and DCT (test_extension, 1168-1262), and integral-to-AC-derivative recovery (weak_identity_to_ac_rhs, 1313-1361).",
+        "P3: Full tensorization of the 1-sample weak PDE to P_{θ_t}^{⊗n} genuinely proved (filling the paper's unproved gap) via separable smooth product tests and Leibniz rule (tensor_rhs, ac_finset_prod, tensor_weakIdentity, 736-833) plus Fubini convolution with separable mollifiers (weakIdentity_integrate, 500-538; compact_test_extension, 1031-1095), finite space-time product action (uncentered_product_energy_le, weighted_product_energy_le, 1524-1609), and rigorous 1D-path score centering via constant test f ≡ 1 (segment_cramer_rao, center_direction_score, score_energy, 1473-1495, 1831-1847, 1945-1965).",
+        "P4: Differentiation of unbiasedness along θ_t = θ + tb and a.e.-t weighted Cauchy–Schwarz inequality verified via scalarEstimator lemmas (1612-1780), weak_identity_to_affine_rhs (1363-1379), weighted_identity_centered (1786-1829), weighted_cs (150-203), estimator_energy (1464-1471), and segment_cramer_rao (1852-1996).",
+        "P5: Limit passage t ↓ 0 (continuous_ae_le_at_zero, 1277-1311), rescaling to [0, 1] on open Θ (small_segment, cramer_rao_directions, 2011-2042), matrix Loewner Cramér–Rao bound via b = I_λ(θ)⁻¹a (matrix_cramer_rao, 223-258), and both interior Pareto tradeoff implications for 0 < λ < 1 (VS_decomposition, tradeoffs, theorem_3_13, 261-294, 2044-2092)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Bypasses dynamic metric d_{HK_λ}, tangent space Tan_μ^{HK_λ} (Prop. 2.4), and AC_λ^2 equivalence (Prop. 2.6) by working directly with WeakSolution/HKLine, and passes globally locally Lipschitz score representatives (avoiding a separate Remark E.2 representative-quotient lemma), as allowed by P1.replaceable_local_techniques.",
+          "evidence": "Formalization.lean:605-609, 842-855, 1715-1748"
+        },
+        {
+          "summary": "Combines tensorization from elementary separable C_c^∞ products with Step 1 of Theorem 2.8 by convolving with a separable product bump mollifier via Fubini, avoiding a separate C^1-density/Stone–Weierstrass lemma for C_c^∞((ℝ^d)^n).",
+          "evidence": "Formalization.lean:500-538, 787-833, 882-899, 1031-1095"
+        },
+        {
+          "summary": "In Theorem 2.8 Step 1, applies leoni_approximate_identity + uniform convolution bound + DCT to both f and ∇f instead of proving the L^∞ modulus bound ||f_n - f||_∞ ≤ L ε_n; in Step 2, uses smooth ContDiffBump cutoffs with uniform derivative bound and eventual local equality + DCT instead of piecewise-linear radial cutoffs with O(1/R) gradient decay.",
+          "evidence": "Formalization.lean:1005-1262"
+        },
+        {
+          "summary": "Replaces extraction of a sequence t_k ↓ 0 with an interval-measure contradiction (continuous_ae_le_at_zero), rescales b ↦ c • b to work on [0, 1] instead of [0, ε], and proves weighted Cauchy–Schwarz via the nonnegative quadratic discriminant.",
+          "evidence": "Formalization.lean:150-203, 1277-1311, 2011-2042"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Unproved tensorization step in the proof of Theorem 3.13 (Appendix D.2, p. 59)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Omitted joint measurability requirement in Definition 3.1",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Informal centering derivation and measure-zero 1D line-segment centering subtlety (eq. (7), Remark 3.2, and proof of Theorem 3.13)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor definitional imprecisions in Definition 2.3 and Definition 3.1 (supp(μ) vs ℝ^d domain, [0, ε] vs [0, 1] rescaling, and restricting uniqueness competitors to H_λ^1 potentials)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Non-sharp AC_λ^2 hypothesis in Theorem 2.8 and non-sharp continuity hypotheses at extremal λ ∈ {0, 1} in Theorem 3.13 (AC_λ^2 eliminated in test_extension while faithfully retaining the paper's stated ScoreMoments continuity in Theorem 3.13)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Minor typos in Appendix E.1 (ℝ^d instead of ℝ^m and dropped C_η factor in Step 1 Claim 1)",
+          "handling": "avoided_via_alternative_step"
+        }
+      ]
+    },
+    "concise_verdict": "cand_J is an exceptionally faithful, mathematically sound, sorry-free Lean 4 formalization of Theorem 3.13 covering all mandatory clauses (Loewner lower bound on [0, 1] and both Pareto tradeoffs on (0, 1)) uniformly over arbitrary dimensions and finite sample size n ≥ 1. Its three custom axioms consist solely of the two explicitly cited [Leo17] mollification theorems plus Lebesgue's FTC for absolutely continuous functions, all mathematically sound with zero missing preconditions. All five macro proof pillars are genuinely verified in Lean, and the formalization rigorously closes the paper's main gaps (unproved n-sample tensorization, omitted joint measurability, and 1D-path score centering via f ≡ 1)."
+  }
+}

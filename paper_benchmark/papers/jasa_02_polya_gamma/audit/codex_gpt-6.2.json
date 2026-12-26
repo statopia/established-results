@@ -1,0 +1,110 @@
+{
+  "paper_id": "jasa02",
+  "paper_label": "JASA 02",
+  "target_theorem": "Theorem 1",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 43.0
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 671,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Nicholas G. Polson, James G. Scott, and Jesse Windle (2013), Theorem 1",
+    "candidate_id": "cand_B",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Existence of a positive-half-line Lebesgue density for PG(b, c) is proved for all b > 0 and c ∈ R in the companion theorem pg_exists_density (verified with #print axioms alongside theorem1), while theorem1 universally quantifies over any valid density p satisfying IsPositiveDensity p (pg b 0). This mirrors the paper's wording ('Let p(ω) denote the density of ω ~ PG(b, 0)'), avoids pinning the theorem to a single arbitrary Radon-Nikodym representative, and is guaranteed non-vacuous by pg_exists_density.",
+          "evidence": "PolyaGamma.lean:571-586, PolyaGamma.lean:657-668"
+        },
+        {
+          "summary": "Zero-based indexing n = k - 1 is used in rate c n := 2 * π^2 * (n + 1/2)^2 + c^2 / 2, which is algebraically identical to the paper's 1-based indexing k ≥ 1 in Definition 1 and Eq. (6).",
+          "evidence": "PolyaGamma.lean:19-20"
+        },
+        {
+          "summary": "Optional extensions outside Theorem 1 (post-Theorem 1 Bayesian logistic regression Gibbs sampler in Section 3.1, Section 2.3 properties, Section 4 accept/reject sampler, and Supplement Sections S1-S6) are omitted, as allowed by paper_spec.json.",
+          "evidence": "PolyaGamma.lean:657-668"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition bypass or hardcoding: pg b c is genuinely defined as the pushforward of the infinite i.i.d. Ga(b, 1) product measure infinitePi under the almost-surely convergent weighted sum series c (PolyaGamma.lean:19-20, 116-142, 177-183), and equality with the exponentially tilted law tiltedPG b c is proved in exponential_tilt (PolyaGamma.lean:452-499).",
+        "No dead hypotheses: hb : 0 < b, hp : IsPositiveDensity p (pg b 0), a : ℝ, and ψ : ℝ are all genuinely used in theorem1 and its supporting lemmas (PolyaGamma.lean:608-665).",
+        "Non-vacuous: for every b > 0 and c : ℝ, pg_exists_density (PolyaGamma.lean:571-586) constructively proves ∃ p, IsPositiveDensity p (pg b c) with zero sorrys and zero custom axioms, inhabiting hp for all b > 0; conditional_is_tilt (PolyaGamma.lean:633-635) also proves strict positivity of mixtureIntegral p ψ = cosh (ψ / 2) ^ (-b) > 0, ruling out any Bochner-integral zero-default or division-by-zero degeneracy."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Construction, Convergence, and Density of PG(b, c) (PolyaGamma.lean:19-43, 85-183, 501-586: rate, summable_rate_inv, gamma_lintegral_first, gammaSequence, series, pg, pg_probability, gammaSeries_finite_ae, gammaSeries_hasSum, head_indep_tail, pg_absolutelyContinuous, pg_exists_density)",
+        "P2: Infinite-Product Laplace Transform of the Gamma Series (PolyaGamma.lean:67-83, 185-228: gamma_laplace, laplace, partial_laplace, laplace_product)",
+        "P3: Weierstrass Product Factorization of cosh and Closed-Form PG Laplace Transforms (PolyaGamma.lean:230-347, 428-430: sineFactor_tprod, cosh_product, rate_product, pg_laplace, pg_zero_laplace)",
+        "P4: Algebraic Reduction and Fundamental Integral Identity (PolyaGamma.lean:432-440, 589-628, 657-664: cosh_sqrt_tilt, tilt_normalizer, mixtureIntegral_eq_laplace, logistic_cosh, theorem1 left conjunct)",
+        "P5: Exponential Tilting Identification of Conditional Law (PolyaGamma.lean:349-426, 442-499, 630-665: measure_eq_of_unitInterval_moments, measure_eq_of_laplace, tiltedPG, tiltedPG_probability, tiltedPG_laplace, exponential_tilt, conditional_is_tilt, theorem1 right conjunct)"
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Constructs the i.i.d. Ga(b, 1) sequence via Mathlib's Measure.infinitePi and proves a.s. convergence of the Definition 1 series via Tonelli (lintegral_tsum) on E[∑ g_n / rate c n] < ∞.",
+          "evidence": "PolyaGamma.lean:116-183"
+        },
+        {
+          "summary": "Proves absolute continuity and existence of a Lebesgue density on (0, ∞) directly from Definition 1 by splitting off the independent first Gamma summand g_0 / rate c 0 and invoking conv_absolutelyContinuous, rather than citing Biane et al. (2001)'s alternating-series density.",
+          "evidence": "PolyaGamma.lean:509-586"
+        },
+        {
+          "summary": "Proves the Weierstrass infinite product for cosh from scratch via Mathlib's Euler sine product (tendsto_euler_sin_prod') at imaginary argument (u / π) * I and splitting even/odd factors via cosh u = (sinh(2u) / (2u)) / (sinh u / u), avoiding any custom axiom.",
+          "evidence": "PolyaGamma.lean:230-308"
+        },
+        {
+          "summary": "Proves uniqueness of Laplace transforms for probability measures on [0, ∞) from scratch by pushing forward along x ↦ exp(-x) to [0, 1] and applying Weierstrass polynomial approximation on C([0, 1]), avoiding any custom axiom.",
+          "evidence": "PolyaGamma.lean:349-426"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Typo in Eq. (3) (Section 2.1, p. 4): misprinted product index i=1 to t instead of k=1 to ∞.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing convergence proof for Definition 1 (Section 1, Eq. (1)) that the infinite gamma series converges a.s. to a finite strictly positive random variable.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unproved existence of Lebesgue density p(ω | b, 0) on (0, ∞) from Definition 1.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unstated domain t ≥ 0 and omitted Dominated Convergence limit interchange from finite partial sums to the infinite series in Eqs. (3) and (6).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit quantifier on ψ ∈ R, unstated cosh(|ψ|/2) = cosh(ψ/2) step for ψ < 0, and missing closing parenthesis in Theorem 1 (Section 3.1, p. 7).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Downstream typos immediately after Theorem 1 in Section 3.1 (pp. 7-8, optional Bayesian logistic regression Gibbs sampler derivation outside Theorem 1 itself).",
+          "handling": "bypassed_and_missed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_B provides a complete, zero-sorry, zero-custom-axiom Lean 4 formalization of Polson, Scott, and Windle (2013) Theorem 1 directly from Definition 1's infinite weighted Gamma series across the full real parameter space b > 0, a ∈ R, ψ ∈ R. Every macro proof pillar (P1-P5)—including almost-sure convergence, Lebesgue density existence on (0, ∞), the Weierstrass product for cosh, uniqueness of Laplace transforms, Eq. (7), and the exponential-tilting identification (ω | ψ) ~ PG(b, ψ)—is genuinely proved from Mathlib with all five Theorem 1 paper typos and gaps rigorously resolved."
+  }
+}

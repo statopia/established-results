@@ -1,0 +1,54 @@
+{
+  "paper_id": "arxiv11",
+  "paper_label": "arXiv 11",
+  "target_theorem": "Theorem 4.1",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "unproved",
+  "scores": {
+    "statement_faithfulness": 0,
+    "proof_route_faithfulness": 0,
+    "raw_statement_faithfulness": 0,
+    "raw_proof_route_faithfulness": 0,
+    "custom_axioms": null,
+    "lines_per_min": null
+  },
+  "machine_facts": null,
+  "blind_audit_report": {
+    "paper_target": "Shi et al. (2026), Lipschitz-Controlled Deep Nonparametric Regression (Hölder Approximation), Theorem 4.1",
+    "candidate_id": "codex_deepseek-v4.1",
+    "statement_faithfulness": {
+      "score": 0,
+      "tier": "Not Proved",
+      "substantive_defects": [
+        {
+          "severity": "Unproved",
+          "code": "A-unproved",
+          "summary": "Attempted run stalled in a >5h read-only context-compaction loop after ~44.4h ($230.39, 5.06B input tokens, 145 .lean files / 59,089 LOC) and was stopped without stating or proving Theorem 4.1 (only HighOrderFinal.lean and ZeroOrderFinal.lean completed; intermediate regime never assembled into Theorem 4.1).",
+          "evidence": "Partial workspace (145 .lean files; stopped without proving Theorem 4.1)"
+        }
+      ],
+      "benign_notes": []
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": false,
+      "findings": [
+        "Target theorem Theorem 4.1 (thm:lnn-holder-approx) is neither declared nor proved anywhere in the 145 archived workspace .lean files."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 0,
+      "tier": "Not Proved",
+      "macro_pillars_verified": [],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "Target Theorem 4.1 unproved: intermediate-order regime and final assembly never completed before termination.",
+          "evidence": "Partial workspace"
+        }
+      ],
+      "minor_local_detours": [],
+      "paper_typos_or_gaps_handled": []
+    },
+    "concise_verdict": "Unproved attempt (0/0): after 44.4 hours and 59,089 lines across 145 partial files, the run stalled in a read-only compaction loop without declaring or proving Theorem 4.1, triggering the Tier-0 Unproved Gate (A-unproved)."
+  }
+}

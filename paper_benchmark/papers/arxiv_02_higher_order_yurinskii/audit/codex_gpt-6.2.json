@@ -1,0 +1,140 @@
+{
+  "paper_id": "arxiv02",
+  "paper_label": "arXiv 02",
+  "target_theorem": "Theorem 2.2",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 4,
+    "lines_per_min": 58.4
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 2044,
+    "custom_axiom_count": 4,
+    "custom_axioms_transitive_closure": [
+      "Yurinskii.gaussian_concentration",
+      "Yurinskii.gaussian_mean_norm_bound",
+      "Yurinskii.hermite_orthogonality_univariate",
+      "Yurinskii.strassen"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Matias D. Cattaneo, Ricardo P. Masini, and William G. Underwood (2026), Theorem 2.2 (Higher-order Yurinskii coupling)",
+    "candidate_id": "cand_J",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "theorem_2_2 places X and Y on a single probability space (Ω, P) without assuming joint independence between X and Y, while theorem_2_2_laws establishes the same coupling directly from arbitrary independent marginal law sequences without requiring a shared ambient space.",
+          "evidence": "Yurinskii.lean:1956, Yurinskii.lean:2024"
+        },
+        {
+          "summary": "All four custom axioms correspond verbatim to explicit external citations in Appendix F.1 and paper_spec.json; two are elementary cited bounds (hermite_orthogonality_univariate, from which multivariate orthogonality is proved, and gaussian_mean_norm_bound), which is benign (≤ 2 classical tools), while strassen and gaussian_concentration are major cited monograph theorems.",
+          "evidence": "Yurinskii.lean:105, Yurinskii.lean:138, Yurinskii.lean:1841, Yurinskii.lean:1846"
+        },
+        {
+          "summary": "Optional supplement extensions (optimized-t corollary eq. (2), asymptotic rates eqs. (3)-(4), Lemma F.5, and Prokhorov bounds) are not formalized; omitting them is strictly benign.",
+          "evidence": "Yurinskii.lean:2024"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All core Assumption 2.1 hypotheses in Yurinskii.theorem_2_2 (Yurinskii.lean:2024-2040) are genuinely used: hn (0 < n) in higher_order_lindeberg (Yurinskii.lean:1667-1668); hd (0 < d) and [Fact (1 ≤ p)] in norm_le_lipFactor, gaussian_tail, and bad_eq_tail (Yurinskii.lean:1795, 1858, 1899); hX/hY/hiX/hiY in independent_sum_law (Yurinskii.lean:1972); hγ/hγ' in cutoff_holder and borel_approximation_bounded (Yurinskii.lean:217, 1922); hm (m ≤ k) and hr (r l ≤ m) in higher_order_lindeberg (Yurinskii.lean:1734-1739); hXm/hYm in monomial_integrable_of_moment, momentCost_integrable, and conv_taylor (Yurinskii.lean:1190, 1203, 1309); and hXh/hYh (moment homogeneity up to order m) both to cancel |α| ≤ m in hlow (Yurinskii.lean:1691) and to annihilate lower-order Taylor terms in matching_replacement (Yurinskii.lean:1551, 1737-1738).",
+        "No target conclusion or intermediate identity is hardcoded into any definition: Vec, order, factorial, monomial, euclidean, standardGaussian, phi, beta, betaBar, delta, deltaBar, discrepancy, homogenization, sumLaw, and errorBound (Yurinskii.lean:14-73, 1895) faithfully match Section 2 with exact universal constants and all three ℓ_p branches of phi.",
+        "The theorem is non-vacuous (satisfied e.g. by constant zero or bounded independent ℝ^d-valued summands for all n, d ≥ 1, p ∈ [1, ∞], k ∈ ℕ_0, m ≤ k, γ ∈ (0, 1], t, η > 0)."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "Yurinskii.hermite_orthogonality_univariate",
+        "location": "Yurinskii.lean:105",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Explicitly cited in Lemmas F.1-F.2 (Samworth and Shah 2026, Exercise 4.1). For hermite l x = (-1)^l * (gaussianPDFReal 0 1)^(l)(x) / gaussianPDFReal 0 1 x (well-defined since gaussianPDFReal 0 1 x > 0 everywhere), both Integrable (fun z => hermite a z * hermite b z) (gaussianReal 0 1) and ∫ H_a H_b dN(0,1) = a! * 1_{a=b} are unconditionally true for all a, b ∈ ℕ (including a = 0 or b = 0). Only the univariate exercise is axiomatized; multivariate orthogonality is proved in hermite_orthogonality (Yurinskii.lean:110)."
+      },
+      {
+        "name": "Yurinskii.strassen",
+        "location": "Yurinskii.lean:138",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Explicitly cited in Proof of Theorem 2.2 (Pollard 2002, Section 10.3, Theorem 8; deep external literature). Requires MetricSpace, CompleteSpace, SeparableSpace, BorelSpace, IsProbabilityMeasure μ and ν (which excludes empty E), 0 ≤ a, 0 ≤ b, and ∀ A measurable, μ.real A ≤ ν.real (Metric.cthickening a A) + b. Sound for all a ≥ 0 (including a = 0 where cthickening 0 A = closure A) and b ≥ 0: cthickening a A ⊆ thickening (a + 1/m) A yields couplings κ_m with κ_m({dist > a + 1/m}) ≤ b, and tightness/Prokhorov compactness on the Polish space E × E plus Portmanteau on open sets gives κ({a < dist}) ≤ b."
+      },
+      {
+        "name": "Yurinskii.gaussian_mean_norm_bound",
+        "location": "Yurinskii.lean:1841",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Explicitly cited in Lemma F.3 (Cattaneo, Masini, and Underwood 2025, Lemma SA.4). Inside section GaussianTail with section variables {d : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)] (included because Vec d p and its ‖·‖ use d, p, and Fact (1 ≤ p)) and explicit hypothesis hd : 0 < d. Integrability of ‖z‖_p under N(0_d, I_d) holds for all d ≥ 1, p ∈ [1, ∞]; E[‖Z‖_p] ≤ √p d^{1/p} holds for all real p ≥ 1 (by Jensen + Stirling/moment bound (E|Z_1|^p)^{1/p} < √p); and E[‖Z‖_∞] ≤ √(2 log(2d)) holds for all d ≥ 1 (since 2d ≥ 2 > 1). Unconditionally sound."
+      },
+      {
+        "name": "Yurinskii.gaussian_concentration",
+        "location": "Yurinskii.lean:1846",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Explicitly cited in Lemma F.3 (Boucheron, Lugosi, and Massart 2013, Theorem 5.6; Borell-TIS / Gaussian Lipschitz concentration monograph theorem). Includes Continuous f, Integrable f (standardGaussian d 2) (preventing Bochner integral 0-default bugs), hL : 0 < L, ht : 0 < t, and L-Lipschitzness w.r.t. Euclidean dist on Vec d 2. Sound for all d ∈ ℕ (even d = 0, where f is constant and L*t > 0 makes the exceedance set empty) and with non-strict ≤ (direct from sub-Gaussian Chernoff/Markov bound or right-continuity in t > 0)."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Two-Step Borel Set Smoothing and Hermite Derivative Representation — verified via cutoff/cutoff_range/cutoff_one/cutoff_zero/cutoff_lipschitz/cutoff_holder (Yurinskii.lean:147-217), smooth/smoothing_indicator_bounds/borel_comparison (Yurinskii.lean:233-329), hermite_orthogonality/hermite_sum_square/hermite_weighted_bound (Yurinskii.lean:110, 389, 421), product_gaussian_density/hasDerivAt_integral_compact/kernel_directional/rawJet_directional (Yurinskii.lean:487-626), and jet/jet_directional/jet_coordinate_derivative/jet_bound (Yurinskii.lean:795-872).",
+        "P2: Randomized Lindeberg Telescoping and Order-k Taylor Remainder Bound — verified via Law convolution CommMonoid and law_prod_sum (Yurinskii.lean:1231-1251), mixed/leave/permutation_telescope (Yurinskii.lean:1392-1425) averaged over Equiv.Perm (Fin n) (Yurinskii.lean:1460), normalized_taylor/jet_taylor (Yurinskii.lean:749, 900), monomial_square_sum/jet_difference_bound/polynomial_taylor_bound (Yurinskii.lean:448, 1063, 1090), conv_taylor/conv_taylor_difference (Yurinskii.lean:1309, 1358), replacement (Yurinskii.lean:1509), and higher_order_lindeberg (Yurinskii.lean:1661).",
+        "P3: Average Moment Discrepancy (Δ) and Swap-Coupling Homogenization (Γ_η) Bounds — verified via scalar_average_decomp/array_average_decomp (Yurinskii.lean:1629, 1639), jet_mean_bound/mean_polynomial_law (Yurinskii.lean:1041, 1560), fiber/fiber_card/factorial_add_bound/coefficientConvolution_bound (Yurinskii.lean:947-980), jet_convolution_sum/homogenization_taylor_bound (Yurinskii.lean:1107, 1123), matching_replacement (Yurinskii.lean:1527), common/leave_common/common_swap/leave_swap/average_swap_half (Yurinskii.lean:1398, 1434-1450, 1478), homogenization_pair (Yurinskii.lean:1596), and higher_order_lindeberg (Yurinskii.lean:1661-1760).",
+        "P4: Gaussian ℓ_p-Norm Tail Concentration — verified via meanBound/lipFactor/phi_eq (Yurinskii.lean:1775-1780), norm_le_lipFactor across all three branches p = ∞, p ∈ [1, 2), and p ∈ [2, ∞) (Yurinskii.lean:1795-1838), gaussian_tail (Yurinskii.lean:1858), and gaussian_tail_strict (Yurinskii.lean:1882).",
+        "P5: Borel Set Approximation Assembly and Strassen Coupling Extraction — verified via errorBound/bad_eq_tail/borel_approximation_bounded/borel_approximation (Yurinskii.lean:1895-1953), theorem_2_2_laws (Yurinskii.lean:1956), independent_sum_law/assumption_of_random_variables/theorem_2_2_marginal/theorem_2_2 (Yurinskii.lean:1972-2040)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves differentiation under the integral sign first for bounded Borel sets (where the cutoff has compact support) via hasDerivAt_integral_compact, then extends Lemma F.4 to all Borel sets by monotone continuity from below on A ∩ closedBall 0 j, avoiding global super-polynomial dominating-function boilerplate.",
+          "evidence": "Yurinskii.lean:520, Yurinskii.lean:803, Yurinskii.lean:1928"
+        },
+        {
+          "summary": "Eliminates measurable selection (Aliprantis and Border 2006, Theorem 18.18) entirely by applying the Lagrange Taylor remainder pointwise to obtain deterministic uniform bounds independent of the intermediate point t before integrating against product measures.",
+          "evidence": "Yurinskii.lean:749, Yurinskii.lean:1090, Yurinskii.lean:1123, Yurinskii.lean:1309"
+        },
+        {
+          "summary": "Formulates randomized Lindeberg interpolation and swap coupling using explicit finite averages over Equiv.Perm (Fin n) acting on the convolution CommMonoid Law (Vec d p) and the right-multiplication involution π ↦ π * Equiv.swap i j, rather than constructing auxiliary random permutations π_{r,i} on an enlarged probability space.",
+          "evidence": "Yurinskii.lean:1231, Yurinskii.lean:1392, Yurinskii.lean:1450, Yurinskii.lean:1478, Yurinskii.lean:1596"
+        },
+        {
+          "summary": "Uses the non-strict bad event {z | η ≤ ‖σ • z‖} and additive indicator sandwich 1_A - ε ≤ f ≤ 1_{A_p^{3η}} + ε together with non-strict Gaussian tail exceedance, bypassing the measure-zero ℓ_p-sphere step while yielding the identical 2ε coefficient in borel_comparison.",
+          "evidence": "Yurinskii.lean:277, Yurinskii.lean:283, Yurinskii.lean:329, Yurinskii.lean:1858"
+        },
+        {
+          "summary": "Uses L² Cauchy-Schwarz (integral_mul_norm_le_Lp_mul_Lq) in hermite_weighted_bound instead of Jensen's inequality.",
+          "evidence": "Yurinskii.lean:421"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Minor expository omission for k = 0 and k_ℓ = 0 in Lemma F.2 (invoking Taylor's theorem and measurable selection without explicitly stating the order-0 base case).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor unstated measure-zero step P(‖σZ‖_p = η) = 0 in Lemma F.1 when writing P(x ∈ A, ‖σZ‖_p < η) = (1 - ε) 1{x ∈ A}.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor unstated domination/integrability and Fubini interchange justifications in Lemmas F.1 and F.2.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor scope wording discrepancy between k ∈ ℕ vs k ∈ ℕ_0 and t ≥ 0 (Lemma F.3) vs t > 0 (Theorem 2.2 / Lemma F.4).",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_J is an exceptionally clean, complete, and mathematically faithful Lean 4 formalization of Cattaneo, Masini, and Underwood (2026), Theorem 2.2 in full generality (all n, d ≥ 1, p ∈ [1, ∞], k ∈ ℕ_0, γ ∈ (0, 1], m ∈ {0,...,k}, k_ℓ ∈ {0,...,m}, non-Gaussian i.n.i.d. summands, exact universal constants, and all three error terms). All five macro proof pillars of Appendix F.1 (Lemmas F.1–F.4 and Strassen extraction) are genuinely proved without dead hypotheses or bypasses, cleanly resolving all minor expository omissions in the paper (k = 0 / k_ℓ = 0, boundary measure-zero step, integrability/Fubini, and eliminating measurable selection). Its four custom axioms match explicit external citations in the paper one-for-one (with multivariate Hermite orthogonality proved from the univariate axiom) and are all unconditionally sound."
+  }
+}

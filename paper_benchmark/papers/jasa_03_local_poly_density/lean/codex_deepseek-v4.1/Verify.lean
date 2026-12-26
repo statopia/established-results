@@ -1,0 +1,3 @@
+import ScratchFinal
+
+#print axioms LocalPolyDensity.theorem1_distributional_approximation

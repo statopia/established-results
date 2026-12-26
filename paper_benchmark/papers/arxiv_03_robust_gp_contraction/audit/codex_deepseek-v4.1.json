@@ -1,0 +1,128 @@
+{
+  "paper_id": "arxiv03",
+  "paper_label": "arXiv 03",
+  "target_theorem": "Theorem 1",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 47.1
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 3888,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Ismaël Castillo, Paul Egels, Riccardo Lazzarini, and Botond Szabó (2026), Theorem 1",
+    "candidate_id": "cand_I",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-scope-minor",
+          "summary": "Zero-indexing slip in hprior (∀ n : ℕ instead of ∀ n ≥ 1 or ∀ᶠ n in atTop): at n = 0, expENNReal (-((0 : ℝ) * (eps 0) ^ 2)) = 1 forces prior (smallBall ev f0 (eps 0)) = 1, inadvertently restricting theorem1 to priors with almost surely L^∞-bounded support and excluding unbounded-support priors such as Gaussian processes (the paper's primary Section 3.2 application), even though the proof only invokes hprior n for n ≥ 2.",
+          "evidence": "Contraction.lean:3481-3482 (RobustGP.theorem1); proof only uses hprior n inside heventual (2 ≤ n) at Contraction.lean:3651-3653"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Uniformity over adversarial maps T ∈ T_m is stated by universally quantifying over (U, nu) and n-indexed sequences T : ∀ n, (Fin n → Obs X) → U → (Fin n → Obs X) after M rather than placing an inline sSup inside Tendsto; for all measurable T_n ∈ T_{m_n}, Tonelli's theorem equates the iterated lintegral to E_{Q_{f_0}}[G(S_n | T_n(D_n, U))] and universal quantification over n-indexed T is logically equivalent (via Tonelli + diagonalization) to lim_{n→∞} sup_{T_n ∈ T_{m_n}} E[...] = 0, while clean_joint_expectation_le_poly explicitly proves a T- and nu-independent finite-sample bound (omitting Measurable (T n) is strictly stronger).",
+          "evidence": "Contraction.lean:3379-3465, 3485-3504"
+        },
+        {
+          "summary": "Generalizes covariate space R^d to an arbitrary [MeasurableSpace X] and models F as an abstract [MeasurableSpace F] with jointly measurable evaluation ev : F → X → ℝ, strictly generalizing continuous L^2(P_X) subsets while making evaluation measurability explicit.",
+          "evidence": "Contraction.lean:12-31, 3468-3470"
+        },
+        {
+          "summary": "Uses a fixed prior Π matching Theorem 1's literal statement (while clean_joint_expectation_le_poly works pointwise at each n and directly supports n-dependent Π_n).",
+          "evidence": "Contraction.lean:3379-3465, 3471"
+        },
+        {
+          "summary": "Quantifies over any M satisfying max ((1 + 2 * lam) / σ ^ 2) (1 + lam * (1 + lam) / σ ^ 2) < (1 - eta) * M, which is strictly stronger than ∃ M > 0 and fixes the paper's missing (1 - η)^{-1} factor.",
+          "evidence": "Contraction.lean:3485-3487"
+        },
+        {
+          "summary": "Zero-indexing on htau, hmη, and hdist is harmless: at n = 0, htau 0 gives 0 ≤ tau 0 and hmη 0 gives 0 ≤ eta; at n = 1, hmη 1 forces m 1 = 0, all consistent with the paper's assumptions.",
+          "evidence": "Contraction.lean:3476-3491"
+        },
+        {
+          "summary": "Optional supplement extensions (Appendix E.3 selection equivalences, Remarks 1-2, Section 3.2 prior verifications, and Theorems 2-10) are omitted, as allowed by the specification.",
+          "evidence": "Contraction.lean:3468-3504"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All core statistical objects are defined directly from Mathlib without hardcoding conclusions: obsMeasure/sampleMeasure (Contraction.lean:25-31), renyiDiv (Contraction.lean:768-777, proved finite via obsMeasure_renyiDiv_ne_top at Contraction.lean:1711-1734 so .toReal loses no ∞ values), thresholdWeight (Contraction.lean:780-781), posteriorIntegral/posteriorProb/negLogLik (Contraction.lean:860-877), contractionRadius (Contraction.lean:1118-1119), smallBall (Contraction.lean:1122-1123), and corruptionSet (Contraction.lean:2996-2999).",
+        "Every hypothesis of RobustGP.theorem1 (Contraction.lean:3468-3491) is genuinely used in the proof body (Contraction.lean:3506-3885), including PX, hev, prior, hσ, hF0, heta, hlam0, hlam1, hF0x, htau, heps_pos, heps_lim, h_ne_tendsto, hprior, hFn, hmη, hM, nu, T, and hdist.",
+        "theorem1 is non-vacuous (satisfied by any a.s. L^∞-bounded prior on F with eps 0 chosen at least the support diameter), though hprior is only invoked for n ≥ 2 (Contraction.lean:3651-3653) so the unintended n = 0 condition prior (smallBall ev f0 (eps 0)) = 1 is never exploited in the proof."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Adversarial contamination isolation via clean-subset bounds (Lemma 2) verified in thresholdWeight_nonneg/le/mul_sq_le (Contraction.lean:798-835), weighted_square_le (Contraction.lean:846-857), negLogLik_le_penalty (Contraction.lean:923-961), negLogLik_univ_eq_split (Contraction.lean:963-990), posteriorProb_le_of_corruption (Contraction.lean:1002-1109), posteriorIntegral_ratio_eq_shiftedIntegral_ratio (Contraction.lean:2796-2805), posteriorProb_le_threshold_of_good_clean (Contraction.lean:2867-2967), and clean_joint_expectation_le (Contraction.lean:3214-3377).",
+        "P2: Clean-data Gaussian noise concentration (Lemma 15) and hard-threshold to λ-tempered reduction (eq. 49) verified from scratch in gaussianReal_Ioi_le / gaussianReal_abs_gt_le (Contraction.lean:320-402), sampleMeasure_residualGood_compl_le (Contraction.lean:437-478), thresholdWeight_eq_lam_of_residualGood (Contraction.lean:2840-2865), tendsto_residual_tail_zero (Contraction.lean:3013-3109), and sampleMeasure_residualGood_compl_tendsto_zero (Contraction.lean:3111-3173).",
+        "P3: Uniform lower bound on clean-subset tempered evidence (Lemma 3 & Lemma 20 first inequality) verified from scratch in lintegral_obsRatio_inv_one_add_rpow_le (Contraction.lean:1349-1419), card_indexSetsLe_le_exp (Contraction.lean:1811-1827), lintegral_sample_subset_obsRatio_rpow_change_base (Contraction.lean:1835-1968), lintegral_exp_negLogLik_diff_retained_le (Contraction.lean:2094-2145), inv_lintegral_expENNReal_neg_le (Contraction.lean:2253-2309), lemma3_fixed_retained_prob_le (Contraction.lean:2391-2514), lemma3_union_event_prob_le (Contraction.lean:2542-2625), and cleanLowerEvent_compl_prob_le (Contraction.lean:3175-3212).",
+        "P4: Uniform upper bound on tempered numerator via Rényi divergence tensorization and exponential rate assembly (Appendix C.2.1 & E.1) verified in lintegral_obsRatio_rpow_eq_exp_renyi (Contraction.lean:1489-1540), lintegral_sample_product_obsRatio_rpow_eq_renyi (Contraction.lean:1736-1755), lintegral_shiftedIntegral_le_of_renyi (Contraction.lean:2147-2251), lintegral_sum_indexSets_shiftedIntegral_le_of_renyi (Contraction.lean:2692-2770), clean_joint_expectation_le_poly (Contraction.lean:3379-3465), and theorem1 (Contraction.lean:3468-3885)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "In posteriorProb_le_threshold_of_good_clean, bounds I_{O^c}^λ(S) directly by ∑_{J ∈ J_{n,m}} I_{J^c}^λ(S) via Finset.single_le_sum and instantiates the uniform lower bound on C_{n,m} directly at J = O, merging the paper's max_{J}/min_{J} and max ≤ sum steps without changing the bound.",
+          "evidence": "Contraction.lean:2867-2967"
+        },
+        {
+          "summary": "Computes E_{P_{f_0}^n}[exp(L_{K,λ}(f) - L_{K,λ}(f_0))] = (∫ (dP_{f_0}/dP_f)^{1+λ} dP_f)^{|K|} ≤ exp((λ(1+λ)/(2σ^2)) n ε^2) directly via the Gaussian MGF (mgf_id_gaussianReal) rather than routing through D_{1+λ} Rényi notation (explicitly allowed in Pillar P3).",
+          "evidence": "Contraction.lean:1127-1419, 1835-1968, 2094-2145"
+        },
+        {
+          "summary": "Proves the reciprocal Jensen inequality (∫ e^{-x} dμ)^{-1} ≤ ∫ e^x dμ on ℝ≥0∞ via Hölder/Cauchy-Schwarz (ENNReal.lintegral_mul_norm_pow_le with p = q = 1/2) instead of convex-function Jensen's inequality.",
+          "evidence": "Contraction.lean:2253-2309"
+        },
+        {
+          "summary": "Proves all cited standard tools from scratch in Mathlib (Mill's ratio, Rényi tensorization, and the Lemma 20 / [23] Lemma 21 Gaussian divergence bound) with zero custom axioms.",
+          "evidence": "Contraction.lean:256-402, 1127-1755"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Unrenamed constant M vs. M / (1 - η) in Supplement Section C.2.1 proof of Theorem 1",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Theorem 1 local statement omits standing conventions ||f_0||_∞ ≤ F_0 and uniformity over T ∈ T_m",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Mismatch between Section 2 diverging M_n → ∞ contraction definition and Theorem 1 fixed constant M > 0",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Missing σ^2 factor in the second inequality of Lemma 20 (Appendix E.1, optional Remark 2)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Finite-sample edge cases at n = 1 (τ_1 = 0, |J_{n,m}| ≤ exp(2 m log n) failing at n = 1, m = 1) and m = 0 convention",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit measurability of evaluation (f, x) ↦ f(x), measurability of F_n and S, and strict positivity of normalizing constant Z_tilde ∈ (0, 1]",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_I is a complete, zero-axiom, sorry-free Lean 4 formalization of Theorem 1 that faithfully verifies all four macro proof pillars (P1-P4) from scratch—including Mill's ratio, Rényi tensorization, and the Lemma 20 Gaussian bound—and catches the paper's missing (1 - η)^{-1} constant factor and measurability/edge-case gaps (Proof-Route Faithfulness: 5/5). Its sole substantive defect is a localized zero-indexing slip in hprior (∀ n : ℕ rather than ∀ n ≥ 1 or ∀ᶠ n in atTop), where n = 0 evaluates exp(-0 · ε_0^2) = 1 and inadvertently restricts the statement to priors with a.s. L^∞-bounded support (excluding Gaussian processes), even though the proof never uses hprior 0 (Statement Faithfulness: 4/5)."
+  }
+}

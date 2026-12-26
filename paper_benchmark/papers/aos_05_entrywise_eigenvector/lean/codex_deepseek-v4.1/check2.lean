@@ -1,0 +1,21 @@
+import Mathlib
+open MeasureTheory ProbabilityTheory
+#check ProbabilityTheory.IndepFun
+#check ProbabilityTheory.Indep
+#check MeasureTheory.measure_union_le
+#check MeasureTheory.measure_biUnion_finset_le
+#check MeasureTheory.measure_mono
+#check MeasureTheory.measure_compl
+#check MeasureTheory.prob_compl_eq_one_sub
+#check MeasureTheory.IsProbabilityMeasure
+#check MeasureTheory.Measure.real
+#check MeasureTheory.measureReal_def
+#check ENNReal.ofReal
+#check MeasurableSpace.comap
+#check Function.comp
+#check WithLp.toLp
+#check Matrix.instNormedAddCommGroup
+#check Matrix.l2_opNorm_def
+#check Matrix.l2_opNorm_mul
+#check Matrix.l2_opNorm_mulVec
+#check Matrix.toEuclideanCLM

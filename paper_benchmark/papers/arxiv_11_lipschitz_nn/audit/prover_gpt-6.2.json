@@ -1,0 +1,114 @@
+{
+  "paper_id": "arxiv11",
+  "paper_label": "arXiv 11",
+  "target_theorem": "Theorem 4.1",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 191.5
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 42637,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Jiaxin Shi, Ziyuan Chen, Jian Huang, and Hansheng Wang (2026), Theorem 4.1 (thm:lnn-holder-approx)",
+    "candidate_id": "cand_B",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "HolderClass and the target approximation error express supremum bounds pointwise over UnitCube d (and pairs x != y) rather than via sSup; since UnitCube d is nonempty with distinct points for d >= 1 and all bounds are nonnegative, this is mathematically equivalent to the paper's sup-norm formulation.",
+          "evidence": "Base.lean:54-62; Main.lean:18-22"
+        },
+        {
+          "summary": "HolderClass requires within-interval iterated derivatives only along the canonical coordinate order partialIndices w without an explicit continuity clause; ProvedNodes/Node_1733699460_79ccb3af_1bb93531.lean (holder_cube_regularity_79ccb3af) rigorously proves that this already implies ContDiffOn of order u, continuity up to the boundary, and permutation-invariant mixed partials, establishing full mathematical equivalence with the paper's C^{u,r} Holder ball.",
+          "evidence": "Base.lean:35-62; ProvedNodes/Node_1733699460_79ccb3af_1bb93531.lean:16-43"
+        },
+        {
+          "summary": "Private theorem stubs with sorry exist in Base.lean and Subtask_*/Base.lean, and standalone inter-subtask axiom interfaces exist in Interfaces/Result_r1_*.lean, all of which are completely discharged by the compiled sorry-free, zero-axiom proofs in Main.lean and Subtask_1..10/Main.lean (confirmed by machine_facts.json: compiles_zero_sorry = true, custom_axiom_count = 0). Base.lean imports DomainLib without introducing any custom axioms or relying on external domain definitions in the target signature.",
+          "evidence": "Base.lean:6,139-148; Interfaces/Result_r1_0c7d6adbb20f4beba467e3253a2281bd.lean:158; Interfaces/Result_r1_3967e4c67c4d487296c73e97f5722eaf.lean:181; Interfaces/Result_r1_412789dc1499483491145635310c1a44.lean:148; Main.lean:12-22"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or vacuity: ReLUNet, admissible, submatrixNorm (Euclidean l_2 operator norm via Matrix.toEuclideanLin), layerSSNP, ssnp, SSNN, and HolderClass in Base.lean:17-131 directly encode the paper's definitions, and non-vacuous explicit ReLUNet witnesses are constructed for all d >= 1, s > d/2 + 1, B0 >= 0, f in HolderClass d s B0, and D >= 1.",
+        "Core smoothness threshold hs : (d : R)/2 + 1 < s is actively and essentially used in multiscale summability and mixed centered-difference energy bounds: Subtask_8/ProvedNodes/Node_2191727720_122111f8_94621079.lean:29-31 (d=1, eta > 0 from s > 3/2), Subtask_8/ProvedNodes/Node_3819700668_61837bf6_1ad64f26.lean:87-105 (d>=2, zeta > 0 and kappa = zeta/2 > 0), Subtask_1/ProvedNodes/Node_4028682667_4bab367a_74dd9e75.lean:69-90 (d=1, |delta k| <= sqrt h), and Subtask_1/ProvedNodes/Node_2649033708_746fc86b_30013395.lean:105-120 (d>=2, 1 + q/2 + p*(1/2 + 2*kappa) < s).",
+        "Core hypotheses hd : 0 < d, hB0 : 0 <= B0, hf : f in HolderClass d s B0, and hD : 0 < D are all actively consumed across Main.lean:26-640, ProvedNodes/Node_3219931835_59e19e9b_d9632cca.lean, Subtask_8/Main.lean, Subtask_1/Main.lean, and Subtask_3/Main.lean."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: SSNP structural calculus Lemma 1 (balancing, composition, parallel stacking, constant-shifted depth padding) proved in Subtask_2/Main.lean:10-91; normalized-sawtooth squaring Lemma 3.1 (depth D, width 3, SSNP < sqrt(2e), exact piecewise-linear interpolant) proved in Subtask_7/ProvedNodes/Node_503032250_79d23f71_c75aed64.lean:16-441; polarized binary product Lemma 2 ([0,1]-range, zero-preserving) proved in Subtask_7/Main.lean:9-400+; binary-tree k-fold product Lemma 4 proved in Subtask_5/Main.lean:10-415.",
+        "P2: Full C^{u,r} regularity up to boundary and integral Taylor remainder bound ||f - T_K f||_infty <= C_T K^{-s} proved from scratch in ProvedNodes/Node_1733699460_79ccb3af_1bb93531.lean, Node_348160097_82d2027f_30ec0b99.lean, and Node_3219931835_59e19e9b_d9632cca.lean; dyadic grid selection and exact three-regime partition (r = 0, 1 <= r <= min{u,d}, d+1 <= |alpha|_1 <= u) verified in Main.lean:248-302,345-391.",
+        "P3: Proposition 4.2 (T_{K,0} f with exact width 12*d*2^d) proved in Subtask_8/Main.lean:10-616 for both d = 1 (exact sequential tent scanner of depth 2K-2 and width <= 10 in Subtask_8/ProvedNodes/Node_2191727720_122111f8_94621079.lean) and d >= 2 (tensor hat detail expansion in Node_2341970834_d52db85e_6360cbfd.lean, mixed centered-difference Lemma 12 in Node_4165360448_11624db9_31b7cfe3.lean, energy/summability bounds in Node_3819700668_61837bf6_1ad64f26.lean, lexicographic parity-scanner Lemma 13 in Node_462958645_9af1a682_4960964f.lean invoking Subtask_4/6/9/10 for Lemmas 5/6/10/11, parallel d-fold product branches via Subtask_5 in Node_1430138002_e694362d_8fea803b.lean, and balanced serial accumulation in Node_3318900939_e24333bb_a5f87066.lean).",
+        "P4: Proposition 4.3 (T_{K,r} f for 1 <= r <= min{d,u} with exact paper width W_d and SSNP bound G_{d,s}) proved in Subtask_1/Main.lean:11-796 for both d = 1 ((P-N)R scanner factorization in Subtask_1/ProvedNodes/Node_4028682667_4bab367a_74dd9e75.lean) and d >= 2 (active-parity and inactive multiscale factorization in Node_2517151325_8bd81ce9_4980ed28.lean and Node_1817259388_f02ce40f_45814894.lean, smoothness-budget bound in Node_2649033708_746fc86b_30013395.lean, parity scanners in Node_3245200011_f0d6893b_10b878dc.lean and Node_513411072_06c4c8b0_6ee146de.lean, grouped 2d-fold product branches via Subtask_5 in Node_3090036675_80cc1188_52f81a77.lean, and scaled serial accumulation in Node_274739341_ae628231_dde53978.lean).",
+        "P5: Proposition 4.4 (high-order T_{K,alpha} f for d+1 <= |alpha|_1 <= u, handling both u < d+1 and u >= d+1) proved in Subtask_3/Main.lean:9-575 via localized two-layer hat/ramp + parallel zero-preserving (d+u)-fold product branches (Node_1002100949_3c20dfa7_4b6dbc11.lean) and balanced serial accumulation over all (K+1)^d grid nodes (Node_130576697_0753a64e_22b86aa4.lean, Node_809962160_114ca97f_39fce404.lean); global depth calibration, parallel assembly, and B0 >= 0 rescaling (including B0 = 0) verified in Main.lean:303-344,392-640 using ProvedNodes/Node_2004177874_60bce01f_a97b8198.lean and Node_2537500395_a73dd249_4ce2e02f.lean."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves both legitimate external citations from scratch rather than axiomatizing them: Petersen & Voigtlaender (2018) Lemma A.8 (Taylor remainder on [0,1]^d) and Yarotsky (2017) / Lu et al. (2021) dyadic sawtooth squaring identity.",
+          "evidence": "ProvedNodes/Node_348160097_82d2027f_30ec0b99.lean:16-628; Subtask_7/ProvedNodes/Node_977001524_8a1c7d28_2ffdab7c.lean"
+        },
+        {
+          "summary": "Uses J = max 1 (Nat.ceil (log_2(D)/d)) instead of max 1 (Nat.floor (log_2(D)/d)), yielding K^{-s} <= D^{-s/d} directly while keeping K^d (J+1) <= 2^{d+1} D log_2(2D).",
+          "evidence": "Main.lean:345-391"
+        },
+        {
+          "summary": "Requests the common final depth L_D directly from Propositions 4.2-4.4 (each padding internally via Lemma 1(iv)) and combines branches in parallel with individual per-branch balancing (achieving ssnp <= sum ssnp_j) rather than uniform balancing to gamma_{d,s} followed by a second padding pass.",
+          "evidence": "Main.lean:500-625; ProvedNodes/Node_2004177874_60bce01f_a97b8198.lean:17-26"
+        },
+        {
+          "summary": "Subtask_3 proves self-contained copies of Lemma 3.1, Lemma 2, and Lemma 4 locally rather than importing Subtask_5, and Subtask_1 proves its tent/max/reset gates locally in split_tent_gates_242a906e rather than importing Subtask_4/6/9/10.",
+          "evidence": "Subtask_3/ProvedNodes/Node_807826274_5ffcbf06_74a91a5f.lean; Subtask_3/ProvedNodes/Node_1788034943_de12dddf_3666b58b.lean; Subtask_1/ProvedNodes/Node_1455910016_242a906e_2d08ea81.lean"
+        },
+        {
+          "summary": "Handles B0 = 0 uniformly via normalize (producing g = 0 in HolderClass d s 1) and scalar_output_scale_ssnp_a73dd249 with factor B0 = 0, yielding a depth-L_D zero network with ssnp = 0 rather than a separate zero-network branch.",
+          "evidence": "Main.lean:303-344,626-639; ProvedNodes/Node_2537500395_a73dd249_4ce2e02f.lean:15-20"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Exponent typo in main.tex Lemma 3.1 (2^{-D} vs sharper 2^{-2(D+1)} <= 2^{-2D} needed by Lemma 2 and downstream product networks).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Quantifier-order phrasing ambiguity in Theorem 4.1 (placing f, B_0 before existential (d,s)-constants) and implicit d in N^+.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Disconnect between main.tex proof sketch (Proposition 4.1 monomial route; sum of branch SSNPs) and supp.tex full proof (direct Lemma 4 calls; M_{d,s} gamma_{d,s} bound).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Notation inconsistency between N^d and N_0^d for non-negative integer multi-indices.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unstated boundary-continuity and mixed-partial symmetry regularity needed to apply the integral Taylor remainder on [0,1]^d from the Section 2.1 definition of H^s([0,1]^d, B_0).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Compressed supplementary construction details (coarse initialization identity carrier in Prop 4.2, r=1 parallel 2^{d-1} tent scanner synchronization in Prop 4.2, depth-1 vs depth-2 max block in Prop 4.3 Case 1).",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_B is a complete, zero-sorry, zero-custom-axiom Lean 4 formalization of Theorem 4.1 that faithfully captures the exact SSNP definition, Holder class (proving full C^{u,r} boundary regularity from within-interval partials), uniform quantifier order, and all mandatory dimension, smoothness, radius, and depth regimes. Every macro proof pillar P1-P5 (including Propositions 4.2-4.4, Lemmas 1, 2, 3.1, 4, 5, 6, 10, 11, 12, 13, and a from-scratch proof of the multivariable Taylor remainder bound) is genuinely verified with all paper typos and compressed details cleanly resolved."
+  }
+}

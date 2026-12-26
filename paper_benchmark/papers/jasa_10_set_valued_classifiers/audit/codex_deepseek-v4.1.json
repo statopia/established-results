@@ -1,0 +1,134 @@
+{
+  "paper_id": "jasa10",
+  "paper_label": "JASA 10",
+  "target_theorem": "Theorem 14",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 3,
+    "proof_route_faithfulness": 4,
+    "raw_statement_faithfulness": 3,
+    "raw_proof_route_faithfulness": 4,
+    "custom_axioms": 1,
+    "lines_per_min": 43.6
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": null,
+    "custom_axiom_count": 1,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Mauricio Sadinle, Jing Lei, and Larry Wasserman (2019), Theorem 14",
+    "candidate_id": "cand_B",
+    "statement_faithfulness": {
+      "score": 3,
+      "tier": "Medium",
+      "substantive_defects": [
+        {
+          "severity": "Moderate",
+          "code": "A-quantifier",
+          "summary": "Both theorem14_classSpecific and theorem14_total quantify the constant C and an asymptotic cutoff N >= 2 (holding only for n >= N) after fixing K, P, pi, p, alpha, phat, epsilon, delta, c1, c2, gamma, and s0. This weakens uniformity over (P, pi, p, alpha, phat, epsilon, delta) and finite n, and in theorem14_total breaks K-uniformity—rendering the explicit factor K in C * ((epsilon n)^gamma + K * eta n) absorbable into C and precluding growing K = K_n.",
+          "evidence": "SetValuedClassifiers.lean:37, 1859-1877 (theorem14_classSpecific); SetValuedClassifiers.lean:1963-1981 (theorem14_total)"
+        },
+        {
+          "severity": "Moderate",
+          "code": "A-ax-gap",
+          "summary": "The custom axiom empirical_process_concentration exceeds the cited textbook tools (DKW and Hoeffding) by axiomatizing the paper-specific combined empiricalEvent (class nonemptiness 0 < classCount, uniform class-conditional empirical CDF GHat concentration, and piHat concentration with failure probability <= n^{-1} for n >= N), swallowing the random-count conditioning on n_y, class-count lower bounds, union bound over Fin K, and explicit (pi_min, K) dependence of (c, N).",
+          "evidence": "SetValuedClassifiers.lean:210-214 (empiricalEvent); SetValuedClassifiers.lean:234-241 (empirical_process_concentration)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "p is generalized to an arbitrary measurable [0, 1]-valued score function rather than constrained to the Radon-Nikodym Bayes posterior P(Y = y | X = x); this strictly strengthens Theorem 14 and includes the true posterior as a special case.",
+          "evidence": "SetValuedClassifiers.lean:1862-1863, 1966-1967"
+        },
+        {
+          "summary": "Hypothesis h4 uses {omega | exists x, epsilon n < |phat n omega y x - p y x|} (strict > without sSup, slightly weaker as a hypothesis than Eq. (4)) and omits measurability assumptions on phat; the proof still bounds the outer measure of (goodEvent)^c (hence inner measure of the target event) and uses outer-measure monotonicity on measurable p-intervals.",
+          "evidence": "SetValuedClassifiers.lean:260-319, 1867-1868, 1971-1972"
+        },
+        {
+          "summary": "Explicit hypotheses 0 < alpha < 1 (automatically implied by localDensityAt) and conclusion 0 <= C (logically equivalent to 0 < C since (epsilon n)^gamma + eta n >= 0, with strictly positive constructed witness C >= (8 / s0)^gamma > 0).",
+          "evidence": "SetValuedClassifiers.lean:1864, 1871, 1884, 1968, 1975, 1995"
+        },
+        {
+          "summary": "Several elementary utility lemmas (e.g., CovClass_antitone, CovTotal_antitone, GHat_nonneg, GHat_le_one, eta_pos) are proved in the file without being invoked by the final theorems.",
+          "evidence": "SetValuedClassifiers.lean:323-414, 1040-1086"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All core statistical model objects (jointMeasure, sampleMeasure, cdfClass, cdfTotal, classCount, piHat, GHat, CovClass, CovTotal, cutoffClass, cutoffTotal, tHatClass, tHatTotal, oracleClass, oracleTotal, pluginClass, pluginTotal, localDensityAt) are faithfully defined with no conclusion hardcoding or definition bypass (SetValuedClassifiers.lean:41-200, 714-716).",
+        "Both theorem14_classSpecific (SetValuedClassifiers.lean:1859-1877) and theorem14_total (SetValuedClassifiers.lean:1963-1981) are non-vacuous (satisfied e.g. by balanced classes with uniform [0, 1] scores) and genuinely invoke every domain and statistical hypothesis (hpi0, hpi1, hp_meas, hp0, hp1, halpha0, halpha1, h4, h5/h6, positivity of c1, c2, gamma, s0)."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "SetValuedClassifiers.empirical_process_concentration",
+        "location": "SetValuedClassifiers.lean:234-241",
+        "classification": "Overbroad_SwallowsGap",
+        "call_site_satisfied": true,
+        "analysis": "Mathematically true and sound at both call sites (SetValuedClassifiers.lean:1879, 1990): because K, P, pi, and p are fixed before exists c > 0, exists N >= 2, forall n >= N, hpi1 enforces K >= 1 and IsProbabilityMeasure enforces Nonempty X, giving pi_min = min_y pi_y > 0; right-continuity of GHat and cdfClass ensures measurability of empiricalEvent, and Hoeffding on n_y and piHat plus conditional DKW-Massart on GHat given n_y >= (1/2) n pi_min yield failure probability <= n^{-1} for c, N depending on (K, pi_min). However, it exceeds textbook DKW/Hoeffding citations by axiomatizing the bespoke empiricalEvent bundle and swallowing the random-count conditioning, class-count lower bound, union bound, and explicit (pi_min, K) dependence."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "macro_pillars_verified": [
+        "P1 (partial — sup-norm union bound and probability assembly): goodEvent_probability (SetValuedClassifiers.lean:260-319) and one_sub_le_toReal_of_compl_le (243-258) genuinely verify the union bound of eq. (4) over Fin K and intersection with empiricalEvent to yield 1 - K * delta n - n^{-1}.",
+        "P2 (complete — Parts 1 & 2): covClass_lower_of_sup_bound (SetValuedClassifiers.lean:416-468), covClass_upper_of_sup_bound (470-527), and covTotal_eq_sum_covClass (973-1036) verify the plug-in empirical coverage sandwich inequalities for both class-specific and total classifiers.",
+        "P3 (complete — Parts 1 & 2): continuousAt_of_local_abs_bound (SetValuedClassifiers.lean:825-855), quantile_eq_of_continuousAt (857-892), cutoffClass_eq (894-919), cutoffTotal_eq (921-971), classThresholdSet/totalThresholdSet bounds (1270-1356, 1479-1500), tHatClass_ge_of_empirical / tHatClass_le_of_empirical (1358-1477), tHatTotal_ge_of_empirical / tHatTotal_le_of_empirical (1544-1754), and exists_deltaOf_lt (1140-1164) genuinely prove two-sided threshold error bounds via margin lower-bound inversion for both Part 1 and Part 2.",
+        "P4 (complete — Parts 1 & 2): threshold_symmDiff_subset_interval (SetValuedClassifiers.lean:659-697), measure_interval_toReal (610-626), interval_measure_le_of_localDensity (718-758), cdfClass_symmDiff_measure_le (760-823), jointMeasure_toReal_le_of_cover (56-101), pluginClass_symmDiff_le_local (1756-1790), pluginTotal_symmDiff_le_local (1792-1857), class_local_bound_le_rateConstant / total_local_bound_le_rateConstant (1200-1266), and the large-epsilon fallback (1183-1195, 1918-1951, 2027-2062) genuinely prove symmetric-difference risk control via margin upper bounds for both Part 1 and Part 2."
+      ],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "Stage P1(ii) is shortcutted by empirical_process_concentration: rather than deriving simultaneous class-count lower bounds, conditional DKW on GHat, and Hoeffding on piHat from classical DKW/Hoeffding tools (or repairing Part 2 via direct joint-CDF DKW on G_hat for K-uniformity), this entire empirical-process step is encapsulated in a single fixed-(K, P, pi, p) axiom.",
+          "evidence": "P1; SetValuedClassifiers.lean:210-214, 234-241, 1879-1880, 1990-1991"
+        }
+      ],
+      "minor_local_detours": [
+        {
+          "summary": "Works directly with empirical upper-tail coverages CovClass/CovTotal and bounds tHat from above via an intermediate midpoint v = (s - epsilon + (t + delta)) / 2 and q = min((delta + s0) / 2, v - t), eliminating any tie-breaking or distinctness requirement.",
+          "evidence": "SetValuedClassifiers.lean:416-527, 1358-1477, 1544-1754"
+        },
+        {
+          "summary": "Uses the asymmetric half-open band {x | t - 2(D + epsilon) < p y x and p y x <= t + (D + epsilon)} so measure_interval_toReal applies directly, paired with a 4 * epsilon + 2 * delta <= s0 case split and trivial <= 1 fallback absorbed into (8 / s0)^gamma.",
+          "evidence": "SetValuedClassifiers.lean:659-697, 718-823, 1183-1195, 1918-1951, 2027-2062"
+        },
+        {
+          "summary": "Uses elementary power bounds (a + b)^gamma <= 2^gamma (a^gamma + b^gamma) and K + 1 <= 2 K to collect explicit constants into rateConstant.",
+          "evidence": "SetValuedClassifiers.lean:642-657, 1114-1128, 1166-1181"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Omitted Part 1 multiclass simultaneous proof (Supplement A delegates Part 1 to Lei 2014)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unstated dependence of class-conditional empirical CDF concentration on min_y pi_y via random class counts n_y ~ Binomial(n, pi_y)",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Flawed per-class G_hat_y step in Supplement A's Part 2 proof for growing K (repairable via direct joint empirical CDF G_hat)",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Unverified neighborhood condition |s| <= s0 and unstated positivity of margin parameters gamma, c1, c2, s0 > 0 and alpha, alpha_y in (0, 1)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing 'at least' in probability phrasing, implicit simultaneous quantifier over y in Part 1, and degenerate n_y = 0 edge case",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unnecessary tie-breaking / distinctness caveat on Supplement p. 39 and minor typos (omitted subscript y on L_y, omitted c2/s0 in constant dependence)",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_B gives a mathematically true, sorry-free formalization of both clauses of Theorem 14 with faithful statistical definitions and complete, rigorous Lean proofs of P1(i) and all of P2–P4 for both Part 1 (which the paper omitted) and Part 2, cleanly resolving tie-breaking and neighborhood-boundary checks. However, Statement & Axiom Faithfulness is Medium (3) because placing exists C and an asymptotic cutoff exists N >= 2 after fixing K, P, pi, p, alpha, phat, epsilon, and delta degrades uniformity—rendering Part 2's explicit factor K absorbable into C—and because empirical_process_concentration (though sound at all call sites) swallows the entire P1(ii) class-count conditioning and DKW/Hoeffding derivation into a paper-specific axiom. Proof-Route Faithfulness is Medium-High (4), reflecting genuine verification of nearly the entire macro proof architecture with one localized shortcut at stage P1(ii)."
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "paper_id": "jasa02",
+  "paper_label": "JASA 02",
+  "target_theorem": "Theorem 1",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 1,
+    "proof_route_faithfulness": 1,
+    "raw_statement_faithfulness": 1,
+    "raw_proof_route_faithfulness": 1,
+    "custom_axioms": 1,
+    "lines_per_min": 52.8
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": null,
+    "custom_axiom_count": 1,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Nicholas G. Polson, James G. Scott, and Jesse Windle (2013), Theorem 1",
+    "candidate_id": "cand_E",
+    "statement_faithfulness": {
+      "score": 1,
+      "tier": "Low",
+      "substantive_defects": [
+        {
+          "severity": "Catastrophic",
+          "code": "A-hardcode-bypass",
+          "summary": "Completely omits Definition 1 (the infinite weighted sum of independent Ga(b, 1) random variables) and bypasses both clauses of Theorem 1 by hardcoding: (1) Eq. (3)'s Laplace transform identity ∫ exp(-t ω) dμ = cosh(√(t/2))^{-b} is hardcoded directly into IsPGBase and postulated via axiom exists_pgBaseMeasure, and (2) Clause 2's conclusion is hardcoded into the definition of PG(b, c) via pgMeasure b c := (pgBaseMeasure b).tilted (tiltExponent c), turning pgConditionalMeasure b ψ = pgMeasure b ψ into a 2-line definitional unfolding.",
+          "evidence": "PolyaGamma.lean:27-32 (IsPGBase), PolyaGamma.lean:41 (exists_pgBaseMeasure), PolyaGamma.lean:76-77 (pgMeasure), PolyaGamma.lean:169-176 (pgConditionalMeasure, pgConditionalMeasure_eq_pgMeasure), PolyaGamma.lean:275-289 (theorem1)"
+        },
+        {
+          "severity": "Moderate",
+          "code": "A-ax-gap",
+          "summary": "The custom axiom exists_pgBaseMeasure vastly exceeds the paper's legitimate external citations (Weierstrass factorization / Laplace uniqueness), swallowing the paper's own construction (Definition 1), missing a.s. convergence and limit-interchange proofs, infinite-product Laplace transform, and Eq. (3) derivation; moreover, the formalization omits absolute continuity with respect to Lebesgue measure and the Lebesgue density p(ω) on (0, ∞), stating pgMoment and pgConditionalMeasure only against the abstract measure pgBaseMeasure b.",
+          "evidence": "PolyaGamma.lean:27-46 (IsPGBase, exists_pgBaseMeasure, pgBaseMeasure), PolyaGamma.lean:85-86 (pgMoment), PolyaGamma.lean:169-171 (pgConditionalMeasure)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Parameter quantification in theorem1 faithfully covers all real b > 0, a ∈ ℝ, and ψ ∈ ℝ (including ψ = 0 and ψ < 0), with pgBaseMeasure b depending only on b and pgMeasure b ψ independent of a.",
+          "evidence": "PolyaGamma.lean:275-289"
+        },
+        {
+          "summary": "Totalizing pgBaseMeasure b for b ≤ 0 using Measure.dirac 0 is harmless because theorem1 assumes 0 < b.",
+          "evidence": "PolyaGamma.lean:45-46"
+        },
+        {
+          "summary": "Omitting optional downstream extensions (Gibbs sampler derivation, Section 2.3 alternating-series density/mean/convolution properties, accept/reject sampler, and supplement extensions) is strictly benign.",
+          "evidence": "PolyaGamma.lean:1-292"
+        },
+        {
+          "summary": "Several small helper lemmas (pgBaseMeasure_isProbability, pgMeasure_eq_withDensity, pgMeasure_apply_eq_conditional, pgMeasure_zero) are proved in the file but unused by theorem1.",
+          "evidence": "PolyaGamma.lean:48-52, 159-164, 178-190"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": false,
+      "findings": [
+        "Hardcoded central derived formula (Clause 1 bypass): IsPGBase (PolyaGamma.lean:27-32) and axiom exists_pgBaseMeasure (PolyaGamma.lean:41) hardcode Eq. (3) (∀ t ≥ 0, ∫ ω, Real.exp (-t * ω) ∂μ = (Real.cosh (Real.sqrt (t / 2))) ^ (-b)) directly as the defining property of pgBaseMeasure b (PolyaGamma.lean:45-46), completely eliminating Definition 1's infinite sum of independent Ga(b, 1) variables and Lebesgue density p(ω).",
+        "Hardcoded target conclusion (Clause 2 bypass): pgMeasure b c is defined directly as (pgBaseMeasure b).tilted (tiltExponent c) (PolyaGamma.lean:76-77), which is definitionally identical to pgConditionalMeasure b ψ (PolyaGamma.lean:169-171) once pgMoment b ψ is rewritten from Set.Ioi 0 to univ; thus pgConditionalMeasure_eq_pgMeasure (PolyaGamma.lean:173-176) is a 2-line definitional tautology (unfold pgConditionalMeasure pgMeasure Measure.tilted; rw [pgMoment_eq_integral hb]).",
+        "Trivial fourth conjunct: the measure-evaluation identity in theorem1 (PolyaGamma.lean:281-284) is proved in 2 lines by unfolding pgConditionalMeasure and applying withDensity_apply (pgConditionalMeasure_apply, PolyaGamma.lean:247-252).",
+        "Non-vacuity check: theorem1 (PolyaGamma.lean:275-289) is not vacuous (0 < b is inhabited and exists_pgBaseMeasure is mathematically true), and hb : 0 < b is used to access exists_pgBaseMeasure."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "PolyaGamma.exists_pgBaseMeasure",
+        "location": "PolyaGamma.lean:41",
+        "classification": "Overbroad_SwallowsGap",
+        "call_site_satisfied": true,
+        "analysis": "Signature: axiom exists_pgBaseMeasure (b : ℝ) (hb : 0 < b) : ∃ μ : Measure ℝ, IsPGBase b μ, where IsPGBase b μ (PolyaGamma.lean:27-32) requires IsProbabilityMeasure μ, μ (Set.Iic 0) = 0, and ∀ t ≥ 0, ∫ ω, Real.exp (-t * ω) ∂μ = (Real.cosh (Real.sqrt (t / 2))) ^ (-b). Mathematically the statement is true for every b > 0 (satisfied by the true PG(b, 0) measure, for which exp(-t ω) ∈ (0, 1] μ-a.e. is Bochner-integrable for all t ≥ 0), and every call site satisfies 0 < b. However, it is severely overbroad: instead of constructing PG(b, c) from Definition 1 and citing only Weierstrass factorization / Laplace uniqueness, it hardcodes Eq. (3) directly as an opaque axiom, swallowing Pillars P1, P2, and P3 (including the paper's missing convergence and limit-interchange proofs) while omitting any link to Gamma variables or a Lebesgue density p(ω)."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 1,
+      "tier": "Low",
+      "macro_pillars_verified": [
+        "P4 (endpoint algebraic reduction and t = ψ²/2 substitution only; relies on axiomatized Eq. (3) and omits Lebesgue density p(ω)): one_add_exp_eq, logisticBinomialKernel_eq, sqrt_half_sq_eq_abs_half, pgMoment_eq_integral, pgMoment_eq_cosh_inv_pow, theorem1_integral_identity (PolyaGamma.lean:99-134, 192-245)"
+      ],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "P1 completely bypassed: PG(b, c) is never defined via Definition 1 (infinite weighted sum of independent Ga(b, 1) random variables), a.s. convergence to a finite positive random variable is never proved, and existence of a Lebesgue density p(ω) on (0, ∞) is never stated or proved.",
+          "evidence": "P1; PolyaGamma.lean:27-46, 76-77, 85-86"
+        },
+        {
+          "summary": "P2 completely bypassed: the infinite-product Laplace transform ∏_{k=1}^∞ (1 + t / d_k(c))^{-b} of the Gamma series and partial-sum limit interchange are absent and swallowed by axiom exists_pgBaseMeasure.",
+          "evidence": "P2; PolyaGamma.lean:27-41"
+        },
+        {
+          "summary": "P3 completely bypassed: Weierstrass factorization of cosh is never stated or applied; Eq. (3) is hardcoded verbatim into IsPGBase.laplace via exists_pgBaseMeasure, and Eq. (6) (the closed-form and infinite-product Laplace transform of PG(b, c)) is completely absent.",
+          "evidence": "P3; PolyaGamma.lean:27-41"
+        },
+        {
+          "summary": "P5 core identification bypassed by definition hardcoding: defining pgMeasure b c := (pgBaseMeasure b).tilted (tiltExponent c) makes (ω | ψ) ~ PG(b, ψ) (pgConditionalMeasure_eq_pgMeasure) a 2-line definitional tautology, skipping Eq. (6) and any proof connecting the tilted distribution to Definition 1 (only tilt integrability and probability-measure normalization are checked from the axiomatized Laplace transform in integrable_tiltExponent and isProbabilityMeasure_pgMeasure).",
+          "evidence": "P5; PolyaGamma.lean:76-77, 141-155, 169-176, 256-264"
+        }
+      ],
+      "minor_local_detours": [
+        {
+          "summary": "integrable_tiltExponent deduces Bochner integrability of ω ↦ exp(-ω ψ² / 2) from positivity of the axiomatized integral cosh(ψ/2)^{-b} > 0 via integral_undef, rather than directly from boundedness 0 ≤ exp(-ω ψ² / 2) ≤ 1 on (0, ∞).",
+          "evidence": "PolyaGamma.lean:141-149"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Typo in Eq. (3) (Section 2.1, p. 4): misprinted product ∏_{i=1}^t (1 + t / (2π²(k - 1/2)²))^{-b} instead of ∏_{k=1}^∞ (1 + t / (2π²(k - 1/2)²))^{-b}.",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Missing a.s. convergence proof for the Definition 1 infinite Gamma series (Section 1, Eq. (1)).",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Unproved existence of Lebesgue density p(ω | b, 0) on (0, ∞) (Section 2.2 Eq. (5) and Section 3.1 Theorem 1).",
+          "handling": "bypassed_and_missed"
+        },
+        {
+          "paper_issue": "Unstated domain of t (t ≥ 0) and omitted limit interchange in Eqs. (3) and (6) (Sections 2.1–2.2) (note: IsPGBase.laplace states 0 ≤ t for Eq. (3), but the limit interchange in Eq. (3) is swallowed by exists_pgBaseMeasure and Eq. (6) is omitted).",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Implicit quantifier on ψ ∈ ℝ and omitted justification √(ψ²/4) = |ψ|/2, cosh(|ψ|/2) = cosh(ψ/2) for ψ < 0 in Theorem 1 (Section 3.1, p. 7).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Downstream typos after Theorem 1 in Section 3.1 (pp. 7–8, Bayesian logistic regression Gibbs derivation; optional extension outside Theorem 1 scope).",
+          "handling": "bypassed_and_missed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_E suffers a catastrophic definition- and axiom-hardcoding bypass (Score 1/5 on both dimensions): it completely omits Definition 1's infinite sum of independent Ga(b, 1) variables and Lebesgue density p(ω), hardcodes Eq. (3) verbatim into IsPGBase/exists_pgBaseMeasure to swallow Pillars P1–P3, and defines PG(b, c) directly as the exponential tilt of PG(b, 0) so that Clause 2 becomes a 2-line definitional tautology (bypassing P5 and Eq. (6)). Only the elementary endpoint algebraic factorization (e^ψ)^a / (1 + e^ψ)^b = 2^{-b} e^{(a-b/2)ψ} cosh(ψ/2)^{-b}, the substitution t = ψ²/2 with cosh(|ψ|/2) = cosh(ψ/2), and Mathlib's tilted-measure normalization are actually proved."
+  }
+}

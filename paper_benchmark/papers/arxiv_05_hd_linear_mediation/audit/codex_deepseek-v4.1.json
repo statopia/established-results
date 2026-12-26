@@ -1,0 +1,189 @@
+{
+  "paper_id": "arxiv05",
+  "paper_label": "arXiv 05",
+  "target_theorem": "Theorem 3.1",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 1,
+    "proof_route_faithfulness": 1,
+    "raw_statement_faithfulness": 2,
+    "raw_proof_route_faithfulness": 4,
+    "custom_axioms": 5,
+    "lines_per_min": 40.2
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 12353,
+    "custom_axiom_count": 5,
+    "custom_axioms_transitive_closure": [
+      "HDLinearMediation.SpectralAsymptotics.wishart_MP_resolvent_trace_tendsto",
+      "HDLinearMediation.SpectralAsymptotics.wishart_haar_resolventSResolvent_quadratic_L2",
+      "HDLinearMediation.SpectralAsymptotics.wishart_haar_resolventSq_quadratic_L2",
+      "HDLinearMediation.SpectralAsymptotics.wishart_haar_resolvent_quadratic_L2",
+      "HDLinearMediation.SpectralAsymptotics.LemmaB5.gaussian_bilinear_resolvent_CLT"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Samriddha Lahiry, Rajarshi Mukherjee, and Pragya Sur (2026), Theorem 3.1 (Asymptotic normality of the sample-split plug-in estimator for the global mediation effect in high-dimensional linear mediation models)",
+    "candidate_id": "cand_H",
+    "statement_faithfulness": {
+      "score": 2,
+      "tier": "Medium-Low",
+      "substantive_defects": [
+        {
+          "severity": "Severe",
+          "code": "A-false-target",
+          "summary": "The variance auxiliary function h1 is mistranscribed with two algebraic errors—(c / z) instead of (c / z^4) and missing outer parentheses so (c / z)/(1 - dAux) only multiplies the first summand rather than both—making h1(-κ, c) strictly negative for all κ, c > 0 instead of strictly positive (e.g., h1(-1, 1) ≈ -2.618 vs. true +0.447; h1(-2, 0.5) ≈ -7.611 vs. true +0.024). Consequently phi4 < 0 everywhere, sigmaSqM M is strictly smaller than the true limiting variance for every valid model satisfying PaperAssumptions (and becomes strictly negative for large bA * tM + g^2, e.g., -33075.37 vs. +150.16 at κ1=2, c1=0.5, c2=0.5, τ=1, bA=tM=10, g=0), making theorem_3_1 mathematically false for every model instance; strict positivity 0 < sigmaSqM M is also omitted.",
+          "evidence": "HdLinearMediation.lean:2775-2777 (h1), HdLinearMediation.lean:2789-2795 (phi4, sigmaSq), HdLinearMediation.lean:6040-6041 (sigmaSqM), HdLinearMediation.lean:12326-12351 (theorem_3_1)"
+        },
+        {
+          "severity": "Severe",
+          "code": "A-unsound-callsite",
+          "summary": "Custom axiom gaussian_bilinear_resolvent_CLT uses the broken, strictly negative h1(-κ, c) directly in its limiting Gaussian variance ((κ * f1 κ c)^4 * h1 (-κ) c * (g^2 + bA * tM)). At every call site in theorem_3_1 (where bA' > 0, tM > 0), the claimed limiting variance is strictly negative, so for any t ≠ 0 the claimed limit exp(-v * t^2 / 2) has modulus > 1 while every LHS characteristic function has modulus ≤ 1. The axiom is mathematically false and logically inconsistent (deriving False, as witnessed by MainTheorem.model_Vlim_nonneg proving 0 ≤ M.Vlim from it despite M.Vlim < 0).",
+          "evidence": "HdLinearMediation.lean:11383-11405 (gaussian_bilinear_resolvent_CLT), HdLinearMediation.lean:11618-11622 (wishart_D3Stat_tendsto call site), HdLinearMediation.lean:11846-11891 (model_Vlim_nonneg)"
+        },
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-classical",
+          "summary": "Three separate custom axioms (wishart_haar_resolvent_quadratic_L2, wishart_haar_resolventSq_quadratic_L2, wishart_haar_resolventSResolvent_quadratic_L2) axiomatize the provable classical Haar-O(p) eigenvector L2 variance bound of Lemma D.5 for the three resolvent functions rather than proving it from orthogonal invariance and spherical fourth moments.",
+          "evidence": "HdLinearMediation.lean:7660-7694 (wishart_haar_resolvent*_quadratic_L2)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Model.spectralBound bounds nrm2 (mv (M.SigmaB k) x) = ‖Σ_B x‖^2 between sigmaMin * ‖x‖^2 and sigmaMax * ‖x‖^2 rather than x^T Σ_B x (squaring the eigenvalue bounds; together with row_cov making Σ_B PSD, this is equivalent up to squaring the constants, and spectral is a benign Type-B standing assumption).",
+          "evidence": "HdLinearMediation.lean:3982-3986"
+        },
+        {
+          "summary": "betaHatA and thetaTilde are defined directly in their post-substitution / nuisance-eliminated forms (setting both to 0 off the full-column-rank events); Estimator.thetaTilde_eq_partialRidge proves in-file that thetaTilde equals the projected partial-ridge formula from (Ma, Ya, foldB 0 B), while Mb is defined without a standalone 3-line OLS equivalence lemma for betaHatA.",
+          "evidence": "HdLinearMediation.lean:2847-2857, HdLinearMediation.lean:2941-2957, HdLinearMediation.lean:3076-3111"
+        },
+        {
+          "summary": "Convergence in distribution is formalized via pointwise convergence of characteristic functions (TendstoGaussian), which is equivalent to weak convergence to N(0, v) by Levy's continuity theorem whenever v ≥ 0.",
+          "evidence": "HdLinearMediation.lean:4102-4106"
+        },
+        {
+          "summary": "PaperAssumptions includes rank_b (redundant given rank_a and fold exchangeability) and standard paper standing assumptions (row_mean, row_cov, spectral, sigma_pos, sigma_le, tau_pos, bA_pos, tM_pos) not all needed in the proof once eqs. (2.3)-(2.4) are assumed (Type-B standing assumptions).",
+          "evidence": "HdLinearMediation.lean:5131-5163"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition-hardcoding bypass (A-hardcode-bypass) and no contradictory/vacuous theorem hypotheses (A-vacuous): PaperAssumptions M (HdLinearMediation.lean:5131-5163) is non-vacuous and faithfully encodes the proportional high-dimensional LSEM with independent splits, general SigmaB, and non-sparse parameters; theorem_3_1 derives its false conclusion via the inconsistent custom axiom gaussian_bilinear_resolvent_CLT rather than from vacuous hypotheses.",
+        "Standing assumptions row_mean, row_cov, spectral, sigma_pos, sigma_le (Assumption 1) and tau_pos, bA_pos, tM_pos (Assumptions 1 and 3) are carried faithfully in PaperAssumptions (HdLinearMediation.lean:5133-5148) and unused in theorem_3_1; these are benign Type-B standing assumptions (with tau_pos, bA_pos, tM_pos unused in part because strict positivity 0 < sigmaSqM M was omitted and Lemma D.2 was axiomatized).",
+        "Ma and Ya (HdLinearMediation.lean:2847-2857) are linked to thetaTilde by Estimator.thetaTilde_eq_partialRidge (HdLinearMediation.lean:3076-3111, not directly invoked inside theorem_3_1 since thetaTilde is defined in reduced form); Mb (HdLinearMediation.lean:2851) is defined but unused because betaHatA (HdLinearMediation.lean:2941) is defined directly in its post-substitution OLS error form."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "HDLinearMediation.SpectralAsymptotics.wishart_haar_resolvent_quadratic_L2",
+        "location": "HdLinearMediation.lean:7660-7670",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Mathematically true for all m, p : ℕ (including edge cases p = 0 and m = 0 where the error is identically 0), κ > 0, and w : Vec p: on the support of wishartMeasure m p, S is PSD and right-O(p)-invariant with 0 ≤ (S + κI)^{-1} ≤ κ^{-1}I, so the integrand is bounded/measurable (hence integrable) and its conditional spherical variance is 2‖w‖^4/(p(p+2)) ∑(λ_j - λ̄)^2 ≤ 2‖w‖^4 κ^{-2}/(p+2). Call site at line 7908 satisfies all preconditions."
+      },
+      {
+        "name": "HDLinearMediation.SpectralAsymptotics.wishart_haar_resolventSq_quadratic_L2",
+        "location": "HdLinearMediation.lean:7672-7682",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Mathematically true for all m, p : ℕ, κ > 0, and w : Vec p by the same right-O(p)-invariance and spherical fourth-moment bound with eigenvalue bound ‖(S + κI)^{-2}‖_op ≤ κ^{-2}, giving upper bound 2‖w‖^4 κ^{-4}/(p+2). Call site at line 7980 satisfies all preconditions."
+      },
+      {
+        "name": "HDLinearMediation.SpectralAsymptotics.wishart_haar_resolventSResolvent_quadratic_L2",
+        "location": "HdLinearMediation.lean:7684-7694",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Mathematically true for all m, p : ℕ, κ > 0, and w : Vec p because λ/(λ + κ)^2 ∈ [0, (4κ)^{-1}] ⊂ [0, κ^{-1}] for λ ≥ 0, yielding upper bound 2‖w‖^4 κ^{-2}/(p+2). Call site at line 8057 satisfies all preconditions."
+      },
+      {
+        "name": "HDLinearMediation.SpectralAsymptotics.wishart_MP_resolvent_trace_tendsto",
+        "location": "HdLinearMediation.lean:7696-7715",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Mathematically sound external citation of Marcenko-Pastur empirical spectral distribution convergence (Couillet-Liao [21] Theorem 2.4 / Bai-Silverstein [3]) for the three bounded continuous functions 1/(x+κ), 1/(x+κ)^2, and x/(x+κ)^2; p k → ∞ and p k / m k → c > 0 automatically imply m k → ∞. All call sites (lines 8475, 8500, 8522, 8713, 8735, 8755) satisfy all preconditions."
+      },
+      {
+        "name": "HDLinearMediation.SpectralAsymptotics.LemmaB5.gaussian_bilinear_resolvent_CLT",
+        "location": "HdLinearMediation.lean:11383-11405",
+        "classification": "Unsound_EvenAtCallSite",
+        "call_site_satisfied": false,
+        "analysis": "Mathematically false and logically inconsistent even at every call site. Its claimed limiting Gaussian variance ((κ * f1 κ c)^4 * h1 (-κ) c * (g^2 + bA * tM)) uses the mistranscribed h1 (line 2775), which is strictly negative for all κ, c > 0. At the call site wishart_D3Stat_tendsto (line 11618), g'^2 + bA' * tM > 0, so the claimed variance is strictly negative and the RHS exp(-v * t^2 / 2) has modulus > 1 for t ≠ 0, contradicting |E[exp(itX_k)]| ≤ 1 and deriving False."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "macro_pillars_verified": [
+        "P1: Full projected Wishart representation of S_{a,n} via spectral decomposition of ProjPerp and Gaussian orthogonal invariance (WishartTools.stdNormalMatrix_orth_invariant at line 853; WishartMatrix.stdNormalMatrix_projected_gram_law, map_projected_scaledGram, measure_rankA_inter_wishart at lines 7214-7610), algebraic three-term decomposition Decomposition.decomposition_B1 (line 3197), rank-event localization (line 12239), and standalone nuisance-elimination equivalence Estimator.thetaTilde_eq_partialRidge (line 3076).",
+        "P2: Chebyshev/Markov concentration from the Wishart L2 bounds (lines 7878-8097), combination with Marcenko-Pastur traces (lines 8703-8760), polarization to bilinear forms (WishartTendstoZero.polar_combination at line 8139; lines 8762-8820), and rank-localized Wishart transfer to S_{a,n} (model_littleOp_of_wishart at line 8344; lines 8840-8910), modulo axiomatizing the Haar-O(p) L2 variance bound and MP trace citation.",
+        "P3: Exact conditional Gaussianity of Delta1 (ConditionalGaussian.delta1_condGaussian at line 5791), full axiom-free proof of Lemma B.1 via exact Gaussian quadratic-form and cross-term L2 moments, deterministic resolvent bounds, and conditional Markov truncation (WishartMoments lines 6777-6885; LemmaB1.model_V1_sub_V2_littleOp at line 11288), Lemma B.2 with fold-swap transfer of Assumption 1 (DataIntegral.tendstoProb_n_e1InvB at line 5412; model_V2_sub_V3_littleOp at line 9239), and Lemma B.3 (model_V3_tendstoProb_V4 at line 8917).",
+        "P4: Exact conditional Gaussianity of Delta2 (ConditionalGaussian.delta2_condGaussian at line 5895) and full proof of Lemma B.4 expanding ‖θ_M - κ_1 H_{κ_1,a}^{-1} θ_M‖^2 and proving W2 →^P W4 (model_thetaBase_nrm2_littleOp, model_W2_sub_W3_littleOp, model_W3_tendstoProb_W4, model_W2_tendstoProb_W4 at lines 9068-9210, 11893).",
+        "P5 (partial): Complete existence, uniqueness, and quantitative L2 convergence proof for finiteCenter f_{1,n}(κ_1) → f_1(κ_1, c_1) (FiniteCenterInternal at lines 1675-2764), exact algebraic rewrite Delta3_eq_D3StatFromRes_of_pos (line 11582), and Wishart projection + rank-localized characteristic-function transfer in LemmaB5.model_Delta3_tendstoGaussian (line 11654).",
+        "P6 (mostly): Complete axiom-free proof of ProbabilityLemmas.lemma_D6 (lines 4514-4686), double sequential application (model_Delta2_add_Delta3_tendstoGaussian and model_Delta1_add_Delta23_tendstoGaussian at lines 11985-12070), variance sum identity variance_eq_sigmaSqM (line 12128), rank-event complement bound (line 12239), and √2 total-sample rescaling in theorem_3_1 (lines 12326-12351)."
+      ],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "Broken axiom bridge at P5 (Lemma D.2): gaussian_bilinear_resolvent_CLT skips the entire paper-internal specialization of Yin-Zhou [64] Theorem 2.3 (controlling the a_p = (1 + 2/p)^{-1/2} shift via eq. (D.2), proving h2 ≡ 0 via the companion Stieltjes transform, simplifying (1 + g2(-κ))^{-4} = (κ f1)^4, and Slutsky vector rescaling) and produces an unsound axiom cancellation with the mistranscribed negative h1 formula in sigmaSqM.",
+          "evidence": "HdLinearMediation.lean:11383-11405 (gaussian_bilinear_resolvent_CLT), HdLinearMediation.lean:11598-11652 (wishart_D3Stat_tendsto), P5"
+        },
+        {
+          "summary": "Omitted variance positivity and swallowed nonnegativity gap in P6 (Appendix A.2): strict positivity 0 < sigmaSqM M and denominator nonvanishing (1 - d ≠ 0, g1' ≠ 0, g2' ≠ 0) are omitted, and MainTheorem.model_Vlim_nonneg derives 0 ≤ M.Vlim solely from the inconsistent axiom gaussian_bilinear_resolvent_CLT rather than verifying h1(-κ, c) ≥ 0.",
+          "evidence": "HdLinearMediation.lean:11846-11891 (model_Vlim_nonneg), HdLinearMediation.lean:12326-12351 (theorem_3_1), P6"
+        },
+        {
+          "summary": "Axiomatized Haar-O(p) eigenvector L2 step in P2 (Lemma D.5): wishart_haar_resolvent*_quadratic_L2 axiomatize the conditional variance bound 2‖w‖^4‖φ‖_∞^2/(p+2) for the three resolvent functions rather than connecting the already-proved spherical fourth-moment formula (WishartMoments.integral_sphere_quad_sq) to Wishart right-orthogonal invariance.",
+          "evidence": "HdLinearMediation.lean:7660-7694 (wishart_haar_resolvent*_quadratic_L2), HdLinearMediation.lean:6259-6391 (unused integral_sphere_quad_sq), P2"
+        }
+      ],
+      "minor_local_detours": [
+        {
+          "summary": "In Lemma B.1 (P3), replaces Bai-Silverstein Lemma B.26 / Lemma D.1 with exact self-contained Gaussian quadratic-form and cross-term L2 identities (Var(z^T A z) = 2 Tr(A^2)) plus deterministic resolvent spectral bounds and conditional Markov truncation.",
+          "evidence": "HdLinearMediation.lean:6777-6885, HdLinearMediation.lean:9611-9740, HdLinearMediation.lean:9931-11373"
+        },
+        {
+          "summary": "In Lemma D.6 (P6), proves sequential conditional-Gaussian convolution directly via bounded conditional characteristic functions and convergence in measure without introducing an auxiliary coupled standard normal variable ξ.",
+          "evidence": "HdLinearMediation.lean:4514-4686"
+        },
+        {
+          "summary": "In P1, proves the projected Wishart law via spectral decomposition of the idempotent ProjPerp B and row selection of rotated Gaussian matrices rather than Gram-Schmidt orthonormal completion, and omits the short block-matrix Schur-complement step in eq. (3.1) and the 3-line OLS substitution linking Mb to betaHatA.",
+          "evidence": "HdLinearMediation.lean:6905-7360, HdLinearMediation.lean:2941-2957, HdLinearMediation.lean:3076-3111"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Notation collision for c_1 and c_{1,n} (aspect ratio vs. bias-correction factor)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unstated rescaling for sigma_D^2 != 1 (Remark 2.2 normalization)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Unverified denominator nonvanishing and nonnegativity/positivity of variance components in Appendix A.2 (sigma^2 > 0, h_1 >= 0)",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Missing existence, uniqueness, and convergence proof for f_{1,n}(kappa_1) inside Appendix D",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor transcription slip in Lemma D.1 and informal conditional application, forward reference, and missing O_p(1) trace bound in Lemmas B.1-B.2",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Informal rank-event omission, silent sign drop in Lemma B.5, and implicit B_a to B_b transfer of Assumption 1",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing underline distinguishing companion Stieltjes transform in Lemma D.2",
+          "handling": "swallowed_by_axiom"
+        }
+      ]
+    },
+    "concise_verdict": "Candidate cand_H constructs a thorough 12,353-line formalization that genuinely verifies nearly the entire macro proof architecture of Theorem 3.1—including the exact projected Wishart law (P1), Chebyshev/polarization transfer (P2), complete axiom-free proofs of Lemmas B.1–B.4 (P3–P4), rigorous existence/uniqueness/convergence of the finite-n centering f_{1,n} (P5), and Lemma D.6 sequential Gaussian assembly (P6). However, a fatal transcription bug in h1 (writing c/z instead of c/z^4 and dropping outer parentheses around the sum) makes h1(-κ, c) strictly negative for all κ, c > 0, rendering theorem_3_1 mathematically false for every valid model (and yielding negative limiting variance for large signals) while making the custom axiom gaussian_bilinear_resolvent_CLT inconsistent even at every call site (Score 2 Statement & Axiom Faithfulness, Score 4 Proof-Route Faithfulness)."
+  }
+}

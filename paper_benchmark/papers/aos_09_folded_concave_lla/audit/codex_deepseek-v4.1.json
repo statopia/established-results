@@ -1,0 +1,117 @@
+{
+  "paper_id": "aos09",
+  "paper_label": "AoS 09",
+  "target_theorem": "Theorem 1",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 29.4
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": null,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Fan, Xue, Zou (2014 / arXiv:1210.5992v1), Theorem 1",
+    "candidate_id": "cand_E",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Carries standing paper assumptions faithfully in signatures without invoking them in the proof (Benign Type-B): FoldedConcavePenalty fields P, increasing_nonneg, concave_nonneg, rightDeriv_zero, deriv_pos, a1_pos, a2_pos, a2_lt_a (matching Section 5.1 which only uses (ii)-(iv)), IsOracle.min_on (automatically implied by convexity, differentiability, feasible_oracle, and gradient_zero_support), and global Differentiable ℝ loss beyond βoracle.",
+          "evidence": "FoldedConcaveLLA.lean:23,29-37,289"
+        },
+        {
+          "summary": "Formalizes Theorem 1 on unconstrained univ (Vec ι ≅ R^p), faithfully matching Section 2 Theorem 1 without generalizing to an open convex domain U ⊆ R^p (only needed for the optional Section 3.3 precision matrix application).",
+          "evidence": "FoldedConcaveLLA.lean:45-46,288-289"
+        },
+        {
+          "summary": "Uses a deterministic realization-wise statement on eventE1 rather than wrapping in a probability space (explicitly permitted by paper_spec.json); optional Corollary 1, Theorem 2, and Section 3 applications are omitted.",
+          "evidence": "FoldedConcaveLLA.lean:50-53,285-294"
+        },
+        {
+          "summary": "Defines unused helper sets supp and ac, and passes a redundant (hlam : 0 ≤ lam) parameter to penalty_weight_ge_on_complement when hpen.lam_pos.le is already available.",
+          "evidence": "FoldedConcaveLLA.lean:12-16,84"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or bypass: IsOracle (FoldedConcaveLLA.lean:21-25) only encodes the oracle problem (2)-(3) without referencing LLA or the penalty; FoldedConcavePenalty (FoldedConcaveLLA.lean:27-40) binds P' to P via rightDeriv_zero and deriv_pos; llaObjective (FoldedConcaveLLA.lean:42-43) genuinely computes adaptive weights P' (|βinit j|) rather than support indicators.",
+        "Non-vacuous and mathematically true: all hypotheses of theorem1_lla_one_step_oracle (FoldedConcaveLLA.lean:285-294) are jointly satisfiable (e.g., SCAD penalty with quadratic loss on Fin 2) and universally quantified over arbitrary finite index types ι, differentiable convex losses, folded concave penalties, and initializers.",
+        "All core hypotheses are actively used in the proof: hloss_convex and hloss_diff via convex_first_order (FoldedConcaveLLA.lean:60-79,134,195,298,306), horacle.feasible_oracle/gradient_zero_support/unique_eq (FoldedConcaveLLA.lean:146,162,207,221,250,278,280), hA0 (FoldedConcaveLLA.lean:161,220,274), hE1.1 and hE1.2 (FoldedConcaveLLA.lean:148-149,161,209-211,220,252-254,274), and hpen.lam_pos/zero_ge/small_ge/large_zero (FoldedConcaveLLA.lean:96,99,111,120). Unused fields (FoldedConcavePenalty standing properties (i)-(ii) regularity and positivity parameters, IsOracle.min_on, global differentiability away from βoracle) are Benign Type-B standing paper assumptions."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Initial Support Separation and LLA Adaptive Weight Reduction — verified in penalty_weight_ge_on_complement (FoldedConcaveLLA.lean:82-99) and penalty_weight_zero_on_support (FoldedConcaveLLA.lean:102-120), deriving P'(|βinit j|) ≥ a1*lam on A^c via (ii)-(iii) and P'(|βinit j|) = 0 on A via (iv).",
+        "P2: First-Order Convex Supporting Hyperplane Bound at the Oracle Estimator — verified from first principles in convex_first_order (FoldedConcaveLLA.lean:60-79) and inner_vec_eq_sum (FoldedConcaveLLA.lean:55-58), applied at βoracle with gradient_zero_support and feasible_oracle in lla_objective_lower_bound (FoldedConcaveLLA.lean:133-163) and lla_objective_eq_forces_oracle (FoldedConcaveLLA.lean:194-222).",
+        "P3: Strict Suboptimality Outside the True Support — verified via the nonnegative decomposition in lla_objective_lower_bound (FoldedConcaveLLA.lean:143-176) and strict contradiction forcing feasible βstar β whenever Q_1(β) ≤ Q_1(βoracle) in lla_objective_eq_forces_oracle (FoldedConcaveLLA.lean:236-268).",
+        "P4: Restriction to the True Support and Global Uniqueness of the Step-1 Solution — verified in lla_objective_eq_forces_oracle (FoldedConcaveLLA.lean:269-280, showing penalty terms vanish on feasible vectors so loss β = loss βoracle and invoking horacle.unique_eq) and assembled into global minimality and uniqueness in theorem1_lla_one_step_oracle (FoldedConcaveLLA.lean:285-308)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Works coordinate-wise directly rather than introducing intermediate vector norms ||·||_min and ||·||_max (explicitly listed in P1 replaceable_local_techniques).",
+          "evidence": "FoldedConcaveLLA.lean:50-53,82-120,291"
+        },
+        {
+          "summary": "Proves the first-order convexity inequality via 1D line-segment directional derivatives (ConvexOn.le_slope_of_hasDerivAt) and includes eq. (3) (gradient_zero_support) in IsOracle rather than deriving it via Fermat's theorem (both listed in P2 replaceable_local_techniques).",
+          "evidence": "FoldedConcaveLLA.lean:25,60-79"
+        },
+        {
+          "summary": "Bounds g j * β j ≥ -|g j| * |β j| directly via neg_abs_le instead of introducing sign(β_j), cleanly avoiding the paper's sign typo (listed in P3 replaceable_local_techniques).",
+          "evidence": "FoldedConcaveLLA.lean:151-159,212-218,255-264"
+        },
+        {
+          "summary": "Proves global minimality first (lla_objective_lower_bound) and then shows any vector with Q_1(β) ≤ Q_1(βoracle) satisfies feasible βstar β and equals βoracle (lla_objective_eq_forces_oracle), rather than a single direct case split on β_{A^c} = 0 vs β_{A^c} ≠ 0 (listed in P4 replaceable_local_techniques).",
+          "evidence": "FoldedConcaveLLA.lean:122-308"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Sign typo in Section 5.1 (p. 21 / supp.pdf p. 2) writing - ∇_j ℓ_n(β̂^oracle) * sign(β_j) instead of + after eq. (10)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Typo in Algorithm 1 Step (2.a) (Section 2, p. 7) writing min_β instead of argmin_β",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit positivity of λ > 0 and finiteness of right-derivative P'_λ(0+)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Terminology in penalty condition (i) (Section 2, p. 5) stating 'increasing' where non-decreasing is required for compatibility with (iv)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unstated domain convention for constrained open convex domains U ⊆ R^p (pertaining to optional Section 3.3 precision matrix estimation; Section 2 Theorem 1 is stated over unconstrained R^p)",
+          "handling": "bypassed_and_missed"
+        },
+        {
+          "paper_issue": "Empty support / inactive-set norm conventions (A = ∅ or A^c = ∅)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Slack in assumption (A0) (strict > (a + 1)λ vs non-strict ≥ (a + 1)λ; non-error remark, where cand_E preserves Theorem 1's exact strict > and bridges to [aλ, ∞) via le_of_lt at FoldedConcaveLLA.lean:120)",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_E provides a completely verified, sorry-free, zero-custom-axiom formalization of Fan, Xue, and Zou (2014) Theorem 1 in Lean 4 that faithfully captures the general differentiable convex loss, folded concave penalty conditions (i)-(iv), unique regular oracle estimator, uniformity quantifiers, and exact one-step LLA recovery and uniqueness on event E_1. All four macro proof pillars (P1-P4) from Section 5.1 are genuinely verified from Mathlib without any bypasses or dead core restrictions, while cleanly resolving the paper's implicit hypotheses and avoiding its Section 5.1 sign typo."
+  }
+}

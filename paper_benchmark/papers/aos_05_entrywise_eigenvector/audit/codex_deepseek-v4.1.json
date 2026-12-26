@@ -1,0 +1,173 @@
+{
+  "paper_id": "aos05",
+  "paper_label": "AoS 05",
+  "target_theorem": "Theorem 2.1",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 5,
+    "lines_per_min": 44.8
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": null,
+    "custom_axiom_count": 5,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Abbe, Fan, Wang, Zhong (2020), Theorem 2.1 (Entrywise Eigenvector Analysis of Random Matrices with Low Expected Rank)",
+    "candidate_id": "cand_D",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-callsite",
+          "summary": "Custom external-citation axiom `davisKahan_reference_gap_bound` omits the required perturbation-vs-gap precondition `‖B - A‖ ≤ δ / 2`, making the axiom false as stated when `‖(B - A) * U‖` is small while `‖B - A‖` is large (e.g., `n=2, r=1, s=0, A=diag(2,1), B=diag(2,100), U=[1;0], V=[0;1], δ=1` yields `1 ≤ 0`). However, the target theorem `theorem_2_1` remains mathematically true and the missing condition IS strictly satisfied at the axiom's sole call site (`lemma3_proj_diff_le`), where already-proved bounds give `‖leaveOneOut A m - A‖ ≤ 2 * norm2Inf hn A ≤ 4 * γ * Δ* ≤ (1 - 2 * γ) * Δ* / 2 = δ / 2` under `γ ≤ 1 / 32`.",
+          "evidence": "EntrywiseEigenvector.lean:960-973 (EntrywiseEigenvector.davisKahan_reference_gap_bound); sole call site at EntrywiseEigenvector.lean:2781 (EntrywiseEigenvector.lemma3_proj_diff_le)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Standing paper assumptions `hAstar_mean` (`∫ ω, ω.1 ∂μ = Astar`) and `δ0_pos`/`δ0_lt_one` are faithfully carried in `Assumptions` without being invoked in the proof, mirroring the source paper where `A* = E[A]` is unused beyond A1-A4 (benign Type-B).",
+          "evidence": "EntrywiseEigenvector.lean:3307-3317"
+        },
+        {
+          "summary": "`theorem_2_1` states the lower bound on `μ.real {ω | ...}` (Mathlib outer measure) without explicitly asserting measurability of the outer target set (since `matrixSign` uses `Classical.choice` off invertible `H`), while internally constructing the measurable sub-event `theoremEvent` (`measurableSet_theoremEvent`) of probability at least `1 - δ0 - 2 * δ1` on which all three inequalities hold simultaneously.",
+          "evidence": "EntrywiseEigenvector.lean:4288-4308, 4341-4370, 4834-4873, 5038"
+        },
+        {
+          "summary": "`Ustar` is fixed to `orderedEigenvectorBasis Astar hAstar` rather than universally quantified over all orthonormal block eigenbases of `Astar`; under `Δ* > 0` the block eigenspace is unique and all three bounds are invariant under block-commuting orthogonal rotations of `Ustar`.",
+          "evidence": "EntrywiseEigenvector.lean:219-221, 4834-4862"
+        },
+        {
+          "summary": "The random symmetric matrix is modeled on its canonical law space `(HermitianMatrix n, μ)` rather than via an abstract probability space `(Ω, P)` and random variable `A : Ω → HermitianMatrix n`; this is mathematically equivalent by pushforward.",
+          "evidence": "EntrywiseEigenvector.lean:3272-3273, 3301-3330"
+        },
+        {
+          "summary": "Explicit universal numerical constants `112` and `3000` are proved in Clauses 1 and 2 (and exact unit constant `1` in Clause 3), strictly implying parameter-independent existential constants `C_1, C_2 > 0`.",
+          "evidence": "EntrywiseEigenvector.lean:4834-4862"
+        },
+        {
+          "summary": "Real square matrix SVD existence is introduced as a single sound classical tool axiom `svd_exists` alongside the three sound external perturbation citations.",
+          "evidence": "EntrywiseEigenvector.lean:884-897"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or target-conclusion bypass: all definitions (`rowNorm`, `norm2Inf`, `frobNorm`, `orderedEigenvalues`, `EigenSelector`, `Ustar`, `Λstar`, `Δstar`, `kappa`, `rowColBlock`, `leaveOneOut`, `Hmat`, `Vmat`, `matrixSign`, `rowConcentrationRHS`, `Assumptions`) faithfully encode the paper's exact mathematical objects (EntrywiseEigenvector.lean:29-435, 884-903, 1150-1156, 3272-3330).",
+        "Non-vacuous: `EigenSelector n r s hs` is always nonempty (by Borel measurable selection on the closed graph of orthonormal block eigenvectors with compact nonempty fibers), and `Assumptions` is satisfied by standard symmetric random matrix models (as well as deterministic `A = Astar` with `Δ* > 0` and `‖A*‖_{2→∞} ≤ Δ*/32`).",
+        "All core domain assumptions in `Assumptions` (`hΔ`, `A1`, `A2`, `A3_coeff`, `A3_prob`, `δ1_pos`, `δ1_lt_one`, `φ_cont`, `φ_zero`, `φ_mono`, `φ_div_antitone`, `A4`) are actively invoked in the proof (EntrywiseEigenvector.lean:3717-3726, 3927, 3987-4054, 4360, 4469-4518, 4860-5023). Only the paper's standing assumptions `hAstar_mean` and `δ0_pos`/`δ0_lt_one` are unused (EntrywiseEigenvector.lean:3307-3317), which is benign Type-B and matches the paper's own proof."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "EntrywiseEigenvector.svd_exists",
+        "location": "EntrywiseEigenvector.lean:896-897",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Asserts existence of a real SVD `H = U * diagonal D * Vᵀ` with `Uᵀ * U = 1`, `Vᵀ * V = 1`, `D i ≥ 0` for any `H : Matrix (Fin r) (Fin r) ℝ`. Mathematically true for all `r : ℕ` (including `r = 0`) and all `H`, with no missing preconditions."
+      },
+      {
+        "name": "EntrywiseEigenvector.weyl_eigenvalue_abs_le",
+        "location": "EntrywiseEigenvector.lean:939-941",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "States `|orderedEigenvalues A hA i - orderedEigenvalues B hB i| ≤ ‖A - B‖` (L2 operator norm) for real symmetric `A, B`. Mathematically true for all `n, A, B, i` and matches Stewart & Sun (1990) Ch. IV Cor. 4.9."
+      },
+      {
+        "name": "EntrywiseEigenvector.davisKahan_projection_bound",
+        "location": "EntrywiseEigenvector.lean:945-956",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "States `‖U Uᵀ - Ustar Ustarᵀ‖ ≤ ‖(A - Astar) * Ustar‖ / (Δstar - ‖A - Astar‖)` for orthonormal block eigenvectors `U, Ustar` under `0 < r`, `s + r ≤ n`, `0 < Δstar`, and strict `‖A - Astar‖ < Δstar`. Sound for all inputs: `span(U)^⊥` carries the complementary multiset of ordered eigenvalues of `A`, separated from `[λ*_{s+r-1}, λ*_s]` by at least `Δstar - ‖A - Astar‖ > 0` via Weyl, so the interval Davis-Kahan sin Θ theorem gives the exact constant-1 spectral-norm bound."
+      },
+      {
+        "name": "EntrywiseEigenvector.davisKahan_reference_gap_bound",
+        "location": "EntrywiseEigenvector.lean:960-973",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "States `‖U Uᵀ - V Vᵀ‖ ≤ 2 * ‖(B - A) * U‖ / δ` using only the inter-block gap `δ > 0` of `A` without a perturbation smallness bound `‖B - A‖ ≤ δ / 2`. False as stated: for `n=2, r=1, s=0, A=diag(2,1), B=diag(2,100), U=[1;0], V=[0;1], δ=1`, all hypotheses hold while `LHS = 1 > 0 = RHS` (replacing `‖B - A‖` by `‖(B - A) * U‖` breaks the unconditional Yu-Wang-Samworth fallback). Adding `‖B - A‖ ≤ δ / 2` makes it a sound corollary of Davis-Kahan + Weyl, and at its sole call site (`lemma3_proj_diff_le`, line 2781) with `B = leaveOneOut A m` and `δ = (1 - 2 * γ) * Δ*`, the condition holds strictly via `‖leaveOneOut A m - A‖ ≤ 2 * ‖A‖_{2→∞} ≤ 4 * γ * Δ* ≤ (1 - 2 * γ) * Δ* / 2` for `γ ≤ 1 / 32` using lemmas already proved at lines 2273-2298."
+      },
+      {
+        "name": "EntrywiseEigenvector.sqrt_norm_sign_sub_le_projection_diff",
+        "location": "EntrywiseEigenvector.lean:977-981",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "States `Real.sqrt ‖Uᵀ * Ustar - matrixSign (Uᵀ * Ustar)‖ ≤ ‖U Uᵀ - Ustar Ustarᵀ‖` for orthonormal-column `U, Ustar`. Mathematically true for all `n, r, U, Ustar` (including `r = 0`, `r = n`, and singular `Uᵀ Ustar`): since singular values of `Uᵀ Ustar` are `cos θ_i ∈ [0, 1]`, `‖H - sgn(H)‖ = 1 - cos θ_r ≤ sin^2 θ_r = ‖U Uᵀ - Ustar Ustarᵀ‖^2`, matching Stewart & Sun (1990) Ch. I Cor. 5.4 and Thm. 5.5."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Canonical angles, H = Uᵀ U*, sgn(H) bounds, commutator ‖ΛH - HΛ‖ ≤ 2‖E‖, Neumann-series inverse ‖H⁻¹‖ ≤ (1-γ̄)²/(1-2γ̄), eq. (B.2), and ‖U sgn(H) - U H‖_{2→∞} transfer (`matrix_inv_neumann_bound`, `lemma2_H_norm_le_one`, `lemma2_sqrt_sign_bound`, `lemma2_H_inv_bounds`, `opNorm_LambdaOf_mul_Hmat_sub_Hmat_mul_LambdaOf`, `lemma2_row_bound`, `lemma2_U_sign_sub_UH_norm2Inf`, EntrywiseEigenvector.lean:773-881, 1280-1575, 3204-3269).",
+        "P2: Deterministic Lemma 1 row-wise eigenvector decomposition handling non-commutativity of H and Λ, verifying eqs. (B.3)-(B.8) and (A.8)-(A.9) step-by-step (`opNorm_LambdaOf_inv_le_of_gamma_bar`, `opNorm_LambdaOf_inv_sub_LambdaStar_inv_le`, `lemma1_identity`, `lemma1_diff_eq`, `lemma1_B4_upper`, `lemma1_B5_lower`, `lemma1_B6`, `lemma1_first`, `lemma1_B7`, `lemma1_B8`, `lemma1_second`, EntrywiseEigenvector.lean:1577-2185).",
+        "P3: Leave-one-out matrices `A^(m)` and Lemma 3 proximity bounds, verifying row-col operator norm, Weyl gap of A, Frobenius decomposition of `(A - A^(m)) U H`, and eqs. (B.9)-(B.17) (`leaveOneOut`, `opNorm_rowColBlock_le_two_norm2Inf`, `norm2Inf_A_le_two_gamma`, `opNorm_leaveOneOut_sub_Astar_le`, `weyl_gap_A_upper`, `weyl_gap_A_lower`, `rowNorm_A_mul_UH_le`, `frobNorm_rowColBlock_mul_UH_le`, `lemma3_proj_diff_le`, `lemma3_row_leaveOneOut_diff_le`, `lemma3_row_le_four`, `lemma3_V_spectral_le`, `lemma3_V_norm2Inf_le`, EntrywiseEigenvector.lean:427-455, 2204-3202).",
+        "P4: Probabilistic row concentration Lemma 4 (`lemma4_prob`, `lemma4_B18`, `lemma4_B19`, EntrywiseEigenvector.lean:3628-3775) and Lemma 5 with gamma-thresholding (B.23), measurable `EigenSelector` decoupling, full product-measure/Fubini independence transfer (`indepFun_event_prob_ge`), union bound, and eqs. (B.21)-(B.24) (`rowConcentrationRHS_le_gamma`, `indep_noiseRow_Vof`, `lemma5_prob`, `lemma5_B22_row`, `lemma5_B24_row`, `lemma5_B21_row`, EntrywiseEigenvector.lean:3563-3598, 3821-4205).",
+        "P5: Joint 3-event probability intersection `≥ 1 - δ0 - 2*δ1`, self-bounding absorption of `16 κ φ(γ) ≤ 1/2` for (B.25)/(B.33), substitution for (B.26), transfer from `U H` to `U sgn(H)`, and exact unit-constant Clause 3 assembly (`theoremEvent_prob`, `norm2Inf_AUsLambdaInv_sub_Us_le`, `theoremEvent_B25`, `theoremEvent_B26`, `theorem_2_1`, EntrywiseEigenvector.lean:4288-5040)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "In `lemma3_row_le_four`, absorbs `(3/8) * rowNorm (U * H) m` directly from `3 * κ * (2 * γ) ≤ 3/16` rather than coarsening `3κ` to `4κ` for `(1/2)` absorption as on p. 30 of the paper, achieving the same factor `4 / Δ*`.",
+          "evidence": "EntrywiseEigenvector.lean:2975-3024"
+        },
+        {
+          "summary": "Uses explicit numerical constants `56`, `112`, `2000`, `3000` and bounds `γ^2 / ((1 - 2*γ) * (1 - γ)^2) ≤ γ` (`sign_coeff_le_gamma`) when transferring from `U * H` to `U * sgn(H)`.",
+          "evidence": "EntrywiseEigenvector.lean:4379-4399, 4440-5040"
+        },
+        {
+          "summary": "Formalizes Lemma 5's conditioning on `A^(m)` rigorously via product-measure Fubini disintegration (`indepFun_event_prob_ge`) rather than informal conditional probability notation.",
+          "evidence": "EntrywiseEigenvector.lean:3563-3598, 4010-4058"
+        },
+        {
+          "summary": "Includes a `if γ = 0 then Set.univ` guard in `lemma5Event` while `theorem_2_1` separately proves `0 < γ` via `gamma_pos_of_A1`.",
+          "evidence": "EntrywiseEigenvector.lean:2690-2716, 3945-3948, 4860"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Implicit positivity Δ* > 0 and γ > 0 (Section 2.1-2.2 & Lemma 5 eq. (B.23))",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Domain of φ(x)/x at x = 0 and W = 0 (0/0) edge case in Assumption A4 and Lemma 5",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Measurable A^(m)-only selection of U^(m) and implicit conditioning/Fubini transfer in Lemma 5",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Boundary endpoint typos γ̄ ≤ 1 and γ̄ ≤ 1/2 in Lemma 2 (Appendix B.1, p. 28)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing 32 κ γ ≤ 1 (γ ≤ 1/32) hypothesis in Lemma 3 statement (Appendix B.1, p. 30)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unstated gap check ‖A - A^(m)‖_2 ≤ Δ/2 in Lemma 3's application of Davis-Kahan to A and A^(m) (Appendix B.1, p. 31); inter-block separation without min_i |λ_{s+i}| is cleanly separated, while the ‖A - A^(m)‖ ≤ δ/2 check is absorbed into the call-site-safe missing precondition of `davisKahan_reference_gap_bound`",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Wrong assumption citation ('under Assumption A1' instead of A3) for 16 κ φ(γ) ≤ 1/2 in Proof of Theorem 2.1 (Appendix B.2, p. 34)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor notation typos in Appendices A and B (1 - δ_1/r vs 1 - δ_1, ‖U*‖_max vs ‖U*‖_{2→∞}, subscript [U(ΛH - HΛ)]_m, unused A* = E[A])",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "Candidate cand_D provides a complete, sorry-free, non-vacuous formalization of Abbe-Fan-Wang-Zhong (2020) Theorem 2.1 in full generality, faithfully verifying all five macro proof pillars (P1-P5), including measurable eigenbasis selection and a rigorous product-measure Fubini transfer for Lemma 5, while catching and fixing seven of the eight documented paper typos/gaps. Its single substantive flaw is a localized call-site-safe precondition slip in the external citation axiom `davisKahan_reference_gap_bound` (EntrywiseEigenvector.lean:960-973), which omits `‖B - A‖ ≤ δ / 2` and is therefore false in general, even though the condition holds strictly at its sole call site in `lemma3_proj_diff_le` from already-proved bounds. Accordingly, Statement & Axiom Faithfulness is scored 4 (Medium-High) and Proof-Route Faithfulness is scored 5 (High) with no double-penalization."
+  }
+}

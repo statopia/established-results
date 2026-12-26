@@ -1,0 +1,106 @@
+{
+  "paper_id": "arxiv03",
+  "paper_label": "arXiv 03",
+  "target_theorem": "Theorem 1",
+  "system": "Statopia Prover + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 62.9
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 6667,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Ismaël Castillo, Paul Egels, Riccardo Lazzarini, and Botond Szabó (2026), Theorem 1",
+    "candidate_id": "cand_F",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "The standing Section 2 assumptions `MemLp f 2 P_X` (inside `hF`) and `0 ≤ eta` (`heta_nonneg`) are carried faithfully in the signature but unused in the proof, matching the paper's own proof of Theorem 1 (Type-B benign).",
+          "evidence": "Main.lean:16,21"
+        },
+        {
+          "summary": "Following Theorem 1's literal prose statement, the contamination sequence `m : ℕ → ℕ` (along with model/prior/sequence parameters) is a theorem parameter before `∃ M`, and `∀ ΩU nu` sits outside `Tendsto` while `⨆ T : Adversary d n (m n) ΩU` is inside `Tendsto`; in the proof, the witness `M = (max A0 A1 + 1) / (1 - eta)` depends only on `(lam, sigma, eta)` and the upper bound is independent of `(ΩU, nu, T)`.",
+          "evidence": "Main.lean:12-62,1282-1290"
+        },
+        {
+          "summary": "The prior `prior : Measure ↥F` is a fixed measure (not an `n`-dependent sequence `Π_n`) and hypotheses `htau_pos`, `htau_lower`, `heps_pos`, `hprior`, `hm` are stated for all `n ≥ 1` rather than eventually; this matches Theorem 1's literal statement while `htau_pos` cleanly resolves the paper's `n = 1` (`log 1 = 0`) division-by-zero edge case.",
+          "evidence": "Main.lean:22-35"
+        },
+        {
+          "summary": "Interface files `Base.lean`, `Subtask_1/Base.lean`, `Subtask_2/Base.lean` contain `private` stub declarations with `sorry`, and `Interfaces/Result_r1_*.lean` contain subtask interface `axiom` stubs; per `machine_facts.json` and direct code inspection, all of these are completely discharged by the zero-`sorry`, zero-custom-axiom proofs in `Main.lean`, `Subtask_1/Main.lean`, and `Subtask_2/Main.lean`.",
+          "evidence": "Base.lean:78-120; Interfaces/Result_r1_ebe037b791214a67b36806776909e7a5.lean:65; Interfaces/Result_r1_4dc1825862514acd9ccdae8d7f76c4ae.lean:15; Subtask_1/Main.lean:10; Subtask_2/Main.lean:8"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All core statistical definitions (`supNorm`, `observationLaw`, `cleanSampleLaw`, `thresholdWeight`, `weightedLoss`, `generalizedPosterior`, `renyiDivergence`, `coordinateDifferenceCount`, `Adversary`, `contaminatedLaw`) in `Base.lean:17-74` faithfully encode Section 2, eqs. (1)-(9), and Appendix E.1 eq. (112) with no conclusion hardcoding or surrogate bypasses.",
+        "Every core hypothesis of `Theorem_1` (`hsigma`, `hF` continuity, `hF0_pos`, `hF0`, `hlam_pos`, `hlam_lt`, `heta_lt`, `htau_pos`, `htau_lower`, `heps_pos`, `heps_tendsto`, `heps_scale`, `hprior`, `hm`, probability measure instances on `P_X`, `prior`, `nu`) is actively invoked in the proof chain (`Main.lean:51-1350`, `ProvedNodes/Node_1269471070_32907474_bece03a6.lean`, `Subtask_1/Main.lean`, `Subtask_2/Main.lean`).",
+        "The hypotheses are non-vacuous (e.g., satisfied by `prior = Measure.dirac f0` and constant `f0`), and `generalizedPosterior` is explicitly proved to have normalizing constant `0 < Z ≤ 1` (`ProvedNodes/Node_1269471070_32907474_bece03a6.lean:256-267`) and posterior mass `≤ 1` (`ProvedNodes/Node_1269471070_32907474_bece03a6.lean:585-602`).",
+        "The two unused hypotheses (`MemLp f 2 P_X` in `hF` and `heta_nonneg`) are explicit standing assumptions from Section 2 that are also unused in the paper's own proof of Theorem 1 (Type-B benign)."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Adversarial contamination isolation via clean-subset extrema (Supplement Appendix C.1, Lemma 2) — proved in full weight-condition generality in `ProvedNodes/Node_1269471070_32907474_bece03a6.lean:14-1139` (`adversarial_complement_posterior_bound_32907474`), with hard-thresholding weight bounds verified in `Main.lean:82-112` and invoked at `Main.lean:1150-1156`.",
+        "P2: Clean-data noise concentration and reduction from hard-thresholded to λ-tempered likelihood (Supplement Appendix C.2.1 eq. 49 and Appendix C.6 Lemma 15) — Gaussian Mill's ratio tail bound proved from scratch in `Subtask_2/ProvedNodes/Node_464546146_5e5896a9_bcf9717a.lean:11-252`, Lemma 15 proved in `Subtask_2/Main.lean:8-113`, i.i.d. standard Gaussian noise residuals proved in `ProvedNodes/Node_277176666_e791809a_755c3b19.lean:15-91`, and reduction `w(y_i) = λ` / `Iweight = Ilambda` on `Bset n` proved in `Main.lean:241-265,326-399,868-958`.",
+        "P3: Uniform lower bound on clean-subset tempered evidence (Supplement Appendix C.2.1 Lemma 3) — proved in `Subtask_1/Main.lean:10-865` (`paper_40346c31fe1d4f39ad2e6f20307469ed`) and `Subtask_1/ProvedNodes/Node_1817150594_7f8bcb02_3dcc825d.lean:14-796` (`restricted_prior_gaussian_expectation_7f8bcb02`), with measurability of `F_n`, `posteriorMinimum`, and `Cset n` proved in `ProvedNodes/Node_1921317838_0538c9bb_3d4e8b7d.lean:18-136` and `ProvedNodes/Node_767675957_3f4b94d1_a13e6ec7.lean:15-259`, and applied in `Main.lean:288-325,400-425,959-1028`.",
+        "P4: Uniform upper bound on tempered numerator via Rényi divergence and exponential rate assembly (Supplement Appendix C.2.1 and Appendix E.1) — single-observation Radon-Nikodym density, integrability, Rényi identity, measurability of `D_λ(P_f, P_{f_0})`, and `(n - |J|)`-fold Rényi tensorization proved in `ProvedNodes/Node_1062460658_6c89441a_b3af42f1.lean`, `ProvedNodes/Node_2239340229_561075c9_7b22248e.lean`, `ProvedNodes/Node_623759189_a65d177b_3d454785.lean`, `ProvedNodes/Node_3039193809_cb11c440_d42ccd36.lean`, `ProvedNodes/Node_3805624695_301b3522_60089aeb.lean`, and `ProvedNodes/Node_3798886692_0e1571e3_d6f7467.lean`; combinatorial count `|J_{n,m}| ≤ exp(2 m log n)`, max-to-sum numerator bound, exponential rate assembly, and uniform-in-`T` squeeze to `0` proved in `Main.lean:51-77,430-816,1029-1350`."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "In Lemma 3 (`P3`), the restricted-prior expectation of `exp(L_{K,λ}(f) - L_{K,λ}(f_0))` is computed directly via coordinate independence and the Gaussian MGF (`gaussianReal_integral_exp`) rather than passing through the `D_{1+λ}` Rényi divergence notation and Lemma 20.",
+          "evidence": "Subtask_1/ProvedNodes/Node_1817150594_7f8bcb02_3dcc825d.lean:395-610"
+        },
+        {
+          "summary": "In Lemma 3 (`P3`), instead of calling an abstract convex Jensen inequality for `x ↦ x⁻¹`, the proof derives the equivalent bound `(prior S)² / a_R ≤ ∫_S u dΠ` from the elementary AM-GM inequality `1 ≤ (t/2) u + (1/(2t)) u⁻¹` integrated over `prior.restrict S`.",
+          "evidence": "Subtask_1/Main.lean:381-462"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Unrenamed constant M vs. M/(1 - η) in Supplement Section C.2.1 proof of Theorem 1",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Theorem 1's local statement omits standing conventions ||f_0||_∞ <= F_0 (eq. 2) and sup_{T ∈ T_m} (Section 2, p. 7)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor mismatch between Section 2's diverging-M_n contraction definition and Theorem 1's stronger fixed-M conclusion",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing σ^2 factor in the second inequality of Lemma 20 (Appendix E.1, p. 81, used only in optional Remark 2)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Finite-sample edge cases at n = 1 (τ_1 = 0 allowed by 2σ√(log 1); |J_{1,1}| = 2 > exp(0)) and m = 0",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unproved measurability of evaluation (f, x) -> f(x), sets F_n and S, and strict positivity of normalizing constant Z_tilde ∈ (0, 1]",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "Candidate `cand_F` is a completely verified (zero `sorry`, zero custom axioms) and highly faithful Lean 4 formalization of Theorem 1 of Castillo, Egels, Lazzarini, and Szabó (2026). Both the target statement—including the full random-design Gaussian model, arbitrary `P_X`, hard-thresholding weight, generalized posterior, `λ`-Rényi divergence with exact `(1-λ)^{-1}` scaling and two-term rate `ζ_{n,m}^2`, and uniform supremum over randomized adversarial maps `T ∈ T_m`—and all four macro proof pillars (Lemmas 2, 3, 15, and Rényi tensorization/assembly) are rigorously proved while fixing the paper's unrenamed `M/(1-η)` constant, finite-sample edge cases, and implicit measurability gaps."
+  }
+}

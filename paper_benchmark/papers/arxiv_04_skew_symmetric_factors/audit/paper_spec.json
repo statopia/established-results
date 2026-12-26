@@ -1,0 +1,142 @@
+{
+  "paper_id": "arxiv04",
+  "paper_target": "Anna Bykhovskaya, Tomas Espana, and Jianqing Fan (2026), Skew-Symmetric Factor Models, Theorem 3.2",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "Infinite i.i.d. real array {ε_{kℓ} : 1 ≤ k < ℓ < ∞} on a single probability space, defining for each n ≥ 1 the n × n real skew-symmetric noise matrix E_n with (E_n)_{kℓ} = ε_{kℓ} for k < ℓ ≤ n, (E_n)_{ℓk} = -ε_{kℓ}, and (E_n)_{kk} = 0.",
+      "Low-rank real skew-symmetric signal matrix S_n = ∑_{j=1}^r θ_j (u_j v_j^⊤ - v_j u_j^⊤) ∈ ℝ^{n×n} of rank 2r, with deterministic strengths θ_1 ≥ ⋯ ≥ θ_r > 0 and deterministic orthonormal family (u_1, v_1, ..., u_r, v_r) in ℝ^n (for n ≥ 2r).",
+      "Observed n × n real skew-symmetric spiked matrix X_n = S_n + n^{-1/2} E_n.",
+      "Hermitianized matrices W_n = i E_n / √n and H_n = i X_n = W_n + i S_n = W_n + U_n Θ U_n^*, where w_{j,±} = (u_j ∓ i v_j)/√2, U_n = [w_{1,+}, ..., w_{r,+}, w_{1,-}, ..., w_{r,-}] ∈ ℂ^{n×2r} satisfies U_n^* U_n = I_{2r}, and Θ = diag(θ_1, ..., θ_r, -θ_1, ..., -θ_r).",
+      "Decreasingly ordered real eigenvalues λ_1 ≥ λ_2 ≥ ⋯ ≥ λ_n of the Hermitian matrix H_n (implicitly dependent on n), satisfying exact spectral symmetry λ_{n-j+1} = -λ_j for all j ∈ {1, ..., n}.",
+      "Supercritical signal count m = #{j ∈ {1, ..., r} : θ_j > σ}, limiting positive outlier locations ρ_j = θ_j + σ^2 / θ_j (> 2σ) for 1 ≤ j ≤ m, and semicircle right bulk edge 2σ (with symmetric negative partners -ρ_j and -2σ)."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "Assumption 2.1 (General noise scale and finite fourth moment): σ > 0 is fixed; {ε_{kℓ} : 1 ≤ k < ℓ < ∞} is an infinite i.i.d. real array with E[ε_{kℓ}] = 0, Var(ε_{kℓ}) = σ^2, and E[ε_{kℓ}^4] < ∞. No Gaussianity, boundedness, symmetry of entry law, or moments of order > 4 may be assumed in the target theorem.",
+      "Nested infinite-array coupling across n: For all n, E_n is the leading n × n skew-symmetric principal submatrix of the single infinite array {ε_{kℓ}}, which grounds almost-sure convergence as n → ∞.",
+      "Assumption 2.2 (Fixed deterministic strengths with arbitrary multiplicities and n-dependent directions): The number of factors r and strengths θ_1 ≥ ⋯ ≥ θ_r > 0 are fixed and deterministic (independent of n). Repeated strengths (multiplicity > 1) and critical strengths (θ_j = σ) are allowed. For each n ≥ 2r, (u_1, v_1, ..., u_r, v_r) is a deterministic orthonormal family in ℝ^n that may depend arbitrarily on n; no sparsity, delocalization, or coordinate-axis alignment assumption is permitted.",
+      "General noise scale σ > 0 (not restricted to σ = 1, even though the proof reduces to σ = 1 by rescaling W_n/σ and S_n/σ)."
+    ],
+    "uniformity_quantifiers": [
+      "Asymptotic almost-sure limit for fixed model parameters: Fix σ > 0, the entry law of ε_{kℓ} (mean 0, variance σ^2, finite 4th moment), r, deterministic strengths θ_1 ≥ ⋯ ≥ θ_r > 0, and a deterministic sequence of orthonormal families ((u_{1,n}, v_{1,n}, ..., u_{r,n}, v_{r,n}))_{n ≥ 2r}; limits are taken as n → ∞ with no claimed uniformity of convergence rates or sample-size thresholds over σ, entry law, θ, or directions.",
+      "Invariance of threshold and limit values: The BBP separation threshold σ, outlier limits θ_j + σ^2/θ_j, and bulk edge 2σ are invariant across all admissible finite-fourth-moment entry distributions of variance σ^2 and all sequences of orthonormal factor directions in ℝ^n.",
+      "Fixed-index (non-uniform in k) convergence on a simultaneous probability-one event: λ_{m+k} → 2σ holds for every fixed integer k ≥ 1 (not uniformly in growing k = k_n). Because {1, ..., m} ∪ {m+k : k ≥ 1} is countable, all upper- and lower-edge almost-sure limits hold simultaneously on a single event of probability one.",
+      "Internal proof uniformity: (i) In Proposition A.8, the isotropic local law holds uniformly over z ∈ D_n(τ, L) with sup_{z ∈ D_n} inside the probability bound via lattice–Lipschitz before Borel–Cantelli; (ii) in Lemma A.9, M_n(a) → m_sc(a) I_{2r} and det(I_{2r} + Θ M_n(a)) → det(I_{2r} + m_sc(a) Θ) hold uniformly over any fixed compact K ⊂ ℂ ∖ [-2, 2] a.s.; (iii) in Lemma A.11, ‖W_n - W_n^{(L)}‖ → 2 τ_L holds simultaneously for all sufficiently large integers L on one probability-one event."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "Supercritical outlier limits: For every j ∈ {1, ..., m} (where m = #{j : θ_j > σ}), λ_j → θ_j + σ^2 / θ_j almost surely as n → ∞, including clusters of repeated supercritical strengths (if distinct ϑ_1 > ⋯ > ϑ_s > σ have multiplicities k_1, ..., k_s, all k_ℓ eigenvalues in block ℓ converge to ϑ_ℓ + σ^2/ϑ_ℓ).",
+      "Bulk-edge sticking for all non-outlier top eigenvalues: For every fixed integer k ≥ 1, λ_{m+k} → 2σ almost surely as n → ∞, encompassing critical spikes (θ_j = σ), subcritical spikes (θ_j < σ), and pure bulk eigenvalues beyond index r.",
+      "All spike-count regimes m ∈ {0, 1, ..., r}: (a) m = 0 (no supercritical spikes, all θ_j ≤ σ; λ_k → 2σ a.s. for all fixed k ≥ 1), (b) 1 ≤ m < r (both supercritical outliers and critical/subcritical signals), and (c) m = r (all r signals supercritical, with λ_{r+k} → 2σ a.s. for all fixed k ≥ 1).",
+      "Full Assumption 2.1 generality: Finite fourth moment (via truncation from all-moments) and arbitrary σ > 0 (not restricted to σ = 1 or Gaussian/bounded noise).",
+      "Lower-edge symmetry and limits: Exact deterministic spectral symmetry λ_{n-j+1} = -λ_j (1 ≤ j ≤ n), yielding λ_{n-j+1} → -(θ_j + σ^2/θ_j) a.s. for 1 ≤ j ≤ m and λ_{n-m-k+1} → -2σ a.s. for every fixed k ≥ 1."
+    ],
+    "optional_supplement_extensions": [
+      "Remark 2.3 (Random orthonormal factor directions): Allowing (u_1, v_1, ..., u_r, v_r) to be random and independent of (E_n)_n, with almost-sure convergence replaced by convergence in probability (or almost-sure convergence under a suitable coupling across n).",
+      "Inverse signal-strength estimator (Main text Eq. (4) & Section 3.1): Strong consistency of θ̂_j = (λ_j + √(λ_j^2 - 4σ^2))/2 → θ_j a.s. for θ_j > σ (and the feasible plug-in estimator replacing σ^2 by σ̂_n^2).",
+      "Corollary 3.3 & Appendix B.2 (Trimmed second-moment variance estimator σ̂_n^2): Strong consistency σ̂_n^2 → σ^2 a.s., rate σ̂_n^2 - σ^2 = o_P(n^{-2/3}), and asymptotic unbiasedness E[σ̂_n^2] → σ^2.",
+      "Arbitrary real diagonal perturbation matrix D in Lemma A.10: Lemma A.10 establishes spectral exclusion on compact K ⊂ ℝ ∖ [-2, 2] for H_n(D) = W_n + U_n D U_n^* with any fixed real diagonal 2r × 2r matrix D (used later in Appendix C), whereas Theorem 3.2 only requires D = Θ. Note: The supplement contains no additional regimes of Theorem 3.2 itself beyond the statement already given in the main text."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "Scale Normalization, Hermitian Rank-2r Factorization, and Determinant Criterion",
+      "paper_location": "Section 2 (pp. 5–6), Appendix A intro (p. 24), Appendix A.1 & Lemma A.1 (p. 25)",
+      "description": "Reduce general σ > 0 to σ = 1 by dividing W_n and S_n by σ (rescaling strengths to θ_j/σ). Multiply X_n by i to obtain the Hermitian matrix H_n = W_n + U_n Θ U_n^* with U_n^* U_n = I_{2r} and symmetric spectrum λ_{n-j+1} = -λ_j (since H_n̄ = -H_n). Apply the matrix determinant lemma (Lemma A.1) for a ∉ spec(W_n) to get det(H_n - aI) = det(W_n - aI) det(I_{2r} + Θ M_n(a)) with M_n(a) = U_n^* G_n(a) U_n, characterizing eigenvalues of H_n outside spec(W_n) (with algebraic multiplicity) as zeros of the 2r × 2r holomorphic secular function F_n(a) = det(I_{2r} + Θ M_n(a)).",
+      "replaceable_local_techniques": [
+        "Using the Weinstein–Aronszajn identity det(I_n + AB) = det(I_{2r} + BA) or Schur complements in place of the matrix determinant lemma.",
+        "Carrying general σ > 0 directly through the resolvent and semicircle transform instead of normalizing to σ = 1 first."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "Bulk Semicircle Law, Noise Spectral Edge, and Stieltjes Transform Convergence (All-Moments Case)",
+      "paper_location": "Section 3.1 (Proposition 3.1), Appendix A.2 (Lemma A.3), Appendix A.3 (Assumption A.6, Lemma A.7)",
+      "description": "Under the auxiliary all-moments Assumption A.6 (with σ = 1), establish almost-sure weak convergence μ_n ⇒ μ_sc (Bai & Silverstein 2010, Theorem 2.5) and transfer it to μ_n^H ⇒ μ_sc via the finite-rank empirical distribution inequality ‖F^{H_n} - F^{W_n}‖_∞ ≤ 2r/n (Lemma A.3 / Bai & Silverstein 2010, Theorem A.43). Obtain almost-sure noise edge convergence ξ_1 → 2 and ξ_n → -2 (Bai & Silverstein 2010, Theorem 5.2). Combine μ_n ⇒ μ_sc with eventual support containment supp(μ_n) ⊂ [-2-ε, 2+ε] against a bounded continuous cutoff f_x agreeing with (t-x)^{-1} on [-2-ε, 2+ε] to prove m_n(x) → m_sc(x) a.s. for every x ∈ ℂ ∖ [-2, 2].",
+      "replaceable_local_techniques": [
+        "Proving μ_n^H ⇒ μ_sc via repeated Cauchy eigenvalue interlacing or Weyl/Courant–Fischer bounds rather than citing Theorem A.43.",
+        "Proving m_n(x) → m_sc(x) on ℂ ∖ [-2, 2] via Montel/Vitali analytic continuation from ℂ_+ or directly from an averaged resolvent bound instead of the C_b(ℝ) cutoff function.",
+        "Deriving ξ_1 → 2 from local semicircle law edge rigidity or direct moment-method spectral norm bounds rather than Bai & Silverstein Theorem 5.2."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Isotropic Resolvent Concentration and Uniform Compact Convergence of Compressed Determinants",
+      "paper_location": "Appendix A.2 (Definition A.4), Appendix A.3 (Proposition A.8, Lemma A.9, Lemma A.10)",
+      "description": "Under Assumption A.6, rescale W_n^{std} = i E_n / √(n-1) so row variances sum to 1, apply the entrywise + isotropic local semicircle law (Erdős et al. 2013b, Theorem 2.3; Bloemendal et al. 2014, Theorem 2.14) and lattice–Lipschitz upgrade (Bloemendal et al. 2014, Remark 2.6) with Borel–Cantelli to get sup_{z ∈ D_n} |w^*(G_n^{std}(z) - m_sc(z)I)v| → 0 a.s. Bridge to fixed x ∈ ℝ ∖ [-2, 2] via z_n = x + i n^{-α} and resolvent identities (and to W_n via ‖W_n^{std} - W_n‖ → 0, and to Im(x) < 0 by Hermitian conjugation) to prove Proposition A.8: w^* G_n(x) v - m_n(x) w^* v → 0 a.s. Apply Proposition A.8 entrywise on a countable dense subset of any compact K ⊂ ℂ ∖ [-2, 2] and upgrade via uniform resolvent Lipschitz bounds and compactness to sup_{a ∈ K} ‖M_n(a) - m_sc(a) I_{2r}‖ → 0 and sup_{a ∈ K} |F_n(a) - F(a)| → 0 a.s. (Lemma A.9). Deduce Lemma A.10: spec(H_n) ∩ K = ∅ for large n a.s. whenever F(a) = det(I_{2r} + m_sc(a) Θ) does not vanish on compact K ⊂ ℝ ∖ [-2, 2].",
+      "replaceable_local_techniques": [
+        "Proving macroscopic isotropic resolvent concentration w^* G_n(x) v → m_sc(x) w^* v at fixed distance dist(x, [-2, 2]) > 0 via direct concentration inequalities (e.g., martingale/Hanson–Wright/McDiarmid or Neumann series expansion for large |x| plus Vitali analytic continuation), which avoids deep local semicircle laws down to η ~ n^{-1+τ}.",
+        "Upgrading pointwise convergence on a countable dense subset of K to uniform convergence on K via Montel/Vitali normal families of uniformly bounded holomorphic functions instead of an explicit η-net and Lipschitz bound.",
+        "Establishing uniform convergence of det(I_{2r} + Θ M_n(a)) via uniform continuity of det on compact matrix balls instead of an explicit Lipschitz constant C_K."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Outlier Multiplicity Counting via Rouché's Theorem, Spectral Exclusion, and Bulk-Edge Sticking (All-Moments Case)",
+      "paper_location": "Appendix B.1, first part (pp. 31–33)",
+      "description": "Analyze F(z) = ∏_{q=1}^r (1 + θ_q m_sc(z))(1 - θ_q m_sc(z)) on (2, ∞): because m_sc is continuous and strictly increasing with range (-1, 0) on (2, ∞), the zeros of F on (2, ∞) are exactly ρ_ℓ^⋆ = ϑ_ℓ + ϑ_ℓ^{-1} (ℓ ∈ [s]) with m_sc(ρ_ℓ^⋆) = -ϑ_ℓ^{-1}, m_sc'(ρ_ℓ^⋆) = (ϑ_ℓ^2 - 1)^{-1} > 0, and exact zero order k_ℓ. Bound spec(H_n) ⊂ [-L, L] for L > 2 + θ_1 using ‖H_n‖ ≤ ‖W_n‖ + θ_1 and ‖W_n‖ → 2. Surround each ρ_ℓ^⋆ by disjoint disks D_ℓ of radius η, apply Lemma A.9 on ∂D_ℓ and Rouché's theorem to F_n and F, and use F_n(z) = det(H_n - zI)/det(W_n - zI) plus Hermiticity of H_n to conclude each open interval I_ℓ = (ρ_ℓ^⋆ - η, ρ_ℓ^⋆ + η) contains exactly k_ℓ eigenvalues of H_n counted with multiplicity for large n a.s. Exclude all other eigenvalues from K_ε = [2+ε, L] ∖ ⋃_{ℓ=1}^s I_ℓ via Lemma A.10, yielding λ_{p_ℓ+a} ∈ I_ℓ and λ_{m+1} ≤ 2 + ε. Combine μ_n^H ⇒ μ_sc with μ_sc((2-ε, ∞)) > 0 to guarantee at least m + k eigenvalues in (2-ε, ∞) for large n, giving 2 - ε ≤ λ_{m+k} ≤ λ_{m+1} ≤ 2 + ε. Send η, ε ↓ 0 along countable sequences to prove Theorem 3.2 under Assumption A.6.",
+      "replaceable_local_techniques": [
+        "Counting the k_ℓ real eigenvalues in I_ℓ via real Hermitian monotonicity of M_n(x) (since M_n'(x) = U_n^* G_n(x)^2 U_n ≻ 0 on (2+ε, ∞), using Sylvester's law of inertia / eigenvalue crossing counts) or contour integration of Tr(G_n^H(z) - G_n(z)) = F_n'(z)/F_n(z) instead of Rouché's theorem.",
+        "Deriving the lower bound liminf λ_{m+k} ≥ 2 via Cauchy interlacing against the undeformed noise eigenvalues ξ_{m+k+r} → 2 (from μ_n ⇒ μ_sc) instead of directly applying Portmanteau to μ_n^H ⇒ μ_sc."
+      ]
+    },
+    {
+      "pillar_id": "P5",
+      "name": "Extension from All Moments to Finite Fourth Moment via Variance-Preserving Truncation and Weyl Perturbation",
+      "paper_location": "Appendix A.4 (Lemma A.11, pp. 30–31) and Appendix B.1, final paragraph (p. 33)",
+      "description": "Under Assumption 2.1 (normalized to σ = 1), for all sufficiently large integers L construct bounded, centered, unit-variance entries ε^{(L)} = (σ/s_L)(ε 1_{|ε|≤L} - E[ε 1_{|ε|≤L}]) applied to the entire infinite array, with L^4 convergence implying s_L → σ > 0 and τ_L = ‖ε - ε^{(L)}‖_{L^2} → 0 as L → ∞. Apply the complex Hermitian Bai–Yin theorem (Bai 1999, Theorem 2.12) to the zero-diagonal Hermitian difference matrix W_n - W_n^{(L)} (whose upper-triangular entries are i.i.d. centered with variance τ_L^2 and finite fourth moment) and use spectral symmetry to get d_{n,L} = ‖W_n - W_n^{(L)}‖ → 2τ_L a.s. simultaneously for all large integers L. Because each H_n^{(L)} = W_n^{(L)} + i S_n satisfies Assumption A.6 with identical variance and signal, its eigenvalues λ_q^{(L)} converge a.s. to the same stated limits ℓ_q. On the countable intersection of probability-one events across all L and all indices q, Weyl's inequality |λ_q - ℓ_q| ≤ d_{n,L} + |λ_q^{(L)} - ℓ_q| yields limsup_{n→∞} |λ_q - ℓ_q| ≤ 2τ_L; letting L → ∞ concludes the proof.",
+      "replaceable_local_techniques": [
+        "Citing Bai & Silverstein (2010, Theorem 5.2) in place of Bai (1999, Theorem 2.12), or using any upper bound limsup_{n→∞} ‖W_n - W_n^{(L)}‖ ≤ C τ_L (the sharp constant 2 is unnecessary).",
+        "Truncating without exact variance renormalization (allowing the truncated variance s_L^2 → σ^2 to shift the truncated limits ℓ_q^{(L)} → ℓ_q continuously as L → ∞).",
+        "Proving Weyl's inequality directly from the Courant–Fischer min-max theorem (Lemma A.2)."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "Bai and Silverstein (2010), Theorem 2.5",
+      "role_in_proof": "Establishes almost-sure weak convergence of the empirical spectral distribution μ_n of the Hermitianized noise matrix W_n = i E_n / √n to the semicircle law μ_sc (Proposition 3.1 and Lemma A.7).",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Bai and Silverstein (2010), Theorem 5.2",
+      "role_in_proof": "Establishes almost-sure convergence of the extreme eigenvalues ξ_1 → 2 and ξ_n → -2 (spectral norm ‖W_n‖ → 2) under Assumption A.6 (Lemma A.7(i)).",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Bai and Silverstein (2010), Theorem A.43",
+      "role_in_proof": "Deterministic rank inequality ‖F^Q - F^R‖_∞ ≤ n^{-1} rank(Q - R) for Hermitian matrices, used to deduce μ_n^H ⇒ μ_sc from μ_n ⇒ μ_sc (Lemma A.3, Proposition 3.1, Lemma A.7).",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Erdős, Knowles, Yau, and Yin (2013b), Theorem 2.3",
+      "role_in_proof": "Provides the local semicircle law for a general class of Hermitian random matrices with independent entries (covering purely imaginary off-diagonal entries with E[H_{ij}^2] ≠ 0 and zero diagonal after √(n-1) scaling), serving as input to Proposition A.8.",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Bloemendal, Erdős, Knowles, Yau, and Yin (2014), Theorem 2.14 and Remark 2.6",
+      "role_in_proof": "Theorem 2.14 supplies the isotropic local semicircle law |w^*(G_n^{std}(z) - m_sc(z)I)v| ≺ √(Im m_sc(z)/(nη)) + (nη)^{-1} uniformly on D_n(τ, L) for deterministic unit vectors v, w; Remark 2.6 provides the lattice–Lipschitz upgrade to a simultaneous supremum tail bound over z ∈ D_n (Proposition A.8).",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Bai (1999), Theorem 2.12",
+      "role_in_proof": "Complex Hermitian Bai–Yin theorem giving λ_1(W_n - W_n^{(L)}) → 2τ_L almost surely for centered i.i.d. upper-triangular entries with second absolute moment τ_L^2 and finite fourth moment (Lemma A.11).",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Matrix determinant lemma, resolvent identities, and Weyl's eigenvalue perturbation inequality (via Courant–Fischer min-max, Lemma A.2)",
+      "role_in_proof": "Linear-algebraic reductions: det(H_n - aI) = det(W_n - aI) det(I_{2r} + Θ M_n(a)) (Lemma A.1), Lipschitz/perturbation bounds on resolvents (Proposition A.8, Lemma A.9), and |λ_q - λ_q^{(L)}| ≤ ‖H_n - H_n^{(L)}‖ (Appendix B.1).",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Rouché's theorem, Borel–Cantelli lemma, and Portmanteau theorem for weak convergence",
+      "role_in_proof": "Standard complex-analytic and probabilistic tools: Borel–Cantelli upgrades tail bounds on D_n to a.s. convergence (Proposition A.8); Rouché's theorem counts the k_ℓ zeros of F_n in D_ℓ with multiplicity (Appendix B.1); Portmanteau/weak convergence yields Stieltjes transform limits (Lemma A.7(ii)) and the lower bound λ_{m+k} ≥ 2 - ε (Appendix B.1).",
+      "depth": "standard_classical_tool"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "Cross-reference typo in Proposition A.8 (Appendix A.3, p. 28): the text states 'We now prove (14) using this estimate, beginning with the real case,' whereas equation (14) is the definition of W_n^{std} and G_n^{std}(z), not the unnumbered claim w^* G_n(x) v - m_n(x) w^* v → 0 of Proposition A.8.",
+    "Closed vs. open interval typo in Appendix B.1 (p. 32): D_ℓ = {z ∈ ℂ : |z - ρ_ℓ^⋆| ≤ η} is defined as a closed disk, yet the text writes I_ℓ = D_ℓ ∩ ℝ = (ρ_ℓ^⋆ - η, ρ_ℓ^⋆ + η). Strictly, D_ℓ ∩ ℝ is closed, whereas the open interval int(D_ℓ) ∩ ℝ = (ρ_ℓ^⋆ - η, ρ_ℓ^⋆ + η) is what is required both because Rouché's theorem excludes zeros on ∂D_ℓ and so that K_ε = [2+ε, L] ∖ ⋃_{ℓ=1}^s I_ℓ is compact when invoking Lemma A.10.",
+    "Omitted infinite-array coupling in Assumption A.6 (Appendix A.3, pp. 26–27): Assumption A.6 states only that for each n ≥ 1, E_n has i.i.d. upper-triangular entries with distribution ν, omitting the nested infinite-array coupling across n assumed in Bai & Silverstein (2010, Theorems 2.5 and 5.2) when Lemma A.7 cites those theorems. This is benign for Theorem 3.2 because the truncated matrices E_n^{(L)} in Lemma A.11 are explicitly drawn from a single infinite array (and under finite moments of all orders the a.s. limits also hold under arbitrary coupling via Borel–Cantelli).",
+    "Minor notational/edge-case imprecisions: (i) Equation (15) in Proposition A.8 appends '→ 0' directly to a stochastic domination relation ≺, and Proposition A.8 leaves the n-dependence of unit vectors v, w ∈ ℂ^n and the requirement n ≥ 2 (for W_n^{std} = i E_n / √(n-1)) implicit; (ii) Lemma A.7(ii) tests weak convergence on f_x ∈ C_b(ℝ) with complex-valued f_x(t) = (t-x)^{-1} on I_ε for x ∈ ℂ ∖ [-2, 2] (implicitly applying real C_b(ℝ) to real and imaginary parts); (iii) Appendix B.1 assumes existence of disks D_ℓ containing no complex zeros of F other than ρ_ℓ^⋆ without explicitly noting isolatedness of zeros of holomorphic F (or that F has no non-real zeros); (iv) the wording 'Fix L > 2 + θ_1' in Appendix B.1 implicitly assumes r ≥ 1 (if r = 0 is included, one takes L > 2)."
+  ]
+}

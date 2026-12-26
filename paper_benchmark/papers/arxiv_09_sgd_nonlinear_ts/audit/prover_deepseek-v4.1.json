@@ -1,0 +1,140 @@
+{
+  "paper_id": "arxiv09",
+  "paper_label": "arXiv 09",
+  "target_theorem": "Theorem 1",
+  "system": "Statopia Prover + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 2,
+    "lines_per_min": 78.6
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 12654,
+    "custom_axiom_count": 2,
+    "custom_axioms_transitive_closure": [
+      "ExternalRevision_eda2d2c9c6d67746b350100524d19e05124702bef99f67dd476e66f0db63f46b.citation",
+      "ext_pinelis_2015_proposition_1_8_parts_i_and_v_6515c10a"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Jiaqi Li, Zhipeng Lou, Stefan Richter, and Wei Biao Wu (2026), Theorem 1 (Geometric moment contraction)",
+    "candidate_id": "cand_K",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Base.lean:92-148 declares a private interface stub `Theorem_1` with `sorry`, while Main.lean:9-123 provides the compiled, sorry-free `theorem Theorem_1` (standard interface/proof separation).",
+          "evidence": "Base.lean:92-148; Main.lean:9-123"
+        },
+        {
+          "summary": "Positivity `0 < gammaBound p μ Lp` and the unique-root characterization `{γ | 0 < γ ∧ (1 + γ*L)^p = 1 + p*γ*L + p*μ*γ} = {gammaBound p μ L}` for `p ≥ 2` are proved in `step_size_range_926af468` (transitively invoked by `Theorem_1`) rather than repeated as explicit conjuncts in `Theorem_1`'s conclusion, mirroring the paper where unique-root existence precedes Theorem 1.",
+          "evidence": "Main.lean:36-63; ProvedNodes/Node_3141777471_926af468_c0b1e94b.lean:13-22; ProvedNodes/Node_861659400_8d4382f0_96ec20ab.lean:109"
+        },
+        {
+          "summary": "Clause 4 states the p ≥ 2 O(γ) stationary deviation directly for any stationary law `π'` (`eLpNorm (fun y => y - θs) (ofReal p) π' ≤ ofReal (sqrt (C * γ'))`) rather than indexing by `θ_k°(γ')`; by stationarity `π'` is identically the marginal law of `θ_k°(γ')` for every k ≥ 0, making the two statements mathematically equivalent.",
+          "evidence": "Main.lean:57-63; ProvedNodes/Node_2390799583_508307ea_7807623b.lean:331-428"
+        },
+        {
+          "summary": "Generalizes the data sample space from scalar ℝ in paper eq. (9) to an arbitrary measurable space `{𝒳 : Type*} [MeasurableSpace 𝒳]` and explicitly includes standard Mathlib integrability hypotheses `hg_int` and `hgrad_int` so Bochner integrals `∫ g` and `meanGrad` are well-defined without hitting the 0-default.",
+          "evidence": "Main.lean:11-23"
+        },
+        {
+          "summary": "Uses two verified `DomainLib` lemmas (`cauchy_complete_eLpNorm` and `measure_eq_integral_indicator`) without introducing any custom axioms.",
+          "evidence": "ProvedNodes/Node_1288227036_136008da_2eab86bd.lean:454; ProvedNodes/Node_2390799583_508307ea_7807623b.lean:682"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All definitions in Base.lean:16-83 (`Vec`, `meanGrad`, `sgdUpdate`, `sgdIterFrom`, `sgdIter`, `liftX`, `pushForwardStep`, `IsStationary`, `WeakConvergesToMeasure`, `pMoment`, `gammaBound`, `rhoPow`, `rhoVal`) are faithful, non-circular textbook definitions with zero hardcoded conclusions or intermediate theorems; Vocabulary.lean:1-4 adds no definitions.",
+        "Every hypothesis of `Theorem_1` (Main.lean:10-35) is actively used in the proof: `hd` establishes `μ ≤ Lp` via a unit vector in `Node_624134299_119b3b38_99f9a083.lean:42-93` and `Node_861659400_8d4382f0_96ec20ab.lean:83-108`; `g`, `hg_diff`, `hg_grad`, `hg_int`, and `hθs_min` are used in `theta_s_first_order_mean_grad_zero_3d5b195f` (Main.lean:117-119) to prove `meanGrad dataDist gradG θs = 0` for Clause 4; `hX_indep`, `hX_meas`, `hX_law` drive stationary existence, uniqueness, weak convergence, and coupling (Main.lean:71-114); `hμ_conv`, `hp`, `hp_moment`, and `hL_lip` govern contraction, anchor finiteness, and the O(γ) constant.",
+        "The theorem is non-vacuous (e.g., satisfied by the deterministic quadratic `g θ x = ‖θ‖^2 / 2`, `gradG θ x = θ`, `θs = 0`, `μ = Lp = 1` for all `d ≥ 1` and `p > 1`), and `step_size_range_926af468` proves `0 < gammaBound p μ Lp` so the step-size range `0 < γ < gammaBound p μ Lp` is always nonempty."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ext_pinelis_2015_proposition_1_8_parts_i_and_v_6515c10a",
+        "location": "ExternalNodes/Node_6515c10a3b2a6920f75d.lean:30-55",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithfully formalizes Pinelis (2015), Proposition 1.8 parts (i) and (v), explicitly cited in Supplement Appendix C.1 (p. 15) and paper_spec.json. For all 1 < p < 2, asserts existence/uniqueness of the maximizer x_p ∈ (0, 1) of ℓ(x) = (1 - x)^p - x^p + p x^(p-1), sharp lower/upper bounds cLow1, cLow2 < ℓ(x_p) < cUp1, cUp2, and ℓ(x) ≤ ℓ(x_p) < 2^(2-p). Verified analytically and numerically across (1, 2); all rpow bases and denominators are strictly positive on 1 < p < 2, 0 < x < 1. Invoked at ProvedNodes/Node_2095220093_3a743607_50f429a1.lean:116 with `p hp1 hp2` (`1 < p < 2`)."
+      },
+      {
+        "name": "ExternalRevision_eda2d2c9c6d67746b350100524d19e05124702bef99f67dd476e66f0db63f46b.citation",
+        "location": "ExternalNodes/Node_6731a8a286bacdd6fa65.lean:19-33",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithfully formalizes the Hilbert-space / ℝ^d one-step martingale L_p-norm inequality ‖A + B‖_p^2 ≤ ‖A‖_p^2 + (p - 1)‖B‖_p^2 for p ≥ 2 (Rio 2009 / Pinelis 1994 Prop. 2.1), explicitly cited in Supplement Appendix C.1 eq. (55) and paper_spec.json. All required hypotheses are present: d > 0, mG ≤ mF, probability measure P on (Ω, mF) (ensuring SigmaFinite (P.trim hmG) so P[B|mG] is the genuine conditional expectation), p ≥ 2, mG-measurable A, mF-measurable B, MemLp A (ofReal p) P and MemLp B (ofReal p) P (ensuring all three ‖·‖^p Bochner integrals are genuine and finite), and P[B|mG] =ᵐ[P] 0. Soundly satisfied at call site ProvedNodes/Node_861659400_8d4382f0_96ec20ab.lean:524-530 on μP = π.prod ν with mG = comap Prod.fst and Fubini-verified conditional mean zero."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Well-posedness of γ(p) and strict contraction 0 ≤ ρ_{γ,p}^p < 1 proved in ProvedNodes/Node_3141777471_926af468_c0b1e94b.lean (existence and uniqueness of positive root γ(p) for p ≥ 2 and 0 < γ(p) for all p > 1), Node_1464567146_ff63e607_bf980e14.lean, Node_1954291743_29758ec4_60d5512b.lean, Node_3045915189_353b11ca_928a7a5d.lean, and Node_624134299_119b3b38_99f9a083.lean.",
+        "P2: Dimension-free Euclidean L_p-power expansion inequalities (Lemma 1) proved in ProvedNodes/Node_1388174277_1186b142_a3da0e80.lean and Node_590791680_75af0bb1_81aabfc0.lean (p ≥ 2), and in Node_2095220093_3a743607_50f429a1.lean (1 < p < 2 via Pinelis Prop. 1.8) as well as directly in Node_2640405611_e1a76690_5a575e56.lean.",
+        "P3: One-step L_p-contraction (eqs. (12)–(13)) proved for all p > 1 in ProvedNodes/Node_2327240419_628710c4_5b3d355e.lean, Node_1226262812_8dc5ee99_0bfc0548.lean, Node_4092322258_f03c880c_cd2d18de.lean, Node_2640405611_e1a76690_5a575e56.lean, Node_3591603567_9c40bb66_7ef14534.lean, Node_996111575_5c9dda18_b5a28315.lean, and Node_624134299_119b3b38_99f9a083.lean.",
+        "P4: Multi-step contraction, backward-iteration L_p-Cauchy convergence, unique stationary distribution π_γ with finite p-th moment, quenched weak convergence, and GMC coupling bound (14) proved completely from scratch (without axiomatizing Wu & Shao 2004 or Diaconis & Freedman 1999) in ProvedNodes/Node_1235189610_1c750baa_d3333001.lean, Node_613565485_396d7b9d_c07b803a.lean, Node_3004195637_e9339f65_5f192277.lean, Node_1288227036_136008da_2eab86bd.lean, Node_4003513930_e3444c60_9c9d16cd.lean, Node_2357758723_3f793493_0d760080.lean, Node_1870539028_5be49c40_a1b9ffd2.lean, Node_2390799583_508307ea_7807623b.lean, Node_3970382865_2dfa5d84_52674bff.lean, Node_3254118354_d76b1c75_a6432ed6.lean, and Node_976208154_46ead592_92e5480a.lean.",
+        "P5: First-order optimality m(θ*) = 0 and asymptotic O(γ) stationary L_p deviation bound for p ≥ 2 proved in ProvedNodes/Node_3555365622_3d5b195f_f147bb7d.lean and ProvedNodes/Node_861659400_8d4382f0_96ec20ab.lean."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "In P1, proves existence and uniqueness of γ(p) for p ≥ 2 via derivative at 0, IVT, and strict convexity of rpow (and proves 0 ≤ rhoPow via weighted AM-GM / Young / Bernoulli inequalities) instead of the paper's integral formula for h_p(u).",
+          "evidence": "ProvedNodes/Node_3141777471_926af468_c0b1e94b.lean:155-484; Node_1464567146_ff63e607_bf980e14.lean:69-165; Node_1954291743_29758ec4_60d5512b.lean:33-195"
+        },
+        {
+          "summary": "In P2/P3 for p ≥ 2, proves Lemma 1(i) via convexity of t ↦ t^(p/2) on [(‖x‖-‖y‖)^2, (‖x‖+‖y‖)^2] and proves the remainder expectation bound via concavity/Jensen's inequality on u ↦ (1 + u^(1/p))^p - 1 - p u^(1/p) (and tangent majorization) instead of orthogonal decomposition and the double-integral + Hölder argument; for 1 < p < 2 in Clause 1's path, also gives a self-contained elementary proof of the pointwise bound.",
+          "evidence": "ProvedNodes/Node_1388174277_1186b142_a3da0e80.lean:119-280; Node_2327240419_628710c4_5b3d355e.lean:151-480; Node_1226262812_8dc5ee99_0bfc0548.lean:110-285; Node_2640405611_e1a76690_5a575e56.lean:73-394"
+        },
+        {
+          "summary": "In P4, gives a self-contained proof of backward-iteration L_p-Cauchy convergence, stationarity, quenched weak convergence, and uniqueness among all probability measures (via characteristic functions / dominated convergence on Markov-operator iterates) instead of axiomatizing Wu & Shao (2004) and Diaconis & Freedman (1999).",
+          "evidence": "ProvedNodes/Node_3004195637_e9339f65_5f192277.lean:13-963; Node_2390799583_508307ea_7807623b.lean:13-938; Node_3970382865_2dfa5d84_52674bff.lean:14-649"
+        },
+        {
+          "summary": "In P5, bounds the deterministic drift term pointwise via ‖A z‖^2 ≤ (1 - 2γμ + γ^2 L^2)‖z.1 - θs‖^2 and solves the stationary fixed-point inequality directly in one step instead of using the paper's intermediate Minkowski split and geometric series summation.",
+          "evidence": "ProvedNodes/Node_861659400_8d4382f0_96ec20ab.lean:620-677, 898-969"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Nonnegativity and possible degeneracy ρ_{γ,p} = 0 (paper states ρ_{γ,p} ∈ (0, 1) without verifying ρ_{γ,p}^p ≥ 0 or allowing ρ_{γ,2} = 0 at μ = L_2, γ = 1/μ)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Domain and sign omissions in Lemma 1(i) (R > 2δ, p = 2, f(u) ≥ 0, and x = 0 convention)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor exponent typo in the double-integral step (stating p > 1 before p ≥ 2 double integral and Hölder requiring p > 2)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Algebraic typo in the Hölder reduction eq. (52) for p' ∈ (0, p)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Incorrect equation cross-references to (8) on Supplement p. 17 when deducing finite p-th moment and GMC bound (14)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Implicit interchange of differentiation and expectation for m(θ*) = 0 and scalar-X notation in eq. (9)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Technical gaps in the 'Moreover' O(γ) clause and proof (asymptotic γ → 0+ threshold, faulty intermediate Minkowski split, conditional zero-mean Hilbert-space Rio/Pinelis inequality, and '=' vs '≤')",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_K is a complete, sorry-free, mathematically sound, and highly faithful Lean 4 formalization of Theorem 1 of Li et al. (2026) across both moment regimes (1 < p < 2 and p ≥ 2) and all four mandatory clauses with exact uniformity quantifiers and zero dead hypotheses. Its only two custom axioms faithfully formalize the paper's legitimate external citations (Pinelis 2015 Prop. 1.8 and the Hilbert-space Rio 2009 / Pinelis 1994 martingale L_p inequality) with full mathematical and call-site soundness, while all five macro proof pillars (including a completely self-contained proof of Pillar P4 and rigorous fixes for every paper gap) are genuinely verified."
+  }
+}

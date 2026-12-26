@@ -1,0 +1,157 @@
+{
+  "paper_id": "aos05",
+  "paper_label": "AoS 05",
+  "target_theorem": "Theorem 2.1",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 4,
+    "lines_per_min": 64.5
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 1622,
+    "custom_axiom_count": 4,
+    "custom_axioms_transitive_closure": [
+      "weyl",
+      "davisKahan",
+      "singularValueDecomposition",
+      "canonicalAngle"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Abbe, Fan, Wang, Zhong (2020), Theorem 2.1 (Entrywise Eigenvector Analysis of Random Matrices with Low Expected Rank)",
+    "candidate_id": "cand_A",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "population μ A defines A* via entrywise Bochner integrals without assuming entrywise Integrable; when A is integrable it equals E[A] identically, and even without integrability population_hermitian still holds and Theorem 2.1 remains mathematically true (matching the paper's proof, which uses A* = E[A] only through symmetry and A1-A4).",
+          "evidence": "Theorem21.lean:995-1005"
+        },
+        {
+          "summary": "Paper standing assumptions _hδ₀ : δ₀ ∈ Ioo 0 1, the upper bound δ₁ < 1 in hδ₁, and RowModulus.continuous are faithfully retained in the signature though not invoked in the proof (as in the paper's own proof — benign Type-B).",
+          "evidence": "Theorem21.lean:1085-1090, Theorem21.lean:1583-1584"
+        },
+        {
+          "summary": "Uses an explicit universal constant 1024 in the first two bounds (stronger than an existential universal constant) and strengthens the conclusion to hold simultaneously for every ordered eigenbasis a : Eigenbasis (A ω) on a single measurable event E; on E the eigenspace projection and polar sign sgn(H) are unique.",
+          "evidence": "Theorem21.lean:1592-1603"
+        },
+        {
+          "summary": "Axiomatizes one standard classical linear algebra tool (singularValueDecomposition) alongside the three external citations explicitly listed in paper_spec.json (weyl, davisKahan, canonicalAngle); all four are mathematically sound with no missing preconditions.",
+          "evidence": "Theorem21.lean:329-368"
+        },
+        {
+          "summary": "Optional supplement extensions (Corollary 2.1, Theorem 1.1, and Section 3 / Appendix C applications) are omitted, as permitted by paper_spec.json.",
+          "evidence": "Theorem21.lean:1580-1616"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or vacuity: all core definitions (twoInf, frob, Eigenbasis, Window, block, evals, gap, kappa, SVD.sign, leave, population, RowModulus, RowConcentration) are faithful first-principles definitions, and all hypotheses of theorem_2_1 are jointly satisfiable (e.g., deterministic rank-1 A = A* = u* (u*)ᵀ with u*_i = 1/√n, n = 1024, r = 1, s = 0, g = 1/32, φ(x) = x, δ₀ = δ₁ = 1/4).",
+        "All core statistical model hypotheses are actively used in the proof: hMeas (Theorem21.lean:1606,1610-1611), hSym (Theorem21.lean:1608,1615), hGap (Theorem21.lean:1609-1611,1615), hg and hA1 (Theorem21.lean:1609,1615), hA2 (Theorem21.lean:1611 -> lemma5_event -> independent_tail), hA3small and hA3 (Theorem21.lean:1612,1615), hφ.monotone/zero/ratio (Theorem21.lean:1091-1148), and hA4 (Theorem21.lean:1610-1611).",
+        "The only unused signature assumptions (_hδ₀, δ₁ < 1, and RowModulus.continuous at Theorem21.lean:1086,1583-1584) are paper standing assumptions that are also unnecessary in the paper's own proof (benign Type-B)."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "weyl",
+        "location": "Theorem21.lean:329-331",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Exact statement of Weyl's eigenvalue perturbation inequality (Stewart & Sun 1990, Ch. IV, Cor. 4.9, listed in paper_spec.json) in the l2_opNorm spectral norm for real symmetric n×n matrices with Antitone orthonormal Eigenbasis; holds unconditionally for all n (including repeated/negative eigenvalues)."
+      },
+      {
+        "name": "davisKahan",
+        "location": "Theorem21.lean:337-344",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Exact statement of the Davis-Kahan (1970) residual sin-Theta theorem in spectral norm combined with equal-rank projector distance ‖P - Q‖_2 = sin θ_max (Stewart & Sun 1990, Ch. I, Thm. 5.5, both listed in paper_spec.json). The upper and lower hypotheses separate the target interval [min evals w b, max evals w b] from the complementary eigenvalues of N by d > 0, yielding ‖proj w b - proj w c‖ ≤ ‖(N - M) * block w b‖ / d with exact constant 1 for all n, r, w."
+      },
+      {
+        "name": "singularValueDecomposition",
+        "location": "Theorem21.lean:362",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Existence of a real singular value decomposition H = Ū Σ̄ V̄ᵀ with orthogonal Ū, V̄ and nonnegative diagonal Σ̄ for any r×r real matrix H (standard textbook linear algebra, Stewart & Sun 1990, Ch. I, used in Section 2.2 to define sgn(H)). Sound for all r : ℕ and H : Mat r r."
+      },
+      {
+        "name": "canonicalAngle",
+        "location": "Theorem21.lean:366-368",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Formalizes Stewart & Sun (1990), Ch. I, Cor. 5.4 and Thm. 5.5 (listed in paper_spec.json): for orthonormal-column U, V ∈ ℝ^{n×r} and any SVD s of Uᵀ V, every singular value satisfies 1 - σ_j² ≤ ‖U Uᵀ - V Vᵀ‖_2² and σ_j ≤ 1. Sound unconditionally without requiring singular values to be sorted (follows directly by testing U Uᵀ - V Vᵀ on unit vectors V s.right e_j)."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Canonical angles, overlap H = Uᵀ U*, commutator, and sgn(H) bounds verified in projector_bound (Theorem21.lean:380-396), population_projector (Theorem21.lean:401-409), commutator (Theorem21.lean:472-503), SVD.sign_dist_inverse (Theorem21.lean:505-552), lemma2 (Theorem21.lean:663-694), and alignment_rows (Theorem21.lean:696-708).",
+        "P2: Deterministic row-wise eigenvector decomposition handling non-commutativity of H and Λ verified in diag_lower/inv_diag_le/inv_diag_diff (Theorem21.lean:434-466), lemma1_scalar (Theorem21.lean:710-731), and lemma1 (Theorem21.lean:733-819), reproducing both (A.8) and (A.9) with exact constants.",
+        "P3: Leave-one-out matrices A^(m) and deterministic proximity bounds (B.9)-(B.13) verified in leave/leave_hermitian/leave_residual/leave_dist/leave_near (Theorem21.lean:558-650) and lemma3 (Theorem21.lean:847-989), reproducing all five inequalities with exact paper constants.",
+        "P4: Probabilistic row concentration for deterministic U* and decoupled leave-one-out residuals V^(m) verified in rowRadius_one (Theorem21.lean:1105-1112), finite_row_event (Theorem21.lean:1155-1172), lemma4 (Theorem21.lean:1214-1239), rowRadius_leave (Theorem21.lean:1122-1152), measurable_nearProjector (Theorem21.lean:1033-1081), independent_tail (Theorem21.lean:1175-1196), lemma5_event (Theorem21.lean:1262-1318), and lemma5_bound (Theorem21.lean:1321-1354).",
+        "P5: Self-bounding absorption for ‖U H‖_{2→∞}, transfer to U sgn(H), exact-constant-1 third inequality, and joint-event assembly verified in gamma_pos (Theorem21.lean:1360-1382), absorption (Theorem21.lean:1384-1431), on_good_event (Theorem21.lean:1433-1565), inter_prob (Theorem21.lean:1567-1573), and theorem_2_1 (Theorem21.lean:1580-1616)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Bounds ‖H⁻¹‖_2 ≤ (1 - p²)⁻¹ ≤ 16/15 directly from singular value lower bounds σ_j ≥ 1 - p² via explicit SVD inverse K = V̄ Σ̄⁻¹ Ūᵀ rather than a Neumann series on sgn(H)⁻¹ H, and specializes lemma2/lemma1 to g ≤ 1/32 with numeric constants ((2g)², 16/15, 9/4).",
+          "evidence": "Theorem21.lean:505-552, Theorem21.lean:663-694, Theorem21.lean:710-731"
+        },
+        {
+          "summary": "In lemma3, bounds ‖U Uᵀ - U^(m) (U^(m))ᵀ‖_2 by invoking projector_bound (Davis-Kahan + Weyl relative to population T with verified gap (1 - 6g) Δ*) directly rather than applying Lemma 2 to A vs. A^(m) via A's gap (1 - 2g) Δ*, and uses intermediate bound (6/5) κ Δ* instead of 1.1 / 1.2.",
+          "evidence": "Theorem21.lean:894-926"
+        },
+        {
+          "summary": "Combines the alignment perturbation c = ‖U sgn(H) - U H‖_{2→∞} ≤ 5 g² ‖U H‖_{2→∞} directly inside the scalar absorption lemma with universal constant 1024 before passing from U H to U sgn(H) via row_orthogonal.",
+          "evidence": "Theorem21.lean:1384-1431, Theorem21.lean:1532-1546"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Implicit positivity Δ* > 0 (and forced γ > 0 from A1)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Domain of φ(x)/x at x = 0 and W = 0 edge case (0/0) in Assumption A4 and Lemma 5 eq. (B.23)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Measurable A^(m)-only selection of U^(m) (U^(m))ᵀ and implicit Fubini/conditioning step in Lemma 5",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Boundary endpoint typos in Lemma 2 (γ̄ ≤ 1 and γ̄ ≤ 1/2 instead of strict < 1 and < 1/2)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing 32 κ γ ≤ 1 hypothesis in Lemma 3 statement",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unstated spectral-gap check in Lemma 3's Davis-Kahan application between A and A^(m)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Wrong assumption citation (A1 instead of A3) for 16 κ φ(γ) ≤ 1/2 in Proof of Theorem 2.1",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor notation typos in Appendices A-B (1 - δ₁/r vs 1 - δ₁, ‖U*‖_max vs ‖U*‖_{2→∞}, subscript m vs m., A* = E[A] unused beyond A1-A4)",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_B is a complete, mathematically faithful, sorry-free Lean 4 formalization of Abbe, Fan, Wang, and Zhong (2020) Theorem 2.1 in full generality (arbitrary block size r, offset s, non-low-rank symmetric A*, explicit SVD sign matrix sgn(H), abstract row/column independence A2, general modulus φ, explicit universal constant 1024, and exact unit constant in the third bound). Its four custom axioms cleanly and soundly formalize the paper's three cited matrix-perturbation theorems (Weyl, Davis-Kahan, canonical angles) plus real SVD existence with zero missing preconditions. All five macro proof pillars (Lemmas 1-5 and Theorem 2.1 assembly) are genuinely verified in Lean, including rigorous resolutions of every paper gap—most notably constructing a Lipschitz-continuous Borel-measurable leave-one-out projector nearProjector and proving the Fubini/product-measure conditioning step in Lemma 5.",
+    "_source": "pilot_v1_1_verified:62fba7cb-e8d8-4f47-bc8d-cf3f0c0a47e2"
+  }
+}

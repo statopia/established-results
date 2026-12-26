@@ -1,0 +1,141 @@
+{
+  "paper_id": "arxiv01",
+  "paper_label": "arXiv 01",
+  "target_theorem": "Theorem 1",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 4,
+    "lines_per_min": 45.2
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 58042,
+    "custom_axiom_count": 4,
+    "custom_axioms_transitive_closure": [
+      "ext_dirksen_s_mixed_tail_chaining_bound_21_theorem_3_d7613c49",
+      "ext_gaussian_majorizing_measure_theorem_as_recalled_c83676eb",
+      "ext_lemma_3_of_cordero_erausquin_fradelizi_and_4e38c0b2 (child Subtask_ref)",
+      "ext_prekopa_s_marginal_log_concavity_theorem_32_6515c10a (child Subtask_ref)"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Victor Chernozhukov, Denis Chetverikov, Kengo Kato, and Yuta Koike (2026), Theorem 1 (Unrestricted covariance)",
+    "candidate_id": "cand_A",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Explicitly includes the implicit positivity/nonnegativity assumptions 0 < n, 0 < p, and 0 <= delta in Theorem_1 (deriving 0 < delta from Sigma j j = 1 inside the proof), avoiding degenerate n = 0 or p = 0 edge cases.",
+          "evidence": "Main.lean:18, Main.lean:177-194"
+        },
+        {
+          "summary": "Allows W and Z to live on separate universe-polymorphic probability spaces (Omega, P) and (OmegaG, Q) and weakens W = sum_i xi_i to a.e. equality W =ᵐ[P] sum_i xi_i, strictly generalizing the single-space formulation.",
+          "evidence": "Main.lean:16-31"
+        },
+        {
+          "summary": "Base.lean declares a private sorry-stub for Theorem_1 and Interfaces/Result_r1_*.lean declare unimported subtask interface stubs, while Main.lean and Subtask_1..Subtask_9 provide the compiled, zero-sorry proof (4 external axioms in transitive closure per machine_facts.json).",
+          "evidence": "Base.lean:28-50, Main.lean:14-1279"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "Definitions theorem1Rectangles (products of Set.OrdConnected subsets of R, capturing all axis-aligned open, closed, half-open, unbounded, singleton, and empty rectangles) and theorem1RectangleDistance (sSup of |P.real (W ⁻¹' A) - Q.real (Z ⁻¹' A)|) in Base.lean:16-26 are faithful textbook definitions with no hardcoded conclusions or formula bypasses.",
+        "The Pi-space norm on Fin p -> R used in ‖xi i ω‖ <= delta and g = ∫ ω, ‖Z ω‖ ∂Q is Mathlib's sup/maximum norm (verified via norm_le_pi_norm in Main.lean:142 and pi_norm_le_iff_of_nonneg in ProvedNodes/Node_3308338647_b1cca575_2884da29.lean:385), matching ‖·‖_∞ in Setup (1).",
+        "Every hypothesis in Theorem_1 (0 < n, 0 < p, 0 <= delta, measurability, iIndepFun xi P, centering, a.s. envelope ‖xi i ω‖ <= delta, W =ᵐ[P] ∑ xi, Sigma = Cov(W), Sigma j j = 1, IsGaussian (Measure.map Z Q), ∫ Z = 0, Cov(Z) = Sigma) is genuinely consumed in Main.lean and the transitively imported subtasks; no core assumption or domain restriction is dead.",
+        "Non-vacuous and fully unrestricted in covariance rank: Mathlib's IsGaussian permits degenerate/singular Gaussian laws (e.g., duplicated coordinates with rank r = 1 < p), and Main.lean:206-224 factors arbitrary PSD Sigma = Gamma * Gammaᵀ of rank r <= p without any nondegeneracy restriction."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ext_dirksen_s_mixed_tail_chaining_bound_21_theorem_3_d7613c49",
+        "location": "ExternalNodes/Node_d7613c4983579c33b2c2.lean:28-51",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithful, mathematically sound formalization of Dirksen (2015) Theorem 3.5 for finite nonempty index sets ([Fintype T], t0 : T), integrable coordinates X_t (ensuring AEStronglyMeasurable and genuine Bochner integrals/probabilities), pseudometrics d1 and d2, and mixed-tail sub-gamma increment bounds. Omitting Nonempty (N k) for k >= 1 inside the infimum for gamma is harmless in ℝ≥0∞ because an empty N k yields ⨅ s : Empty = ⊤, which cannot lower the infimum below admissible finite-valued nets on finite T. Called once in ProvedNodes/Node_3308338647_b1cca575_2884da29.lean:44,218."
+      },
+      {
+        "name": "ext_gaussian_majorizing_measure_theorem_as_recalled_c83676eb",
+        "location": "ExternalNodes/Node_c83676ebf49d8404681a.lean:22-39",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithful, mathematically sound formalization of Talagrand's Gaussian majorizing-measure theorem (Dirksen 2015 Remark 3.3(i)) for finite nonempty index sets ([Fintype T], t0 : T) and measurable centered jointly Gaussian processes (including singular covariances), using E[sup_t Y_t] = E[sup_t (Y_t - Y_{t0})] <= E[sup_t |Y_t - Y_{t0}|] and explicitly requiring (nets k).Nonempty. Called once in ProvedNodes/Node_3308338647_b1cca575_2884da29.lean:45,220."
+      },
+      {
+        "name": "ext_prekopa_s_marginal_log_concavity_theorem_32_6515c10a",
+        "location": "Subtask_6/ExternalNodes/Node_6515c10a3b2a6920f75d.lean:16-27",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithful, mathematically sound formalization of Prékopa (1973) Theorem 6 on EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin q) (1 <= d, 1 <= q) for nonnegative measurable log-concave f with explicit slice integrability (∀ y, Integrable (fun x => f (x, y)) volume), avoiding Bochner integral 0-defaults and 0^0 rpow issues (0 < t < 1). Called once in Subtask_6/ProvedNodes/Node_2654465636_b3040886_04290921.lean:126."
+      },
+      {
+        "name": "ext_lemma_3_of_cordero_erausquin_fradelizi_and_4e38c0b2",
+        "location": "Subtask_4/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:18-31",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithful, mathematically sound formalization of Cordero-Erausquin, Fradelizi, and Maurey (2004) Lemma 3: for 1 <= r, smooth V : E -> ℝ with exp(-V) integrable and positive integral Z, and mu = Z⁻¹ exp(-V) dx, the range of L f = Δf - ⟨∇V, ∇f⟩ (positive Laplacian sign verified via InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis in Subtask_4/ProvedNodes/Node_3458732376_f8dd6507_46b94c4d.lean:84-86) on C_c^2(E) is dense in L_0^2(mu). Holds unconditionally without convexity/Poincaré hypotheses on V (matching supp.txt:8687-8745). Called once in Subtask_4/ProvedNodes/Node_3458732376_f8dd6507_46b94c4d.lean:51."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Support-coordinate reduction, monotone closed-box approximation (ProvedNodes/Node_1877280194_a5776517_667f9b52.lean, Node_1725025250_96f7eb0f_904b64d9.lean, Node_811285190_d36ec21d_b6b4d5de.lean), Lemma C.1 Rademacher boundary estimate (Subtask_2/Main.lean), Lemma 1 bounded-sum and Gaussian intrinsic/logarithmic anti-concentration (Subtask_8/Main.lean), and Lemma C.2 expected-maximum chaining comparison (ProvedNodes/Node_3308338647_b1cca575_2884da29.lean).",
+        "P2: Multinomial logistic smoothing error Lemma 2 (ProvedNodes/Node_927147863_d8b6c78b_ce1a9d91.lean), logistic derivative bounds (Subtask_7/ProvedNodes/Node_2839482363_b72e0a44_37efa151.lean, Node_1679693118_2b3d8d77_d0c414cf.lean), random-threshold exponential/Gamma mixture representations, and Lemma A.1 fixed-width shell averaged derivative bound (Subtask_7/ProvedNodes/Node_2630558324_7863b466_3d48c1b5.lean, Subtask_6/ProvedNodes/Node_750965683_975f9e1c_8b976585.lean).",
+        "P3: Two-stage Slepian + calibrated Bernoulli dropout interpolation Proposition 1 in full relative-moment (s3, s4) generality (Subtask_7/Main.lean), Lemma B.1 seeded interpolation identity (Subtask_5/Main.lean), Lemma B.2 paired translated derivatives via Stein IBP, binomial series, operator-norm bounds, and trace duality (Subtask_9/Main.lean), Lemma B.4 rank-free nuclear-norm matrix estimate via Prékopa contraction, Lemma B.3 single-face relative mean, Gamma mixture, and R^{r+m} perturbation lifting (Subtask_6/Main.lean), and Lemma B.5 Gaussian threshold derivative bound (Subtask_3/Main.lean).",
+        "P4: Middle-interval complementary remainder bounds Lemma G.1 (1D/2D Fourier small-ball bounds and logistic weight concentration in Subtask_1/ProvedNodes/Node_4227059375_07edc576_99ba261d.lean, Node_3126853463_c0260a94_af36d7d8.lean, Node_263990347_d47b94e5_1fc866e7.lean), Lemma G.2 single-face and angular pair remainder bounds with geometric-mean cancellation of nu_{jk} (Subtask_1/Main.lean), and product-space transport to seededRemainder (ProvedNodes/Node_2193989332_94651e26_b7d9b5cb.lean).",
+        "P5: Outer-interval entropy-perturbed heat-equation increment bound Proposition H.1 covering all Steps 1-7 and Conclusion—heat equation, Hoeffding balanced variance-splitting partition + uniform shift shell, Bochner/Brascamp-Lieb variational curvature identity (H.3) via CFM Lemma 3 + mollification, regularized-entropy fixed-point displacement Y(t, x), replacement calculus and curvature absorption, endpoint and 1D regularization error bounds, and paired drift with 2D ridge shell (Subtask_4/Main.lean and Subtask_4/ProvedNodes/*)—plus final Theorem 1 assembly in Main.lean:38-1279."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Lemma 2 (logistic smoothing error) is proved via a direct dyadic shell tail bound (t_k = h (L + k)) rather than the exponential/Gumbel random-threshold mixture (while the random-threshold exponential/Gamma mixture is still proved and used in Lemma A.1 and Lemma B.4); explicitly listed as a replaceable local technique in P2.",
+          "evidence": "ProvedNodes/Node_927147863_d8b6c78b_ce1a9d91.lean:234-446"
+        },
+        {
+          "summary": "Lemma C.2 applies Dirksen's chaining bound and Talagrand's majorizing-measure theorem on T = Fin p anchored at j0 = ⟨0, hp⟩ with triangle-inequality centering rather than the symmetrized (2p + 1)-element index set {0, ±e_1, ..., ±e_p}, yielding the same bound up to an absolute constant.",
+          "evidence": "ProvedNodes/Node_3308338647_b1cca575_2884da29.lean:68-436"
+        },
+        {
+          "summary": "Appendix H Step 3 cites Cordero-Erausquin, Fradelizi, and Maurey [19, Lemma 3] as an external axiom for C_c^2 density of ran(L) in L_0^2(mu) and proves the C_c^2-to-C_c^∞ mollification step, rather than reproving the paper's self-contained cutoff-and-mollification density argument; explicitly listed as a replaceable local technique in P5.",
+          "evidence": "Subtask_4/ProvedNodes/Node_3458732376_f8dd6507_46b94c4d.lean:48-51,154"
+        },
+        {
+          "summary": "In the final assembly, the middle-interval increment |Pa tu - Pa tl| is bounded via the Mean Value Theorem applied to ant(t) ± Pa(t) using an explicit elementary antiderivative ant(t) of the Lemma G.2 bound rather than Bochner integration of |deriv Pa|.",
+          "evidence": "Main.lean:872-960"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Minor implicit positivity assumptions in Setup (1) and Theorem 1 (n >= 1, p >= 1, delta > 0 not written explicitly in Theorem 1).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor implicit hypothesis in Lemma 1 relying on the ambient Section 2.1 opposite-pair unit-normal setup (m = 2p, u_{p+j} = -u_j, L = log(e p)).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor expositional compression in Section 2.1 stating the reduction from general axis-aligned rectangles R to bounded closed rectangles in one sentence ('follows by monotone approximation').",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor notational compression in Lemma B.4 writing E[b_j(G)] <= C h kappa for the joint expectation over (V_0, G).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor constant-threshold wording in Proposition H.1 writing 'A >= 8 is sufficiently large' while the Conclusion forces A >= 9,437,184 (formalized with explicit witness A = 10,000,000 satisfying 8 <= A and 2304 * delta <= ell / 4096).",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_A delivers a complete, mathematically true, zero-sorry Lean 4 formalization of Chernozhukov–Chetverikov–Kato–Koike (2026) Theorem 1—covering both clauses (3) and (4), full uniformity in n, p, delta, and arbitrary (including singular) unit-diagonal PSD covariance matrices Sigma, and the full class of axis-aligned rectangles. All five macro proof pillars (P1–P5), including monotone closed-box reduction, Lemma 1/C.1/C.2, Lemma 2/A.1, Proposition 1 with Lemmas B.1–B.5, Lemmas G.1–G.2, and all seven steps of Proposition H.1, are genuinely verified in Lean with no dead hypotheses or bypasses. Its four custom axioms match the exact four deep external literature theorems cited by the paper (Dirksen Theorem 3.5, Talagrand's Gaussian majorizing-measure theorem, Prékopa Theorem 6, and Cordero-Erausquin–Fradelizi–Maurey Lemma 3) and are each rigorously and soundly stated."
+  }
+}

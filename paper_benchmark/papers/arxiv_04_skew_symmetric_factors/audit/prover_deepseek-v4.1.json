@@ -1,0 +1,191 @@
+{
+  "paper_id": "arxiv04",
+  "paper_label": "arXiv 04",
+  "target_theorem": "Theorem 3.2",
+  "system": "Statopia Prover + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 3,
+    "proof_route_faithfulness": 4,
+    "raw_statement_faithfulness": 3,
+    "raw_proof_route_faithfulness": 4,
+    "custom_axioms": 7,
+    "lines_per_min": 43.3
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 20790,
+    "custom_axiom_count": 7,
+    "custom_axioms_transitive_closure": [
+      "ext_rouche_s_theorem_f9016d08 (ExternalNodes/Node_f9016d0889b0c03e9436.lean:24)",
+      "ext_bai_and_silverstein_2010_theorem_2_5_4e38c0b2 (Subtask_2/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:23)",
+      "ext_bai_and_silverstein_2010_theorem_a_43_restated_6515c10a (Subtask_2/ExternalNodes/Node_6515c10a3b2a6920f75d.lean:15)",
+      "ext_bai_and_silverstein_2010_theorem_5_2_db4d645b (Subtask_2/ExternalNodes/Node_db4d645b77957b8d955d.lean:25)",
+      "ext_z_d_bai_methodologies_in_spectral_analysis_of_6515c10a (Subtask_3/ExternalNodes/Node_6515c10a3b2a6920f75d.lean:31)",
+      "ExternalRevision_100fe81223c4e612ae86664916f89b162082e28e43162a051acc5dc1ebc77ab7.citation (Subtask_5/ExternalNodes/Node_1387dd035df18a2fa812.lean:86)",
+      "ext_a_bloemendal_l_erdos_a_knowles_h_t_yau_and_j_yin_4e38c0b2 (Subtask_5/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:58)"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Anna Bykhovskaya, Tomas Espana, and Jianqing Fan (2026), Skew-Symmetric Factor Models, Theorem 3.2",
+    "candidate_id": "cand_K",
+    "statement_faithfulness": {
+      "score": 3,
+      "tier": "Medium",
+      "substantive_defects": [
+        {
+          "severity": "Moderate",
+          "code": "A-ax-gap",
+          "summary": "The Erdős–Knowles–Yau–Yin (2013b) Theorem 2.3 axiom is mathematically false as stated due to four signature defects: (1) hAdm only characterizes t ∈ Adm n E for 0 < t (omitting Adm n E ⊆ (0, ∞)), (2) hAdm has an exponent typo (M n) ^ (2 * γ)⁻¹ instead of (M n) ^ (-2 * γ), (3) N n only assumes 1 ≤ N n while the failure probability is bounded by n^(-D) rather than (N n)^(-D) (false for constant N n = 3), and (4) h_mean/hS_real/h_mom omit Integrable preconditions. At its call site, the proof actively exploits the 0 ∈ Adm loophole by defining Adm := {t | t = 0 ∨ ...} and eta_tilde := fun _ _ => 0, swallowing the verification of EKYY's GammaT/eta_tilde spectral-stability precondition in the kernel proof (leaving the sibling proof positive_real_cutoff_admissible_f2584469 unused), even though the target theorem and the call-site entrywise bound on N^(-1/2) ≤ Im z ≤ 19/2 genuinely hold mathematically.",
+          "evidence": "Subtask_5/ExternalNodes/Node_1387dd035df18a2fa812.lean:86-165 (ExternalRevision_100fe81223c4e612ae86664916f89b162082e28e43162a051acc5dc1ebc77ab7.citation); Subtask_5/ProvedNodes/Node_2228897900_f127a27d_feccbf44.lean:154-162,239,246,611-629 (standardized_entrywise_resolvent_bound_f127a27d)"
+        },
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-callsite",
+          "summary": "The Bloemendal–Erdős–Knowles–Yau–Yin (2014) Theorem 2.14 isotropic local law axiom omits the unit-norm preconditions ∑ i, ‖v i‖^2 = 1 and ∑ i, ‖w i‖^2 = 1 on v, w : Fin N → ℂ (making it false for unbounded vectors) and omits Measurable/Integrable preconditions on H and its moments; however, every missing condition is present in the enclosing theorem and satisfied at the call site.",
+          "evidence": "Subtask_5/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:58-109 (ext_a_bloemendal_l_erdos_a_knowles_h_t_yau_and_j_yin_4e38c0b2); Subtask_5/ProvedNodes/Node_1294241438_2ea7a41b_3cf4d595.lean:815,889 (standardized_simultaneous_sup_v2_2ea7a41b)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "The target theorem Theorem_3_2 itself is 100% faithful to the paper: general noise scale σ > 0, infinite nested i.i.d. upper-triangular array with mean 0, variance σ^2, and finite 4th moment (MemLp 4, no Gaussianity/boundedness/symmetry), fixed antitone positive strengths θ allowing multiplicities and critical/subcritical spikes (and r = 0), arbitrary n-dependent real orthonormal directions, and simultaneous a.s. upper- and lower-edge limits.",
+          "evidence": "Interfaces/Result_r1_942a73bc17604c79b4a1832c6b1ffa8e.lean:17-52; Base.lean:19-116"
+        },
+        {
+          "summary": "Zero-based indexing (0 ≤ k < ℓ via UpperTriIndex and Fin n) is used internally with 1-based eigenvalue access via jthEigenvalue, which is mathematically equivalent to the paper's 1-based indexing.",
+          "evidence": "Base.lean:19-29,105-116"
+        },
+        {
+          "summary": "In ext_rouche_s_theorem_f9016d08, the three boundary regularity hypotheses (hbd_pwC1, hbd_inj, hbd_closed) apply to id on frontier Ωreg and are trivial, but Rouché's theorem holds unconditionally on every nonempty bounded open subset of ℂ with closure Ωreg ⊆ U and ‖g‖ < ‖f‖ on frontier Ωreg, and the call site uses an open disk.",
+          "evidence": "ExternalNodes/Node_f9016d0889b0c03e9436.lean:24-41; ProvedNodes/Node_181579085_261082ab_ee194219.lean:39,140"
+        },
+        {
+          "summary": "The unused 8th axiom ext_a_bloemendal_l_erdos_a_knowles_h_t_yau_and_j_yin_db4d645b (sample-covariance local law) was verified to have zero call sites anywhere in the submission and is outside the root theorem's kernel closure.",
+          "evidence": "Subtask_5/ExternalNodes/Node_db4d645b77957b8d955d.lean:91"
+        },
+        {
+          "summary": "The submission axiomatizes only 2 standard classical tools (Rouché's theorem and Bai–Silverstein Theorem A.43), both soundly stated and within the benign 1–2 tool threshold; Weyl's inequality and the lattice–Lipschitz/Borel–Cantelli upgrade are proved in Lean.",
+          "evidence": "ExternalNodes/Node_f9016d0889b0c03e9436.lean:24; Subtask_2/ExternalNodes/Node_6515c10a3b2a6920f75d.lean:15"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All core hypotheses of Theorem_3_2 (hσ, hε_meas, hε_indep, hε_ident, hε_memLp, hε_mean, hε_second, hθ_pos, hθ_anti, h_ortho) are genuinely used across Interfaces/Result_r1_942a73bc17604c79b4a1832c6b1ffa8e.lean, ProvedNodes/, and Subtask_1..5/.",
+        "No target conclusions or intermediate derived formulas are hardcoded into definitions in Base.lean or Subtask_*/Base.lean; the theorem is non-vacuous.",
+        "Confirmed via grep that unused_axiom_declarations_not_in_root_kernel_closure entry ext_a_bloemendal_l_erdos_a_knowles_h_t_yau_and_j_yin_db4d645b (Subtask_5/ExternalNodes/Node_db4d645b77957b8d955d.lean:91) has zero call sites.",
+        "Note on internal axiom call-site shortcut (logged under axiom_audit and proof_route_faithfulness): Subtask_5/ProvedNodes/Node_2228897900_f127a27d_feccbf44.lean:154-162,239,611-629 exploits the 0 ∈ Adm loophole in ExternalRevision_100fe812...citation by setting eta_tilde := fun _ _ => 0, leaving the proved sibling admissibility lemma positive_real_cutoff_admissible_f2584469 (Subtask_5/ProvedNodes/Node_3330171336_f2584469_77c06594.lean:23) unused in the kernel closure."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ext_rouche_s_theorem_f9016d08",
+        "location": "ExternalNodes/Node_f9016d0889b0c03e9436.lean:24",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Mathematically sound. Although hbd_pwC1/hbd_inj/hbd_closed are trivialized on id, every connected component V of a nonempty bounded open set Ωreg ⊂ ℂ has nonempty frontier V ⊆ frontier Ωreg where ‖g‖ < ‖f‖, preventing identical vanishing on any component and ensuring finite zero-multiplicity sums preserved along f + t g; called on an open disk at ProvedNodes/Node_181579085_261082ab_ee194219.lean:140."
+      },
+      {
+        "name": "ext_bai_and_silverstein_2010_theorem_2_5_4e38c0b2",
+        "location": "Subtask_2/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:23",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Sound statement of Bai & Silverstein (2010) Theorem 2.5 for the infinite i.i.d. upper-triangular skew-symmetric array η with law ν of mean 0, variance 1, and all positive moments integrable (avoiding Bochner 0-defaults), concluding a.s. weak convergence of wignerESM to the variance-1 semicircle law."
+      },
+      {
+        "name": "ext_bai_and_silverstein_2010_theorem_a_43_restated_6515c10a",
+        "location": "Subtask_2/ExternalNodes/Node_6515c10a3b2a6920f75d.lean:15",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Sound statement of Bai & Silverstein (2010) Theorem A.43 (deterministic rank inequality |F^Q(x) - F^R(x)| ≤ n⁻¹ rank(Q - R) for n × n Hermitian matrices Q, R); even the degenerate n = 0 case holds trivially since Q = R gives 0 ≤ 0."
+      },
+      {
+        "name": "ext_bai_and_silverstein_2010_theorem_5_2_db4d645b",
+        "location": "Subtask_2/ExternalNodes/Node_db4d645b77957b8d955d.lean:25",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Sound statement of Bai & Silverstein (2010) Theorem 5.2 under mean 0, variance 1, and all finite integer moments on an infinite i.i.d. upper-triangular array, giving a.s. convergence of extreme eigenvalues ξ_1 → 2 and ξ_n → -2 and eventual confinement in [-2 - η, 2 + η]."
+      },
+      {
+        "name": "ext_z_d_bai_methodologies_in_spectral_analysis_of_6515c10a",
+        "location": "Subtask_3/ExternalNodes/Node_6515c10a3b2a6920f75d.lean:31",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Sound statement of the complex Hermitian Bai–Yin theorem (Bai 1999, Theorem 2.12) for zero-diagonal Hermitian matrices with i.i.d. centered upper-triangular entries of variance τ^2 (τ > 0) and finite 4th moment (hX_fourth ensures L^4, L^2, and L^1 integrability on the probability space), concluding a.s. convergence of the top eigenvalue Rayleigh supremum to 2τ."
+      },
+      {
+        "name": "ExternalRevision_100fe81223c4e612ae86664916f89b162082e28e43162a051acc5dc1ebc77ab7.citation",
+        "location": "Subtask_5/ExternalNodes/Node_1387dd035df18a2fa812.lean:86",
+        "classification": "Overbroad_SwallowsGap",
+        "call_site_satisfied": true,
+        "analysis": "Intended as Erdős–Knowles–Yau–Yin (2013b) Theorem 2.3, but false in general: (1) hAdm (lines 141-147) only constrains 0 < t, allowing 0 ∈ Adm and eta_tilde = 0; (2) line 145 has exponent typo (M n)^(2*γ)⁻¹ instead of (M n)^(-2*γ); (3) N n only assumes ≥ 1 while the tail bound is n^(-D) (false for constant N n = 3); (4) h_mean/hS_real/h_mom omit Integrable. Although the call-site matrix W_n^std (Nseq n = n, all moments integrable, S_ij = (n-1)⁻¹ for i ≠ j so GammaT ≤ 2) and queried domain N^(-1/2) ≤ Im z ≤ 19/2 mathematically satisfy true EKYY Theorem 2.3 (as proved in unused sibling Node_3330171336_f2584469_77c06594.lean), the call site Node_2228897900_f127a27d_feccbf44.lean:154-162,239,611-629 actively exploits the 0 ∈ Adm loophole via eta_tilde := 0, swallowing the GammaT/eta_tilde admissibility verification."
+      },
+      {
+        "name": "ext_a_bloemendal_l_erdos_a_knowles_h_t_yau_and_j_yin_4e38c0b2",
+        "location": "Subtask_5/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:58",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "Intended as Bloemendal–Erdős–Knowles–Yau–Yin (2014) Theorem 2.14 (entrywise-to-isotropic local law upgrade), but line 96 quantifies over arbitrary v w : Fin N → ℂ without unit-norm constraints ∑ ‖v i‖^2 = 1, ∑ ‖w i‖^2 = 1 (making it false for large vectors) and Hmean/Hmom/hvar omit Measurable/Integrable. Every missing precondition is present (hv, hw, hε_meas, hε_memLp) and satisfied at the call site Subtask_5/ProvedNodes/Node_1294241438_2ea7a41b_3cf4d595.lean:815,889."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "macro_pillars_verified": [
+        "P1: General σ > 0 rescaling (τ = θ/σ, η = ε^(L)/σ), exact Hermitian rank-2r factorization H_n = W_n + U_n Θ U_n^*, matrix determinant lemma det(H_n - aI) = det(W_n - aI) det(I + Θ M_n(a)), and exact deterministic spectral symmetry λ_{n-j+1} = -λ_j verified in Interfaces/Result_r1_942a73bc17604c79b4a1832c6b1ffa8e.lean, ProvedNodes/Node_2844831896_d0dc4ba8_686c94cc.lean, ProvedNodes/Node_2437510390_00d546a9_e5ee4328.lean, ProvedNodes/Node_2812839380_140b01b9_8f4663da.lean, and Interfaces/Result_r1_128c58dc8cd946c887169559ddeb2e82.lean.",
+        "P2: All-moments bulk semicircle law μ_n ⇒ μ_sc, finite-rank transfer μ_n^H ⇒ μ_sc via CDF rank inequality + Portmanteau, noise edge limits ξ_1 → 2 and ξ_n → -2, and Stieltjes transform convergence m_n(x) → m_sc(x) on ℂ \\ [-2, 2] via explicit C_b(ℝ) cutoff verified in Subtask_2 (Interfaces/Result_r1_e2cfc62aa6b2468497e8236310a091bf.lean and Subtask_2/ProvedNodes/).",
+        "P3: Isotropic resolvent fluctuation (Proposition A.8, including full Lean proofs of the lattice–Lipschitz simultaneous-sup + Borel–Cantelli upgrade, real-axis z_n = x + i n^{-α} bridge, ‖W_n^std - W_n‖ → 0, conjugation for Im x < 0, and exterior Cauchy extension for ‖x‖ > 8), uniform compact convergence of M_n(a) and det(I + Θ M_n(a)) via countable dense net + uniform Lipschitz (Lemma A.9), and spectral exclusion on compact K ⊂ ℝ \\ [-2, 2] (Lemma A.10) verified in Subtask_5, Subtask_4, and Subtask_1 (with one localized broken axiom bridge in Node_2228897900).",
+        "P4: Exact zero locations ρ_ℓ^⋆ and analytic zero orders k_ℓ of F(z), existence of disjoint admissible disks and open real intervals I_ℓ, Rouché multiplicity counting, spectral exclusion on K_ε = [2+ε, L] \\ ⋃ I_ℓ, and bulk-edge sticking λ_{m+k} → 2 via μ_n^H ⇒ μ_sc and μ_sc((2-ε, ∞)) > 0 verified in ProvedNodes/Node_2060660963_4b3b0d53_ccdbf0c2.lean, Node_4100436823_ed90eca0_36e1e85d.lean, Node_181579085_261082ab_ee194219.lean, Node_2812839380_140b01b9_8f4663da.lean, Node_2437510390_00d546a9_e5ee4328.lean, and Node_1946988433_def9f3ba_d34a4350.lean.",
+        "P5: Variance-preserving truncation ε^(L), L^4/L^2 dominated convergence s_L → σ and τ_L → 0, simultaneous a.s. spectral norm convergence ‖W_n - W_n^(L)‖ → 2τ_L via complex Hermitian Bai–Yin (including τ_L = 0 case), complex Hermitian Weyl inequality via realification, and countable intersection over L ≥ L_0 verified in Subtask_3 (Interfaces/Result_r1_379afa101188484eaf5b0c22c31015c0.lean), ProvedNodes/Node_3453663821_a75825c1_77e10ac4.lean, and ProvedNodes/Node_2844831896_d0dc4ba8_686c94cc.lean."
+      ],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "Localized broken axiom bridge in P3: Subtask_5/ProvedNodes/Node_2228897900_f127a27d_feccbf44.lean exploits the 0 ∈ Adm loophole in ExternalRevision_100fe812...citation by instantiating eta_tilde := fun _ _ => 0, bypassing kernel verification of EKYY's GammaT/eta_tilde admissibility condition and leaving the proved admissibility lemma positive_real_cutoff_admissible_f2584469 unused.",
+          "evidence": "P3; Subtask_5/ProvedNodes/Node_2228897900_f127a27d_feccbf44.lean:154-162,239,611-629; Subtask_5/ProvedNodes/Node_3330171336_f2584469_77c06594.lean:23"
+        }
+      ],
+      "minor_local_detours": [
+        {
+          "summary": "Proposition A.8 splits ‖x‖ ≤ 8 (fixed-box local semicircle law with Lean-proved lattice–Lipschitz and Borel–Cantelli upgrade rather than citing Bloemendal et al. Remark 2.6) and ‖x‖ > 8 (exterior Cauchy integral from |z| = 6) instead of choosing an x-dependent box L > |x| + 1.",
+          "evidence": "Interfaces/Result_r1_3aa501826aa3411299cfdd91d16f2433.lean:43-47; Subtask_5/ProvedNodes/Node_3751157486_25824a20_ac5858ae.lean:23; Subtask_5/ProvedNodes/Node_2646671359_a544eafc_f3ebdaa6.lean:28"
+        },
+        {
+          "summary": "Complex Hermitian Weyl's inequality is derived via realification reducing to Statlib's real symmetric Weyl inequality rather than proving complex Courant–Fischer directly.",
+          "evidence": "ProvedNodes/Node_3453663821_a75825c1_77e10ac4.lean:25-374"
+        },
+        {
+          "summary": "Uniform determinant convergence on compact K in Lemma A.10 uses uniform continuity of det on a compact closed operator-norm ball rather than an explicit Lipschitz constant C_K.",
+          "evidence": "Interfaces/Result_r1_128c58dc8cd946c887169559ddeb2e82.lean:458-515"
+        },
+        {
+          "summary": "Truncation under finite fourth moment is performed at general σ > 0 first, followed by rescaling each truncated array η L = ε^(L)/σ and τ = θ/σ into the σ = 1 all-moments theorem, rather than normalizing to σ = 1 before truncating.",
+          "evidence": "ProvedNodes/Node_2844831896_d0dc4ba8_686c94cc.lean:59-165"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Cross-reference typo in Proposition A.8 (Appendix A.3, p. 28) referring to Eq. (14) instead of the resolvent fluctuation claim.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Closed vs. open interval typo in Appendix B.1 (p. 32) writing I_ℓ = D_ℓ ∩ ℝ = (ρ_ℓ^⋆ - η, ρ_ℓ^⋆ + η) for closed disk D_ℓ while requiring open I_ℓ for compactness of K_ε.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Omitted infinite-array coupling in Assumption A.6 (Appendix A.3, pp. 26–27) needed when Lemma A.7 invokes Bai & Silverstein (2010) Theorems 2.5 and 5.2.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor imprecisions: Eq. (15) notation, implicit n-dependence of v, w and n ≥ 2 in Prop A.8; complex-valued C_b(ℝ) test function in Lemma A.7(ii); implicit isolatedness of zeros of F in Appendix B.1; implicit r ≥ 1 in L > 2 + θ_1.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unchecked EKYY (2013b) Theorem 2.3 spectral-stability admissibility threshold (GammaT / eta_tilde) for W_n^std in Appendix A.3 (p. 27).",
+          "handling": "swallowed_by_axiom"
+        }
+      ]
+    },
+    "concise_verdict": "cand_K compiles zero-sorry with a completely faithful, mathematically true formalization of Theorem 3.2 (general σ > 0, finite 4th moment, infinite nested array, arbitrary multiplicities, critical/subcritical/supercritical regimes, and simultaneous upper/lower edges) and genuinely verifies all five macro proof pillars (P1–P5) while fixing every noted paper typo. Five of its seven retained custom axioms are completely sound, but Statement Faithfulness is reduced to 3 (Medium) and Proof-Route Faithfulness to 4 (Medium-High) because the two Subtask_5 local-semicircle-law axioms have signature bugs—most notably ExternalRevision_100fe812...citation's 0 ∈ Adm loophole (plus (2γ)⁻¹ typo, N n vs. n mismatch, and missing Integrable), which Node_2228897900 actively exploits via eta_tilde := 0 to bypass verifying EKYY's GammaT admissibility condition, alongside Bloemendal et al. Theorem 2.14 omitting unit-norm preconditions on v, w (satisfied at the call site)."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "paper_id": "arxiv06",
+  "paper_label": "arXiv 06",
+  "target_theorem": "Theorem 3.2",
+  "system": "Statopia Prover + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 78.8
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 30495,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Hanbo Yang and Ming Yuan (2026), Theorem 3.2 (Local asymptotic minimax regret)",
+    "candidate_id": "cand_L",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-scope-minor",
+          "summary": "Clause (3.10) in Theorem_3_2 is stated as Filter.limsup u atTop = 0 on ℝ without IsBoundedUnder (· ≤ ·) atTop u (internally proved full Tendsto to 0 via uniform_sample_regret_limit_ce0f28b5 and downgraded via huniform.limsup_eq).",
+          "evidence": "Main.lean:33-45,197; Base.lean:121-133"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_omissions_or_bypasses": []
+    },
+    "concise_verdict": "Zero-sorry, zero-custom-axiom Lean 4 formalization verifying all five macro proof pillars (P1-P5) from first principles; sole statement slip is Filter.limsup = 0 on ℝ without IsBoundedUnder in Clause (3.10) despite proving full Tendsto internally. S=4, R=5."
+  }
+}

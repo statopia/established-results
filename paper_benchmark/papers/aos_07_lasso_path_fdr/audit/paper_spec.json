@@ -1,0 +1,149 @@
+{
+  "paper_id": "aos07",
+  "paper_target": "Weijie Su, Malgorzata Bogdan, and Emmanuel J. Candès (2017), Theorem 2.1 (a)–(d) (False Discoveries Occur Early on the Lasso Path)",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "Linear regression model y = X*beta + z with design matrix X in R^{n x p}, true regression coefficient vector beta in R^p, and noise vector z in R^n, with X, beta, z mutually independent.",
+      "Gaussian random design: entries of X are i.i.d. N(0, 1/n).",
+      "Gaussian noise: entries of z are i.i.d. N(0, sigma^2) for a fixed constant sigma >= 0 (explicitly encompassing both noiseless sigma = 0 and noisy sigma > 0).",
+      "Linearly sparse prior on coefficients: beta_1, ..., beta_p are i.i.d. copies of a random variable Pi satisfying E[Pi^2] < infinity and P(Pi != 0) = eps in (0, 1); equivalently Pi = Pi^* with probability eps and 0 with probability 1 - eps, where Pi^* is the conditional distribution of Pi given Pi != 0.",
+      "Proportional high-dimensional asymptotic regime: n, p -> infinity with n/p -> delta for a fixed constant delta in (0, infinity) and fixed sparsity fraction eps in (0, 1).",
+      "Lasso estimator and Lasso path: for regularization parameter lambda > 0, betahat(lambda) = argmin_{b in R^p} (1/2) ||y - X b||_2^2 + lambda ||b||_1 (a.s. unique under the continuous Gaussian design).",
+      "Discovery counts and proportions along the path: k = |{j : beta_j != 0}|, false discoveries V(lambda) = |{j : betahat_j(lambda) != 0 and beta_j = 0}|, true discoveries T(lambda) = |{j : betahat_j(lambda) != 0 and beta_j != 0}|, false discovery proportion FDP(lambda) = V(lambda) / max(|{j : betahat_j(lambda) != 0}|, 1), and true positive proportion TPP(lambda) = T(lambda) / max(k, 1).",
+      "Adaptive/data-driven regularization parameter lambdahat(y, X) >= c_1 > 0 chosen as an arbitrary (measurable) function of (y, X).",
+      "Donoho-Tanner phase-transition sparsity threshold eps^*(delta) in (0, delta) for delta < 1 (unique eps^* in (0, 1) such that 2(1 - eps^*)[(1 + t^2)Phi(-t) - t phi(t)] + eps^*(1 + t^2) = delta has a unique positive root; parametrically delta = 2 phi(t) / [2 phi(t) + t(2 Phi(t) - 1)], eps^* = [2 phi(t) - 2 t Phi(-t)] / [2 phi(t) + t(2 Phi(t) - 1)] for t > 0) and upper TPP ceiling u^*(delta, eps) := 1 - (1 - delta)(eps - eps^*(delta)) / [eps(1 - eps^*(delta))] if delta < 1 and eps > eps^*(delta), and u^*(delta, eps) := 1 otherwise.",
+      "Universal Lasso trade-off boundary curve q^*(u; delta, eps) = 2(1 - eps) Phi(-t^*(u)) / [2(1 - eps) Phi(-t^*(u)) + eps * u] for u in [0, u^*(delta, eps)) (continuously extendable to [0, u^*(delta, eps)], with convention t^*(0) = +infinity and q^*(0) = 0), where phi and Phi are the standard normal PDF and CDF and t^*(u) for u in (0, u^*(delta, eps)) is the largest positive root in t of {2(1 - eps)[(1 + t^2)Phi(-t) - t phi(t)] + eps(1 + t^2) - delta} / {eps[(1 + t^2)(1 - 2 Phi(-t)) + 2 t phi(t)]} = (1 - u) / (1 - 2 Phi(-t)).",
+      "AMP state-evolution objects underlying the proof and characterization: soft-thresholding operator eta_t(x) = sgn(x) max(|x| - t, 0), threshold alpha_0 solving (1 + t^2)Phi(-t) - t phi(t) = delta/2, AMP calibration equations (A.1) for (alpha, tau) with tau > 0 and alpha > max(alpha_0, 0), and predicted limits fd^infty(lambda) = 2(1 - eps)Phi(-alpha), td^infty(lambda) = eps * P(|Pi^* + tau W| > alpha tau), fdp^infty(lambda) = fd^infty / (fd^infty + td^infty), tpp^infty(lambda) = td^infty / eps (W ~ N(0, 1) independent of Pi)."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "Fixed aspect ratio delta in (0, infinity) covering all three dimensionality regimes (delta < 1, delta = 1, delta > 1) with n, p -> infinity and n/p -> delta.",
+      "Fixed linear sparsity fraction eps in (0, 1) strictly bounded away from 0 and 1.",
+      "Working hypothesis: X has i.i.d. N(0, 1/n) entries, z has i.i.d. N(0, sigma^2) entries with fixed sigma >= 0 (sigma = 0 in (a), sigma > 0 in (b), both in (c) and (d)), beta_j are i.i.d. copies of Pi with E[Pi^2] < infinity and P(Pi != 0) = eps, and X, beta, z are mutually independent.",
+      "Arbitrary fixed strictly positive lower path cutoff lambda_0 > 0 (c_1 > 0 in (c)) and arbitrary fixed slack eta > 0 (c_2 > 0 in (c)); the simultaneous bound excludes an arbitrarily small neighborhood [0, lambda_0) at the bottom of the Lasso path.",
+      "In clause (d) (tightness), q is any continuous curve on the domain of q^* satisfying q(u) >= q^*(u) everywhere with strict inequality q(u_0) > q^*(u_0) for at least one u_0, and the witnessing counterexample prior Pi must belong to the valid working-hypothesis class (E[Pi^2] < infinity and P(Pi != 0) = eps)."
+    ],
+    "uniformity_quantifiers": [
+      "Universality of the boundary curve: q^*(.; delta, eps) depends ONLY on (delta, eps) and must be fixed independently of the prior Pi, noise standard deviation sigma >= 0, cutoffs (lambda_0, eta), and dimensions (n, p).",
+      "Simultaneous uniformity over the entire path [lambda_0, infinity) in (a) and (b): for fixed (delta, eps, Pi, sigma, lambda_0, eta), the quantifier forall lambda >= lambda_0 is INSIDE the probability: P(forall lambda >= lambda_0, FDP(lambda) >= q^*(TPP(lambda)) - eta) -> 1 as n, p -> infinity with n/p -> delta (strictly stronger than pointwise-in-lambda convergence). Convergence rate in n, p is NOT claimed to be uniform over Pi, sigma, lambda_0, or eta.",
+      "Uniformity over adaptive selection rules in (c): for fixed (delta, eps, Pi, sigma, c_1, c_2), P(FDP(lambdahat(y, X)) >= q^*(TPP(lambdahat(y, X))) - c_2) -> 1 holds for EVERY data-dependent selector lambdahat(y, X) >= c_1 (and indeed simultaneously over all such selectors via the simultaneous event in (a)-(b)).",
+      "Quantifier order in tightness (d): for fixed (delta, eps) and any continuous curve q >= q^* with strict inequality somewhere, there exists a fixed valid working-hypothesis prior Pi (independent of n, p, with E[Pi^2] < infinity and P(Pi != 0) = eps, chosen after q and sigma) and fixed lambda_0 > 0, eta > 0 such that (a) (for sigma = 0) and (b) (for sigma > 0) fail as n, p -> infinity. In the constructive double limit (2.5), n, p -> infinity is taken FIRST for fixed M (and fixed lambda = lambda(M)), and M -> infinity SECOND.",
+      "Intermediate uniformity claims in the proof: Lemma A.2 gives convergence of V(lambda)/p and T(lambda)/p uniform over compact [lambda_min, lambda_max]; Lemma B.1 holds simultaneously over all unit vectors ||u||_2 = 1 with r_c independent of (n, p); Lemma B.5 gives a single constant C and high-probability bound simultaneously over lambda in [lambda_min, lambda_max]; Lemma B.2 gives a constant c independent of (lambda^-, lambda^+) in [lambda_min, lambda_max]; Lemma D.1 gives sup_{lambda > lambda_prime} ||betahat(lambda)||_0 / p <= c simultaneously over all lambda > lambda_prime with o_P(1) terms independent of lambda."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "Clause (a) — Noiseless (sigma = 0) simultaneous path trade-off: for any fixed delta in (0, infinity), eps in (0, 1), valid prior Pi, lambda_0 > 0, and eta > 0, P(bigcap_{lambda >= lambda_0} {FDP(lambda) >= q^*(TPP(lambda)) - eta}) -> 1 as n, p -> infinity with n/p -> delta.",
+      "Clause (b) — Noisy (sigma > 0) simultaneous path trade-off: the identical simultaneous lower bound holds for any fixed sigma > 0.",
+      "Clause (c) — Adaptive parameter selection corollary: in both sigma = 0 and sigma > 0, for any fixed c_1 > 0, c_2 > 0 and any adaptive lambdahat(y, X) >= c_1, P(FDP(lambdahat) >= q^*(TPP(lambdahat)) - c_2) -> 1.",
+      "Clause (d) — Tightness / sharpness of q^*: any continuous curve q(u) >= q^*(u) with strict inequality at some u fails BOTH (a) (sigma = 0) and (b) (sigma > 0) for some valid working-hypothesis prior Pi (with E[Pi^2] < infinity and P(Pi != 0) = eps).",
+      "Full (delta, eps) regime coverage: all three aspect-ratio cases (delta < 1, delta = 1, delta > 1) and both Donoho-Tanner phase-transition regimes — Regime I (delta >= 1, or delta < 1 and eps <= eps^*(delta)) where u^*(delta, eps) = 1 and q^* is defined on [0, 1]; and Regime II (delta < 1 and eps > eps^*(delta)) where u^*(delta, eps) = 1 - (1 - delta)(eps - eps^*(delta)) / [eps(1 - eps^*(delta))] < 1, q^* is defined on [0, u^*(delta, eps)) (continuously extending to u^*), and TPP(lambda) < u^*(delta, eps) holds uniformly for lambda >= lambda_0 w.p. -> 1 so q^*(TPP(lambda)) is well-defined.",
+      "Analytic well-posedness and properties of q^* required by the theorem and proof: existence of the largest positive root t^*(u) for all u in (0, u^*(delta, eps)), continuity and strict increasingness of q^* on [0, u^*(delta, eps)) with q^*(0) = 0 and q^*(u) > 0 on (0, u^*(delta, eps)), and characterization of q^* as the sharp lower envelope of feasible AMP pairs (tpp^infty, fdp^infty)."
+    ],
+    "optional_supplement_extensions": [
+      "Theorem D.2 (Appendix D, previewed in Remark 1): instance-specific trade-off curve q^Pi(.; delta, sigma) for a fixed prior Pi satisfying q^Pi(tpp^{infty,sigma}(lambda); delta, sigma) = fdp^{infty,sigma}(lambda) and q^Pi(u; delta, sigma) > q^*(u), with P(bigcap_{lambda >= lambda_0} {FDP(lambda) >= q^Pi(TPP(lambda)) - eta}) -> 1 for both sigma = 0 and sigma > 0, plus the remark that no sequence of priors can approach q^* at two distinct points simultaneously.",
+      "Theorem 3.1 and Appendix E: contrasting variable-selection performance of the l_0-penalized least-squares estimator achieving lim_{M -> infinity} lim_{n,p -> infinity} (FDP, TPP) = (0, 1) in probability when eps < delta.",
+      "Infinite differentiability (C^infty) of q^* remarked in Section 2.3 (Theorem 2.1 and its proof only require continuity and strict monotonicity).",
+      "Attainability of the upper TPP ceiling u^*(delta, eps) itself (the \"Moreover, tpp^infty can be arbitrarily close to u^*\" part of Lemma C.2; Theorem 2.1 only requires the upper bound tpp^infty < u^* and attainability of interior points (u, q^*(u))).",
+      "Weakening i.i.d. beta_j ~ Pi to deterministic coefficient sequences with convergent empirical distribution and bounded second moment (Section 2.1 remark, explicitly not pursued) and informal extensions to sub-Gaussian/correlated designs or marginal regression (Section 4)."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "Fixed-lambda AMP Asymptotics for Noisy Lasso (sigma > 0)",
+      "paper_location": "Appendix A (Step 1, Lemma A.1)",
+      "description": "Imports fixed-lambda AMP theory for sigma > 0 to establish that V(lambda)/p -> fd^infty(lambda) = 2(1 - eps)Phi(-alpha) and T(lambda)/p -> td^infty(lambda) = eps * P(|Pi^* + tau W| > alpha tau) in probability, where (alpha, tau) is the unique solution with tau > 0, alpha > max(alpha_0, 0) to the AMP calibration system (A.1), and relies on continuity of (alpha(lambda), tau(lambda)) in lambda > 0.",
+      "replaceable_local_techniques": [
+        "Using the Convex Gaussian Min-Max Theorem (CGMT) or another exact Gaussian-design asymptotic characterization in place of AMP to establish fixed-lambda limits of V(lambda)/p and T(lambda)/p.",
+        "Deriving Lemma A.1 directly from Theorem 1.5 of [3] via smooth approximations of the support indicator 1_{|x| > 0} instead of citing Theorem 1 of [6]."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "Uniform l_2-Stability and Uniform Convergence Over Compact lambda-Intervals",
+      "paper_location": "Appendix A (Step 2, Lemma A.2) and Appendix B (Lemmas B.1–B.5)",
+      "description": "Establishes uniform convergence of V(lambda)/p, T(lambda)/p, FDP(lambda), and TPP(lambda) over any compact [lambda_min, lambda_max] for sigma > 0. First proves a uniform column-correlation count bound (Lemma B.1) and a uniform l_2 norm bound sup_{lambda in [lambda_min, lambda_max]} ||betahat(lambda)||_2 <= C sqrt(p) across all three aspect-ratio cases delta < 1 (Kashin theorem on null space + Wishart smallest nonzero singular value), delta > 1, and delta = 1 (deterministic l_2/l_1 concentration Lemma B.3 + restricted minimum singular value Lemma B.4) in Lemma B.5. Then derives uniform l_2-continuity sup_{lambda^- <= lambda <= lambda^+} ||betahat(lambda) - betahat(lambda^-)||_2 <= c sqrt((lambda^+ - lambda^-)p) (Lemma B.2) via Lemma 3.1 and Proposition 3.6 of [3]. Finally partitions [lambda_min, lambda_max] into m knots and controls |S(lambda) \\ S(lambda^-)| (via KKT subgradients, eq. (3.21) + Theorem 1.8 of [3], Lemma B.1, Lemma B.2) and |S(lambda^-) \\ S(lambda)| (via Theorem 1.5 of [3] and Lemma B.2) to prove Lemma A.2.",
+      "replaceable_local_techniques": [
+        "Any standard operator-norm bound sigma_max(X) = O_P(1) (rather than the exact Bai-Yin limit 1 + delta^{-1/2}) suffices for Lemma B.1.",
+        "In Lemma B.5, the specific delta = 1 numerical choices (s = ceil(p/100), t = 0.399, M > 1.7e7) or the three-way case split (delta < 1, = 1, > 1) may be replaced by any unified restricted-eigenvalue/Gaussian-width/null-space l_2 bound.",
+        "Any direct restricted-strong-convexity argument establishing uniform l_2-continuity of betahat(lambda) can replace Lemma 3.1 of [3] in Lemma B.2.",
+        "Non-uniform lambda grids or direct modulus-of-continuity arguments can replace the uniform m-knot partition in Lemma A.2."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Variational Lower-Envelope Optimization and Analytic Properties of q^*",
+      "paper_location": "Sections 2.3 & 2.5; Appendix C (Lemmas C.1–C.5)",
+      "description": "Optimizes the asymptotic curve (tpp^infty, fdp^infty) over all feasible priors Pi^* and lambda > 0. Proves strict concavity of the parametric Gaussian soft-thresholding risk-vs-power function y(t) = E[(eta_alpha(t + W) - t)^2] vs. x(t) = P(|t + W| > alpha) (Lemma C.1), and reduces the AMP feasibility inequalities (C.1) to the scalar constraints (C.4a)-(C.4b) in (alpha, eps_prime) corresponding to a two-point (infinity / +0) nonzero prior. Analyzes the Donoho-Tanner boundary equation (C.5) to establish the strict TPP ceiling tpp^infty < u^*(delta, eps) (Lemma C.2), proves existence and monotonicity of the boundary root t^*(u) (Lemma C.4) and strict increasingness of q^*(u) (Lemma C.5), and concludes fdp^infty > q^*(tpp^infty) with arbitrary attainability approaching q^*(u) (Lemma C.3), yielding tightness (d).",
+      "replaceable_local_techniques": [
+        "In Lemma C.1, the cosh/sinh double-integral symmetrization can be replaced by any equivalent calculus, log-concavity, or Chebyshev-integral proof of strict concavity.",
+        "The chord lower bound f(x) >= (1 - w(x))f(2 Phi(-alpha)) + w(x)f(1) applied pointwise before taking expectation over Pi^* cleanly replaces (and corrects) the paper's faulty Jensen step in Appendix C.",
+        "In Lemmas C.4 and C.5, the specific zeta-reparameterization and f_1 - f_2 + 2 algebraic decomposition can be replaced by equivalent implicit-function and derivative monotonicity arguments.",
+        "For tightness (d), any explicit family of finite-second-moment priors with P(Pi != 0) = eps approaching (u_0, q^*(u_0)) can replace the specific three-point prior {M, M^{-1}, 0} with lambda = sqrt(M)."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Large-lambda Support Sparsity Bound (Upper Tail Reduction)",
+      "paper_location": "Appendix D.1 (Lemma D.1)",
+      "description": "Proves for all sigma >= 0 (including sigma = 0) that for any c > 0 there exists lambda_prime > 0 such that sup_{lambda > lambda_prime} ||betahat(lambda)||_0 / p <= c with probability tending to one. Uses restricted KKT equations, convex optimality of the Lasso against b = 0, projection contraction, sigma_max(X) = O_P(1), and the LLN bound ||y||_2 = O_P(sqrt(p)) to obtain |S(lambda)| <= (1 + o_P(1)) C p / lambda^2 uniformly over lambda > 0, reducing the unbounded path [lambda_0, infinity) to a compact interval [lambda_0, lambda_prime].",
+      "replaceable_local_techniques": [
+        "A shorter two-line KKT proof avoiding invertibility of X_S^T X_S: lambda^2 |S(lambda)| = ||X_S^T(y - X betahat)||_2^2 <= sigma_max(X)^2 ||y - X betahat||_2^2 <= sigma_max(X)^2 ||y||_2^2.",
+        "Any standard high-probability upper bound on sigma_max(X) and ||y||_2 / sqrt(p) in place of the exact asymptotic constant 1 + 1/sqrt(delta)."
+      ]
+    },
+    {
+      "pillar_id": "P5",
+      "name": "Noiseless Vanishing-Noise Limit (sigma = 0) and Assembly of Theorem 2.1 (a)–(d)",
+      "paper_location": "Appendix D (Main Proof of Theorem 2.1)",
+      "description": "Assembles P2, P3, and P4 to prove (b) (sigma > 0) by splitting [lambda_0, infinity) = [lambda_0, lambda_prime] union (lambda_prime, infinity): on (lambda_prime, infinity), small TPP makes q^*(TPP(lambda)) - eta <= 0 <= FDP(lambda); on [lambda_0, lambda_prime], uniform convergence plus fdp^infty(lambda) > q^*(tpp^infty(lambda)) and continuity of q^* yield the simultaneous bound. Extends to (a) (sigma = 0) by coupling noiseless betahat to noisy betahat^sigma (sigma -> 0+) via non-expansiveness of projection onto the dual polytope {r : ||X^T r||_infty <= lambda} (giving ||(y^sigma - X betahat^sigma) - (y - X betahat)||_2 <= ||z||_2 and ||X betahat^sigma - X betahat||_2 <= ||z||_2), KKT subgradient comparison, Lemma B.1, Proposition 3.6 and eq. (3.21) of [3] to obtain ||betahat - betahat^sigma||_2 <= (1 + o_P(1)) sigma sqrt(n) / a_3 and control |V - V^sigma|, |T - T^sigma|, then lifting to [lambda_0, infinity). Finally deduces (c) directly from the simultaneous events in (a)–(b), and (d) from the attainability of (u, q^*(u)) in P3.",
+      "replaceable_local_techniques": [
+        "Direct first-order optimality inequalities for the two Lasso problems yield ||X(betahat^sigma - betahat)||_2^2 <= <z, X(betahat^sigma - betahat)> and hence ||X(betahat^sigma - betahat)||_2 <= ||z||_2 without invoking dual-polytope projection I - P.",
+        "Direct noiseless AMP/CGMT theory or uniform-in-lambda sigma -> 0+ perturbation arguments can replace pointwise-in-lambda perturbation followed by re-invoking Appendix B at sigma = 0."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "Bogdan, van den Berg, Su, and Candès (2013) [6], Theorem 1 (building on Bayati and Montanari (2012) [3], Theorem 1.5)",
+      "role_in_proof": "Provides fixed-lambda (sigma > 0) convergence in probability of V(lambda)/p -> 2(1 - eps)Phi(-alpha) and T(lambda)/p -> eps * P(|Pi^* + tau W| > alpha tau) along with existence/uniqueness of the AMP calibration fixed point (alpha, tau) in Lemma A.1.",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Bayati and Montanari (2012) [3], Theorem 1.5, Corollary 1.7, Theorem 1.8, and equation (3.21)",
+      "role_in_proof": "Theorem 1.5 gives the asymptotic empirical distribution of (beta, betahat(lambda)) used for Lemma A.1 and for bounding small nonzero entries #{j : 0 < |betahat_j(lambda^-)| < nu} in (B.8); Corollary 1.7 gives continuity of alpha(lambda) (and fd^infty(lambda), td^infty(lambda)) in lambda > 0 in (B.2); Theorem 1.8 + eq. (3.21) give the asymptotic fraction of near-boundary KKT subgradients #{j : (1 - a)lambda <= |X_j^T(y - X betahat)| < lambda} in (B.5) and (D.11).",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Bayati and Montanari (2012) [3], Lemma 3.1 and Proposition 3.6",
+      "role_in_proof": "Lemma 3.1 (in a strengthened explicit-rate form noted in footnote 6) converts KKT subgradient perturbation into l_2 stability ||betahat(lambda) - betahat(lambda^-)||_2 in Lemma B.2; Proposition 3.6 provides a high-probability uniform lower bound sigma_min(X_{T union T_prime}) >= c_4 on near-active column sets plus small arbitrary additions |T_prime| <= c_3 p, used in Lemma B.2 and the sigma -> 0+ perturbation bound (D.8)–(D.9).",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Kashin's Theorem (cited as Theorem F.1 in Bayati and Montanari (2012) [3])",
+      "role_in_proof": "Bounds ||P_1(betahat)||_2^2 <= c_1 ||P_1(betahat)||_1^2 / p with probability >= 1 - 2^{-p} on the uniformly oriented random null space of X when delta < 1 in Lemma B.5 (eq. (B.13)).",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Vershynin (2012) [36] — Non-asymptotic singular value concentration and extreme singular value limits for i.i.d. Gaussian matrices",
+      "role_in_proof": "Provides sigma_max(X) = 1 + delta^{-1/2} + o_P(1) (used in Lemmas A.2, B.1, B.5, D.1), concentration of the smallest nonzero singular value of X^T X at (1/sqrt(delta) - 1)^2 for delta != 1 (Lemma B.5), and the non-asymptotic lower tail P(sigma_min(X_S) < 1 - sqrt(s/n) - t) <= exp(-n t^2 / 2) (Lemma B.4).",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Tibshirani (2013) [33] — Generic uniqueness and support properties of the Lasso",
+      "role_in_proof": "Used in Lemma A.2 (p. 25) to note P(|X_j^T(y - X betahat(lambda^-))| = lambda^- for j not in S(lambda^-)) = 0, and in Lemma D.1 (p. 45) to ensure |S(lambda)| <= n and invertibility of X_{S(lambda)}^T X_{S(lambda)} a.s. under continuous Gaussian designs.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Classical probability, convex analysis, and combinatorics tools (KKT optimality for convex l_1-penalized quadratic programs, non-expansiveness of metric projections onto closed convex sets, Law of Large Numbers, rotational invariance of i.i.d. Gaussian matrices, binomial entropy bound C(p, s) <= exp(p H(s/p)), concavity/Jensen inequalities)",
+      "role_in_proof": "Used throughout Appendices B, C, and D for KKT characterization, dual-polytope projection stability (D.4), ||y||_2 concentration, union bounds in Lemma B.4, and variational reduction in Appendix C.",
+      "depth": "standard_classical_tool"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "Substantive error in Lemma C.4 (and its invocation in Lemma C.3): Lemma C.4 falsely states that equation (C.6) has a UNIQUE root in (alpha_0, infinity) for all u in (0, u^*). First, for delta > 1, alpha_0 < 0 so (alpha_0, infinity) contains t = 0 where 1 - 2 Phi(-t) = 0 (division by zero); the domain must be positive t > max(alpha_0, 0). Second, for delta < 1, (C.6) can have TWO distinct roots in (alpha_0, infinity) — e.g., at delta = 0.5, eps = 0.15, u = 0.8 (Figure 3 left), alpha_0 ≈ 0.4052 while both t_1 ≈ 0.4627 and t_2 = t^*(0.8) ≈ 1.7562 solve (C.6) (t_1 comes from the smaller root of (C.9) and violates constraint (C.4b)). Section 2.3 correctly defines t^*(u) as the LARGEST positive root (equivalently the unique root above the Donoho-Tanner point t_DT), and the conclusion alpha < t^*(u) in Lemma C.3 remains valid because the LHS of (C.6) minus the RHS tends to u > 0 as alpha -> infinity and therefore stays strictly positive for all alpha > t^*(u).",
+    "Substantive error in the Jensen's inequality step of Appendix C (p. 33): the proof writes E[(eta_alpha(Pi^*/tau + W) - Pi^*/tau)^2] = f(P(|Pi^*/tau + W| > alpha)) as if Pi^*/tau were deterministic. For random pi^* = Pi^*/tau, letting X = P(|pi^* + W| > alpha | pi^*), concavity of f gives E[f(X)] <= f(E[X]), the opposite direction of what is needed. Inequality (C.4a) is nevertheless true and follows by applying concavity pointwise on [2 Phi(-alpha), 1] via the chord lower bound f(x) >= (1 - w(x)) f(2 Phi(-alpha)) + w(x) f(1) (where w(x) = (x - 2 Phi(-alpha)) / (1 - 2 Phi(-alpha))) and then taking expectation over pi^*.",
+    "Substantive technical gaps in the noiseless case sigma = 0 (Appendix D, pp. 41–44): (i) existence, strict positivity, and uniqueness of the sigma -> 0+ limits (alpha_prime, tau_prime) of (A.1) are asserted without proof; (ii) existence of strictly positive limits a_1_prime, a_2_prime, a_3_prime as sigma -> 0+ for the constants of Proposition 3.6 of [3] (as well as passing from finite AMP iteration t to t -> infinity in footnote 8) are asserted without proof; (iii) lifting fixed-lambda convergence at sigma = 0 to uniform convergence on [0.01, lambda_prime] is asserted in two sentences (\"Lemmas A.2 and B.2 still hold\") even though Appendix B proved Lemmas A.2 and B.2 using results from [3] (Theorem 1.5, Corollary 1.7, Theorem 1.8, eq. (3.21), Proposition 3.6) that assume sigma > 0, and neither (B.5) nor (B.8) nor Proposition 3.6 was explicitly established at sigma = 0 uniformly over [0.01, lambda_prime]; (iv) eqs. (D.10)–(D.11) are stated only for total support size ||betahat||_0, which alone cannot imply (D.12) separately for |V - V^sigma| and |T - T^sigma| (fixable by retaining the symmetric-difference bounds on |S^sigma \\ S| and |S \\ S^sigma| that the proof actually establishes).",
+    "Unproved strengthening and compactness/uniformity assertions in Appendix B (Lemmas A.2 & B.2): footnote 6 (p. 31) asserts without proof that Lemma 3.1 of [3] can be \"effortlessly strengthened\" to an explicit rate (sqrt(eps) + eps/lambda) xi(c_1,...,c_5) sqrt(p); passing Proposition 3.6 of [3] to t -> infinity and making its constants (c_2, c_3, c_4) uniform over compact [lambda_min, lambda_max] are asserted without proof; assumptions 2 and 5 of Lemma 3.1 of [3] are skipped silently; and in Lemma A.2 (pp. 25–26), choosing a and nu in (B.5) and (B.8) uniformly over lambda^- in [lambda_min, lambda_max] independently of the mesh size m is asserted without writing out the compactness/continuity verification.",
+    "Omitted formal proof of tightness (Theorem 2.1(d)) and eq. (2.5): Section 2.5 claims Appendix C proves (2.5) for the three-point prior {M, M^{-1}, 0} with lambda = sqrt(M), and Appendix D refers to Appendix C for (d), but Appendix C only states \"It is easy to see that fdp^infty can be arbitrarily close to q^*(u)\" without proving (2.5) or verifying finite-second-moment attainability in the noiseless case sigma = 0 (where the sufficiency formula on pp. 32–33 solving tau^2 = sigma^2 + (delta_1/delta) tau^2 degenerates at sigma = 0). Similarly, Lemma C.5 omits the derivative verification that f_1(t) is increasing and f_2(t) is decreasing on (0, infinity) (both claims are true).",
+    "Minor algebraic and typographical errors: (i) Theorem 2.1 (p. 7) writes q^*(.) > 0 whereas footnote 3 and Section 2.3 set q^*(0) = 0 (strict positivity holds on (0, u^*)); (ii) Lemma B.1 (p. 27) chooses r_c > 0 with (1 + sqrt(delta))/r_c < c instead of (1 + sqrt(delta))/r_c < sqrt(c); (iii) Lemma A.2 writes |lambda - lambda_prime| <= 1/m in (B.2) instead of Delta = (lambda_max - lambda_min)/m, writes j not in S(lambda) instead of j not in S(lambda^-) on p. 25, and writes lambda in [lambda_min, lambda_max] instead of [lambda^-, lambda^+] after (B.9); (iv) Lemma B.5 (p. 30) drops a factor of 2 turning 4 c_3 ||y||^2 into 2 c_3 c_5 p (leaving lambda un-supped in the middle expression) and writes \"come constant\" on p. 31; (v) Lemma B.2 proof (p. 31) writes 2 A sqrt(p) instead of 2 C sqrt(p) and omits norm bars on -X^T(y - X betahat(lambda^-)) + lambda g(lambda^-); (vi) Lemma C.1 (pp. 35–36) abuses notation writing f_prime(t), f_doubleprime(t) for (f_prime o x)(t) and d/dt (f_prime o x)(t); (vii) Appendix D cites \"Theorem 1\" instead of \"Theorem 2.1\" on p. 40, and Lemma D.1 (p. 45) writes I_{|S(lambda)|} instead of I_n in the projection I_n - X_{S(lambda)}(X_{S(lambda)}^T X_{S(lambda)})^{-1} X_{S(lambda)}^T as well as a stray lambda in |S(lambda) lambda|."
+  ]
+}

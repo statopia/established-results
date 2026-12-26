@@ -1,0 +1,146 @@
+{
+  "paper_id": "arxiv09",
+  "paper_target": "Jiaqi Li, Zhipeng Lou, Stefan Richter, and Wei Biao Wu (2026), Theorem 1 (Geometric moment contraction)",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "Euclidean parameter space ℝ^d (d ≥ 1) with canonical inner product ⟨·, ·⟩, Euclidean norm |·| = |·|_2, and L_p norm ‖Y‖_p = (E|Y|^p)^{1/p} for real p > 1.",
+      "Population objective G(θ) = E_{X ~ Π}[g(θ, X)] with global minimizer θ* = argmin_{θ ∈ ℝ^d} G(θ), stochastic gradient ∇g(θ, X) with respect to θ, and expected gradient m(θ) = E[∇g(θ, X)] (with m(θ*) = 0).",
+      "I.i.d. observations X, X_1, X_2, ... (and two-sided i.i.d. sequence {X_k}_{k ∈ ℤ} used in the backward-iteration stationary construction) sampled from a distribution Π.",
+      "Constant step-size SGD iterated random function F_X(θ) = θ - γ∇g(θ, X) for γ > 0, generating the forward SGD recursion θ_k(γ) = θ_{k-1}(γ) - γ∇g(θ_{k-1}(γ), X_k) = F_{X_k} ∘ ... ∘ F_{X_1}(θ_0) from an initial point θ_0(γ) ≡ θ_0 ∈ ℝ^d.",
+      "Explicit step-size boundary γ(p) > 0 defined in (10)–(11) solely from (p, μ, L_p): for p ≥ 2, the unique positive root of (1 + γ L_p)^p = 1 + p γ L_p + p μ γ (yielding γ(2) = 2μ / L_2^2); for 1 < p < 2, γ(p) = (p μ / (2^{2-p} L_p^p))^{1/(p-1)}.",
+      "Explicit contraction factor ρ = ρ_{γ,p} defined in (13) by ρ_{γ,p}^p = 1 - p μ γ + γ^p 2^{2-p} L_p^p < 1 for 1 < p < 2 and ρ_{γ,p}^p = (1 + γ L_p)^p - p γ L_p - p μ γ < 1 for p ≥ 2.",
+      "Unique stationary (invariant) probability distribution π_γ on ℝ^d for the Markov kernel θ ↦ Law(F_X(θ)), and the synchronously coupled stationary SGD sequence {θ_k°(γ)}_{k ≥ 0} with θ_0°(γ) ~ π_γ independent of {X_k}_{k ≥ 1} and θ_k°(γ) = F_{X_k}(θ_{k-1}°(γ)) driven by the same {X_k}_{k ≥ 1} as θ_k(γ)."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "Real moment order p > 1 (covering both fractional/heavy-tailed 1 < p < 2 and p ≥ 2; the final stationary O(γ) deviation clause additionally restricts to p ≥ 2).",
+      "Assumption 1 (μ-strong convexity): for every x, θ ↦ g(θ, x) is continuously differentiable, and there exists μ > 0 such that ⟨m(θ) - m(θ'), θ - θ'⟩ ≥ μ |θ - θ'|^2 for all θ, θ' ∈ ℝ^d, where m(θ) = E[∇g(θ, X)] (plus first-order optimality m(θ*) = ∇G(θ*) = 0 used in the O(γ) clause).",
+      "Assumption 2(i) (finite p-th moment at θ*): ‖∇g(θ*, X)‖_p = (E|∇g(θ*, X)|^p)^{1/p} < ∞.",
+      "Assumption 2(ii) (stochastic L_p-Lipschitz gradient): there exists L_p > 0 such that ‖∇g(θ, X) - ∇g(θ', X)‖_p ≤ L_p |θ - θ'| for all θ, θ' ∈ ℝ^d (strictly weaker than almost-sure L-co-coercivity and not restricted to integer p ≥ 2).",
+      "Step-size restriction 0 < γ < γ(p) for Clauses 1–3; asymptotic small step-size regime γ → 0+ (i.e., 0 < γ < γ_0 for some γ_0 ≤ γ(p)) for Clause 4.",
+      "Joint measurability of (θ, x) ↦ F_x(θ), i.i.d. structure of {X_k}, and independence of θ_0 (deterministic) and θ_0°(γ) ~ π_γ from the future innovations {X_k}_{k ≥ 1}."
+    ],
+    "uniformity_quantifiers": [
+      "p > 1 and model parameters (d, μ, L_p) are fixed first; γ(p) depends only on (p, μ, L_p) and ρ_{γ,p} depends only on (γ, p, μ, L_p), with no explicit dependence on dimension d, spatial points θ, θ', initialization θ_0, iteration index k, or distributional properties of X beyond (μ, L_p).",
+      "One-step L_p-contraction (12) holds uniformly over all θ, θ' ∈ ℝ^d with the single explicit constant ρ_{γ,p}.",
+      "Existence, uniqueness, finite p-th moment of π_γ, weak convergence θ_k(γ) ⇒ π_γ (k → ∞), and the GMC coupling inequality (14) hold for every γ ∈ (0, γ(p)).",
+      "The unique stationary distribution π_γ is independent of the initialization θ_0 (and of p), and weak convergence θ_k(γ) ⇒ π_γ is quenched, holding for every deterministic initial point θ_0 ∈ ℝ^d.",
+      "In the GMC coupling bound (14), ρ_{γ,p} is independent of θ_0 and k, and the bound holds for all θ_0 ∈ ℝ^d and all k ≥ 1 (and k = 0) with the k-independent prefactor ‖θ_0 - θ_0°(γ)‖_p = (∫ |θ_0 - y|^p π_γ(dy))^{1/p}.",
+      "In the p ≥ 2 stationary moment rate ‖θ_k°(γ) - θ*‖_p^2 = O(γ), both the threshold γ_0 ∈ (0, γ(p)] and the constant C > 0 must be chosen before quantifying over γ ∈ (0, γ_0) and k ≥ 0 (depending only on p, μ, L_p, and ‖∇g(θ*, X)‖_p); the O(γ) bound is asymptotic as γ → 0+ and cannot hold uniformly up to γ(p)."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "Both moment regimes 1 < p < 2 and p ≥ 2 (for arbitrary real p > 1), including existence and uniqueness of the positive root γ(p) in (10) for p ≥ 2 and verification that ρ_{γ,p}^p < 1 in (13) for all 0 < γ < γ(p).",
+      "Clause 1 — One-step L_p-contraction (eqs. (12)–(13)): For all p > 1, 0 < γ < γ(p), and θ, θ' ∈ ℝ^d, ‖F_X(θ) - F_X(θ')‖_p ≤ ρ_{γ,p} |θ - θ'| with the explicit ρ_{γ,p} in (13).",
+      "Clause 2 — Unique stationary distribution, quenched weak convergence, and finite p-th moment: For p > 1 and 0 < γ < γ(p), there exists a unique stationary probability distribution π_γ on ℝ^d such that θ_k(γ) ⇒ π_γ as k → ∞ for every initial point θ_0 ∈ ℝ^d, and ∫_{ℝ^d} |y|^p π_γ(dy) < ∞.",
+      "Clause 3 — Multi-step Geometric Moment Contraction coupling (eq. (14)): For p > 1, 0 < γ < γ(p), any θ_0 ∈ ℝ^d, and θ_0°(γ) ~ π_γ synchronously coupled via recursion (2), ‖θ_k(γ) - θ_k°(γ)‖_p ≤ ρ_{γ,p}^k ‖θ_0 - θ_0°(γ)‖_p = ρ_{γ,p}^k (∫ |θ_0 - y|^p π_γ(dy))^{1/p} for all k ≥ 1 (and k = 0).",
+      "Clause 4 — Stationary L_p deviation bound for p ≥ 2 ('Moreover' clause): For p ≥ 2, ‖θ_k°(γ) - θ*‖_p^2 = O(γ) as γ → 0+ (there exist γ_0 ∈ (0, γ(p)] and C > 0 independent of γ and k such that ‖θ_k°(γ) - θ*‖_p^2 ≤ C γ for all 0 < γ < γ_0 and all k ≥ 0)."
+    ],
+    "optional_supplement_extensions": [
+      "Corollary 2 (Supplement Appendix B.2): Extension of Theorem 1 to projected SGD θ_k^♢(γ) = Φ_{Θ★}(θ_{k-1}^♢(γ) - γ∇g(θ_{k-1}^♢(γ), X_k)) onto a closed convex set Θ★ ⊂ ℝ^d with θ* ∈ Θ★, assuming Assumptions 1–2 only on Θ★.",
+      "Remark 2 (Main text Section 2): Specialization of Theorem 1 (p = 2) to linear regression and sharpness proof showing γ(2) = 2/ϖ cannot be improved in 1D when E[ε_1^2] > 0.",
+      "Necessity remark for strong convexity (Main text Section 2, p. 13): Counterexample showing that if ⟨θ - θ', m(θ) - m(θ')⟩ ≤ 0 for some θ ≠ θ', then p = 2 contraction (12) fails for all γ > 0.",
+      "Extension of multi-step contraction to exponents 0 < p' ≤ 1 via Hölder's inequality (Supplement Appendix C.1 eq. (52) and Appendix B.3), used in Theorem 10.",
+      "GMC coupling for the Richardson-Romberg extrapolated iterates ϑ_k(γ) = ∑_{i=1}^3 b_i θ_k(a_i γ) (Supplement Appendix A, p. 2).",
+      "Downstream main-text and supplement results built on Theorem 1 (Theorems 2–10 and Corollary 1: ASGD convergence, quenched CLT, quenched invariance principle, derivative processes, bias expansion, online long-run covariance estimation, and quenched α-stable convergence)."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "Well-posedness of step-size boundary γ(p) and strict contraction ρ_{γ,p}^p < 1",
+      "paper_location": "Main text Section 2 (eqs. (10)–(11), (13), pp. 11–12); Supplement Appendix C.1 (eq. (47), p. 14)",
+      "description": "For p ≥ 2, analyze h_p(u) = ((1 + u)^p - 1 - p u)/u = p ∫_0^1 ((1 + u t)^{p-1} - 1) dt to prove strict monotonicity on (0, ∞) with limits 0 and ∞, establishing a unique positive root γ(p) = u(p)/L_p to (10) and ρ_{γ,p}^p < 1 for 0 < γ < γ(p). For 1 < p < 2, verify algebraically from (11) that ρ_{γ,p}^p = 1 - p μ γ + γ^p 2^{2-p} L_p^p < 1 for 0 < γ < γ(p).",
+      "replaceable_local_techniques": [
+        "Using direct differentiation and the intermediate value theorem on u ↦ ((1 + u)^p - 1 - p u)/u instead of the integral formula.",
+        "Establishing ρ_{γ,p}^p ≥ 0 either explicitly from μ ≤ L_p (implied by Assumptions 1–2) or indirectly as a corollary of the nonnegative L_p contraction bound (12)."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "Dimension-free Euclidean L_p-power expansion inequalities (Lemma 1)",
+      "paper_location": "Supplement Appendix C.1, Lemma 1 and Proof of Theorem 1 (eqs. (38)–(42), pp. 11–12; eq. (48), pp. 14–15)",
+      "description": "Prove for all x, y ∈ ℝ^d: (i) for p ≥ 2, ||x + y|^p - |x|^p - p|x|^{p-2} x^⊤ y| ≤ (|x| + |y|)^p - |x|^p - p|x|^{p-1}|y| via orthogonal decomposition y = a δ v + b e and maximizing f(u) = (δ^2 + 2 δ R u + R^2)^{p/2} - δ^p - p δ^{p-1} R u on [-1, 1]; (ii) for 1 < p < 2, ||x + y|^p - |x|^p - p|x|^{p-2} x^⊤ y| ≤ 2^{2-p} |y|^p via rescaling ω = |x|/|y|, ϱ = x^⊤ y / (|x||y|), splitting ω ≥ 1/2 versus 0 < ω < 1/2, and invoking Pinelis (2015) Prop. 1.8.",
+      "replaceable_local_techniques": [
+        "Noting |x + y|^p - |x|^p - p|x|^{p-2} x^⊤ y ≥ 0 directly from convexity of v ↦ |v|^p (avoiding sign gaps for |f(u)|).",
+        "Proving (1 - ω)^p - ω^p + p ω^{p-1} ≤ 2^{2-p} (or the full ℝ^d bound for 1 < p < 2) directly via (p - 1)-Hölder continuity of t ↦ |t|^{p-1} sgn(t) and the fundamental theorem of calculus instead of citing Pinelis (2015) Prop. 1.8.",
+        "Direct 1D Taylor expansion with integral remainder for t ↦ |x + t y|^p."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "One-step L_p-contraction of the SGD update map F_X",
+      "paper_location": "Supplement Appendix C.1, Proof of Theorem 1 (eqs. (43)–(49), pp. 12–15)",
+      "description": "Set x = θ - θ' and y = -γ[∇g(θ, X) - ∇g(θ', X)] in Lemma 1 and take expectations. Bound the linear drift term I_2 = |x|^p + p|x|^{p-2} E(x^⊤ y) ≤ (1 - p μ γ)|x|^p by Assumption 1. For p ≥ 2, rewrite E(|x| + |y|)^p - |x|^p - p|x|^{p-1} E|y| as the double integral ∫_0^1 ∫_0^s p(p - 1) E[(|x| + |y|t)^{p-2} |y|^2] dt ds, apply Hölder's and Minkowski's inequalities plus Assumption 2(ii) (‖y‖_p ≤ γ L_p |x|) to obtain (45)–(46). For 1 < p < 2, take expectations in (48) and apply Assumption 2(ii) to obtain (49).",
+      "replaceable_local_techniques": [
+        "For p ≥ 2, proving E[(|x| + |y|)^p - |x|^p - p|x|^{p-1}|y|] ≤ (|x| + ‖y‖_p)^p - |x|^p - p|x|^{p-1}‖y‖_p via Jensen's inequality applied to the concave function u ↦ (|x| + u^{1/p})^p - |x|^p - p|x|^{p-1} u^{1/p} on [0, ∞), instead of the double-integral + Hölder argument.",
+        "For p = 2, direct quadratic expansion of E|x + y|^2 without double integrals."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Iterated random function convergence, unique stationary distribution π_γ, finite p-th moment, and GMC coupling (14)",
+      "paper_location": "Supplement Appendix C.1, Proof of Theorem 1 (eqs. (50)–(54), pp. 15–17)",
+      "description": "Induct on one-step contraction (12) using independence of {X_k} to derive n-step contraction (51), and verify finite p-th moment of the single-step jump at θ* (50) via Assumption 2(i). Introduce forward iterations A_n(θ) and backward iterations B_n(θ) with A_n(θ) =^D B_n(θ), extend (50)–(51) to p' ∈ (0, p) via Hölder's inequality (52) to verify Conditions 1 and 2 of Wu and Shao (2004), and invoke Theorem 2 of Wu and Shao (2004) and Theorem 1 of Diaconis and Freedman (1999) to obtain B_n(θ) → B_∞ a.s. (independent of θ), existence and uniqueness of π_γ = Law(B_∞) with finite p-th moment, weak convergence θ_k(γ) ⇒ π_γ, and the GMC bound (14).",
+      "replaceable_local_techniques": [
+        "Self-contained direct proof via L_p-Cauchy convergence of B_n(θ*) and the Borel-Cantelli lemma (yielding B_n(θ) → B_∞ a.s. and in L_p, hence π_γ ∈ L_p and θ_k(γ) ⇒ π_γ), combined with dominated convergence on bounded continuous functions to prove uniqueness among all probability distributions on ℝ^d without citing Wu and Shao (2004) or Diaconis and Freedman (1999).",
+        "Banach fixed-point theorem on the Wasserstein-p space P_p(ℝ^d) for existence, finite p-th moment, and W_p-convergence, paired with dominated convergence for uniqueness among all probability measures."
+      ]
+    },
+    {
+      "pillar_id": "P5",
+      "name": "Asymptotic O(γ) stationary L_p deviation bound for p ≥ 2",
+      "paper_location": "Supplement Appendix C.1, Proof of Theorem 1 (eq. (55) and pp. 17–18)",
+      "description": "For p ≥ 2, split θ_n° - θ* into the deterministic drift θ_{n-1}° - θ* - γ m(θ_{n-1}°) and the conditionally mean-zero gradient noise -γ[∇g(θ_{n-1}°, X_n) - m(θ_{n-1}°)]. Apply Rio's (2009) inequality (55), bound the noise term via Minkowski's inequality, m(θ*) = 0, and Assumption 2 by 6 L_p^2 ‖θ_{n-1}° - θ*‖_p^2 + 3‖∇g(θ*, X_n)‖_p^2, and bound the drift term via Assumptions 1–2 and m(θ*) = 0 by (1 - 2γμ + γ^2 L_p^2)‖θ_{n-1}° - θ*‖_p^2. Combine into ‖θ_n° - θ*‖_p^2 ≤ r_p(γ)‖θ_{n-1}° - θ*‖_p^2 + 3(p - 1)γ^2 ‖∇g(θ*, X_n)‖_p^2 with r_p(γ) = 1 - 2γμ + (6p - 5)γ^2 L_p^2 < 1 for sufficiently small γ > 0, and iterate to deduce ‖θ_n° - θ*‖_p^2 = O(γ) as γ → 0+.",
+      "replaceable_local_techniques": [
+        "Bounding the deterministic drift term pointwise via |θ - θ* - γ m(θ)|^2 ≤ (1 - 2γμ + γ^2 L_p^2)|θ - θ*|^2 and taking L_{p/2} norms directly (avoiding the paper's intermediate Minkowski split).",
+        "Using stationarity ‖θ_n° - θ*‖_p^2 = ‖θ_{n-1}° - θ*‖_p^2 < ∞ directly to solve (1 - r_p(γ))‖θ_n° - θ*‖_p^2 ≤ 3(p - 1)γ^2 ‖∇g(θ*, X)‖_p^2 in one step instead of summing a geometric series.",
+        "Deriving ‖θ_n° - θ*‖_p^2 = O(γ) directly from Lemma 1(i) and the P3 Hölder/Minkowski bound applied to x = θ_{n-1}° - θ*, y = -γ∇g(θ_{n-1}°, X_n) at stationarity (without needing Rio's inequality), or invoking Pinelis (1994) 2-smoothness / Burkholder-Davis-Gundy inequalities."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "Pinelis, I. (2015), Proposition 1.8 ('Best possible bounds of the von Bahr–Esseen type', Annals of Functional Analysis 6(4), 1–29)",
+      "role_in_proof": "Used in Appendix C.1 (p. 15) in the 1 < p < 2 case of Lemma 1(ii) to bound sup_{ϱ ∈ [-1, 1]} ψ(ω, ϱ) = (1 - ω)^p - ω^p + p ω^{p-1} ≤ 2^{2-p} for 0 < ω < 1/2.",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Wu, W. B. and X. Shao (2004), Theorem 2 and Remark 1 ('Limit theorems for iterated random functions', Journal of Applied Probability 41(2), 425–436)",
+      "role_in_proof": "Used in Appendix C.1 (pp. 15–17) to conclude from Conditions 1 and 2 (eqs. (50)–(52)) that the backward iteration B_n(θ) converges almost surely to a σ(X_0, X_{-1}, ...)-measurable limit B_∞ independent of θ with finite p-th moment, yielding weak convergence A_n(θ) ⇒ B_∞.",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Diaconis, P. and D. Freedman (1999), Theorem 1 ('Iterated Random Functions', SIAM Review 41(1), 45–76)",
+      "role_in_proof": "Invoked via Remark 1 of Wu and Shao (2004) in Appendix C.1 (pp. 16–17) to establish existence and uniqueness of the stationary distribution π_γ = Law(B_∞) independent of initial point θ.",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Rio, E. (2009), Rio's inequality ('Moment Inequalities for Sums of Dependent Random Variables under Projective Conditions', Journal of Theoretical Probability 22(1), 146–163; vector/Hilbert-space counterpart due to Pinelis 1994)",
+      "role_in_proof": "Used in Appendix C.1 (eq. (55), p. 17) to separate the deterministic drift and conditionally zero-mean stochastic gradient noise in L_p norm squared (‖X + Y‖_p^2 ≤ ‖X‖_p^2 + (p - 1)‖Y‖_p^2 for p ≥ 2) when proving ‖θ_n°(γ) - θ*‖_p^2 = O(γ).",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Hölder's inequality",
+      "role_in_proof": "Used in Appendix C.1 (p. 13) to bound E[(|x| + |y|t)^{p-2} |y|^2] for p > 2, and in eq. (52) (p. 16) to deduce contraction for exponents p' ∈ (0, p).",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Minkowski's inequality / L_p triangle inequality",
+      "role_in_proof": "Used in Appendix C.1 (pp. 13, 17–18) to bound ‖|x| + |y|t‖_p, split the gradient noise term in (55), and split the drift term in L_{p/2}.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Jensen's inequality",
+      "role_in_proof": "Used in Appendix C.1 (p. 18) and implicitly via ‖·‖_1 ≤ ‖·‖_p to deduce |m(θ) - m(θ')| ≤ L_p |θ - θ'| from Assumption 2(ii).",
+      "depth": "standard_classical_tool"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "Nonnegativity and possible degeneracy ρ_{γ,p} = 0: Equation (3) and Appendix C.1 (p. 16) state ρ_{γ,p} ∈ (0, 1), and eq. (13) defines ρ_{γ,p} via ρ_{γ,p}^p < 1 without verifying ρ_{γ,p}^p ≥ 0. While ρ_{γ,p}^p ≥ 0 holds automatically (from μ ≤ L_p or directly from (12)), at p = 2 in the degenerate noiseless isotropic case μ = L_2 and γ = 1/μ ∈ (0, 2/μ) = (0, γ(2)), one gets ρ_{γ,2} = 0, so strictly ρ_{γ,p} ∈ [0, 1) rather than (0, 1) unless μ < L_2 or p ≠ 2 or γ ≠ 1/μ.",
+    "Minor domain and sign omissions in Lemma 1(i) (Supplement Appendix C.1, p. 12): After eq. (41), the proof states f(u) is decreasing on [-1, -R/(2δ)] and increasing on (-R/(2δ), 1], which overlooks the case R > 2δ (where -R/(2δ) < -1 and f is increasing on all of [-1, 1]) and the constant case p = 2 (f' ≡ 0). It also deduces max_{|u|≤1} |f(u)| = f(1) from f(1) ≥ f(-1) without noting f(u) ≥ 0 (which holds by convexity of |·|^p). In Lemma 1(i)–(ii), |x|^{p-2} x^⊤ y at x = 0 requires the convention 0 (especially when 1 < p < 2).",
+    "Minor exponent typo in the double-integral step (Supplement Appendix C.1, p. 12–13): The text says 'for any p > 1 (p is not necessarily an integer)' immediately before writing the double integral for Case (i) (p ≥ 2), whereas the subsequent Hölder inequality with exponents p/(p - 2) and p/2 requires p > 2 (with p = 2 holding trivially).",
+    "Algebraic typo in the Hölder reduction eq. (52) (Supplement Appendix C.1, p. 16): Setting ρ_{γ,p'} = ρ_{γ,p}^{p'/p} yields (ρ_{γ,p'}^{p'})^n = (ρ_{γ,p}^{(p')^2 / p})^n ≠ (ρ_{γ,p}^{p'})^n = ((ρ_{γ,p}^p)^n)^{p'/p}. The final '=' in (52) should either keep ρ_{γ,p'} = ρ_{γ,p} (same L_{p'}-contraction factor) or be an inequality '≤'.",
+    "Incorrect equation cross-references on p. 17 of the supplement: The proof writes 'As a direct consequence of (8), π_γ has finite p-th moment. Moreover, by applying the induction to (8), we can obtain the geometric moment contraction in (14).' Equation (8) is the general GMC definition (Definition 1); the authors meant the contraction and moment bounds (12), (50), and (51) together with Wu and Shao (2004) Theorem 2.",
+    "Implicit interchange of differentiation and expectation and sample-space notation: The O(γ) proof (Supplement p. 17) uses m(θ*) = 0 without explicitly justifying ∇E[g(θ, X)] = E[∇g(θ, X)] at θ* from Assumptions 1–2. Also, eq. (9) declares F : ℝ^d × ℝ → ℝ^d (scalar X), whereas the paper's applications (e.g., Remark 2, Section 6) take multivariate X = (Z, Y).",
+    "Technical gaps in the 'Moreover' O(γ) clause and its proof (Main text p. 13; Supplement pp. 17–18): (a) Theorem 1 states ‖θ_k°(γ) - θ*‖_p^2 = O(γ) under 0 < γ < γ(p) without explicitly noting 'as γ → 0' (added only in the proof), whereas the bound cannot hold uniformly up to γ(p) (as shown by Remark 2) and the proof requires the stricter threshold γ < 2μ / ((6p - 5) L_p^2) < γ(p). (b) The intermediate Minkowski split on pp. 17–18 bounds ‖|θ_{n-1}° - θ*|^2 - 2γ⟨θ_{n-1}° - θ*, m(θ_{n-1}°) - m(θ*)⟩‖_{p/2} ≤ (1 - 2γμ)‖θ_{n-1}° - θ*‖_p^2, which actually requires γ(L_p + μ) ≤ 1 to prevent the expression inside the L_{p/2} norm from turning too negative (though the split is unnecessary since the unsplit square is pointwise nonnegative). (c) Rio's (2009) inequality is invoked citing unconditional zero mean E[∇g(θ_{n-1}°, X_n) - m(θ_{n-1}°)] = 0 instead of conditional zero mean given θ_{n-1}° (which does hold by independence of X_n), and is applied to ℝ^d-valued vectors without citing the Hilbert-space extension (e.g., Pinelis 1994). (d) The concluding display uses '=' instead of '≤' in ‖θ_n° - θ*‖_p^2 = O(γ^2) ∑_{j=0}^∞ r_p(γ)^j."
+  ]
+}

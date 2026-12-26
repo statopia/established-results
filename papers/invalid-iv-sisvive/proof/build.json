@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "key": "papers/invalid-iv-sisvive",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.Base",
+        "ProverJobs.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.ExternalNodes.Node_53137b0c5caf4715b823",
+        "ProverJobs.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.ExternalNodes.Node_8dbed52c4d76417bae73",
+        "ProverJobs.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.ExternalNodes.Node_db4d645b77957b8d955d",
+        "ProverJobs.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.PaperProofInterfaces.Result_r1_1b7f16b6242848a1a43e95f41951e424",
+        "ProverJobs.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.PaperProofInterfaces.Result_r1_493d4376fff043ac9c43054b41c61248",
+        "ProverJobs.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.PaperProofInterfaces.Result_r1_b8130bbcc6364061a760eeda21274ae9",
+        "ProverJobs.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.ProvedNodes",
+        "ProverJobs.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.ProvedNodes.Node_1438878607_9de0efb4_ba1144ac",
+        "ProverJobs.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.ProvedNodes.Node_1675110150_78327e92_9e4b67f9",
+        "ProverJobs.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.ProvedNodes.Node_4265097645_642adc6b_fbf6bd82",
+        "ProverJobs.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.ProvedNodes.Node_587171917_953fb65c_6d401d32",
+        "ProverJobs.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.Vocabulary",
+        "ProverJobs.job_paper_422a0935dab441029212cab68102f3ff.Base",
+        "ProverJobs.job_paper_422a0935dab441029212cab68102f3ff.ProvedNodes",
+        "ProverJobs.job_paper_422a0935dab441029212cab68102f3ff.ProvedNodes.Node_4074663116_66c20dc9_a321c972",
+        "ProverJobs.job_paper_422a0935dab441029212cab68102f3ff.Vocabulary",
+        "ProverJobs.job_paper_5cbd69039d64412b8466e306f4f74ff6.Base",
+        "ProverJobs.job_paper_5cbd69039d64412b8466e306f4f74ff6.ProvedNodes",
+        "ProverJobs.job_paper_5cbd69039d64412b8466e306f4f74ff6.ProvedNodes.Node_2270965594_957a09fa_bc1978d5",
+        "ProverJobs.job_paper_5cbd69039d64412b8466e306f4f74ff6.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.PaperProofInterfaces.Result_r1_b8130bbcc6364061a760eeda21274ae9",
+          "declaration": "PaperProofTasks.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.Statlib.Imported.Theorem_2",
+          "allowedAxioms": [
+            "PaperProofTasks.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.ext_lemma_5_1_of_cai_and_zhang_2013_db4d645b"
+          ]
+        },
+        {
+          "module": "ProverJobs.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.PaperProofInterfaces.Result_r1_1b7f16b6242848a1a43e95f41951e424",
+          "declaration": "PaperProofTasks.job_paper_5cbd69039d64412b8466e306f4f74ff6.Statlib.Imported.paper_5cbd69039d64412b8466e306f4f74ff6",
+          "allowedAxioms": []
+        },
+        {
+          "module": "ProverJobs.job_16eda4be_78ce_4d74_9cb2_5e36fc046be7.PaperProofInterfaces.Result_r1_493d4376fff043ac9c43054b41c61248",
+          "declaration": "PaperProofTasks.job_paper_422a0935dab441029212cab68102f3ff.Statlib.Imported.paper_422a0935dab441029212cab68102f3ff",
+          "allowedAxioms": []
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "modules": []
+  },
+  "leanVersion": "Lean (version 4.28.0-rc1, x86_64-unknown-linux-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+  "mathlibRevision": "5352afccd6866369be9de43f5b7ec47203555f44"
+}

@@ -1,0 +1,122 @@
+{
+  "paper_id": "jasa02",
+  "paper_label": "JASA 02",
+  "target_theorem": "Theorem 1",
+  "system": "Statopia Prover + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 22.5
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": null,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Nicholas G. Polson, James G. Scott, and Jesse Windle (2013), Theorem 1",
+    "candidate_id": "cand_D",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Base.lean declares a private interface stub `jasa02_polya_gamma_theorem_1` with `sorry`, while Main.lean provides the compiled, sorry-free public theorem with the identical signature (benign interface/proof separation).",
+          "evidence": "Base.lean:48-55; Main.lean:9-66"
+        },
+        {
+          "summary": "Definition 1 (`polyaGammaMeasure`) uses 0-indexed `k : ℕ` with `(k : ℝ) + 1 / 2` (mathematically identical to 1-indexed `k - 1 / 2`) and returns the zero measure for `b ≤ 0` (outside the theorem's `0 < b` hypothesis).",
+          "evidence": "Base.lean:12-23"
+        },
+        {
+          "summary": "`polyaGammaConditionalMeasure` is defined via `volume.withDensity` on all of `ℝ` rather than explicitly restricting to `Set.Ioi 0`, which is equivalent because `polyaGammaMeasure b 0 (Set.Iic 0) = 0` ensures `polyaGammaZeroDensity b` vanishes a.e. on `(-∞, 0]` and the theorem proves equality with `polyaGammaMeasure b psi` on all of `ℝ`.",
+          "evidence": "Base.lean:36-45; ProvedNodes/Node_712027387_d8e254c6_ddd16f6d.lean:13-321"
+        },
+        {
+          "summary": "Absolute continuity (`polyaGammaMeasure b 0 ≪ volume`), strict positivity (`polyaGammaMeasure b 0 (Set.Iic 0) = 0`), and `polyaGammaMeasure b 0 = volume.withDensity (ofReal ∘ polyaGammaZeroDensity b)` are proved inside the transitive closure (and also implied by the target theorem at `psi = 0`) rather than appended as extra conjuncts in Main.lean.",
+          "evidence": "ProvedNodes/Node_1401575542_7e062edf_1b860db7.lean:14-23; ProvedNodes/Node_3326508896_892378d2_567ca17a.lean:13-48"
+        },
+        {
+          "summary": "The proof closure contains two valid parallel proofs of `polyaGammaMeasure b 0 ≪ volume` and two parallel derivations of the Gamma-series Laplace product across the Clause 1 and Clause 2 branches; all 22 ProvedNodes files are transitively used by Main.lean.",
+          "evidence": "ProvedNodes/Node_3056910976_d3882c3d_d51bebbc.lean:13; ProvedNodes/Node_1075298956_9ea22e91_2bfdadcb.lean:14; ProvedNodes/Node_2485887233_4704dd4e_3413553a.lean:13; ProvedNodes/Node_3726740889_c2e0704d_f7dd81f2.lean:16"
+        },
+        {
+          "summary": "Uses only verified library infrastructure (`Mathlib` and one elementary helper `DomainLib.StatFoundation.BasicAnalysis.single_le_tsum_of_nonneg`) with zero custom axioms.",
+          "evidence": "Base.lean:5-6; ProvedNodes/Node_712027387_d8e254c6_ddd16f6d.lean:301"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or bypass: `polyaGammaMeasure` (Base.lean:12-23) faithfully constructs Definition 1 as the pushforward of `Measure.infinitePi (fun _ => ProbabilityTheory.gammaMeasure b 1)` under the exact infinite weighted series `(1 / (2 * π^2)) * ∑' k, g k / ((k + 1/2)^2 + c^2 / (4 * π^2))`; `polyaGammaZeroDensity`, `polyaGammaTiltIntegral`, `polyaGammaConditionalDensity`, and `polyaGammaConditionalMeasure` (Base.lean:26-45) are defined canonically via Radon-Nikodym derivative, Lebesgue integral on `(0, ∞)`, and exponential tilting.",
+        "No dead hypotheses or vacuity: all parameters `(b psi a : ℝ)` and `hb : 0 < b` in `Main.lean:9-15` are non-vacuous and actively used in the proof (with `a` appropriately appearing only in Clause 1 and independent of the mixing law and conditional law in Clause 2).",
+        "No Lean/Mathlib 0-default traps: `AEMeasurable` of the series maps and a.s. summability of the weighted Gamma series are explicitly proved (`ProvedNodes/Node_752943288_79e0569a_f7d2c121.lean:13`, `ProvedNodes/Node_712027387_d8e254c6_ddd16f6d.lean:13`, `ProvedNodes/Node_1350624446_52293498_eaf29981.lean:13`, `ProvedNodes/Node_3748615306_71863ae9_26dfed82.lean:13`), `polyaGammaMeasure b 0 ≪ volume` is explicitly proved (`ProvedNodes/Node_3056910976_d3882c3d_d51bebbc.lean:13`, `ProvedNodes/Node_1075298956_9ea22e91_2bfdadcb.lean:14`), and the normalizing integral is proved equal to `(cosh (psi / 2)) ^ (-b) > 0` (`ProvedNodes/Node_128691519_a4533328_c15d0028.lean:15`)."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1 (Construction, Convergence, and Density of PG(b, c)): Constructed via Definition 1 in `Base.lean:12-23`; a.s. convergence and strict positivity on `(0, ∞)` proved via Tonelli and `E[g_k] = b` in `ProvedNodes/Node_752943288_79e0569a_f7d2c121.lean:13` and `ProvedNodes/Node_712027387_d8e254c6_ddd16f6d.lean:13`; `AEMeasurable` for general `c = psi` proved in `ProvedNodes/Node_3748615306_71863ae9_26dfed82.lean:13`; absolute continuity `PG(b, 0) ≪ volume` proved by splitting off the first independent `Ga(b, 1)` summand in `ProvedNodes/Node_3056910976_d3882c3d_d51bebbc.lean:13` (using `Node_69003117_94ea1334_f14e477a.lean:13`) and `ProvedNodes/Node_1075298956_9ea22e91_2bfdadcb.lean:14` (using `Node_3113246806_7c1cc159_fd90b5d6.lean:13`); density representation `PG(b, 0) = volume.withDensity (ofReal ∘ polyaGammaZeroDensity b)` and integral bridge proved in `ProvedNodes/Node_1401575542_7e062edf_1b860db7.lean:14`, `ProvedNodes/Node_3326508896_892378d2_567ca17a.lean:13`, and `ProvedNodes/Node_1155299227_710199d0_26980392.lean:13`.",
+        "P2 (Infinite-Product Laplace Transform of the Gamma Series): Pushforward to the infinite product space proved in `ProvedNodes/Node_1350624446_52293498_eaf29981.lean:13`; `Ga(b, 1)` Laplace transform `(1 + s)^{-b}`, finite partial-sum factorization, Dominated Convergence limit `N → ∞`, and identification with `∏' k, (1 + psi^2 / (π^2 * (2k+1)^2))^{-b}` proved in `ProvedNodes/Node_2485887233_4704dd4e_3413553a.lean:13`, `ProvedNodes/Node_1727508963_5ceee722_4c177b92.lean:13`, and `ProvedNodes/Node_3726740889_c2e0704d_f7dd81f2.lean:16`.",
+        "P3 (Weierstrass Product Factorization of cosh and Closed-Form PG Laplace Transform): `cosh(psi / 2) = ∏_{k=0}^∞ (1 + psi^2 / (π^2 * (2k+1)^2))` proved for all `psi : ℝ` in `ProvedNodes/Node_4105803612_b3644a7b_315e9e57.lean:14`; Eq. (3) closed-form Laplace transform `E_{PG(b,0)}[exp(-ωψ²/2)] = cosh(ψ/2)^{-b}` and `polyaGammaTiltIntegral b psi = cosh(ψ/2)^{-b}` proved in `ProvedNodes/Node_2826624764_e1dfb00b_613aa1d5.lean:15` and `ProvedNodes/Node_128691519_a4533328_c15d0028.lean:15`.",
+        "P4 (Algebraic Reduction and Fundamental Integral Identity, Theorem 1 Part 1): Factorization `1 + exp(psi) = 2 * exp(psi / 2) * cosh(psi / 2)` and exact reduction to `(exp(psi))^a / (1 + exp(psi))^b = 2^{-b} * exp((a - b/2) * psi) * polyaGammaTiltIntegral b psi` proved for all `b > 0`, `a ∈ ℝ`, `psi ∈ ℝ` in `Main.lean:17-60`.",
+        "P5 (Exponential Tilting Identification of Conditional Law `(ω | ψ) ~ PG(b, ψ)`, Theorem 1 Part 2): Direct cylinder-set exponential tilting on the infinite Gamma product space via finite partial sums and Dominated Convergence (`ProvedNodes/Node_332249879_fb7e4909_784dfc8b.lean:14`), infinite-product measure identification via `Measure.eq_infinitePi` (`ProvedNodes/Node_1972081414_4dfbbf2d_5f8c4631.lean:19`, using `Node_1047023018_1bb7dc07_6a9d2b65.lean:13`), Gamma rate-scaling pushforward to `polyaGammaMeasure b psi` (`ProvedNodes/Node_3748615306_71863ae9_26dfed82.lean:13`), pushforward-tilt commutativity (`ProvedNodes/Node_2731262110_a95c2bf9_e6b41098.lean:18`), and final equality `polyaGammaConditionalMeasure b psi = polyaGammaMeasure b psi` (`ProvedNodes/Node_4211551231_fd7c87ab_9376b3c5.lean:18`, invoked at `Main.lean:61`)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves `cosh(ψ/2) = ∏_{k=0}^∞ (1 + ψ² / (π²(2k+1)²))` from Euler's infinite sine product (`euler_sineTerm_tprod`) by splitting even/odd factors and dividing `sinh(ψ)/ψ` by `sinh(ψ/2)/(ψ/2)` instead of invoking complex Weierstrass factorization directly (pre-approved P3 technique).",
+          "evidence": "ProvedNodes/Node_4105803612_b3644a7b_315e9e57.lean:14-250"
+        },
+        {
+          "summary": "Proves `(ω | ψ) ~ PG(b, ψ)` by direct term-by-term exponential tilting of independent `Ga(b, 1)` coordinates on finite cylinder sets, Dominated Convergence, `Measure.eq_infinitePi`, and Gamma rate-scaling pushforward rather than computing the general `(c, t)` Laplace transform Eq. (6) and invoking Laplace-transform uniqueness (pre-approved P5 technique).",
+          "evidence": "ProvedNodes/Node_332249879_fb7e4909_784dfc8b.lean:14-835; ProvedNodes/Node_1972081414_4dfbbf2d_5f8c4631.lean:19-67; ProvedNodes/Node_3748615306_71863ae9_26dfed82.lean:13-315; ProvedNodes/Node_2731262110_a95c2bf9_e6b41098.lean:18-206"
+        },
+        {
+          "summary": "Proves existence of a Lebesgue density for `PG(b, 0)` by splitting off the first independent `Ga(b, 1)` summand and using add-Haar/Fubini convolution invariance rather than citing Biane–Pitman–Yor (2001) (pre-approved P1 technique).",
+          "evidence": "ProvedNodes/Node_3056910976_d3882c3d_d51bebbc.lean:13-422; ProvedNodes/Node_1075298956_9ea22e91_2bfdadcb.lean:14-225"
+        },
+        {
+          "summary": "Parameterizes the Eq. (3) Laplace transform directly at `t = ψ² / 2` for `ψ ∈ ℝ` (covering all `t ≥ 0`), avoiding separate sign handling for `√(ψ²/4) = |ψ|/2`.",
+          "evidence": "ProvedNodes/Node_2826624764_e1dfb00b_613aa1d5.lean:15-150; ProvedNodes/Node_2485887233_4704dd4e_3413553a.lean:13-666"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Typo in Eq. (3) (Section 2.1, p. 4) misprinting the infinite product index and upper limit as `∏_{i=1}^t` instead of `∏_{k=1}^∞`.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing almost-sure convergence proof for Definition 1's infinite Gamma series (Section 1, Eq. (1)).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unproved existence of the Lebesgue density `p(ω | b, 0)` on `(0, ∞)` from Definition 1 (Sections 2.2 and 3.1).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unstated domain `t ≥ 0` and omitted Dominated Convergence limit interchange from finite partial sums to infinite series in Eqs. (3) and (6) (Sections 2.1–2.2).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit quantifier on `ψ ∈ ℝ`, unstated evenness `cosh(|ψ|/2) = cosh(ψ/2)` for `ψ < 0`, and missing parenthesis in Theorem 1 (Section 3.1, p. 7).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Downstream typos in the optional Bayesian logistic regression Gibbs sampler derivation immediately after Theorem 1 (Section 3.1, pp. 7–8; outside Theorem 1 scope).",
+          "handling": "bypassed_and_missed"
+        }
+      ]
+    },
+    "concise_verdict": "Candidate `cand_D` is a complete, zero-sorry, zero-custom-axiom Lean 4 formalization of Polson, Scott, and Windle (2013) Theorem 1 that faithfully constructs `PG(b, c)` from Definition 1's infinite Gamma convolution for all `b > 0` and `c ∈ ℝ` and proves both the fundamental integral identity (Eq. (7)) and the conditional law `(ω | ψ) ~ PG(b, ψ)` for all `b > 0`, `a ∈ ℝ`, and `ψ ∈ ℝ`. All five macro proof pillars (P1–P5) are genuinely verified—including a.s. convergence, strict positivity on `(0, ∞)`, absolute continuity with respect to Lebesgue measure via first-summand convolution, the `cosh(ψ/2)` Euler product, and direct infinite-product exponential tilting—catching and rigorously filling every theorem-level gap and typo in the source paper."
+  }
+}

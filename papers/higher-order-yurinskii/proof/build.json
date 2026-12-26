@@ -1,0 +1,1135 @@
+{
+  "cases": [
+    {
+      "key": "papers/higher-order-yurinskii",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_01d3865b_b0f4_47f6_b08b_aa31a27a1c83.Base",
+        "ProverJobs.job_01d3865b_b0f4_47f6_b08b_aa31a27a1c83.ExternalNodes.Node_6515c10a3b2a6920f75d",
+        "ProverJobs.job_01d3865b_b0f4_47f6_b08b_aa31a27a1c83.ExternalNodes.Node_f720071706e0429a9ebd",
+        "ProverJobs.job_01d3865b_b0f4_47f6_b08b_aa31a27a1c83.PaperProofInterfaces.Result_r1_95e56d5833c8444cac2a7db97ac4d785",
+        "ProverJobs.job_01d3865b_b0f4_47f6_b08b_aa31a27a1c83.PaperProofInterfaces.Result_r1_dfafe82f5e814559b16c656b5fa3185c",
+        "ProverJobs.job_01d3865b_b0f4_47f6_b08b_aa31a27a1c83.ProvedNodes",
+        "ProverJobs.job_01d3865b_b0f4_47f6_b08b_aa31a27a1c83.ProvedNodes.Node_252045245_1532614a_3cef9f50",
+        "ProverJobs.job_01d3865b_b0f4_47f6_b08b_aa31a27a1c83.ProvedNodes.Node_3224546393_8b3d7c50_b0f11273",
+        "ProverJobs.job_01d3865b_b0f4_47f6_b08b_aa31a27a1c83.ProvedNodes.Node_439812577_6d47016e_868054da",
+        "ProverJobs.job_01d3865b_b0f4_47f6_b08b_aa31a27a1c83.ProvedNodes.Node_773232376_e46b03aa_8616fa6c",
+        "ProverJobs.job_01d3865b_b0f4_47f6_b08b_aa31a27a1c83.Vocabulary",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.Base",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.ExternalNodes.Node_4e38c0b212aeaf238af1",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.ProvedNodes",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.ProvedNodes.Node_1069030486_8be4657e_11b2ad88",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.ProvedNodes.Node_1381958102_ecaf4975_48782711",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.ProvedNodes.Node_1443474781_7b75d2ea_b8a99d97",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.ProvedNodes.Node_1587804889_0a5636c5_07468f7f",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.ProvedNodes.Node_177985459_ea1ac9ca_f42ce9b1",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.ProvedNodes.Node_2053342955_2cf7bdef_21c3fbdd",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.ProvedNodes.Node_2364229413_19eefdfd_25a2681c",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.ProvedNodes.Node_3325147271_2ee53dab_d22a0fbe",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.ProvedNodes.Node_3697457315_2b453580_0efee013",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.ProvedNodes.Node_4095921530_eb2c68de_334469f0",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.ProvedNodes.Node_478563309_374d8c77_b8eaa5c7",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.ProvedNodes.Node_637773619_f0f31411_80ecf392",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.ProvedNodes.Node_661654608_222bf936_4a5b0013",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.ProvedNodes.Node_773700595_9009c489_681abc89",
+        "ProverJobs.job_paper_8667a531399f48ca9eb1f4447c47faff.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_01d3865b_b0f4_47f6_b08b_aa31a27a1c83.PaperProofInterfaces.Result_r1_95e56d5833c8444cac2a7db97ac4d785",
+          "declaration": "PaperProofTasks.job_01d3865b_b0f4_47f6_b08b_aa31a27a1c83.Statlib.Imported.Theorem_2_2",
+          "allowedAxioms": [
+            "PaperProofTasks.job_01d3865b_b0f4_47f6_b08b_aa31a27a1c83.ext_strassen_s_theorem_pollard_2002_section_10_3_6515c10a",
+            "PaperProofTasks.job_paper_8667a531399f48ca9eb1f4447c47faff.ext_hermite_orthogonality_samworth_and_shah_2026_4e38c0b2"
+          ]
+        },
+        {
+          "module": "ProverJobs.job_01d3865b_b0f4_47f6_b08b_aa31a27a1c83.PaperProofInterfaces.Result_r1_dfafe82f5e814559b16c656b5fa3185c",
+          "declaration": "PaperProofTasks.job_paper_8667a531399f48ca9eb1f4447c47faff.Statlib.Imported.paper_8667a531399f48ca9eb1f4447c47faff",
+          "allowedAxioms": [
+            "PaperProofTasks.job_paper_8667a531399f48ca9eb1f4447c47faff.ext_hermite_orthogonality_samworth_and_shah_2026_4e38c0b2"
+          ]
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "modules": [
+      {
+        "module": "Statlib.HighDim.Vocabulary",
+        "imports": [
+          "Init",
+          "Statlib.HighDim.Vocabulary.Norms",
+          "Statlib.HighDim.Vocabulary.Restrictions",
+          "Statlib.HighDim.Vocabulary.QuadraticForms",
+          "Statlib.HighDim.Vocabulary.Spectral",
+          "Statlib.HighDim.Vocabulary.CStarBridge",
+          "Statlib.HighDim.Vocabulary.Quantum",
+          "Statlib.HighDim.Vocabulary.RandomVector",
+          "Statlib.HighDim.Vocabulary.RandomMatrix",
+          "Statlib.HighDim.Vocabulary.Sparse",
+          "Statlib.HighDim.Vocabulary.DesignMatrix",
+          "Statlib.HighDim.Vocabulary.DebiasingLasso",
+          "Statlib.HighDim.Vocabulary.SVD",
+          "Statlib.HighDim.Vocabulary.MatrixCompletion"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/Vocabulary.olean",
+            "sha256": "2e53fb436ba0f799d956d09f2161c2fc7b43867b2a3dae8942be2a32c0b72652",
+            "bytes": 44488
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.Vocabulary.CStarBridge",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/Vocabulary/CStarBridge.olean",
+            "sha256": "986079677602ebec602dd01f6da17be8b12ecb515ca4bf67bc243663ea973639",
+            "bytes": 104864
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.Vocabulary.DebiasingLasso",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.HighDim.Vocabulary.Norms"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/Vocabulary/DebiasingLasso.olean",
+            "sha256": "54bd2de4d1e85a8aca98acd9f101bf5daf407f9252bd965f1b74dcce2f92712e",
+            "bytes": 59512
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.Vocabulary.DesignMatrix",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.HighDim.Vocabulary.Norms",
+          "Statlib.HighDim.Vocabulary.Sparse"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/Vocabulary/DesignMatrix.olean",
+            "sha256": "57982099806f981d8a29d0ecf8afdb32b8ab60181d1bf937d19d225b38000788",
+            "bytes": 383496
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.Vocabulary.MatrixCompletion",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/Vocabulary/MatrixCompletion.olean",
+            "sha256": "bc4fcbfbc70d53a48eaa4b943bfae67cb3c1f1459ff737edafaf8788b023fdcf",
+            "bytes": 249064
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.Vocabulary.Norms",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/Vocabulary/Norms.olean",
+            "sha256": "7061a9167f36dca984d6686f51303e53ed1ba6a1c1772f26c77490b5c275c8e3",
+            "bytes": 159432
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.Vocabulary.QuadraticForms",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.HighDim.Vocabulary.Norms"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/Vocabulary/QuadraticForms.olean",
+            "sha256": "6afe760287975b5f7222f85620718e0eb666d915cec8c9659c8a980edb66b9a2",
+            "bytes": 150112
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.Vocabulary.Quantum",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/Vocabulary/Quantum.olean",
+            "sha256": "2a2da5e0d08753298455f5fce7970d42ef3969636f4ccf49c499c5ac42699393",
+            "bytes": 52264
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.Vocabulary.RandomMatrix",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/Vocabulary/RandomMatrix.olean",
+            "sha256": "9ebaccdcb737dc2b34c37a475fe68cefe9a8916e7a6403cc1423f1ff792d736f",
+            "bytes": 78512
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.Vocabulary.RandomVector",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.StatFoundation.Vocabulary.RandomVariable"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/Vocabulary/RandomVector.olean",
+            "sha256": "e8625c7d5427eda6c792a83fe22774c78914510ef0f99d52186b28ad3e3979cf",
+            "bytes": 131792
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.Vocabulary.Restrictions",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/Vocabulary/Restrictions.olean",
+            "sha256": "5261d5a509ef4b1cc06b95a41c4c2f106ee057d874dbef631c6c502d2ccff113",
+            "bytes": 82920
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.Vocabulary.SVD",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/Vocabulary/SVD.olean",
+            "sha256": "abd4c84486def13ce23cb8869b9c95bcb2f93ac7ac99befb3cf79723e47a4290",
+            "bytes": 315784
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.Vocabulary.Sparse",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.HighDim.Vocabulary.Norms"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/Vocabulary/Sparse.olean",
+            "sha256": "b5052076fd9ec38f70177416b4b937ee112c46e293c9990efab034a13b68c1d7",
+            "bytes": 191472
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.Vocabulary.Spectral",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/Vocabulary/Spectral.olean",
+            "sha256": "d50363b14c9e0c7bb51e16d4d7c495e193261653aca1bb172c9c0fae2def6418",
+            "bytes": 73584
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.BasicAnalysis",
+        "imports": [
+          "Init",
+          "Statlib.StatFoundation.BasicAnalysis.DirectionalTaylor",
+          "Statlib.StatFoundation.BasicAnalysis.measure_le_ofReal_of_measureReal_le",
+          "Statlib.StatFoundation.BasicAnalysis.exp_neg_sq_div_le_exp_neg_sq_div_of_den_le",
+          "Statlib.StatFoundation.BasicAnalysis.sub_le_abs_sub_of_gap_near",
+          "Statlib.StatFoundation.BasicAnalysis.CompactSelfAdjoint",
+          "Statlib.StatFoundation.BasicAnalysis.SpectralEntropy",
+          "Statlib.StatFoundation.BasicAnalysis.ENNRealBridge",
+          "Statlib.StatFoundation.BasicAnalysis.ExponentialBounds",
+          "Statlib.StatFoundation.BasicAnalysis.TailIntegral",
+          "Statlib.StatFoundation.BasicAnalysis.TaylorExpansions",
+          "Statlib.StatFoundation.BasicAnalysis.DyadicRateBalance",
+          "Statlib.StatFoundation.BasicAnalysis.ConvexProjection",
+          "Statlib.StatFoundation.BasicAnalysis.IntegralFunctional",
+          "Statlib.StatFoundation.BasicAnalysis.ProjectionConvergence",
+          "Statlib.StatFoundation.BasicAnalysis.IntervalPoincare"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/BasicAnalysis.olean",
+            "sha256": "1c6101d83dbd7e82b4f7a45e5b1df62125088575d34e05a6d84a25e7f6ace101",
+            "bytes": 44888
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.BasicAnalysis.CompactSelfAdjoint",
+        "imports": [
+          "Init",
+          "Mathlib.Analysis.Normed.Operator.Compact",
+          "Mathlib.Analysis.InnerProductSpace.Rayleigh",
+          "Mathlib.Analysis.InnerProductSpace.Spectrum",
+          "Mathlib.Analysis.InnerProductSpace.Positive",
+          "Mathlib.Analysis.InnerProductSpace.Orthogonal",
+          "Mathlib.Analysis.InnerProductSpace.Orthonormal",
+          "Mathlib.Analysis.InnerProductSpace.PiL2",
+          "Mathlib.Analysis.InnerProductSpace.Continuous",
+          "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+          "Mathlib.Analysis.InnerProductSpace.l2Space",
+          "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+          "Mathlib.Data.Set.Countable",
+          "Mathlib.Data.Real.Sqrt",
+          "Mathlib.LinearAlgebra.Dimension.Finrank",
+          "Mathlib.LinearAlgebra.Eigenspace.Basic",
+          "Mathlib.Topology.Algebra.Module.LinearMap",
+          "Mathlib.Topology.MetricSpace.Pseudo.Lemmas"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/BasicAnalysis/CompactSelfAdjoint.olean",
+            "sha256": "72953acdd7536bedd1bc3675a9c20402970886960ef2a2caf1ba4cb88f758800",
+            "bytes": 2827256
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.BasicAnalysis.ConvexProjection",
+        "imports": [
+          "Init",
+          "Mathlib.Analysis.InnerProductSpace.Projection.Minimal",
+          "Mathlib.Topology.MetricSpace.Lipschitz"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/BasicAnalysis/ConvexProjection.olean",
+            "sha256": "de98f07c05b4692a809b437d908eb799166c57d4734fe01a9720958da9e616d6",
+            "bytes": 263664
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.BasicAnalysis.DirectionalTaylor",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/BasicAnalysis/DirectionalTaylor.olean",
+            "sha256": "f2ef332394fe5b59a5b8385be7675a23f94a05e284a212d66d0596b20bdbc6c7",
+            "bytes": 722504
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.BasicAnalysis.DyadicRateBalance",
+        "imports": [
+          "Init",
+          "Mathlib.Analysis.SpecialFunctions.Log.Base",
+          "Mathlib.Algebra.Order.Floor.Semiring"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/BasicAnalysis/DyadicRateBalance.olean",
+            "sha256": "7fe937a5be9f5f07cd0e4d65f54c13e762f05e129945b2d47010850b8880926c",
+            "bytes": 273856
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.BasicAnalysis.ENNRealBridge",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/BasicAnalysis/ENNRealBridge.olean",
+            "sha256": "2bf229c669c32801e59cc74b64ed63634e80dd69601e1f3bfcb4be9dae49405b",
+            "bytes": 145880
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.BasicAnalysis.ExponentialBounds",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/BasicAnalysis/ExponentialBounds.olean",
+            "sha256": "a9d127e0b4a9a37147ded5efa046682a06734da3609e7a3a6a41bbf6cc3caf2f",
+            "bytes": 132928
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.BasicAnalysis.IntegralFunctional",
+        "imports": [
+          "Init",
+          "Mathlib.MeasureTheory.Function.L2Space",
+          "Mathlib.Analysis.InnerProductSpace.Dual",
+          "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+          "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/BasicAnalysis/IntegralFunctional.olean",
+            "sha256": "23a8fd58c872d7aa52b4b377590cae4369c9a20f1c8bc20749900f771978beee",
+            "bytes": 1104464
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.BasicAnalysis.IntervalPoincare",
+        "imports": [
+          "Init",
+          "Mathlib.MeasureTheory.Function.L2Space",
+          "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+          "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/BasicAnalysis/IntervalPoincare.olean",
+            "sha256": "2b433ba71bb74b73be9ce665d82c644a1485d36b0fdd2aa6e1760f08d75a0dfc",
+            "bytes": 764392
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.BasicAnalysis.ProjectionConvergence",
+        "imports": [
+          "Init",
+          "Mathlib.Analysis.InnerProductSpace.Projection.Submodule",
+          "Mathlib.MeasureTheory.Function.L2Space",
+          "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/BasicAnalysis/ProjectionConvergence.olean",
+            "sha256": "252302212eda227eeb57c88c905c8fe1786af363dc785aae220594b328b44abb",
+            "bytes": 203600
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.BasicAnalysis.SpectralEntropy",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.StatFoundation.BasicAnalysis.CompactSelfAdjoint",
+          "Statlib.StatFoundation.Vocabulary.CoveringNumbers"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/BasicAnalysis/SpectralEntropy.olean",
+            "sha256": "3c62786e8f1f4bb12d549b5bae8e5d49d829119ac4b66ed8e1e6290d93c91c4e",
+            "bytes": 4538256
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.BasicAnalysis.TailIntegral",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/BasicAnalysis/TailIntegral.olean",
+            "sha256": "f4407ce01cad7b16c817d43ecdb1ce151443ef0bfb9b96637b56f4699cb8f566",
+            "bytes": 100744
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.BasicAnalysis.TaylorExpansions",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/BasicAnalysis/TaylorExpansions.olean",
+            "sha256": "3097af12d9efbefa35f4d1e64152506cfe148405c96b9fc69c070d32d86f8117",
+            "bytes": 50328
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.BasicAnalysis.exp_neg_sq_div_le_exp_neg_sq_div_of_den_le",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/BasicAnalysis/exp_neg_sq_div_le_exp_neg_sq_div_of_den_le.olean",
+            "sha256": "d8f6a5f5dfeee0b5e449a25688c6a549aa787c8dc383b6f0ab770a0b6d7a651f",
+            "bytes": 134352
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.BasicAnalysis.measure_le_ofReal_of_measureReal_le",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/BasicAnalysis/measure_le_ofReal_of_measureReal_le.olean",
+            "sha256": "0f5b96d42672cb8cc18655fa91d22546aba8b76b246ed13ca5cace56e4a6da62",
+            "bytes": 55312
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.BasicAnalysis.sub_le_abs_sub_of_gap_near",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/BasicAnalysis/sub_le_abs_sub_of_gap_near.olean",
+            "sha256": "29659f29b10e517270231540901fe13cc0c9e4b08f3e46171127a9f68d7a76ac",
+            "bytes": 102480
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Concentration.ExponentialType.bennett_sum_meas_ge_le_exp",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Concentration/ExponentialType/bennett_sum_meas_ge_le_exp.olean",
+            "sha256": "209ce01bfbeb14e183093c4770ee4bdf84b884661db200a438e5b7993c24c89f",
+            "bytes": 1191472
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Concentration.MomentType",
+        "imports": [
+          "Init",
+          "Statlib.StatFoundation.Concentration.MomentType.lyapunov_moment_ineq",
+          "Statlib.StatFoundation.Concentration.MomentType.jensen_inequality_prob",
+          "Statlib.StatFoundation.Concentration.MomentType.von_bahr_esseen",
+          "Statlib.StatFoundation.Concentration.MomentType.paley_zygmund",
+          "Statlib.StatFoundation.Concentration.MomentType.rosenthal_inequality",
+          "Statlib.StatFoundation.Concentration.MomentType.khintchine_inequality",
+          "Statlib.StatFoundation.Concentration.MomentType.cramer_chernoff",
+          "Statlib.StatFoundation.Concentration.MomentType.efron_stein_inequality",
+          "Statlib.StatFoundation.Concentration.MomentType.bdg_upper_l2",
+          "Statlib.StatFoundation.Concentration.MomentType.moment_tail_bound",
+          "Statlib.StatFoundation.Concentration.MomentType.Markov"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Concentration/MomentType.olean",
+            "sha256": "a8e991f45df84ef986f75463cec3db3ecd2277e5eb3900fba7f216be23e26c89",
+            "bytes": 44416
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Concentration.MomentType.Markov",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Concentration/MomentType/Markov.olean",
+            "sha256": "5e484ca2fb3cdb7b9c59d7cec75d6a78c630557b767bc1095d0ad38086a95976",
+            "bytes": 80488
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Concentration.MomentType.bdg_upper_l2",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Concentration/MomentType/bdg_upper_l2.olean",
+            "sha256": "50d781d1121d83bbd67fccd9222990775ea043ffa9f78a7b009def6c86d9993e",
+            "bytes": 587912
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Concentration.MomentType.cramer_chernoff",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Concentration/MomentType/cramer_chernoff.olean",
+            "sha256": "7429965e84df40228b82b2dd385ed8bf2e478a6cc5ee8b21ccd33460051b7817",
+            "bytes": 166432
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Concentration.MomentType.efron_stein_inequality",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Concentration/MomentType/efron_stein_inequality.olean",
+            "sha256": "bf22cb6c15ac9cd09048b4d2ae0aa448537a05e4117fc85b0b7915d92c14fcf2",
+            "bytes": 1393728
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Concentration.MomentType.jensen_inequality_prob",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Concentration/MomentType/jensen_inequality_prob.olean",
+            "sha256": "56077c61bff1bec31ef8699c2e68927559dec987d8bba9664f08dda069c41f77",
+            "bytes": 595192
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Concentration.MomentType.khintchine_inequality",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Concentration/MomentType/khintchine_inequality.olean",
+            "sha256": "46ea4b25e292cbad26b4a6a083551c4d406ef13068157dbe908243c883189221",
+            "bytes": 2629904
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Concentration.MomentType.lyapunov_moment_ineq",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Concentration/MomentType/lyapunov_moment_ineq.olean",
+            "sha256": "c3f397bf4a6aafae40818ef500c47fc6e8aadcc6946a8db54f270f59419ae263",
+            "bytes": 219152
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Concentration.MomentType.moment_tail_bound",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Concentration/MomentType/moment_tail_bound.olean",
+            "sha256": "c5e0d15747c2115c31e6d2cf835e45a2e7e7d2a9f4a3ba2abb3519f482a10ff5",
+            "bytes": 176184
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Concentration.MomentType.paley_zygmund",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Concentration/MomentType/paley_zygmund.olean",
+            "sha256": "234e439f4d87e3410bbc07665c205882d6b6134bfda3f8364053633c8f84ef1a",
+            "bytes": 629616
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Concentration.MomentType.rosenthal_inequality",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.StatFoundation.Concentration.MomentType.khintchine_inequality",
+          "Statlib.StatFoundation.Concentration.MomentType.moment_tail_bound",
+          "Statlib.StatFoundation.Vocabulary",
+          "Statlib.StatFoundation.BasicAnalysis",
+          "Statlib.StatFoundation.Concentration.ExponentialType.bennett_sum_meas_ge_le_exp"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Concentration/MomentType/rosenthal_inequality.olean",
+            "sha256": "489701d90b4a4048bc56b5f1e5760bcedb3bb842a5fbf20214d94b9981356771",
+            "bytes": 6240472
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Concentration.MomentType.von_bahr_esseen",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Concentration/MomentType/von_bahr_esseen.olean",
+            "sha256": "066530bbd2cc61d748069449244600118094eededf85553ec815eb98aaddf70e",
+            "bytes": 1659200
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.RandomVariable.Gaussian.Hermite",
+        "imports": [
+          "Init",
+          "Mathlib.RingTheory.Polynomial.Hermite.Basic",
+          "Mathlib.Analysis.Calculus.Deriv.Polynomial",
+          "Mathlib.Analysis.Calculus.Deriv.Mul",
+          "Mathlib.MeasureTheory.Measure.CharacteristicFunction",
+          "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+          "Statlib.StatFoundation.RandomVariable.Gaussian.Stein"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/RandomVariable/Gaussian/Hermite.olean",
+            "sha256": "40f47dfdd1782b3a60376bca7bc83fb954565f48d2fddd94494c4202ae1607c1",
+            "bytes": 1240976
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.RandomVariable.Gaussian.HilbertSpace",
+        "imports": [
+          "Init",
+          "Mathlib.Probability.Distributions.Gaussian.Fernique",
+          "Mathlib.Analysis.InnerProductSpace.Dual"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/RandomVariable/Gaussian/HilbertSpace.olean",
+            "sha256": "76f785f8150cc439d05785fdd09d5dc1bffe0653dd6f3b74b5da541dbed89cfe",
+            "bytes": 601984
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.RandomVariable.Gaussian.LogSobolev",
+        "imports": [
+          "Init",
+          "Mathlib.Analysis.Calculus.MeanValue",
+          "Mathlib.Analysis.Convex.Integral",
+          "Mathlib.Analysis.Normed.Operator.Prod",
+          "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+          "Mathlib.Algebra.Order.Chebyshev",
+          "Statlib.HighDim.Vocabulary",
+          "Statlib.StatFoundation.Concentration.MomentType",
+          "Statlib.StatFoundation.RandomVariable.Gaussian.Hermite",
+          "Statlib.StatFoundation.RandomVariable.Gaussian.HilbertSpace",
+          "Statlib.StatFoundation.RandomVariable.SubGaussian.sq_le_two_mul_exp"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/RandomVariable/Gaussian/LogSobolev.olean",
+            "sha256": "529c5126676bf03dc408b0ee63f30539a8f0ef1789203daed8b3c9c7334d3d84",
+            "bytes": 39208080
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.RandomVariable.Gaussian.Standard",
+        "imports": [
+          "Init",
+          "Mathlib.Probability.Distributions.Gaussian.Real",
+          "Mathlib.Analysis.Calculus.Deriv.Basic",
+          "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+          "Mathlib.Algebra.Polynomial.AlgebraMap",
+          "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+          "Mathlib.MeasureTheory.Integral.Pi",
+          "Mathlib.MeasureTheory.SpecificCodomains.Pi"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/RandomVariable/Gaussian/Standard.olean",
+            "sha256": "bec385bd4a9e4f699d2d09b3a40ff09b33a54081549958dee855020859fd4fc2",
+            "bytes": 759056
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.RandomVariable.Gaussian.Stein",
+        "imports": [
+          "Init",
+          "Statlib.StatFoundation.RandomVariable.Gaussian.Standard",
+          "Mathlib.Analysis.Calculus.LineDeriv.Basic",
+          "Mathlib.Analysis.Calculus.LineDeriv.Measurable",
+          "Mathlib.Analysis.BoundedVariation",
+          "Mathlib.MeasureTheory.Integral.Prod"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/RandomVariable/Gaussian/Stein.olean",
+            "sha256": "365f5e13f9d2a1a2a74cf9d2107b6bda4d08130f165018622e09fc406a93b46b",
+            "bytes": 1098776
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.RandomVariable.SubGaussian.sq_le_two_mul_exp",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/RandomVariable/SubGaussian/sq_le_two_mul_exp.olean",
+            "sha256": "742ce81271a523710f53fcd58ddd0c5a20cae9681c2aab2e868fdf971bd9f5fd",
+            "bytes": 305232
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Statistics.Asymptotic.Contiguity",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.StatFoundation.Statistics.Asymptotic.Vocabulary"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Statistics/Asymptotic/Contiguity.olean",
+            "sha256": "5c9ae815e58b08db63e556c46e63a78b66fa057476da4cd174731bd819891140",
+            "bytes": 253768
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Statistics.Asymptotic.LAN",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.StatFoundation.Statistics.Asymptotic.Vocabulary",
+          "Statlib.StatFoundation.Statistics.Asymptotic.Contiguity",
+          "Statlib.StatFoundation.Statistics.Estimation.Vocabulary"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Statistics/Asymptotic/LAN.olean",
+            "sha256": "02e2a4cc31174898a7c683319be1c18ef64cd4acd4e67b66d1eeaea42add2f0d",
+            "bytes": 1485400
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Statistics.Asymptotic.Vocabulary",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Statistics/Asymptotic/Vocabulary.olean",
+            "sha256": "869c689b5f4f3598fedcaa265f36827a1249a97cea0425d84ca493d3ee926b9b",
+            "bytes": 84832
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Statistics.Estimation.Vocabulary",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.StatFoundation.Vocabulary.ParametricFamily"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Statistics/Estimation/Vocabulary.olean",
+            "sha256": "3a643a60f95e235a0b7d98999a40be2faa87562eea8d7e25178a6df947e89f94",
+            "bytes": 114456
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Vocabulary",
+        "imports": [
+          "Init",
+          "Statlib.StatFoundation.Vocabulary.RandomVariable",
+          "Statlib.StatFoundation.Vocabulary.Independence",
+          "Statlib.StatFoundation.Vocabulary.ParametricFamily",
+          "Statlib.StatFoundation.Vocabulary.OrliczNorm",
+          "Statlib.StatFoundation.Vocabulary.EmpiricalProcess",
+          "Statlib.StatFoundation.Vocabulary.CoveringNumbers",
+          "Statlib.StatFoundation.Vocabulary.VCDimension",
+          "Statlib.StatFoundation.Vocabulary.StochasticOrder",
+          "Statlib.StatFoundation.Vocabulary.UniformIntegrability",
+          "Statlib.StatFoundation.Vocabulary.FiniteCoordinate",
+          "Statlib.StatFoundation.Vocabulary.Conformal",
+          "Statlib.StatFoundation.Vocabulary.GaussianCriticalValue",
+          "Statlib.StatFoundation.Vocabulary.MaxType",
+          "Statlib.StatFoundation.Vocabulary.Resampling"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Vocabulary.olean",
+            "sha256": "0d75c2c1c664dda054e755c72b74b611f2af82d4d8c94829320ee63a263b8b6f",
+            "bytes": 44664
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Vocabulary.Conformal",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.StatFoundation.Vocabulary.Independence"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/Conformal.olean",
+            "sha256": "28cc6440166ecd1c88908055f0ef53e67247b448c20f16a3cac2b941e14d57c0",
+            "bytes": 77104
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Vocabulary.CoveringNumbers",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.StatFoundation.Vocabulary.EmpiricalProcess"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/CoveringNumbers.olean",
+            "sha256": "db620ec2aef8f590a21e65267299b0d97f63fc62be9bb18cc6df9d95472d2485",
+            "bytes": 245792
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Vocabulary.EmpiricalProcess",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/EmpiricalProcess.olean",
+            "sha256": "2c1847034cf0dd490f678cb7ca51fb8998e766c0c203333e23942c14e9336dbd",
+            "bytes": 108128
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Vocabulary.FiniteCoordinate",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.StatFoundation.Vocabulary.StochasticOrder"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/FiniteCoordinate.olean",
+            "sha256": "949f65ab8d9922f3e9c505f54f34e997b5f27003a40163988f7dc72e4306814d",
+            "bytes": 90336
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Vocabulary.GaussianCriticalValue",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/GaussianCriticalValue.olean",
+            "sha256": "73fa1af6617c3c9c3dd50928447b0d942f8f81102e5416fc33af4cd7200a7531",
+            "bytes": 50576
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Vocabulary.Independence",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/Independence.olean",
+            "sha256": "1a77d0dd36c329f15895d1b66c52cc7d743d5c477e0939251b77f22493d6253c",
+            "bytes": 55216
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Vocabulary.MaxType",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/MaxType.olean",
+            "sha256": "99beb3f8b7bdd6492e6fc7f02888b524938e6031199d82a59963ba8265fb4756",
+            "bytes": 66920
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Vocabulary.OrliczNorm",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/OrliczNorm.olean",
+            "sha256": "e5c119153481c4786902366aea7c5bbab50f87ce2b3f644b0ca02651f4dcee62",
+            "bytes": 65328
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Vocabulary.ParametricFamily",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/ParametricFamily.olean",
+            "sha256": "370fcb132fa142cc0a193d8f83768d8ca7f42c9bbe863ee2c42b31754b302bc6",
+            "bytes": 88200
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Vocabulary.RandomVariable",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/RandomVariable.olean",
+            "sha256": "2ab20c5afa14d5b6c2d7b2305789c9ef26fbcda7166f77fbd55aaf4d424c943a",
+            "bytes": 124368
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Vocabulary.Resampling",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.StatFoundation.Vocabulary.MaxType"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/Resampling.olean",
+            "sha256": "aef93a1291262e6084aeff2cf2d8b3b8bc00cf5bb97a9e9200b9d8a32a51670b",
+            "bytes": 99960
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Vocabulary.StochasticOrder",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/StochasticOrder.olean",
+            "sha256": "649da2c9101df8151746a78910fcb4b9f2e2d5624dd49effed56080170b32c13",
+            "bytes": 120816
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Vocabulary.UniformIntegrability",
+        "imports": [
+          "Init",
+          "Mathlib.MeasureTheory.Function.UniformIntegrable"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/UniformIntegrability.olean",
+            "sha256": "cfb6b0958f503d1e2d2cff4ec326b5c5fc5b9da8adee9791183fa02b64b64f35",
+            "bytes": 79504
+          }
+        ]
+      },
+      {
+        "module": "Statlib.StatFoundation.Vocabulary.VCDimension",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/StatFoundation/Vocabulary/VCDimension.olean",
+            "sha256": "30959e4a6f6a32d83ea76ec6cfe74153755351eb53b535f29eea12c1388fdd50",
+            "bytes": 420920
+          }
+        ]
+      }
+    ]
+  },
+  "leanVersion": "Lean (version 4.28.0-rc1, x86_64-unknown-linux-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+  "mathlibRevision": "5352afccd6866369be9de43f5b7ec47203555f44"
+}

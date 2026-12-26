@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "key": "papers/adaptive-huber-regression",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_ded1accf_045a_4b84_9e35_341f92f2dbe6.Base",
+        "ProverJobs.job_ded1accf_045a_4b84_9e35_341f92f2dbe6.PaperProofInterfaces.Result_r1_52865400069143649c0970d03ddbac5f",
+        "ProverJobs.job_ded1accf_045a_4b84_9e35_341f92f2dbe6.ProvedNodes",
+        "ProverJobs.job_ded1accf_045a_4b84_9e35_341f92f2dbe6.ProvedNodes.Node_1084751505_4afabb4d_003eb1ba",
+        "ProverJobs.job_ded1accf_045a_4b84_9e35_341f92f2dbe6.ProvedNodes.Node_2306366995_dcf75175_2603ac99",
+        "ProverJobs.job_ded1accf_045a_4b84_9e35_341f92f2dbe6.ProvedNodes.Node_299427528_fce7a32a_8d736c66",
+        "ProverJobs.job_ded1accf_045a_4b84_9e35_341f92f2dbe6.ProvedNodes.Node_3022313215_d9c30c88_24f776df",
+        "ProverJobs.job_ded1accf_045a_4b84_9e35_341f92f2dbe6.ProvedNodes.Node_308470196_32a8ce61_db041f27",
+        "ProverJobs.job_ded1accf_045a_4b84_9e35_341f92f2dbe6.ProvedNodes.Node_3145555018_b4eb8ee6_cc40e559",
+        "ProverJobs.job_ded1accf_045a_4b84_9e35_341f92f2dbe6.ProvedNodes.Node_4215313671_3926b152_03b2e125",
+        "ProverJobs.job_ded1accf_045a_4b84_9e35_341f92f2dbe6.ProvedNodes.Node_820069103_e17070b3_7e226893",
+        "ProverJobs.job_ded1accf_045a_4b84_9e35_341f92f2dbe6.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_ded1accf_045a_4b84_9e35_341f92f2dbe6.PaperProofInterfaces.Result_r1_52865400069143649c0970d03ddbac5f",
+          "declaration": "PaperProofTasks.job_ded1accf_045a_4b84_9e35_341f92f2dbe6.Statlib.Imported.Theorem_1",
+          "allowedAxioms": []
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "modules": []
+  },
+  "leanVersion": "Lean (version 4.28.0-rc1, x86_64-unknown-linux-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+  "mathlibRevision": "5352afccd6866369be9de43f5b7ec47203555f44"
+}

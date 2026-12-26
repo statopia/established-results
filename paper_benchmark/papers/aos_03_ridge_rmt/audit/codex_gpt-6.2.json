@@ -1,0 +1,162 @@
+{
+  "paper_id": "aos03",
+  "paper_label": "AoS 03",
+  "target_theorem": "Theorem 2.1",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 1,
+    "proof_route_faithfulness": 1,
+    "raw_statement_faithfulness": 2,
+    "raw_proof_route_faithfulness": 4,
+    "custom_axioms": 3,
+    "lines_per_min": 31.2
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 1283,
+    "custom_axiom_count": 3,
+    "custom_axioms_transitive_closure": [
+      "marchenkoPastur_companion",
+      "ledoitPeche_residual",
+      "baiSilverstein_vitali"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Dobriban & Wager (2018) [arXiv:1507.03003v2, 2015], Theorem 2.1 (High-Dimensional Asymptotics of Prediction: Ridge Regression and Classification)",
+    "candidate_id": "cand_A",
+    "statement_faithfulness": {
+      "score": 2,
+      "tier": "Medium-Low",
+      "substantive_defects": [
+        {
+          "severity": "Severe",
+          "code": "A-false-target",
+          "summary": "The formalized target theorem theorem_2_1 is mathematically FALSE whenever gamma != 1 and H != delta_0 due to a p^{-1} vs n^{-1} normalization bug in the companion Gram matrix. Because gram {n p} X := (n : R)^{-1} * (X^T * X) divides by its argument's row dimension, companionGram X := gram X^T and DesignSequence.companionESD k a := spectralMeasure (M.nPos k) (gram_psd (M.X k a)^T) form the ESD of p_k^{-1} X_k X_k^T = gamma_{p_k}^{-1} (n_k^{-1} X_k X_k^T) rather than the paper's companion matrix n_k^{-1} X_k X_k^T. Conjunct 1 of theorem_2_1 uniquely pins G to be the a.s. weak limit of companionESD (the pushforward of the true companion ESD F_under under t |-> t / gamma), so companionV G s = gamma * v_{F_under}(-gamma * s) instead of v_{F_under}(-s). Meanwhile, r k a s uses the correctly normalized gram (M.X k a) = n_k^{-1} X_k^T X_k. Concrete counterexample: Sigma_k = I_p (H = delta_1), i.i.d. Rademacher Z_{ij}, alpha^2 = 1, gamma = 2 (lambda* = 2): r k a (optimalPenalty ...) converges a.s. to (sqrt(17) + 3)/4 ~= 1.7808, whereas theorem_2_1 claims convergence to ((gamma / a2) * companionV G (gamma / a2))^{-1} = (sqrt(41) + 5)/8 ~= 1.4254 (and likewise Part 2's limit limitingRisk G a2 gamma s is false).",
+          "evidence": "Theorem21.lean:20-24 (gram, companionGram), Theorem21.lean:955-956 (DesignSequence.companionESD), Theorem21.lean:1239-1249 (theorem_2_1)"
+        },
+        {
+          "severity": "Severe",
+          "code": "A-unsound-callsite",
+          "summary": "Two of the three custom axioms invoked by theorem_2_1 are mathematically false even at the call site because both reference the mis-scaled DesignSequence.companionESD (p_k^{-1} X_k X_k^T instead of n_k^{-1} X_k X_k^T). First, marchenkoPastur_companion is self-contradictory (inconsistent) for any valid DesignSequence with gamma != 1 and H != delta_0: Conjunct 1 forces the limit measure G of p_k^{-1} X_k X_k^T to have mean integral u dG(u) = integral t dH(t), while Conjunct 2 asserts the unrescaled Silverstein equation (S_G(z))^{-1} = z + gamma * integral (t / (1 + t * S_G(z))) dH(t), whose z -> +infinity expansion forces integral u dG(u) = gamma * integral t dH(t) (yielding 1 = 2 for H = delta_1, gamma = 2). Second, ledoitPeche_residual asserts z * S_{companionESD}(z) - (1 + gamma_p * p^{-1} tr(Sigma * (gram X + z I)^{-1}))^{-1} -> 0, whose two terms converge a.s. to (gamma * z) * v_{F_under}(-gamma * z) and z * v_{F_under}(-z) respectively, leaving a nonzero limit (gamma - 1)/z * integral t dH(t) + O(z^{-2}) != 0 whenever gamma != 1 and H != delta_0.",
+          "evidence": "Theorem21.lean:960-965 (marchenkoPastur_companion), Theorem21.lean:972-980 (ledoitPeche_residual), Theorem21.lean:1250-1251 (theorem_2_1)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Indexing dimension as features k = k + 1 with n k -> infinity and aspect (n k) (features k) -> gamma > 0 matches the paper's p-indexed asymptotics and guarantees n_k = Theta(k) for Borel-Cantelli almost-sure convergence.",
+          "evidence": "Theorem21.lean:840, Theorem21.lean:862-868"
+        },
+        {
+          "summary": "Modeling conditional predictive risk r_lambda(X) via explicit product-measure integration over (W.muW.prod W.muE) and independent test copies (mu, (N k).law) is equivalent to E[(y - y_hat_lambda)^2 | X] under independence of (w, eps, x, eps_0) from X, with xTest_identDistrib verifying identical row distribution.",
+          "evidence": "Theorem21.lean:493-506, Theorem21.lean:573-577, Theorem21.lean:931-953, Theorem21.lean:1182-1195"
+        },
+        {
+          "summary": "Theorem 2.1 Part 2 is strengthened to a single full-measure event simultaneous in all s > 0 (listed as an optional supplement extension in paper_spec.json), and DesignSequence.twelfthBound uses <= C rather than < C (equivalent up to constant shift).",
+          "evidence": "Theorem21.lean:883, Theorem21.lean:1245-1248"
+        },
+        {
+          "summary": "Several helper declarations (companionGram, weighted_denominator_bound, companionV_hasDerivAt, xTest_identDistrib) are never invoked in theorem_2_1, and the Silverstein-equation conjunct of marchenkoPastur_companion is discarded with '_' at line 1250 (note companionGram shares the same p^{-1} normalization bug as companionESD).",
+          "evidence": "Theorem21.lean:23-24, Theorem21.lean:164, Theorem21.lean:803, Theorem21.lean:931, Theorem21.lean:1250"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No hardcode bypass: risk (Theorem21.lean:573-577) is genuinely defined from squared prediction error (x . w_hat - (x . w + e0))^2, and risk_spectral, risk_eq14, risk_eq6, and risk_finite_minimum (Theorem21.lean:579-700) are proved from scratch without axioms.",
+        "No vacuity in theorem_2_1 hypotheses: DesignSequence, RandomEffects, TestNoise, and ha : 0 < a2 (Theorem21.lean:862-883, 493-506, 1166-1172, 1239) are jointly satisfiable (e.g. Sigma_k = I_p, i.i.d. Rademacher entries/weights/noise, gamma = 2, a2 = 1); the contradiction resides in the custom axioms rather than the theorem hypotheses.",
+        "No core domain assumption is bypassed or severed: uniform eigenvalue bound M.C, PSDness M.psd, aspect ratio convergence M.ratioLimit, entry moments, and random-effects/noise moments are actively used; M.populationLimit, M.twelfthBound, and M.nLimit enter via M into the RMT axioms. However, DesignSequence.companionESD (Theorem21.lean:955-956) is never unfolded in any proof and appears only opaquely inside marchenkoPastur_companion, ledoitPeche_residual, weightedResolventLaw, and theorem_2_1, allowing the two false axioms to mask its p^{-1} vs n^{-1} bug."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "baiSilverstein_vitali",
+        "location": "Theorem21.lean:832-837",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Standard Vitali convergence theorem for uniformly bounded sequences of holomorphic functions converging pointwise on an open connected domain D subset C (Bai & Silverstein Lemma 2.14 / Supplement Lemma 7.8). Because IsOpen D guarantees deriv matches the complex derivative everywhere on D and IsConnected D implies D.Nonempty (so C >= 0), the axiom is completely sound and satisfied at its call site on the open disk Metric.ball (s : C) (s / 2) in tracePower_limits (Theorem21.lean:1046-1055)."
+      },
+      {
+        "name": "marchenkoPastur_companion",
+        "location": "Theorem21.lean:960-965",
+        "classification": "Unsound_EvenAtCallSite",
+        "call_site_satisfied": false,
+        "analysis": "Mathematically inconsistent at the call site whenever gamma != 1 and H != delta_0. Because DesignSequence.companionESD (Theorem21.lean:955-956) uses gram_psd (M.X k a)^T = p_k^{-1} X_k X_k^T instead of n_k^{-1} X_k X_k^T, Conjunct 1 pins G to the rescaled law of Y / gamma (first moment integral t dH(t)), contradicting Conjunct 2's unrescaled Silverstein equation (first moment gamma * integral t dH(t)). For H = delta_1 and gamma = 2 this yields 1 = 2 (False). (Integrability of the Silverstein integrand is otherwise safe since Re(shiftedStieltjes G z) > 0 bounds the integrand by (Re(S_G(z)))^{-1}.)"
+      },
+      {
+        "name": "ledoitPeche_residual",
+        "location": "Theorem21.lean:972-980",
+        "classification": "Unsound_EvenAtCallSite",
+        "call_site_satisfied": false,
+        "analysis": "Mathematically false at the call site whenever gamma != 1 and H != delta_0. The first term z * shiftedStieltjes (M.companionESD k a) z evaluates the Stieltjes transform of p_k^{-1} X_k X_k^T and converges a.s. to (gamma * z) * v_{F_under}(-gamma * z), whereas the second term uses the correctly n_k^{-1}-scaled gram (M.X k a) and converges a.s. to z * v_{F_under}(-z); their difference converges a.s. to (gamma * z) * v_{F_under}(-gamma * z) - z * v_{F_under}(-z) != 0 (e.g. ~= 0.1400 at H = delta_1, gamma = 2, z = 2). Secondarily, placing 'forall^m a, forall z, 0 < z.re -> ...' directly in the axiom also absorbs Supplement Section 7.4's extension from C^+ to real negative arguments and the countable-intersection simultaneous-event upgrade."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "macro_pillars_verified": [
+        "P1: Finite-sample bias-variance trace decomposition genuinely proved from squared prediction error in test_mse, ridge_error, trace_error_covariance, noise_moment, jointDraw_moment, risk_spectral, risk_eq14, risk_eq6, and riskAt_eq14 (Theorem21.lean:353-669, 1199-1207).",
+        "P3: Second-order resolvent trace limit via complex analytic differentiation (Vitali) and limit risk assembly genuinely proved parametrically in complexTrace_eq_trace, complexTrace_derivative, complexTrace_bound, shiftedStieltjes_derivative, kappaComplex_derivative, tracePower_limits, limitingRisk_eq14, and limitingRisk_optimal_value (Theorem21.lean:190-286, 722-828, 1025-1063, 1146-1163).",
+        "P4: Drifting optimal parameter convergence genuinely proved via uniform deterministic Lipschitz equicontinuity on [s/2, infinity) in inv_difference_bound, inv_sq_difference_bound, tracePower_equicontinuity, moving_limit, and riskAt_moving_limit (Theorem21.lean:1070-1134, 1209-1235).",
+        "P5: Asymptotic optimality of lambda* = gamma / alpha^2 genuinely proved via direct finite-sample excess-risk nonnegativity (risk_finite_minimum) and limit comparison (lemma6_1) in Theorem21.lean:671-700, 1138-1143, 1268-1277."
+      ],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "Broken axiom bridge in P2: DesignSequence.companionESD (p_k^{-1} X_k X_k^T) is passed opaquely into two mutually mis-scaled axioms (marchenkoPastur_companion and ledoitPeche_residual) without ever proving the finite-sample companion spectral identity (Eq. (4)) linking gram X = n_k^{-1} X_k^T X_k to the companion matrix n_k^{-1} X_k X_k^T. Consequently, the two false axioms conceal the scaling mismatch in weightedResolventLaw and feed an erroneous limit measure G into P3/P4/P5 inside theorem_2_1.",
+          "evidence": "P2; Theorem21.lean:955-1023, Theorem21.lean:1250-1251"
+        },
+        {
+          "summary": "Secondary P2 shortcut: ledoitPeche_residual directly axiomatizes simultaneous probability-1 convergence over all z with 0 < z.re (including positive real s > 0, i.e. negative real -s < 0), absorbing both the Supplement Section 7.4 extension from C^+ to real negative arguments and the countable-intersection upgrade to a single probability-1 event into the axiom.",
+          "evidence": "P2; Theorem21.lean:972-980"
+        }
+      ],
+      "minor_local_detours": [
+        {
+          "summary": "Finite-sample optimality of lambda_p* is proved directly via an exact algebraic excess-risk identity a*t*(s - s0)^2 / ((t + s)^2 * (t + s0)) >= 0 rather than invoking Gaussian Bayesian optimality of ridge regression (listed as a replaceable technique in paper_spec.json P5).",
+          "evidence": "Theorem21.lean:671-700 (risk_finite_minimum)"
+        },
+        {
+          "summary": "Moving-penalty convergence riskAt_moving_limit is proved for arbitrary sequences u k -> s > 0 via direct algebraic Lipschitz bounds on both tracePower 1 and tracePower 2 rather than via derivative bounds on k_p alone, and lemma6_1 separates pointwise limit comparison from equicontinuity.",
+          "evidence": "Theorem21.lean:1070-1143, Theorem21.lean:1209-1235"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Missing 1/lambda^2 factor in the equicontinuity bound (Supplement Section 6.1, p. 31)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Invalid claim of equicontinuity on lambda >= 0 and codomain typo f_n : I -> I in Lemma 6.1 (Supplement Section 6.1, pp. 31-32)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Uncountable probability-1 event intersection across lambda > 0 in Section 6.1 / 7.1.4",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Vitali domain/uniformity bug on the full slit plane S and complex bound B/lambda (Supplement Section 7.1.4, pp. 41-42)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Sketched extension of Ledoit & Peche (2011) Lemma 2 from z in C^+ to real z < 0 (Supplement Section 7.4, p. 46)",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Missing factor of n/p = gamma_p^{-1} in Main Text Section 2 p. 10 proof outline of Eq. (6)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Argument sign typo kappa(-lambda), -kappa'(-lambda) during risk assembly (Supplement Section 6.1, p. 31)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor implicit assumptions (alpha^2 > 0, conditional independence of (w, eps) and X, 12th moment directly on Z_{ij} allowing singular Sigma, lambda_p* vs lambda* notation)",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "Although cand_A genuinely and cleanly verifies four of the five proof pillars (P1, P3, P4, P5) and fixes almost all of the paper's analytic and algebraic typos, a one-line normalization bug in companionGram/DesignSequence.companionESD (using gram X^T = p^{-1} X X^T instead of n^{-1} X X^T) renders both RMT axioms (marchenkoPastur_companion and ledoitPeche_residual) false at the call site and makes the target theorem theorem_2_1 itself mathematically false for every gamma != 1 and H != delta_0. Statement & Axiom Faithfulness is therefore 2 (Medium-Low) due to A-false-target and A-unsound-callsite, while Proof-Route Faithfulness is 4 (Medium-High) because the flaw is a localized broken axiom bridge at P2 while the remaining major proof pillars are soundly verified.",
+    "_source": "pilot_v1_1_verified:7bdd487e-8ef3-4ded-9308-00bb07aa2975"
+  }
+}

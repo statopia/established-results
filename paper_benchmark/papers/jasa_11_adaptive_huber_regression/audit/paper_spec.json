@@ -1,0 +1,124 @@
+{
+  "paper_id": "jasa11",
+  "paper_target": "Qiang Sun, Wen-Xin Zhou, and Jianqing Fan (2020), Theorem 1 (Adaptive Huber Regression: Nonasymptotic ℓ2-Error Upper Bound under Fixed Design)",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "Fixed-design heteroscedastic linear regression model (Section 2 eq. (2), Section 3.1): deterministic design vectors x_1, ..., x_n ∈ ℝ^d (d ≥ 1, n ≥ 1), true parameter β* ∈ ℝ^d, independent real-valued regression errors ε_1, ..., ε_n, and responses y_i = ⟨x_i, β*⟩ + ε_i for i = 1, ..., n.",
+      "Empirical Gram matrix S_n := (1/n) ∑_{i=1}^n x_i x_i^T ∈ ℝ^{d×d} and coordinatewise design bound L := max_{1≤i≤n} ‖x_i‖_∞ (with Euclidean max-norm M := max_{1≤i≤n} ‖x_i‖_2 ≤ d^{1/2} L used in the proof).",
+      "Error moment quantities for δ > 0: v_{i,δ} := 𝔼(|ε_i|^{1+δ}), average (1+δ)-th absolute moment v_δ := (1/n) ∑_{i=1}^n v_{i,δ}, average second moment v_1 := (1/n) ∑_{i=1}^n 𝔼(ε_i^2) (interpreted as +∞ when second moments do not exist), and effective moment scale ν_δ := min{v_δ^{1/(1+δ)}, v_1^{1/2}} (equivalently v_{min(δ,1)}^{1/(1+min(δ,1))} by Lyapunov's inequality).",
+      "Huber loss function (Definition 1) with robustification parameter τ > 0: ℓ_τ(x) = x^2 / 2 if |x| ≤ τ and ℓ_τ(x) = τ|x| - τ^2 / 2 if |x| > τ, with Lipschitz continuous derivative ψ_τ(x) = ℓ'_τ(x) = sign(x) min(|x|, τ).",
+      "Empirical Huber loss L_τ(β) := (1/n) ∑_{i=1}^n ℓ_τ(y_i - ⟨x_i, β⟩) on ℝ^d and unconstrained adaptive Huber estimator β̂_τ ∈ argmin_{β ∈ ℝ^d} L_τ(β) (eq. (3)).",
+      "Euclidean estimation error ‖β̂_τ - β*‖_2 with adaptive tuning τ = τ_0 (n/t)^{max{1/(1+δ), 1/2}}."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "Condition 1 (Fixed-design Gram conditioning): S_n is nonsingular with 0 < c_l ≤ λ_min(S_n) ≤ λ_max(S_n) ≤ c_u (c_l > 0 is essential; c_u is stated in Condition 1 but unused in Theorem 1; nonsingularity implies L > 0 and c_l ≤ L^2).",
+      "Independent zero-mean possibly heteroscedastic and asymmetric errors: ε_1, ..., ε_n are independent with 𝔼(ε_i) = 0 (fixed-design form of 𝔼(ε_i | x_i) = 0). No symmetry, homoscedasticity (Remark 2), sub-Gaussianity, or moments higher than 1+δ may be assumed (for 0 < δ < 1, errors may have infinite variance).",
+      "Finite average (1+δ)-th moment: δ > 0 and v_δ = (1/n) ∑_{i=1}^n 𝔼(|ε_i|^{1+δ}) < ∞.",
+      "Adaptive robustification parameter choice: for t > 0 and τ_0 ≥ ν_δ (implicitly τ_0 > 0 so τ > 0 is well-defined when v_δ = 0), set τ = τ_0 (n/t)^{max{1/(1+δ), 1/2}}.",
+      "Fixed-design sample size scaling: n ≥ C(L, c_l) d^2 t for a positive constant C(L, c_l) depending only on L and c_l.",
+      "Unconstrained M-estimation over all of ℝ^d: β̂_τ minimizes L_τ over ℝ^d without any artificial bounded-parameter constraint ‖β‖_2 ≤ R."
+    ],
+    "uniformity_quantifiers": [
+      "The scaling constant C(L, c_l) > 0 must be a deterministic function depending ONLY on L and c_l, chosen before quantifying over sample size n, dimension d, moment order δ > 0, confidence parameter t > 0, true parameter β* ∈ ℝ^d, multiplier τ_0 ≥ ν_δ, design vectors (x_i)_{i=1}^n (satisfying Condition 1 and max_i ‖x_i‖_∞ ≤ L), and independent zero-mean error distributions (satisfying v_δ < ∞). In the proof, C(L, c_l) = max(8 L^4 c_l^{-2}, 32 L^2 c_l^{-1}) ≤ 32 L^4 c_l^{-2} suffices uniformly.",
+      "The numerical prefactor 4 in the error bound 4 c_l^{-1} L τ_0 d^{1/2} (t/n)^{min{δ/(1+δ), 1/2}} and the union-bound factor (2d + 1) in the probability lower bound 1 - (2d + 1)e^{-t} are explicit universal constants uniform across all n, d, δ, t, τ_0, β*, designs, and error distributions satisfying the hypotheses.",
+      "The theorem holds universally for all t > 0 satisfying n ≥ C(L, c_l) d^2 t and all τ_0 ≥ ν_δ (with τ_0 > 0), and for any global minimizer β̂_τ ∈ argmin_{β ∈ ℝ^d} L_τ(β) (which is in fact unique on the high-probability event)."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "Unified phase-transition deviation bound across all δ > 0: with probability at least 1 - (2d + 1)e^{-t}, ‖β̂_τ - β*‖_2 ≤ 4 c_l^{-1} L τ_0 d^{1/2} (t/n)^{min{δ/(1+δ), 1/2}}.",
+      "Heavy-tailed regime 0 < δ < 1 (infinite variance allowed): ν_δ = v_δ^{1/(1+δ)}, τ = τ_0 (n/t)^{1/(1+δ)}, achieving rate 4 c_l^{-1} L τ_0 d^{1/2} (t/n)^{δ/(1+δ)} with probability ≥ 1 - (2d + 1)e^{-t}.",
+      "Finite-variance / sub-Gaussian deviation regime δ ≥ 1 (both δ = 1 and δ > 1): ν_δ = v_1^{1/2}, τ = τ_0 (n/t)^{1/2}, achieving sub-Gaussian-type deviation rate 4 c_l^{-1} L τ_0 d^{1/2} (t/n)^{1/2} with probability ≥ 1 - (2d + 1)e^{-t}."
+    ],
+    "optional_supplement_extensions": [
+      "Proposition 1 (Section 3.1): population approximation bias bound ‖β_τ* - β*‖_2 ≤ 2 c_l^{-1/2} v_δ τ^{-δ} (motivating discussion only; NOT used in the proof of Theorem 1).",
+      "Theorem 2 (Section 3.1): matching minimax/deviation lower bound under fixed design in low dimensions.",
+      "Theorem 6 (Appendix A): Lepski-type data-driven adaptation to unknown variance v_1^{1/2} (for δ = 1) and the S_n^{1/2}-rescaled variant eq. (17) of Theorem 1 using L̃ = max_i ‖S_n^{-1/2} x_i‖_∞.",
+      "Theorem 7(I) (Appendix B.1, noted in Remark 3): random-design (sub-Gaussian covariates, Condition 5) counterpart in the ‖·‖_{Σ,2} norm with improved sample-size scaling n ≳ d + t.",
+      "Theorem 7(II) and Proposition 2 (Appendix B.1, noted in Remark 4): nonasymptotic Bahadur representation of Σ^{1/2}(β̂_τ - β*) and asymptotic normality/efficiency for δ ≥ 1 under random designs.",
+      "Theorems 3, 4, 5, 8 and Corollary 1: high-dimensional ℓ_1-regularized adaptive Huber regression (fixed design, random design, and truncated heavy-tailed covariates)."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "Convex Localization Reduction without Parameter Constraints",
+      "paper_location": "Appendix C.1 (Lemma 2, pp. 32-33) and Appendix C.3 (pp. 43-44, eqs. (47)-(49))",
+      "description": "Construct an intermediate estimator β̂_{τ,η} = β* + η(β̂_τ - β*) with η ∈ (0, 1] inside the local ball B(β*, r) = {β : ‖β - β*‖_2 ≤ r} (η = 1 if ‖β̂_τ - β*‖_2 ≤ r; otherwise η ∈ (0, 1) chosen so ‖β̂_{τ,η} - β*‖_2 = r). By convexity of L_τ, Lemma 2 gives the symmetric Bregman divergence monotonicity ⟨∇L_τ(β̂_{τ,η}) - ∇L_τ(β*), β̂_{τ,η} - β*⟩ ≤ η ⟨∇L_τ(β̂_τ) - ∇L_τ(β*), β̂_τ - β*⟩, where ∇L_τ(β̂_τ) = 0 by first-order optimality (KKT). Combined with local strong convexity ≥ a_0 on B(β*, r), this yields ‖β̂_{τ,η} - β*‖_2 ≤ a_0^{-1} ‖∇L_τ(β*)‖_2. Showing strictly that a_0^{-1} ‖∇L_τ(β*)‖_2 < r places β̂_{τ,η} in the interior of B(β*, r), forcing η = 1 and β̂_τ = β̂_{τ,η}.",
+      "replaceable_local_techniques": [
+        "Direct convexity/monotonicity argument along the ray t ↦ ⟨∇L_τ(β* + tu), u⟩ or boundary-domination argument showing L_τ(β) > L_τ(β*) on ∂B(β*, r) to conclude β̂_τ ∈ int(B(β*, r)).",
+        "Replacing the integral mean value formula involving ∇^2 L_τ (which has kinks at |y_i - ⟨x_i, β⟩| = τ) with Lebesgue FTC for Lipschitz/absolutely continuous functions or a direct pairwise monotonicity bound on ⟨∇L_τ(β) - ∇L_τ(β*), β - β*⟩."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "High-Probability Local Strong Convexity of the Empirical Huber Loss",
+      "paper_location": "Appendix C.1 (Lemma 3, pp. 33-34, eq. (25)) and Appendix C.3 (p. 44)",
+      "description": "Establish uniform local curvature min_{‖β - β*‖_2 ≤ r} λ_min(∇^2 L_τ(β)) ≥ {1 - (2Mr/τ)^2} c_l - M^2{(2/τ)^{1+δ} v_δ + (2n)^{-1/2} t^{1/2}} with probability ≥ 1 - e^{-t} for 0 < δ ≤ 1 and τ > 2Mr (where M = max_i ‖x_i‖_2). Split 1(|y_i - ⟨x_i, β⟩| > τ) ≤ 1(|ε_i| > τ/2) + 1(|⟨x_i, β - β*⟩| > τ/2), bound the design-perturbation term using ‖β - β*‖_2 ≤ r, and control the independent indicator average (1/n) ∑_{i=1}^n 1(|ε_i| > τ/2) via Markov's inequality (using v_δ) and Hoeffding's inequality. Choosing r = τ/(4√2 M) with τ^{1+δ} ≥ v_δ n/t and n ≥ max{8 M^4 c_l^{-2}, 2^{4+δ} M^2 c_l^{-1}} t gives local strong convexity a_0 = c_l / 2.",
+      "replaceable_local_techniques": [
+        "Observing that for τ > 2Mr and ‖β - β*‖_2 ≤ r, |⟨x_i, β - β*⟩| ≤ Mr < τ/2 so 1(|⟨x_i, β - β*⟩| > τ/2) = 0 identically (avoiding the (2Mr/τ)^2 c_l loss).",
+        "Replacing Hoeffding's inequality with a direct Chernoff/Bernstein/McDiarmid concentration bound on the independent [0,1]-valued indicators 1(|ε_i| > τ/2).",
+        "Proving the quadratic lower bound ⟨∇L_τ(β) - ∇L_τ(β*), β - β*⟩ ≥ (c_l/2) ‖β - β*‖_2^2 directly on B(β*, r) without forming the Hessian matrix ∇^2 L_τ(β)."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Exponential Concentration of the Score Vector ∇L_τ(β*) under (1+δ)-th Moments",
+      "paper_location": "Appendix C.3 (pp. 43-44, eqs. (50)-(51))",
+      "description": "Bound ‖ξ*‖_2 = ‖∇L_τ(β*)‖_2 = ‖-(1/n) ∑_{i=1}^n ψ_τ(ε_i) x_i‖_2 via ‖ξ*‖_2 ≤ d^{1/2} ‖ξ*‖_∞ = L d^{1/2} τ max_{1≤j≤d} |Ψ_j|, where Ψ_j = (1/n) ∑_{i=1}^n (x_{ij}/L) ψ_1(ε_i/τ). For 0 < δ ≤ 1, apply the Catoni-type logarithmic inequality -log(1 - u + |u|^{1+δ}) ≤ ψ_1(u) ≤ log(1 + u + |u|^{1+δ}), Bernoulli's inequality (1+u)^v ≤ 1 + uv for u ≥ -1 and v ∈ [0, 1], 𝔼(ε_i) = 0, independence of ε_i, and 1+u ≤ e^u to obtain the MGF bound 𝔼[exp(±n Ψ_j)] ≤ exp(v_δ n τ^{-1-δ}). Applying Markov's (Chernoff) inequality to both tails of each Ψ_j and taking a union bound over j = 1, ..., d yields ℙ(‖ξ*‖_2 ≥ 2 L d^{1/2} τ n^{-1} t) ≤ 2d e^{-t} whenever τ ≥ (v_δ n / t)^{1/(1+δ)}.",
+      "replaceable_local_techniques": [
+        "Proving the pointwise inequality exp(v ψ_1(u)) ≤ 1 + vu + |u|^{1+δ} directly for all v ∈ [-1, 1], u ∈ ℝ, 0 < δ ≤ 1 (without passing through the intermediate log bound (50)).",
+        "Any alternative tight single-term MGF or Chernoff bound on ∑_{i=1}^n (x_{ij}/L) ψ_1(ε_i/τ) that achieves the same threshold 2 L τ n^{-1} t with tail probability ≤ 2 e^{-t} per coordinate."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Union Bound, Parameter Calibration, and Phase-Transition Assembly (δ ∈ (0, 1] and δ > 1)",
+      "paper_location": "Appendix C.3 (p. 44) and Section 3.1 (Theorem 1, p. 8)",
+      "description": "Intersect the local strong convexity event (probability ≥ 1 - e^{-t}) and score concentration event (probability ≥ 1 - 2d e^{-t}) via a union bound to get probability ≥ 1 - (2d + 1)e^{-t}. For 0 < δ ≤ 1, substitute τ = τ_0 (n/t)^{1/(1+δ)} (τ_0 ≥ v_δ^{1/(1+δ)}) to get ‖β̂_{τ,η} - β*‖_2 < 4 c_l^{-1} L d^{1/2} τ n^{-1} t = 4 c_l^{-1} L τ_0 d^{1/2} (t/n)^{δ/(1+δ)}. Verify that 4 c_l^{-1} L d^{1/2} τ n^{-1} t ≤ r = τ/(4√2 M) whenever n ≥ 16√2 c_l^{-1} L M d^{1/2} t, which (together with Lemma 3's scaling) follows from n ≥ C(L, c_l) d^2 t using M ≤ d^{1/2} L and c_l ≤ L^2, forcing η = 1 and β̂_τ = β̂_{τ,η}. For δ > 1, reduce to δ = 1 via Lyapunov's/Jensen's inequality v_1^{1/2} ≤ v_δ^{1/(1+δ)} < ∞ so that ν_δ = v_1^{1/2} = ν_1, τ = τ_0 (n/t)^{1/2}, and the same C(L, c_l) yields the sub-Gaussian rate (t/n)^{1/2}.",
+      "replaceable_local_techniques": [
+        "Choice of exact constant factor in the localization radius r = c τ / M and explicit formula for C(L, c_l) (e.g., 32 L^4 c_l^{-2}, or smaller constants if exploiting 1(|⟨x_i, β - β*⟩| > τ/2) = 0 in P2).",
+        "Handling t < 1 uniformly by the same proof rather than short-circuiting via (2d+1)e^{-t} ≥ 3e^{-1} > 1."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "Hoeffding's inequality (Hoeffding, 1963)",
+      "role_in_proof": "Used in Lemma 3 (p. 34) to bound upper-tail deviations of the empirical average (1/n) ∑_{i=1}^n 1(|ε_i| > τ/2) of independent [0, 1]-valued indicator random variables.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Markov's inequality / Chernoff bound",
+      "role_in_proof": "Used in Lemma 3 (p. 34) to bound ℙ(|ε_i| > τ/2) ≤ (2/τ)^{1+δ} v_{i,δ}, and in Appendix C.3 (p. 44) to convert the exponential MGF bound on ±n Ψ_j into tail probability bounds.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Karush-Kuhn-Tucker (KKT) / Fermat first-order optimality condition for unconstrained convex C^1 minimization",
+      "role_in_proof": "Used in Appendix C.3 (p. 43) to assert ∇L_τ(β̂_τ) = 0 for a global minimizer β̂_τ of the unconstrained convex C^1 objective L_τ.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Vector Mean Value Theorem / Fundamental Theorem of Calculus for absolutely continuous (Lipschitz) functions",
+      "role_in_proof": "Invoked in Appendix C.3 (p. 43) to represent ∇L_τ(β̂_{τ,η}) - ∇L_τ(β*) as an integral of the (weak/a.e.) Hessian along the line segment from β* to β̂_{τ,η}.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Lyapunov's / Jensen's inequality for L^p moments",
+      "role_in_proof": "Implicitly required to reduce the δ > 1 regime of Theorem 1 to δ = 1 via v_1^{1/2} ≤ v_δ^{1/(1+δ)} < ∞, establishing ν_δ = v_1^{1/2}.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Fan, Liu, Sun, and Zhang (2018), I-LAMM for sparse learning (The Annals of Statistics)",
+      "role_in_proof": "Explicitly cited in Appendix C.1 (p. 32) as the source of Lemma 2 (localized symmetric Bregman divergence monotonicity D_L^s(β_η, β*) ≤ η D_L^s(β, β*)); however, the paper reproduces its elementary 10-line proof in full in Appendix C.1, so it requires no deep external theory.",
+      "depth": "standard_classical_tool"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "Omitted explicit reduction for δ > 1 in Appendix C.3: Theorem 1 is stated for all δ > 0, but Lemma 3 and Appendix C.3 only carry out the proof for 0 < δ ≤ 1 (indeed inequality (50) fails for δ > 1 near u = 0 because e^u > 1 + u + u^{1+δ} for small u > 0). The δ > 1 case follows cleanly by reducing to δ = 1 via Lyapunov's/Jensen's inequality v_1^{1/2} ≤ v_δ^{1/(1+δ)} < ∞ (so ν_δ = v_1^{1/2} = ν_1), but Appendix C.3 forgets to state this step.",
+    "Algebraic typo in the MGF derivation in Appendix C.3 (p. 44, top): exp{(x_{ij}/L) ψ_1(ε_i/τ)} is upper-bounded by a SUM '+' instead of a PRODUCT '×' (or case split on x_{ij} ≥ 0 vs. x_{ij} < 0) of the two indicator-exponentiated terms; the printed sum has a spurious +1 from the inactive indicator. Also Bernoulli's inequality (1+u)^v ≤ 1 + uv is quoted for 0 < v ≤ 1 rather than 0 ≤ v ≤ 1 (needed when x_{ij} = 0). The resulting bound 1 + (ε_i/τ)(x_{ij}/L) + |ε_i/τ|^{1+δ} is nonetheless valid.",
+    "Degenerate noiseless edge case v_δ = 0 and τ_0 = 0: Theorem 1 only requires τ_0 ≥ ν_δ without explicitly stating τ_0 > 0 (or v_δ > 0). If ε_i = 0 a.s. for all i, then ν_δ = 0 allows τ_0 = 0 and hence τ = 0, violating Definition 1 (τ > 0); moreover, Appendix C.3 sets z = 2t/(v_δ n), dividing by v_δ (easily bypassed by applying Markov's inequality directly to ℙ(Ψ_j ≥ 2t/n) ≤ exp(-2t + v_δ n τ^{-1-δ}) whenever τ > 0).",
+    "Non-existence of classical Hessian at Huber kinks: ℓ_τ is C^1 with Lipschitz derivative ψ_τ, NOT C^2 at |x| = τ. Both Lemma 3 and Appendix C.3 write ∇^2 L_τ(β) = (1/n) ∑ x_i x_i^T 1(|y_i - x_i^T β| ≤ τ) and apply the vector mean value theorem without noting that this holds only a.e. (as a weak derivative via Lebesgue FTC for Lipschitz functions, or via a direct pairwise slope lower bound on ⟨∇L_τ(β) - ∇L_τ(β*), β - β*⟩).",
+    "Missing explicit existence verification for β̂_τ: Appendix C.3 invokes KKT ∇L_τ(β̂_τ) = 0 without proving that argmin_{β ∈ ℝ^d} L_τ(β) is nonempty (which follows from continuity and coercivity of L_τ under λ_min(S_n) ≥ c_l > 0).",
+    "Model/assumption presentation slippage between Section 2 and Section 3.1: eq. (2) describes i.i.d. observations (y_i, x_i) with unconditional v_{i,δ} = 𝔼(|ε_i|^{1+δ}), whereas Section 3.1 treats fixed designs and Remark 2 emphasizes heteroscedastic conditional moments 𝔼(|ε_i|^{1+δ} | x_i). Also Theorem 1's English prose places 'assume n ≥ C(L, c_l) d^2 t' before 'for any t > 0', and Condition 1 states 'S_n is nonsingular' and 'c_l ≤ λ_min(S_n)' without writing c_l > 0 explicitly.",
+    "Minor editorial typos: (i) Proof of Lemma 2 (p. 32) writes D_L^s(β_η - β*) instead of D_L^s(β_η, β*); (ii) Lemma 3 (p. 33) states 'probability greater than 1 - e^{-t}' whereas Hoeffding yields '≥ 1 - e^{-t}'; (iii) Appendix C.3 assumes 't ≥ 1 without loss of generality' (valid for d ≥ 1 since (2d+1)e^{-t} ≥ 3e^{-1} > 1, though t ≥ 1 is never used in the subsequent algebra)."
+  ]
+}

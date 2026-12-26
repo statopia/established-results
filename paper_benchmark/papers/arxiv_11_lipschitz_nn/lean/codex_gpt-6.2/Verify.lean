@@ -1,0 +1,86 @@
+import HolderApproximation
+import ApproximationClass
+import CenteredDifference
+import CoefficientScan
+import CoordinateTaylor
+import MixedDifferenceBound
+import ScannerNetwork
+import ScannerProduct
+import CrossDetailBranch
+import CubeRestriction
+import SharedInput
+import TensorInterpolation
+import LowOrderAlgebra
+import HighOrderGroup
+import Interpolation
+import PaperMonomial
+import TaylorRemainder
+import UnivariateZeroth
+import ZerothOrder
+import InactiveCoefficient
+
+#print axioms LipschitzApproximation.Network.ssnp_comp_le
+#print axioms LipschitzApproximation.Network.ssnp_parallel_le_of
+#print axioms LipschitzApproximation.sharedInputParallel
+#print axioms LipschitzApproximation.Network.ssnp_pad_le
+#print axioms LipschitzApproximation.grid_rate_bounds
+#print axioms LipschitzApproximation.grid_depth_le_target
+#print axioms LipschitzApproximation.choose_component_exponent
+#print axioms LipschitzApproximation.gridWeight_sum_eq_one
+#print axioms LipschitzApproximation.linearBlend_refinement
+#print axioms LipschitzApproximation.firstOrder_linearCorrection
+#print axioms LipschitzApproximation.midpointDefect_holder
+#print axioms LipschitzApproximation.integral_taylor_remainder
+#print axioms LipschitzApproximation.squareNetwork_ssnp
+#print axioms LipschitzApproximation.multiplyNetwork_ssnp
+#print axioms LipschitzApproximation.monomial_approximation
+#print axioms LipschitzApproximation.residualBlock
+#print axioms LipschitzApproximation.coefficientScan_exact
+#print axioms LipschitzApproximation.highTaylorTerm_ssnn
+#print axioms LipschitzApproximation.highTaylorGroup_grid_rate
+#print axioms LipschitzApproximation.univariate_zeroth_ssnn
+#print axioms LipschitzApproximation.multilinear_coordinate_norm_bound
+#print axioms LipschitzApproximation.iteratedFDerivWithin_cube_permute
+#print axioms LipschitzApproximation.card_slotCounts_fiber
+#print axioms LipschitzApproximation.holder_taylorGrid_error
+#print axioms LipschitzApproximation.partialWithin_hasDerivWithinAt_shift
+#print axioms LipschitzApproximation.mixedDifference_eq_sum
+#print axioms LipschitzApproximation.mixedDifference_holder
+#print axioms LipschitzApproximation.multivariateReset_ssnp
+#print axioms LipschitzApproximation.multivariateMaskedTent_ssnp
+#print axioms LipschitzApproximation.coefficientNetwork_exact
+#print axioms LipschitzApproximation.coefficientNetwork_ssnp
+#print axioms LipschitzApproximation.scannerRow_exact
+#print axioms LipschitzApproximation.scaledScannerProduct
+#print axioms LipschitzApproximation.crossDetailBranch
+#print axioms LipschitzApproximation.signedCrossDetail
+#print axioms LipschitzApproximation.holderCrossDetail_ssnn
+#print axioms LipschitzApproximation.scaledHolderCrossDetail_ssnn
+#print axioms LipschitzApproximation.tensorDetail_as_crossDetail
+#print axioms LipschitzApproximation.HolderOnCube.freeze
+#print axioms LipschitzApproximation.cellParityScan_on_cell
+#print axioms LipschitzApproximation.nodalScan_eval
+#print axioms LipschitzApproximation.zerothTaylor_tensor_refinement
+#print axioms LipschitzApproximation.tensor_endpoint_pairing
+#print axioms LipschitzApproximation.Network.pad_to_depth
+#print axioms LipschitzApproximation.restore_scale
+#print axioms LipschitzApproximation.lnn_holder_approx_zero
+
+#print axioms LipschitzApproximation.HolderOnCube.partial
+#print axioms LipschitzApproximation.inactiveCoefficient_mixed_bound
+#print axioms LipschitzApproximation.tensorApply_partition_finiteFamily
+#print axioms LipschitzApproximation.everyEndpointDetail_ssnn
+#print axioms LipschitzApproximation.bandScale_sum_bound
+#print axioms LipschitzApproximation.serialSumIndexed
+#print axioms LipschitzApproximation.zerothOrder_grid_rate
+
+#print axioms LipschitzApproximation.lowOrder_weighted_coefficient
+#print axioms LipschitzApproximation.lowOrder_weighted_first
+#print axioms LipschitzApproximation.detailCoefficient_weighted
+#print axioms LipschitzApproximation.weightedEnvelope_bounds
+#print axioms LipschitzApproximation.lowOrderRealization
+#print axioms LipschitzApproximation.lowOrder_term_refinement
+#print axioms LipschitzApproximation.lowTerm_sum_exact
+#print axioms LipschitzApproximation.lowOrderTaylorTerm_grid_rate
+#print axioms LipschitzApproximation.taylorGrid_ssnn_rate
+#print axioms LipschitzApproximation.lnn_holder_approx

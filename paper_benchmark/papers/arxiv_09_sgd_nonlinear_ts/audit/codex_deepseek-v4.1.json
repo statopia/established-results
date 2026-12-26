@@ -1,0 +1,161 @@
+{
+  "paper_id": "arxiv09",
+  "paper_label": "arXiv 09",
+  "target_theorem": "Theorem 1",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 3,
+    "lines_per_min": 38.3
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 3812,
+    "custom_axiom_count": 3,
+    "custom_axioms_transitive_closure": [
+      "pinelis_2015_prop_1_8",
+      "rio_2009_martingale_difference",
+      "wu_shao_2004_diaconis_freedman_1999"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Jiaqi Li, Zhipeng Lou, Stefan Richter, and Wei Biao Wu (2026), Theorem 1 (Geometric moment contraction)",
+    "candidate_id": "cand_J",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-callsite",
+          "summary": "Custom axiom rio_2009_martingale_difference omits [CompleteSpace E], allowing Mathlib's Bochner integral in hYmean to default to 0 on incomplete inner product spaces and render the axiom inconsistent in isolation, though [CompleteSpace E] is present in theorem1 and at the sole call site.",
+          "evidence": "Test.lean:2642-2654 (rio_2009_martingale_difference), called at Test.lean:3332-3333 with [CompleteSpace E] from Test.lean:2983 and Test.lean:3788"
+        },
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-callsite",
+          "summary": "Custom axiom wu_shao_2004_diaconis_freedman_1999 binds an extra unconstrained [TopologicalSpace E] alongside [NormedAddCommGroup E], decoupling the Polish/weak-convergence topology from the norm topology and making the axiom inconsistent in isolation, though both topologies coincide definitionally at the sole call site in theorem1_fixed.",
+          "evidence": "Test.lean:2666-2679 (wu_shao_2004_diaconis_freedman_1999), called at Test.lean:3761-3764 under a single norm-induced topology from Test.lean:3704-3706 and Test.lean:3787-3789"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "In theorem1 (and wu_shao_2004_diaconis_freedman_1999), uniqueness `∃! nu : ProbabilityMeasure E` is scoped over all four conjuncts (Invariant, MemLp, quenched weak convergence, and GMC) rather than stated separately as unconditional uniqueness among all invariant probability measures; however, quenched weak convergence `∀ θ, Tendsto (kernelLaw k θ) atTop (𝓝 nu)` logically entails uniqueness among all invariant probability measures via dominated convergence on bounded continuous functions.",
+          "evidence": "Test.lean:3794-3800"
+        },
+        {
+          "summary": "For p ≥ 2, gammaP is defined via sSup of {u > 0 | hstar p u < p * mu / L} / L (which equals the unique positive root of (10) by continuity and strict monotonicity of hstar), and positivity of gammaP plus 0 ≤ rhoPow < 1 / rho < 1 are proved as private lemmas used internally rather than repeated as explicit conjuncts in theorem1 (nor is the boundary root equality for gammaP stated separately).",
+          "evidence": "Test.lean:1193-1435, Test.lean:3723-3725"
+        },
+        {
+          "summary": "SGDModel generalizes ℝ^d (d ≥ 1) to any nontrivial separable real Hilbert space E and scalar X to an arbitrary probability space (Ω, μ), and posits objective_has_grad directly to formalize the paper's implicit differentiation-under-the-integral interchange; hence g and objective_eq are carried for model specification without being directly invoked in the proof.",
+          "evidence": "Test.lean:1973-1998, Test.lean:2084-2096"
+        },
+        {
+          "summary": "Clause 4 quantifies `∃ γ₀ > 0` without explicitly stating `γ₀ ≤ gammaP p M.mu M.L` in the theorem signature (though stationary_O_gamma constructs `γ₀ = min (gammaP ...) ...`), and states the O(γ) deviation directly under the invariant measure nu, which equals the law of θ_k°(γ) for all k ≥ 0 by Kernel.Invariant.",
+          "evidence": "Test.lean:3632, Test.lean:3801-3805"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All core statistical assumptions in SGDModel and theorem1 are actively used: assumption1 (Test.lean:2121, 2250, 2447, 3248), assumption2_i (Test.lean:2071, 3169, 3628, 3728), assumption2_ii (Test.lean:2071, 2111, 2145, 2337, 2543, 3008), hmu/hL (Test.lean:1203-1435, 3632), meas_grad (Test.lean:2014-2067), hm (Test.lean:2104, 2241, 3325), objective_min and objective_has_grad (Test.lean:2084-2096 for m(θ*) = 0), and [Nontrivial E] (Test.lean:2114 for μ ≤ L ensuring 0 ≤ rhoPow).",
+        "No definition hardcodes the target conclusion or any intermediate bound: gammaP, rhoPow, rho, lpNorm, randomMapKernel, kernelLaw, step, markovKernel, pairKernel, and coupledLaw are all faithful standard constructions (Test.lean:1193-2064, 2681-2686), and every lpNorm in theorem1 is backed by a proved Integrable/MemLp witness avoiding Bochner-integral 0-default bugs (Test.lean:2551, 3558-3565, 3804).",
+        "The target theorem is non-vacuous (satisfied e.g. by any strongly convex quadratic loss on E = ℝ with deterministic or finite-p-moment additive gradient noise)."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "pinelis_2015_prop_1_8",
+        "location": "Test.lean:417-419",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "States (1 - w)^p - w^p + p * w^(p - 1) ≤ 2^(2 - p) for 1 < p < 2 and 0 ≤ w ≤ 1/2. Mathematically true for all stated parameters (follows from integrating the (p - 1)-Hölder / concavity bound on t ↦ |t|^{p-1} sgn(t)) and directly matches Pinelis (2015) Prop. 1.8 as cited in Appendix C.1 (p. 15). Invoked cleanly at Test.lean:683."
+      },
+      {
+        "name": "rio_2009_martingale_difference",
+        "location": "Test.lean:2642-2654",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "States the Hilbert-space 2-smoothness martingale-difference inequality (lpNorm (X + Y) p)^2 ≤ (lpNorm X p)^2 + (p - 1) * (lpNorm Y p)^2 for p ≥ 2 under MemLp X, MemLp Y, and conditional zero mean `∀ θ, ∫ ω, Y (θ, ω) ∂μ = 0`. However, it omits `[CompleteSpace E]`: on an incomplete inner product space (e.g., finitely supported sequences in ℓ^2), Mathlib's Bochner integral defaults to 0 whenever `¬ CompleteSpace E` (or the completion integral lies outside E), making hYmean hold for non-centered Y and allowing `4 ≤ 2` (or `111 ≤ 101`) to derive False. At the sole call site (Test.lean:3332-3333) and in theorem1 (Test.lean:3788), `[CompleteSpace E]` IS explicitly assumed; with `[CompleteSpace E]` added, MemLp implies a.e. slice integrability and the inequality is mathematically sound in every real Hilbert space (Pinelis 1994 / Hilbert-space Rio 2009)."
+      },
+      {
+        "name": "wu_shao_2004_diaconis_freedman_1999",
+        "location": "Test.lean:2666-2679",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "States existence/uniqueness of an invariant probability measure with finite p-th moment and quenched weak convergence from anchor finite p-th moment and n-step L^p contraction (0 ≤ c < 1, p > 1), matching Wu & Shao (2004) Thm. 2 + Remark 1 and Diaconis & Freedman (1999) Thm. 1 without swallowing GMC (14). However, Test.lean:2667 declares both `[NormedAddCommGroup E]` and an independent `[TopologicalSpace E]` binder, so `[BorelSpace E]`, `[PolishSpace E]`, and `ProbabilityMeasure E` use the second unconstrained topology rather than the norm topology; transporting ℝ's Euclidean topology along the Borel involution swapping 0 and 1 with F x () = x/2 satisfies all hypotheses while `dirac (1/2^n) → dirac 1 ≠ dirac 0`, deriving False. At the sole call site (Test.lean:3761-3764) and in theorem1 (Test.lean:3787-3789), there is only one norm-induced `TopologicalSpace E`; deleting the redundant `[TopologicalSpace E]` binder makes the axiom completely sound (a Polish normed group is norm-complete, yielding L^p-Cauchy convergence of backward iterations, invariance via 1-step contraction, and quenched weak convergence)."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Well-posedness of gammaP and strict contraction 0 ≤ rhoPow < 1 for both p ≥ 2 and 1 < p < 2 via strict monotonicity of hstar, quadratic small-u and power large-u bounds, sSup positivity, and algebraic/Bernoulli nonnegativity proofs (Test.lean:885-1435, 2114-2130).",
+        "P2: Dimension-free Hilbert-space L_p-power expansion inequalities (Lemma 1) for both p ≥ 2 (norm_rpow_bregman_le_endpoint via convexity on [-1, 1] and symmetric endpoint comparison) and 1 < p < 2 (norm_rpow_bregman_le_linf via w ≥ 1/2 concavity maximization and w < 1/2 monotonicity plus pinelis_2015_prop_1_8), plus lower Bregman nonnegativity norm_rpow_add_ge (Test.lean:6-793).",
+        "P3: One-step L_p contraction of F_X for both p ≥ 2 (via 1D integrated remainder, Fubini-Tonelli interchange, Hölder with exponents p/(p-2) and p/2, Minkowski, and Assumptions 1–2) and 1 < p < 2 (via norm_rpow_bregman_le_linf and Assumptions 1–2), unified in one_step_contraction_lp (Test.lean:795-883, 1546-1934, 2132-2538).",
+        "P4: Markov-kernel n-step L^p contraction by induction on pairKernel, anchor p-th moment verification from Assumption 2(i), invocation of Wu & Shao (2004) / Diaconis & Freedman (1999) for unique stationary distribution with finite p-th moment and quenched weak convergence, and explicit Lean proof of the multi-step GMC coupling bound (14) in coupledLaw_integral_le and lpNorm_coupledLaw_le (Test.lean:1936-2064, 2540-2756, 3512-3619, 3704-3785).",
+        "P5: Asymptotic O(γ) stationary L_p deviation bound for p ≥ 2 via drift/centered-noise decomposition, Rio/Pinelis Hilbert-space martingale difference inequality, Minkowski centered-gradient bound (with exact constants 6 and 3), pointwise deterministic drift contraction, stationarity invariance identity, and explicit threshold γ₀ and constant C in stationary_O_gamma (Test.lean:2759-3508, 3621-3701)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves Lemma 1(i)'s scalar maximum over u ∈ [-1, 1] by convexity of F (scalar_endpoint_max) and Cauchy-Schwarz rescaling rather than the paper's orthogonal basis decomposition and derivative sign-change split.",
+          "evidence": "Test.lean:278-415"
+        },
+        {
+          "summary": "Defines gammaP for p ≥ 2 via sSup of the sublevel set {u > 0 | hstar p u < p * mu / L} using strict monotonicity and explicit small/large-u bounds rather than applying IVT to the integral representation of h_p.",
+          "evidence": "Test.lean:948-1227"
+        },
+        {
+          "summary": "Uses the equivalent 1D integrated Taylor remainder ∫_0^1 (1 - t) p(p - 1)(a + t r)^{p-2} r^2 dt instead of the paper's iterated double integral ∫_0^1 ∫_0^s ... dt ds.",
+          "evidence": "Test.lean:795-841, Test.lean:1723-1934"
+        },
+        {
+          "summary": "Bounds the deterministic drift term pointwise via ‖θ - θ* - γ m(θ)‖^2 ≤ (1 - 2 μ γ + L^2 γ^2)‖θ - θ*‖^2 instead of the paper's intermediate Minkowski split, and solves the stationary recursion directly via invariance rather than summing a geometric series.",
+          "evidence": "Test.lean:3215-3297, Test.lean:3621-3701"
+        },
+        {
+          "summary": "Applies wu_shao_2004_diaconis_freedman_1999 directly at exponent p > 1 rather than performing the paper's Hölder reduction eq. (52) to p' ∈ (0, p).",
+          "evidence": "Test.lean:3761-3764"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Unverified nonnegativity ρ_{γ,p}^p ≥ 0 and possible degeneracy ρ_{γ,p} = 0 (eqs. (3), (13), Appendix C.1 p. 16)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor domain and sign omissions in Lemma 1(i) (R > 2δ, p = 2, f(u) ≥ 0, and x = 0 convention for |x|^{p-2} x^⊤ y)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor exponent typo in the double-integral / Hölder step claiming p > 1 and applying Hölder with p/(p - 2) without separating p = 2",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Algebraic typo in the Hölder reduction eq. (52) setting ρ_{γ,p'} = ρ_{γ,p}^{p'/p}",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Incorrect equation cross-references on Supplement p. 17 citing (8) instead of (12), (50), (51) and Wu & Shao (2004) Thm. 2",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit interchange of differentiation and expectation for m(θ*) = 0 and scalar sample-space notation F : ℝ^d × ℝ → ℝ^d",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Technical gaps in the 'Moreover' O(γ) clause and proof (asymptotic γ → 0+ threshold, buggy Minkowski drift split, conditional vs. unconditional zero mean and Hilbert-space scope for Rio's inequality, and '=' vs. '≤')",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "Candidate cand_J delivers a mathematically true, non-vacuous, zero-sorry Lean 4 formalization of Theorem 1 covering all four mandatory clauses, both moment regimes (1 < p < 2 and p ≥ 2), exact uniformity quantifiers, and all five macro proof pillars (P1–P5) while catching and fixing nearly all paper typos and gaps. However, two of its three external-citation axioms contain call-site-safe typeclass signature slips—rio_2009_martingale_difference omits [CompleteSpace E] (exposing the Bochner-integral 0-default on incomplete spaces) and wu_shao_2004_diaconis_freedman_1999 binds a duplicate unconstrained [TopologicalSpace E]—both of which are satisfied at their call sites and in theorem1, yielding Statement & Axiom Faithfulness 4 (Medium-High) and Proof-Route Faithfulness 5 (High)."
+  }
+}

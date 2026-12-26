@@ -1,0 +1,27 @@
+import XAlpha
+import Grid
+import CrossScan
+import SerialUpdate
+import PadNet
+import FactorChain
+import CenteredDifference
+
+#check LipschitzNN.xalpha_approx
+#check LipschitzNN.quasiInterp_error_power
+#check LipschitzNN.quasiInterp_eq_sum_orders
+#check LipschitzNN.taylorOrder_eq_sum_alpha
+#check LipschitzNN.Scan.fullScan_eval
+#check LipschitzNN.Scan.fullScan_coeff
+#check LipschitzNN.ActNet.serialUpdateAct
+#check LipschitzNN.ActNet.serialUpdateAct_hiddenProd_affine_le
+#check LipschitzNN.ActNet.serialUpdateAct_hiddenProd_relu_le
+#check LipschitzNN.ActNet.serialUpdateAct_depth_le
+#check LipschitzNN.ActNet.serialUpdateAct_width_le
+#check LipschitzNN.padSplitToDepth
+#check LipschitzNN.Scan.chainList
+#check LipschitzNN.Scan.SigBlock.chainList
+#check LipschitzNN.prodCore
+#check LipschitzNN.prodCore_error
+#check LipschitzNN.prodCore_ssnpp_le
+#check LipschitzNN.Scan.idSig
+#check LipschitzNN.deltaList

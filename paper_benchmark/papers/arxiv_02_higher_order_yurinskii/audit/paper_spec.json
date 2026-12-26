@@ -1,0 +1,131 @@
+{
+  "paper_id": "arxiv02",
+  "paper_target": "Matias D. Cattaneo, Ricardo P. Masini, and William G. Underwood (2026), Theorem 2.2 (Higher-order Yurinskii coupling)",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "Two sums S_n := ∑_{i=1}^n X_i and T_n := ∑_{i=1}^n Y_i of independent ℝ^d-valued random vectors (X_1,...,X_n independent; Y_1,...,Y_n independent) for n, d ∈ ℕ (n ≥ 1, d ≥ 1), without assuming Gaussianity or identical distributions.",
+      "Multi-index notation for α ∈ ℕ_0^d: |α| := ∑_{j=1}^d α_j, α! := ∏_{j=1}^d α_j!, x^α := ∏_{j=1}^d x_j^{α_j} (with 0^0 := 1), individual moment discrepancies δ_{α,i} := E[X_i^α] - E[Y_i^α] for |α| ∈ [k] and i ∈ [n], and average moment discrepancies δ̄_α := (1/n) ∑_{i=1}^n δ_{α,i}.",
+      "Mixed (ℓ_2, ℓ_p) absolute moment quantities for p ∈ [1, ∞], a ∈ ℕ_0, b ≥ 0, i ∈ [n]: β_{a,b,i} := (1 / √(a!)) E[‖X_i‖_2^a ‖X_i‖_p^b + ‖Y_i‖_2^a ‖Y_i‖_p^b] and β̄_{a,b} := (1/n) ∑_{i=1}^n β_{a,b,i}.",
+      "Average moment discrepancy functional Δ(s) := (n/2) (∑_{ℓ=1}^k ∑_{|α|=ℓ} δ̄_α^2 s^{2ℓ} / α!)^{1/2} and homogenization error functional Γ_η(s) := ∑_{i=1}^n ∑_{ℓ=m+1}^k ((β̄_{k_ℓ,γ} + β_{k_ℓ,γ,i}) / (2 η^γ)) (2s)^{ℓ + k_ℓ} (∑_{|α|=ℓ} δ_{α,i}^2 / α!)^{1/2} for η, s > 0, given m ∈ {0,...,k} and k_ℓ ∈ {0,...,m} for each ℓ ∈ {m+1,...,k} (with empty sums equal to 0).",
+      "Gaussian ℓ_p-norm tail function ϕ_{p,d}(t) for d ∈ ℕ, p ∈ [1, ∞], t ≥ 0: √p d^{1/p} + d^{1/p - 1/2} t for p ∈ [1, 2); √p d^{1/p} + t for p ∈ [2, ∞); and √(2 log(2d)) + t for p = ∞ (with ψ_{p,d} := ϕ_{p,d}(0)).",
+      "A constructed probability space supporting ℝ^d-valued random vectors S_n' and T_n' preserving the marginal laws (S_n' =_L S_n and T_n' =_L T_n), evaluated via the ℓ_p-coupling tail probability P(‖S_n' - T_n'‖_p > 3η)."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "n, d ∈ ℕ (n ≥ 1, d ≥ 1) and p ∈ [1, ∞].",
+      "X_1,...,X_n are mutually independent ℝ^d-valued random vectors and Y_1,...,Y_n are mutually independent ℝ^d-valued random vectors (non-identically distributed and non-Gaussian summands are permitted; no covariance invertibility/nondegeneracy condition is imposed; (X_1,...,X_n) and (Y_1,...,Y_n) need not be jointly independent or defined on the same initial probability space).",
+      "Approximation order k ∈ ℕ_0 and fractional moment exponent γ ∈ (0, 1], with finite (k+γ)-th Euclidean moments: ∑_{i=1}^n E[‖X_i‖_2^{k+γ} + ‖Y_i‖_2^{k+γ}] < ∞.",
+      "Moment homogeneity order m ∈ {0,...,k}: for each α ∈ ℕ_0^d with |α| ∈ [m] (vacuous when m = 0, since [0] = ∅), there exist μ_{X,α}, μ_{Y,α} ∈ ℝ independent of i such that E[X_i^α] = μ_{X,α} and E[Y_i^α] = μ_{Y,α} for all i ∈ [n] (μ_{X,α} need not equal μ_{Y,α}).",
+      "For each ℓ ∈ {m+1,...,k}, an arbitrary fixed expansion order k_ℓ ∈ {0,...,m} (vacuous when m = k).",
+      "No exact moment matching is assumed: δ_{α,i} and δ̄_α may be arbitrary (possibly nonzero).",
+      "Threshold parameters t > 0 and η > 0 (the bound also holds trivially for t = 0 since 2 exp(0) = 2 ≥ 1)."
+    ],
+    "uniformity_quantifiers": [
+      "All numerical constants in Theorem 2.2 (3 in 3η, 2 and 1/2 in 2 exp(-t^2/2), 1 in n β̄_{k,γ} ϕ(t)^k / η^{k+γ}, 1/2 in Δ, 2 in (2s)^{ℓ+k_ℓ} and 1/2 in Γ_η, 1/√(a!) in β_{a,b,i}, and √p and √(2 log(2d)) in ϕ_{p,d}) are completely explicit and universal—no hidden constants may depend on n, d, k, γ, m, (k_ℓ), p, t, η, or the distributions of X_i, Y_i.",
+      "Non-asymptotic universal quantification over all n, d ∈ ℕ, k ∈ ℕ_0, γ ∈ (0, 1], m ∈ {0,...,k}, choices {k_ℓ}_{ℓ=m+1}^k ⊆ {0,...,m}, p ∈ [1, ∞], all independent sequences satisfying Assumption 2.1, and all t, η > 0.",
+      "Quantifier order for the coupling is ∀(parameters and laws) ∀t > 0 ∀η > 0 ∃(probability space and S_n', T_n'): the coupling (S_n', T_n') and supporting probability space may depend on (t, η) and do not need to be simultaneously valid across all η > 0.",
+      "In the intermediate Borel set approximation (Lemma F.4), the upper bound is uniform over all Borel sets A ∈ B(ℝ^d) for fixed (t, η), prior to applying Strassen's theorem."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "Main coupling inequality of Theorem 2.2: under Assumption 2.1, for each t, η > 0 there exists a probability space supporting S_n' =_L S_n and T_n' =_L T_n such that P(‖S_n' - T_n'‖_p > 3η) ≤ 2 exp(-t^2 / 2) + (n β̄_{k,γ} ϕ_{p,d}(t)^k) / η^{k+γ} + Δ(ϕ_{p,d}(t) / η) + Γ_η(ϕ_{p,d}(t) / η).",
+      "All three ℓ_p-norm branches of ϕ_{p,d}(t): p ∈ [1, 2), p ∈ [2, ∞), and p = ∞.",
+      "Full parameter generality: arbitrary k ∈ ℕ_0 (not restricted to k = 2 or k ∈ {2,3}), arbitrary γ ∈ (0, 1] (not restricted to γ = 1), arbitrary m ∈ {0,...,k} (covering m = 0, intermediate 1 ≤ m < k, and m = k), and arbitrary k_ℓ ∈ {0,...,m}.",
+      "Full approximate and non-homogeneous moment matching structure retaining all three error terms (Taylor remainder n β̄_{k,γ} ϕ(t)^k / η^{k+γ}, average moment discrepancy Δ, and homogenization error Γ_η) for general non-Gaussian i.n.i.d. summands."
+    ],
+    "optional_supplement_extensions": [
+      "Exact-moment-matching optimized-t corollary (Section 2, eq. (2) and Appendix F.1, Lemma F.4 eq. (30)): when δ_{α,i} = 0 for all i ∈ [n] and |α| ∈ [k] (so Δ = Γ_η = 0) and β̄_{k,γ} > 0, obtaining P(‖S_n' - T_n'‖_p > 3η) ≤ (3 n β̄_{k,γ} / η^{k+γ}) ϕ(√(2 log_+(η^{k+γ} / (n β̄_{k,γ} ψ^k))))^k (and the degenerate β̄_{k,γ} = 0 ⇒ S_n = T_n = 0 a.s. remark in Lemma F.4).",
+      "Asymptotic in-probability rate corollaries for normalized sums ‖S_n' - T_n'‖_p / √n under exact moment matching, k ∈ ℕ, and coordinatewise or Euclidean L_r moment bounds (Section 2, eqs. (3)–(4) and Appendix F.1 'Details for (3) and (4)').",
+      "Absolute-moment upper bound on Γ_η via ∑_{|α|=ℓ} δ_{α,i}^2 / α! ≤ β_{ℓ,0,i}^2 (Appendix F.1, Lemma F.5; used in later bootstrap sections, not in proving Theorem 2.2).",
+      "Prokhorov ℓ_p-metric upper bound ρ_p(S_n, T_n) ≤ 3η and 1/√n lower bound for d = 1 (Appendix B.1, Theorem B.2, eqs. (12)–(14), Lemma B.3).",
+      "Downstream applications in later sections/appendices: nonparametric and multiplier bootstrap vector couplings (Section 3, Theorems 3.3–3.4), Kolmogorov–Smirnov bounds for maxima (Appendix B.2, Theorems B.4–B.5), empirical process strong approximations (Section 5 and Appendix C, Theorems 5.4, 5.7, C.2, C.4), and local polynomial estimators and confidence bands (Section 6 and Appendix D, Theorems 6.2, 6.3, D.1, D.2)."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "Two-Step Borel Set Smoothing and Hermite Derivative Representation",
+      "paper_location": "Appendix A.1; Appendix F.1, Lemma F.1",
+      "description": "For any Borel set A ∈ B(ℝ^d), p ∈ [1, ∞], η > 0, and σ > 0, define the ℓ_p-Lipschitz linear interpolant g(x) := (1 - ‖x - A_p^η‖_p / η) ∨ 0 (satisfying 1_{A_p^η} ≤ g ≤ 1_{A_p^{2η}} and |g(x+y) - g(x)| ≤ (‖y‖_p / η) ∧ 1 ≤ (‖y‖_p / η)^γ) and its Gaussian convolution f(x) := E[g(x + σZ)] for Z ~ N(0_d, I_d). Prove f ∈ C^∞(ℝ^d), the Hermite derivative identity ∂_α f(x) = σ^{-|α|} E[g(x + σZ) H_α(Z)] where H_α(z) = ∏_{j=1}^d H_{α_j}(z_j), the uniform derivative bound |∂_α f(x)| ≤ σ^{-|α|} √(α!), and the indicator sandwich (1 - ε) 1{x ∈ A} ≤ f(x) ≤ ε + (1 - ε) 1{x ∈ A_p^{3η}} with ε := P(‖Z‖_p > η / σ).",
+      "replaceable_local_techniques": [
+        "Justifying differentiation under the integral sign for Gaussian convolution via dominated convergence, Leibniz's rule, or Schwartz-function / Fourier-analytic methods.",
+        "Establishing orthogonality E[H_α(Z) H_{α'}(Z)] = α! 1{α = α'} directly by integration by parts and induction, generating functions, or citing textbook results.",
+        "Using Cauchy–Schwarz instead of Jensen's inequality for E|H_α(Z)| ≤ √(α!).",
+        "Treating the A = ∅ edge case and verifying P(‖σZ‖_p < η) = P(‖σZ‖_p ≤ η) = 1 - ε via absolute continuity of Gaussian measure or working directly with closed ℓ_p-enlargements."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "Randomized Lindeberg Telescoping and Order-k Taylor Remainder Bound",
+      "paper_location": "Appendix A.1; Appendix F.1, Lemma F.2 (equations (20)–(23) and (29))",
+      "description": "Reduce without loss of generality to independent sequences (X_1,...,X_n) and (Y_1,...,Y_n) on an enlarged/product probability space, introduce an independent uniformly random permutation π of [n], and express E[f(S_n) - f(T_n)] = (1/n) ∑_{i=1}^n ∑_{r=1}^n E[f(W_{r,-i} + X_i) - f(W_{r,-i} + Y_i)] where W_{r,-i} is the leave-i-out interpolating sum with r-1 X-summands and n-r Y-summands. Expand each increment to order k via multivariate Taylor's theorem into: (i) polynomial terms of orders 1 ≤ |α| ≤ k (eq. (20)), refactored via independence of (X_i, Y_i) and W_{r,-i} and algebraic centering around δ̄_α into eq. (23); and (ii) order-k remainder differences (eqs. (21)–(22)), bounded via Lemma F.1, the γ-Hölder bound on g, Hermite orthogonality, and the multinomial theorem to yield the remainder term n β̄_{k,γ} / (σ^k η^γ) (eq. (29)).",
+      "replaceable_local_techniques": [
+        "Replacing Lagrange's Taylor remainder plus measurable selection (Aliprantis & Border, Theorem 18.18) with the integral Taylor remainder ∫_0^1 k(1-u)^{k-1} ∑_{|α|=k} (x^α / α!) (∂_α f(w + ux) - ∂_α f(w)) du (for k ≥ 1, and direct identity for k = 0), which avoids measurable selection altogether and gives the same (or slightly sharper) bound.",
+        "Expressing the randomized Lindeberg average directly as an explicit finite average over the symmetric group S_n or over subsets B ⊆ [n]\\{i} of size r-1 rather than defining auxiliary random permutations π_{r,i}.",
+        "Using Cauchy–Schwarz or conditional L^2 Hermite-chaos bounds instead of Jensen's inequality."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Average Moment Discrepancy (Δ) and Swap-Coupling Homogenization (Γ_η) Bounds",
+      "paper_location": "Appendix A.1; Appendix F.1, Lemma F.2 (equations (24)–(28))",
+      "description": "Bound the two terms in eq. (23). First, bound the averaged-discrepancy sum via Lemma F.1, centering g(·) - 1/2 (valid since E[H_α(Z)] = 0 for |α| ≥ 1), |g - 1/2| ≤ 1/2, Jensen/Cauchy–Schwarz, and Hermite orthogonality to obtain Δ(1/σ) (eq. (24)). Second, for the homogenization sum over i, j, r and |α| ∈ [k], observe that terms with |α| ≤ m vanish by moment homogeneity (and terms with i = j or n = 1 vanish). For i ≠ j and ℓ = |α| ∈ {m+1,...,k}, construct the transposition-coupled copy W'_{r,-j} = W_{r,-i} + U_{r,i,j} - V_{r,i,j} =_L W_{r,-j} sharing W_{r,-i,-j} (swapping i ↔ j in π_{r,i}), and apply a secondary order-k_ℓ Taylor expansion around W_{r,-i,-j}. The polynomial terms of orders 1 ≤ |ν| ≤ k_ℓ ≤ m vanish conditionally given π_{r,i} by moment homogeneity up to order m (eq. (25)); the remainder terms (eqs. (26)–(27)) are grouped by θ = α + ν and bounded using Hermite orthogonality, |A_{ℓ,θ}| ≤ 2^{ℓ+k_ℓ}, θ! ≤ 2^{|θ|} α! ν!, Cauchy–Schwarz, the multinomial theorem, and averaging over r ∈ [n] via P(j ∈ B_{r,i}) = (r-1)/(n-1) to obtain Γ_η(1/σ) (eq. (28)).",
+      "replaceable_local_techniques": [
+        "Using the integral Taylor remainder instead of Lagrange remainder + Aliprantis & Border Theorem 18.18 in eqs. (25)–(27) (and handling k_ℓ = 0 directly without Taylor's theorem).",
+        "Formulating the swap coupling via explicit finite sums over subsets B ⊆ [n]\\{i,j} rather than transposed random permutations π'_{r,i}.",
+        "Using Vandermonde's identity / weighted Cauchy–Schwarz on ∑_{(α,ν)∈A_{ℓ,θ}} binom(θ, α) = binom(ℓ+k_ℓ, ℓ) ≤ 2^{ℓ+k_ℓ} (yielding √2^{ℓ+k_ℓ} ≤ 2^{ℓ+k_ℓ}) instead of bounding |A_{ℓ,θ}| and θ!/(α!ν!) separately."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Gaussian ℓ_p-Norm Tail Concentration",
+      "paper_location": "Appendix F.1, Lemma F.3",
+      "description": "For Z ~ N(0_d, I_d), p ∈ [1, ∞], and t ≥ 0, prove P(‖Z‖_p > ϕ_{p,d}(t)) ≤ exp(-t^2 / 2) by combining the expectation bound E[‖Z‖_p] ≤ ψ_{p,d} (√p d^{1/p} for p ∈ [1, ∞) and √(2 log(2d)) for p = ∞), the Euclidean Lipschitz constant L_p = d^{(1/p - 1/2) ∨ 0} of z ↦ ‖z‖_p (via ‖x‖_p ≤ ‖x‖_2 for p ≥ 2 and Hölder's inequality for p ∈ [1, 2)), and the Gaussian Lipschitz concentration inequality.",
+      "replaceable_local_techniques": [
+        "Proving E[‖Z‖_p] ≤ ψ_{p,d} directly (Jensen's inequality and Gaussian moment bound (E|Z_1|^p)^{1/p} ≤ √p for p ∈ [1, ∞); MGF/Jensen maximal bound E[max_{j≤d} |Z_j|] ≤ √(2 log(2d)) for p = ∞) instead of citing Cattaneo et al. (2025, Lemma SA.4).",
+        "Deriving Gaussian Lipschitz concentration via any equivalent method (Gaussian log-Sobolev inequality + Herbst argument, Maurey–Pisier interpolation, Gaussian isoperimetry, or Borell–TIS inequality), or proving the p = ∞ branch directly via union bound and Mills' ratio P(|Z_1| > u) ≤ exp(-u^2 / 2)."
+      ]
+    },
+    {
+      "pillar_id": "P5",
+      "name": "Borel Set Approximation Assembly and Strassen Coupling Extraction",
+      "paper_location": "Appendix A.1; Appendix F.1, Lemma F.4 and Proof of Theorem 2.2",
+      "description": "Combine Lemmas F.1 and F.2 to obtain P(S_n ∈ A) - P(T_n ∈ A_p^{3η}) ≤ 2ε + n β̄_{k,γ} / (σ^k η^γ) + Δ(1/σ) + Γ_η(1/σ) uniformly over all Borel sets A ∈ B(ℝ^d), set the smoothing scale σ := η / ϕ_{p,d}(t) > 0, and apply Lemma F.3 to bound ε ≤ exp(-t^2 / 2) (Lemma F.4). Finally, observe A_p^{3η} ⊆ {x ∈ ℝ^d : ‖x - A‖_p ≤ 3η} and invoke Strassen's theorem on (ℝ^d, ‖·‖_p) to obtain a probability space supporting S_n' =_L S_n and T_n' =_L T_n satisfying Theorem 2.2.",
+      "replaceable_local_techniques": [
+        "Applying any equivalent version of Strassen's coupling theorem on Polish/Euclidean spaces (e.g., Strassen 1965 Theorem 11, Dudley 2014 Theorem 11.6.2, or Kantorovich–Rubinstein duality for the threshold cost 1{‖x - y‖_p > 3η}) using either Borel or closed sets A."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "Pollard (2002, Section 10.3, Theorem 8) — Strassen's theorem",
+      "role_in_proof": "Converts the uniform Borel-set enlargement bound of Lemma F.4 (P(S_n ∈ A) - P(T_n ∈ A_p^{3η}) ≤ β for all A ∈ B(ℝ^d)) into the existence of a probability space supporting coupled random vectors S_n' =_L S_n and T_n' =_L T_n with P(‖S_n' - T_n'‖_p > 3η) ≤ β.",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Boucheron, Lugosi, and Massart (2013, Theorem 5.6) — Gaussian concentration inequality for Lipschitz functions (Tsirelson–Ibragimov–Sudakov / Borell–TIS inequality)",
+      "role_in_proof": "Used in Lemma F.3 to deduce P(‖Z‖_p - E[‖Z‖_p] > L_p t) ≤ exp(-t^2 / 2) for Z ~ N(0_d, I_d) from the Euclidean Lipschitz constant L_p = d^{(1/p - 1/2) ∨ 0} of z ↦ ‖z‖_p.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Aliprantis and Border (2006, Theorem 18.18) — Measurable Maximum Theorem (measurable selection)",
+      "role_in_proof": "Invoked in Lemma F.2 (eqs. (20)–(22) and (25)–(27)) to ensure measurability of the random Lagrange Taylor remainder points X̃_{r,i}, Ỹ_{r,i}, Ũ_{ℓ,r,i,j}, Ṽ_{ℓ,r,i,j} on line segments (avoidable entirely if the integral form of Taylor's remainder is used instead).",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Samworth and Shah (2026, Exercise 4.1) — Orthogonality of probabilist's Hermite polynomials",
+      "role_in_proof": "Used in Lemmas F.1 and F.2 for the identity E[H_α(Z) H_{α'}(Z)] = α! 1{α = α'} when Z ~ N(0_d, I_d) (elementary textbook exercise provable directly by integration by parts).",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Cattaneo, Masini, and Underwood (2025, Lemma SA.4) — Expected ℓ_p-norm bound for standard Gaussian vector",
+      "role_in_proof": "Used in Lemma F.3 for E[‖Z‖_p] ≤ √p d^{1/p} (p ∈ [1, ∞)) and E[‖Z‖_∞] ≤ √(2 log(2d)) when Z ~ N(0_d, I_d) (elementary bound provable directly via Jensen's inequality and Gaussian moment/MGF bounds).",
+      "depth": "standard_classical_tool"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "No substantive mathematical errors were found in Theorem 2.2 or its proof (Appendix F.1, Lemmas F.1–F.4); all constants, exponents, and combinatorial/probabilistic steps verify cleanly.",
+    "Minor expository omission for k = 0 and k_ℓ = 0 in Lemma F.2: Assumption 2.1 allows k ∈ ℕ_0 (so k = 0) and k_ℓ ∈ {0,...,m} (so k_ℓ = 0, forced when m = 0 and k ≥ 1), while the proof invokes Taylor's theorem and Aliprantis & Border (2006, Theorem 18.18) without explicitly noting that at order 0 the Taylor polynomial sum is empty and the identity holds trivially by setting the remainder point to the endpoint (X̃_{r,i} = X_i, Ỹ_{r,i} = Y_i, Ṽ_{ℓ,r,i,j} = V_{r,i,j}, Ũ_{ℓ,r,i,j} = U_{r,i,j}).",
+    "Minor unstated measure-zero step in Lemma F.1: the lower bound writes P(x ∈ A, ‖σZ‖_p < η) = (1 - ε) 1{x ∈ A} where ε := P(‖Z‖_p > η / σ), implicitly using P(‖σZ‖_p = η) = 0 (true because Z ~ N(0_d, I_d) is absolutely continuous w.r.t. Lebesgue measure and the ℓ_p-sphere of radius η/σ > 0 has Lebesgue measure zero).",
+    "Minor unstated domination/integrability checks: Lemma F.1 invokes dominated convergence to differentiate the Gaussian convolution to arbitrary order α without writing an explicit locally uniform integrable dominating function (valid since 0 ≤ g ≤ 1 and H_r(w)φ(w) decays super-polynomially), and Lemma F.2 implicitly invokes Fubini's theorem to interchange expectation over Z with expectations over the summands (valid since |g| ≤ 1, E|H_α(Z)| < ∞, and E[‖X_i‖_2^k] < ∞ from E[‖X_i‖_2^{k+γ}] < ∞).",
+    "Minor scope/domain wording discrepancy: the Abstract and Introduction refer to order k ∈ ℕ (and Section 2's rate corollaries eqs. (3)–(4) take k ∈ ℕ), whereas Assumption 2.1 permits k ∈ ℕ_0; similarly, ϕ_{p,d}(t) and Lemma F.3 allow t ≥ 0 while Theorem 2.2 and Lemma F.4 state t > 0 (the bound at t = 0 is trivial since 2 exp(0) = 2 ≥ 1)."
+  ]
+}

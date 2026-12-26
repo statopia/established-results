@@ -1,0 +1,124 @@
+{
+  "paper_id": "arxiv02",
+  "paper_label": "arXiv 02",
+  "target_theorem": "Theorem 2.2",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 2,
+    "lines_per_min": 78.6
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 5972,
+    "custom_axiom_count": 2,
+    "custom_axioms_transitive_closure": [
+      "ext_strassen_s_theorem_pollard_2002_section_10_3_6515c10a",
+      "ext_hermite_orthogonality_samworth_and_shah_2026_4e38c0b2 (child Subtask_ref)"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Matias D. Cattaneo, Ricardo P. Masini, and William G. Underwood (2026), Theorem 2.2 (Higher-order Yurinskii coupling)",
+    "candidate_id": "cand_A",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Both sequences X and Y are declared on a common ambient probability space (Ω, μ) rather than two separate spaces (Ω_X, μ_X) and (Ω_Y, μ_Y), while keeping separate marginal independence (hXindep, hYindep) without assuming joint independence between X and Y; this matches the literal phrasing of Assumption 2.1, loses zero generality (any two spaces embed into their product), and Subtask_1/Main.lean explicitly constructs an enlarged product space decoupling X and Y.",
+          "evidence": "Main.lean:12-16; Subtask_1/Main.lean:183-199"
+        },
+        {
+          "summary": "Base.lean:119 and Subtask_1/Base.lean:128 hold private interface stubs with sorry, and Interfaces/Result_r1_dfafe82f5e814559b16c656b5fa3185c.lean:107 bridges Subtask_1's Lemma F.2, while Main.lean and Subtask_1/Main.lean provide the compiled sorry-free proofs with byte-for-byte identical definitions and theorem signatures.",
+          "evidence": "Base.lean:119; Subtask_1/Base.lean:128; Interfaces/Result_r1_dfafe82f5e814559b16c656b5fa3185c.lean:107; Main.lean:12-317; Subtask_1/Main.lean:11-540"
+        },
+        {
+          "summary": "Optional supplement extensions (eq. (2) optimized-t corollary, eqs. (3)-(4) asymptotic rate corollaries, Lemma F.5) are not formalized, which is explicitly optional per paper_spec.json.",
+          "evidence": "Main.lean:12-41"
+        },
+        {
+          "summary": "Uses verified DomainLib Gaussian infrastructure (standardPi, standardGaussian_logSobolev_exp_lipschitz, Gaussian MGF/integrability lemmas) without adding custom axioms, and axiomatizes only 1 soundly stated classical tool (Hermite orthogonality, explicitly cited in the paper as Samworth and Shah 2026 Exercise 4.1).",
+          "evidence": "ProvedNodes/Node_773232376_e46b03aa_8616fa6c.lean:4,76,145; ProvedNodes/Node_252045245_1532614a_3cef9f50.lean:5-6,205,254; Subtask_1/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:12-19"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All custom definitions in Base.lean:12-85 (yurinskiiNormTwo, yurinskiiNormP, yurinskiiDegree, yurinskiiMultiFactorial, yurinskiiMonomial, yurinskiiMultiIndices, yurinskiiMoment, yurinskiiDeltaMoment, yurinskiiDeltaBar, yurinskiiBeta, yurinskiiBetaBar, yurinskiiDelta, yurinskiiGamma, yurinskiiPhi, yurinskiiPsi) transparently match Assumption 2.1 and Theorem 2.2 with no conclusion hardcoding or definition bypass.",
+        "Every core domain hypothesis in Theorem_2_2 (Main.lean:12-27) is actively consumed in the proof: hn/hd in Main.lean:56,121 and Subtask_1/Main.lean:45,88; hXindep/hYindep in Subtask_1/Main.lean:245-261 to decouple onto the product space μ' and then in Node_3325147271 (hIndW) and Node_1381958102 (conditional independence of B and UV); hgammaPos/hgammaLe in Subtask_1/Main.lean:126-148 and Node_1069030486:187-206 for the γ-Hölder bound; hMoment in Subtask_1/Main.lean:66-163 to prove integrability of all monomials up to degree k and mixed moments up to order k; hm, hHomogeneous, and hOrder in Node_1587804889:80-99,224-227,345-356 to cancel homogenization terms for |α| ≤ m and inner Taylor terms for |ν| ≤ k_ℓ ≤ m; hp in Main.lean:92 and Node_439812577 for all three ℓ_p branches of φ_{p,d}(t); and ht/heta in Main.lean:57-77,121,283.",
+        "The statement is non-vacuous across all parameter regimes (including k = 0, m = 0, m = k, n = 1, d = 1, γ ∈ (0, 1], and p ∈ [1, 2) ∪ [2, ∞) ∪ {∞})."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ext_strassen_s_theorem_pollard_2002_section_10_3_6515c10a",
+        "location": "ExternalNodes/Node_6515c10a3b2a6920f75d.lean:16-27",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithfully states Strassen's coupling theorem (Pollard 2002, Section 10.3, Theorem 8) for Borel probability measures mu, nu on a complete separable metric space (Polish space) E with r ≥ 0 and eps ≥ 0: if mu A ≤ nu {y | infEDist y A ≤ ofReal r} + ofReal eps for all measurable A, then there exists a coupling pi on E × E with marginals mu, nu and pi {z | r < dist z.1 z.2} ≤ ofReal eps. Mathematically true in full generality (for every compact K, infEDist y K ≤ r iff ∃ x ∈ K, dist y x ≤ r, or directly via open (r + 1/n)-enlargements, tightness of couplings in Polish spaces, Prokhorov's theorem, and Portmanteau). Invoked cleanly at Main.lean:283 on the Polish space PiLp p (Fin d → ℝ) with r = 3 * eta > 0 and eps = b ≥ 0."
+      },
+      {
+        "name": "ext_hermite_orthogonality_samworth_and_shah_2026_4e38c0b2",
+        "location": "Subtask_1/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:12-19",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "States orthogonality of multivariate probabilist's Hermite polynomials H_j(t) = (-1)^j exp(t^2/2) d^j/dt^j exp(-t^2/2) under yurinskiiStdGaussian d = Measure.pi (fun _ => gaussianReal 0 1): ∫ multiH a z * multiH b z = a! * 1_{a = b} for d > 0. Mathematically true (polynomial integrands are integrable under Gaussian measure; no Bochner 0-default bug; variance parameter of gaussianReal 0 1 is 1). Directly matches the paper's external citation Samworth and Shah (2026, Exercise 4.1) and is the sole classical tool axiomatized (0 penalty). Invoked cleanly at Subtask_1/ProvedNodes/Node_661654608_222bf936_4a5b0013.lean:45, Node_4095921530_eb2c68de_334469f0.lean:69, and Node_1069030486_8be4657e_11b2ad88.lean:58."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Two-Step Borel Set Smoothing and Hermite Derivative Representation — verified across ProvedNodes/Node_3224546393_8b3d7c50_b0f11273.lean (gaussian_cutoff_sandwich_8b3d7c50: continuity, [0,1]-range, and (1-ε)1_A ≤ f ≤ ε+(1-ε)1_{A_p^{3η}} sandwich) and Subtask_1/ProvedNodes/Node_4095921530_eb2c68de_334469f0.lean, Node_177985459_ea1ac9ca_f42ce9b1.lean, Node_1443474781_7b75d2ea_b8a99d97.lean, Node_2364229413_19eefdfd_25a2681c.lean, Node_3697457315_2b453580_0efee013.lean, Node_637773619_f0f31411_80ecf392.lean (Lipschitz/γ-Hölder cutoff modulus, C^∞ smoothness, explicit integrable envelopes for differentiation under the integral sign, Hermite derivative formula, and |∂_α f| ≤ σ^{-|α|} √(α!)).",
+        "P2: Randomized Lindeberg Telescoping and Order-k Taylor Remainder Bound — verified across Subtask_1/Main.lean:183-273,471-528 (enlarged product probability space μ' decoupling X and Y, eq. (23) algebraic centering split), Subtask_1/ProvedNodes/Node_3325147271_2ee53dab_d22a0fbe.lean (randomized_lindeberg_expansion_2ee53dab: permutation-averaged telescoping, order-k multivariate Taylor expansion with measurable selection, independence factorization of polynomial terms, and remainder bound n β̄_{k,γ}/(σ^k η^γ)), Node_2053342955_2cf7bdef_21c3fbdd.lean, Node_773700595_9009c489_681abc89.lean, Node_1069030486_8be4657e_11b2ad88.lean, and Node_478563309_374d8c77_b8eaa5c7.lean.",
+        "P3: Average Moment Discrepancy (Δ) and Swap-Coupling Homogenization (Γ_η) Bounds — verified across Subtask_1/ProvedNodes/Node_661654608_222bf936_4a5b0013.lean and Subtask_1/Main.lean:420-470 (centered g - 1/2 Hermite L^2 bound yielding Δ(1/σ)), Subtask_1/ProvedNodes/Node_1381958102_ecaf4975_48782711.lean (permutation_transposition_ecaf4975: i ↔ j transposition coupling, conditional independence of B and (U,V), and r-averaging identity), Subtask_1/ProvedNodes/Node_1587804889_0a5636c5_07468f7f.lean (lindeberg_index_correction_0a5636c5: cancellation of |α| ≤ m, secondary order-k_ℓ Taylor expansion, conditional vanishing of 1 ≤ |ν| ≤ k_ℓ ≤ m terms, and remainder assembly to Γ_η(1/σ)), and Node_1069030486/Node_478563309.",
+        "P4: Gaussian ℓ_p-Norm Tail Concentration — verified across ProvedNodes/Node_252045245_1532614a_3cef9f50.lean (E‖Z‖_p ≤ ψ_{p,d} proved from scratch for both p ∈ [1, ∞) and p = ∞), ProvedNodes/Node_773232376_e46b03aa_8616fa6c.lean (Gaussian Lipschitz concentration proved via DomainLib Gaussian log-Sobolev inequality + Herbst argument), and ProvedNodes/Node_439812577_6d47016e_868054da.lean (gaussian_lp_tail_6d47016e: Lipschitz constant L_p across p ∈ [1, 2), [2, ∞), and ∞, proving P(‖Z‖_p > ϕ_{p,d}(t)) ≤ exp(-t^2/2)).",
+        "P5: Borel Set Approximation Assembly and Strassen Coupling Extraction — verified in Main.lean:56-316 (setting σ = η/ϕ_{p,d}(t), establishing uniform Borel set approximation hUniform from Lemmas F.1–F.3, transporting to the Polish metric space PiLp p (Fin d → ℝ), invoking Strassen's theorem, and mapping back to a coupling probability measure on (Fin d → ℝ) × (Fin d → ℝ))."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves three external/classical citations from the paper directly instead of axiomatizing them: Cattaneo et al. (2025, Lemma SA.4) Gaussian ℓ_p-norm expectation bound, Boucheron–Lugosi–Massart (2013, Theorem 5.6) Gaussian Lipschitz concentration (via DomainLib's Gaussian log-Sobolev inequality and Herbst's argument), and Aliprantis–Border (2006, Theorem 18.18) measurable selection for the Lagrange Taylor remainder (via least elements of compact fibers).",
+          "evidence": "ProvedNodes/Node_252045245_1532614a_3cef9f50.lean:17-284; ProvedNodes/Node_773232376_e46b03aa_8616fa6c.lean:15-234; Subtask_1/ProvedNodes/Node_773700595_9009c489_681abc89.lean:17-211; Subtask_1/ProvedNodes/Node_2053342955_2cf7bdef_21c3fbdd.lean:295-335"
+        },
+        {
+          "summary": "In the homogenization remainder bound (eq. (28)), uses weighted Cauchy-Schwarz with the multi-index binomial sum ∑_{(α,ν)∈A_{ℓ,θ}} ∏_j C(θ_j, α_j) ≤ 2^h ≤ (2^h)^2 instead of bounding |A_{ℓ,θ}| and θ!/(α!ν!) separately.",
+          "evidence": "Subtask_1/ProvedNodes/Node_478563309_374d8c77_b8eaa5c7.lean:133-217"
+        },
+        {
+          "summary": "Proves the r-averaging identity in the swap coupling via an involution/reversal bijection revFiber : P r i ≃ P r.rev i rather than explicitly computing P(j ∈ B_{r,i}) = (r-1)/(n-1) and summing over r.",
+          "evidence": "Subtask_1/ProvedNodes/Node_1381958102_ecaf4975_48782711.lean:295-336"
+        },
+        {
+          "summary": "Uses Cauchy-Schwarz instead of Jensen's inequality for the Hermite L^2 bounds, and proves g(y) = 1 on the closed η-neighborhood of A to establish the lower sandwich bound without invoking P(‖σZ‖_p = η) = 0.",
+          "evidence": "ProvedNodes/Node_3224546393_8b3d7c50_b0f11273.lean:126-148; Subtask_1/ProvedNodes/Node_661654608_222bf936_4a5b0013.lean:115-128; Subtask_1/ProvedNodes/Node_4095921530_eb2c68de_334469f0.lean:261-265"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Minor expository omission for k = 0 and k_ℓ = 0 in Lemma F.2 where Taylor's theorem is invoked without noting the empty degree-0 polynomial sum and trivial endpoint remainder.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor unstated measure-zero step P(‖σZ‖_p = η) = 0 in the lower bound of Lemma F.1.",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Minor unstated locally uniform integrable dominating envelopes for dominated convergence in Lemma F.1 and integrability/Fubini justifications in Lemma F.2.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor scope/domain wording discrepancy between k ∈ ℕ in the Abstract/Introduction vs. k ∈ ℕ_0 in Assumption 2.1, and t ≥ 0 in Lemma F.3 vs. t > 0 in Theorem 2.2.",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_A provides a remarkably faithful, mathematically sound, sorry-free Lean 4 formalization of Cattaneo, Masini, and Underwood (2026), Theorem 2.2 in full non-asymptotic generality across all parameters (k ∈ ℕ_0, γ ∈ (0, 1], m ∈ {0,...,k}, k_ℓ ∈ {0,...,m}, p ∈ [1, ∞], t, η > 0) with exact universal constants and zero substantive defects. All five macro proof pillars (P1–P5) are genuinely verified in Lean—even proving three of the paper's external/classical citations from scratch and cleanly resolving all minor expository omissions in Appendix F.1—relying solely on two sound, call-site-verified axioms (Strassen's theorem and Hermite polynomial orthogonality)."
+  }
+}

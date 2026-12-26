@@ -1,0 +1,172 @@
+{
+  "paper_id": "arxiv07",
+  "paper_label": "arXiv 07",
+  "target_theorem": "Theorem 3.11",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 1,
+    "proof_route_faithfulness": 1,
+    "raw_statement_faithfulness": 2,
+    "raw_proof_route_faithfulness": 4,
+    "custom_axioms": 3,
+    "lines_per_min": 21.1
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 4250,
+    "custom_axiom_count": 3,
+    "custom_axioms_transitive_closure": [
+      "RobustNonparamMinimax.exists_algorithm1_tree",
+      "RobustNonparamMinimax.localPackingNumber_antitone",
+      "RobustNonparamMinimax.trimmed_mean_concentration"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Yikun Li and Matey Neykov (2026), Theorem 3.11",
+    "candidate_id": "cand_H",
+    "statement_faithfulness": {
+      "score": 2,
+      "tier": "Medium-Low",
+      "substantive_defects": [
+        {
+          "severity": "Severe",
+          "code": "A-false-target",
+          "summary": "The formalized theorem_3_11 is mathematically false because it conflates the half-sample size m (from hn : n = 2 * m) with the adversarial contamination budget in D : ContaminatedJointLaw n m (which permits up to m = n / 2 corrupted observations), completely severing ε from D. Even at ε = 0, taking F = [0, 1] on a singleton space (L = σ = d = 1), f* = 0, c = 8, and the deterministic adversary replacing the entire first half (i < m) with Y = 1000 yields f*_{J*} > 1/2 almost surely for every Algorithm 1 tree (LHS >= 1/4) while the RHS is O(1/n) -> 0.",
+          "evidence": "Formalization.lean:4186-4201 (theorem_3_11) and Formalization.lean:1138-1143 (ContaminatedJointLaw)"
+        },
+        {
+          "severity": "Severe",
+          "code": "A-unsound-callsite",
+          "summary": "Custom axiom trimmed_mean_concentration is mathematically false even at every call site: it reuses m from hn : n = 2 * m as the corruption budget in D : ContaminatedSampleLaw P n m (allowing 50% contamination) and omits both ε and the Lugosi-Mendelson requirement 8ε <= ζ (as well as atom/perturbation handling). Replacing the entire first half of observations with 10^9 forces |trimmedMean - μ| = 10^9 with probability 1 for any ζ in (0, 1/4), violating the RHS 4 exp(-ζ n / 24) < 1.",
+          "evidence": "Formalization.lean:1450-1460 (trimmed_mean_concentration) and Formalization.lean:1560-1561 (lemma_3_7)"
+        },
+        {
+          "severity": "Moderate",
+          "code": "A-quantifier",
+          "summary": "In theorem_3_11, the existentials ∃ G : TreeData C J*, ∃ hG : Algorithm1Tree C J* c G are placed after universally quantifying over Q : NoiseLaw PX σ, fstar ∈ C.F, and D : ContaminatedJointLaw, allowing the tree/estimator in the stated signature to depend on the unknown f*, noise law Q, and adversary D rather than fixing the estimator uniformly before the triple supremum (even though theorem311Constant depends only on C.L, σ, c and the proof constructs G independently of Q, fstar, D).",
+          "evidence": "Formalization.lean:4186-4193 (theorem_3_11)"
+        },
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-callsite",
+          "summary": "Custom axiom exists_algorithm1_tree omits 0 < c; when J = 1, d > 0, and c in (-1/2, 0), TreeEntropyFinite C 1 c holds vacuously while the path bound in Algorithm1Tree requires 0 = ‖f 1 - f 1‖ <= d * (2 + 4 * c) / (c * 2) < 0. Every call site satisfies 8 <= c.",
+          "evidence": "Formalization.lean:1835-1838 (exists_algorithm1_tree), called at Formalization.lean:3988 and Formalization.lean:4213"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Covariate domain is generalized from measurable X ⊆ R^p to an arbitrary measurable space {α : Type*} [MeasurableSpace α] (0 score penalty).",
+          "evidence": "Formalization.lean:12"
+        },
+        {
+          "summary": "NoiseLaw explicitly carries noise_integrable and noise_sq_integrable (preventing Bochner/condExp zero-default bugs), and theorem_3_11 explicitly restricts to even sample sizes n = 2 * m matching Lemma 3.6's implicit parity requirement (separate from the severe bug of reusing m as the corruption budget) (0 score penalty).",
+          "evidence": "Formalization.lean:200-208, 4190"
+        },
+        {
+          "summary": "FunctionClass carries the full q >= 2 BernsteinCondition faithfully matching (3.1) while only q = 2 is invoked in the proof, matching the paper (Type-B benign) (0 score penalty).",
+          "evidence": "Formalization.lean:43-59, 65-116, 565-584"
+        },
+        {
+          "summary": "Risk is stated via lintegral ∫⁻ ENNReal.ofReal (‖f*_{J*} - f*‖^2) without proving measurability of algorithm2Path (chooseMin uses Classical.choose on cost rather than a fixed node ordering); however lintegral_sq_le_of_dyadic_tail bounds the squared error pointwise by a measurable toMeasurable-envelope simple function, avoiding any zero-default bug (0 score penalty).",
+          "evidence": "Formalization.lean:1929-1931, 3501-3685, 4194-4197"
+        },
+        {
+          "summary": "Universal constants are explicitly fixed at paperA = paperB = 1 / 100000, and theorem311Constant C σ c syntactically takes C but depends only on C.L, σ, and c (0 score penalty).",
+          "evidence": "Formalization.lean:1465-1466, 3016-3017, 3927-3929"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": false,
+      "findings": [
+        "No definition-hardcoding bypass (A-hardcode-bypass) and no vacuity (A-vacuous): NoiseLaw fields (first_marginal, cond_mean, cond_second at Formalization.lean:200-208) and FunctionClass fields (bernstein at q = 2, star_shaped via localPackingNumber_antitone at Formalization.lean:50-60, 1788) are genuinely used.",
+        "Core contamination-budget restriction bypassed/severed: the strong contamination constraint ∑ 1{(X_i, Y_i) ≠ (X̃_i, Ỹ_i)} <= ⌊ε n⌋ never appears anywhere in Formalization.lean. Instead, theorem_3_11 (Formalization.lean:4190-4191) and lemma_3_7 (Formalization.lean:1474-1475) pass the half-sample size m (n = 2 * m) into ContaminatedJointLaw n m, disconnecting ε from D.admissible, and trimmed_mean_concentration (Formalization.lean:1450-1460) omits ε and 8ε <= ζ entirely."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "RobustNonparamMinimax.trimmed_mean_concentration",
+        "location": "Formalization.lean:1450-1460",
+        "classification": "Unsound_EvenAtCallSite",
+        "call_site_satisfied": false,
+        "analysis": "Conflates half-sample size m (hn : n = 2 * m) with the contamination budget in D : ContaminatedSampleLaw P n m (permitting m = n / 2 corruptions), omits ε and the Lugosi-Mendelson constraint 8ε <= ζ, and omits continuous perturbation / tie-handling for atoms. Corrupting the entire first half to 10^9 makes |trimmedMean - μ| = 10^9 with probability 1 for any ζ in (0, 1/4), falsifying the inequality even at the call site in lemma_3_7 (line 1560). Integrability/AEMeasurable hypotheses are properly included."
+      },
+      {
+        "name": "RobustNonparamMinimax.localPackingNumber_antitone",
+        "location": "Formalization.lean:1788-1791",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithfully formalizes Lemma 1.4 of Prasadan and Neykov (2026). Mathematically sound for all η, η' > 0 with η <= η' and all c : ℝ: for c > 0, homothety g ↦ (1 - η/η')•starCenter + (η/η')•g maps any η'/c-packing of B(f, η') ∩ F to an η/c-packing of B(h, η) ∩ F; for c <= 0, Real.toNNReal (η/c) = 0 and star-shapedness in the normed space L2 PX implies localPackingNumber is constant (1 for singletons, ⊤ otherwise)."
+      },
+      {
+        "name": "RobustNonparamMinimax.exists_algorithm1_tree",
+        "location": "Formalization.lean:1835-1838",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "Faithfully formalizes Algorithm 1 and Lemmas 3.3-3.5 of Prasadan and Neykov (2026) when c > 0 (since TreeEntropyFinite C J c guarantees finite maximal packings at all levels 2..J, and all covering, offspring/parent cardinality, and Cauchy path bounds hold for c > 0). However, it omits 0 < c: for J = 1, d > 0, and c in (-1/2, 0), TreeEntropyFinite is vacuous while the Cauchy bound requires 0 <= d*(2 + 4*c)/(2*c) < 0. Both call sites (lines 3988, 4213) satisfy 8 <= c."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "macro_pillars_verified": [
+        "P1: Truncated tree finiteness from (3.12) and Lemma 1.4 genuinely proved in stoppingIndex_treeEntropyFinite (Formalization.lean:2657-2664), with offspring_nonempty_of_algorithm1 (line 2151) and algorithm2Path_cauchy (line 3059), citing Prasadan & Neykov (2026) via localPackingNumber_antitone and exists_algorithm1_tree as in the paper.",
+        "P2 (mostly verified, with broken axiom bridge at Lemma 3.6 -> Lemma 3.7): Genuinely proves d^2 <= L (FunctionClass.diam_sq_le_L, line 151), conditional noise moment identities (integral_noise_mul_eq_zero, noise_second_moment_mul_le, lines 229-486), clean signal bound E[Z_{f,g}] >= (C-2)δ (zDiff_expectation_responseLaw, zDiff_expectation_ge, lines 678-801), full variance bound Var(Z_{f,g}) <= 2L(1+2/C) + 4σ^2 (zDiff_memLp_two_and_variance_le, lines 803-1132), trimmed-mean antisymmetry (trimmedMean_neg_le_of_eq, pairwiseTest_antisymm, lines 1265-1424), and Corollary 3.8 signal-vs-deviation algebra (lines 1602-1767); however, the Lemma 3.6 -> Lemma 3.7 bridge at line 1560 is broken by trimmed_mean_concentration conflating m = n/2 with the corruption budget.",
+        "P3: Genuinely proves the discrepancy tournament bound (discrepancy, lemma_3_9, lines 1919-2149), implements Algorithm 2 traversal (algorithm2Next, algorithm2Node, algorithm2Path, lines 2170-2258), and proves the fixed-parent decomposition one-step error bound (corollary_3_10, lines 2274-2442).",
+        "P4: Genuinely proves stopping-depth existence and monotonicity (stopCondition, stoppingIndex, lines 2524-2655), multi-level telescoping and super-geometric sum (telescoping_finite, expTerm_sum_le_two, path_tail_bound, lines 2717-3014), Cauchy path tail extension (uniform_path_tail_bound, lines 3101-3245), squared-risk integration via dyadic shell summation (lintegral_sq_le_of_dyadic_tail, uniform_path_risk_bound, lines 3501-3811), contamination-safe depth J_ε (epsIndex, epsIndex_eta_sq_le_four, lines 3813-3894), and all regimes d = 0, J* = 1, J_ε = 1 < J*, 2 <= J_ε <= J*, and diameter cap ∧ d^2 (theorem_3_11_even_posdiam, theorem_3_11, lines 3964-4247)."
+      ],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "Broken Lugosi-Mendelson axiom bridge in Pillar P2: because trimmed_mean_concentration conflates m = n/2 with the adversarial corruption count and omits ε and 8ε <= ζ, lemma_3_7 never verifies the adversarial corruption-budget link (k <= ⌊ε n⌋ and 8ε <= ζ) connecting the adversary model to the trimmed-mean deviation bound.",
+          "evidence": "Formalization.lean:1450-1460, 1474-1475, 1560-1561 (P2)"
+        }
+      ],
+      "minor_local_detours": [
+        {
+          "summary": "Replaces continuous layer-cake tail integration (eq. (B.4)) with finite dyadic shell summation using measurable toMeasurable covers (integral_Ioi_mul_exp_neg_mul_sq at line 3247 is proved but unused); explicitly listed as a valid replaceable technique in Pillar P4 (0 score penalty).",
+          "evidence": "Formalization.lean:3323-3685 (dyadic_step_bound, dyadic_tail_sum_bound, lintegral_sq_le_of_dyadic_tail)"
+        },
+        {
+          "summary": "Derives d^2 <= L from variance_nonneg applied to u^2 rather than invoking Jensen's inequality directly (0 score penalty).",
+          "evidence": "Formalization.lean:65-116 (FunctionClass.norm_sq_le_L)"
+        },
+        {
+          "summary": "Uses explicit universal constants paperA = paperB = 1/100000 and derives 2 <= m automatically from J* >= 2 via log 2 < n * η_{J*}^2 <= n * paperA to discharge trimmedMean_neg_le_of_eq's hypothesis (0 score penalty).",
+          "evidence": "Formalization.lean:1465-1466, 4035-4053"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Even sample size n omission in Theorem 3.11 (explicitly required by Lemma 3.6; Formalization.lean adds hn : n = 2 * m and proves 2 <= m when J* >= 2, though it separately conflates m with the contamination budget)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Quantitative constant gap in Corollary 3.8 (a <= 1/192 insufficient at C = 3) and missing square root typo '(C - 2)δ ≳ aδ' in Appendix B.3",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Omitted constant factor 4a/b in eq. (B.5) and unseparated J_ε = 1 < J* sub-case in Appendix B.6",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit scale-dependence of the trimming parameter ζ in eq. (3.8) and Algorithm 2",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Atoms in Z_{f,g} for Lemma 3.6 requiring continuous perturbation or tie-adjusted quantile truncation",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Full Bernstein condition (3.1) stated for all q >= 2 while only q = 2 is invoked in Theorem 3.11's proof (retained in BernsteinCondition and invoked only at q = 2)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Minor notational/indexing typos: strict vs non-strict inequality in A_k, 'i' vs 'j' and omitted fixed-parent substitution in Appendix B.5, X × R × R typo in Section 1.1, and unstated j >= 2 domain in eq. (3.12)",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_H faithfully reproduces almost the entire macro proof architecture of Theorem 3.11 (including conditional noise moment bounds, Z_{f,g} variance/signal bounds, trimmed-mean antisymmetry, tournament selection, fixed-parent decomposition, telescoping, Cauchy path control, dyadic tail summation, and all contamination/boundary regimes, while fixing several subtle paper constant and indexing gaps). However, it suffers from a severe variable-conflation bug reusing m from n = 2 * m as the contamination budget in ContaminatedJointLaw n m and trimmed_mean_concentration (and omitting ε and 8ε <= ζ from the axiom), which renders both the custom axiom trimmed_mean_concentration and the target theorem_3_11 itself mathematically false (Statement Faithfulness = 2, Proof-Route Faithfulness = 4). In addition, theorem_3_11 places ∃ G, ∃ hG inside ∀ Q fstar D (degrading estimator uniformity), and exists_algorithm1_tree omits the call-site-satisfied hypothesis 0 < c."
+  }
+}

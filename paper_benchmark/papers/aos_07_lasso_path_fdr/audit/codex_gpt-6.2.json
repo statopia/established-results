@@ -1,0 +1,188 @@
+{
+  "paper_id": "aos07",
+  "paper_label": "AoS 07",
+  "target_theorem": "Theorem 2.1",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 7,
+    "lines_per_min": 72.9
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 5888,
+    "custom_axiom_count": 7,
+    "custom_axioms_transitive_closure": [
+      "bayatiMontanari_state",
+      "bogdan_fixed_counts",
+      "vershynin_op_bound",
+      "bayatiMontanari_score_count",
+      "bayatiMontanari_coefficient_tail",
+      "vershynin_coordinate_net",
+      "gaussian_unit_projection"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Weijie Su, Malgorzata Bogdan, and Emmanuel J. Candès (2017), Theorem 2.1 (a)–(d) (False Discoveries Occur Early on the Lasso Path)",
+    "candidate_id": "cand_B",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-callsite",
+          "summary": "Three fixed-lambda noisy AMP external-citation axioms omit the positivity precondition (hd : 0 < δ). Because WorkingDimensions n p δ only forces 0 ≤ δ and Lean's real division satisfies x / 0 = 0, State μ 0 σ lam (lam / σ) σ holds vacuously at δ = 0, making all three axioms mathematically false at δ = 0 (where n_i / p_i → 0). However, 0 < δ is explicitly required by theorem2_1 and satisfied at every call site (with the lone internal helper fixed_bands_with_cutoffs only invoked inside noise_proxy_uniform under 0 < δ), so fixing the axioms is purely copying the already-available hypothesis (hd : 0 < δ).",
+          "evidence": "Main.lean:2688 (External.bogdan_fixed_counts), Main.lean:2986 (External.bayatiMontanari_score_count), Main.lean:2998 (External.bayatiMontanari_coefficient_tail); internal caller Main.lean:4751 (fixed_bands_with_cutoffs) called at Main.lean:4908 under hd : 0 < δ"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "HighProb is formulated via outer measure of the failure set tending to 0 (Tendsto (fun i => μ i {ω | ¬ P i ω}) atTop (𝓝 0)), cleanly handling uncountable simultaneous intersections ∀ t ≥ lo and arbitrary (not necessarily measurable) adaptive selectors choosePenalty while agreeing with probability tending to 1 on measurable events.",
+          "evidence": "Main.lean:364-366, Main.lean:2434-2441, Main.lean:5623-5633"
+        },
+        {
+          "summary": "TradeoffEvent quantifies over all KKT solutions (∀ b, KKT s.1 (response s) lam b → ...), proved equivalent to global Lasso minimality (kkt_iff_objective_minimum) and always nonempty for lam > 0 (lasso_kkt_exists), avoiding any custom axiom for Tibshirani [33] generic uniqueness.",
+          "evidence": "Main.lean:27-29, Main.lean:2375-2378, Main.lean:2638-2672"
+        },
+        {
+          "summary": "In clause (d), the paper's stated hypothesis ∀ u ∈ [0, cap], qStar δ ε u ≤ q u is carried faithfully in the signature (_hge) but unused by the sharper proof (benign Type-B), since continuity and strict inequality at a single point suffice to construct a counterexample prior. Clause (d) is also slightly strengthened so one fixed three-atom prior witnesses failure simultaneously across all noise levels σ' ∈ [0, σ].",
+          "evidence": "Main.lean:5582-5591, Main.lean:5634-5643"
+        },
+        {
+          "summary": "The upper TPP ceiling cap := (boundary δ ε hd he).powerCap is defined via Classical.choice on Boundary δ ε, but Boundary.powerCap_eq and boundary_exists prove it is uniquely determined and coincides identically with the exact Donoho-Tanner formula u*(δ, ε) across both phase-transition regimes; continuity, q*(0) = 0, and strict monotonicity of qStar are proved as standalone theorems (qStar_zero, C5_q_strictMono, Boundary.q_cont).",
+          "evidence": "Main.lean:506, Main.lean:1309-1440, Main.lean:1562-1583, Main.lean:2206-2292, Main.lean:3833"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "Zero definition-hardcoding bypasses: objective (Main.lean:15), KKT (Main.lean:27), fdp/tpp (Main.lean:129-131), sampleLaw (Main.lean:351), State (Main.lean:479, proved equivalent to Gaussian soft-thresholding expectations (A.1) in state_iff_gaussian_equations at Main.lean:5867), Eq24/largestRoot/qStar (Main.lean:492-504), and Boundary (Main.lean:1309) are all defined directly from Mathlib primitives.",
+        "Non-vacuous: lasso_kkt_exists (Main.lean:2645) guarantees KKT minimizers exist for every sample and lam > 0; sampleLaw is a genuine probability measure; boundary_exists (Main.lean:1368) inhabits Boundary δ ε for all δ > 0, ε ∈ (0, 1); threeAtom (Main.lean:3876) explicitly constructs valid working-hypothesis priors.",
+        "All core hypotheses of theorem2_1 (Main.lean:5623-5626) — hd (0 < δ), he (ε ∈ (0, 1)), hσ (0 ≤ σ), hDim (WorkingDimensions n p δ), hMom (priorMoment μ), hatom (μ.real {0} = 1 - ε), hlo (0 < lo), and hη (0 < η) — are actively invoked in the proof.",
+        "The only unused hypothesis is _hge (∀ u ∈ Icc 0 cap, qStar δ ε u ≤ q u) in theorem2_1d (Main.lean:5586), which is a benign Type-B sharper-proof non-use of a stated standing hypothesis."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "bayatiMontanari_state",
+        "location": "Main.lean:2678",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Requires IsProbabilityMeasure μ, 0 < δ, ε ∈ (0, 1), 0 < σ, μ.real {0} = 1 - ε, and priorMoment μ; concludes existence, continuity on (0, ∞), and uniqueness of positive solutions (a(λ), τ(λ)) to State μ δ σ lam a τ. Since State with 0 < δ, 0 < σ, and ε > 0 automatically forces nullRisk a < ampRisk μ a τ < δ and thus a > max(α_0, 0), this faithfully matches Bayati & Montanari [3] Prop. 1.3 and Cor. 1.7 with no missing preconditions."
+      },
+      {
+        "name": "bogdan_fixed_counts",
+        "location": "Main.lean:2688",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "Formalizes Lemma A.1 (Bogdan et al. [6] Thm. 1 / Bayati & Montanari [3] Thm. 1.5) for fixed λ > 0, σ > 0. Mathematically sound for 0 < δ, but omits (hd : 0 < δ): at δ = 0 (allowed by WorkingDimensions n p 0, e.g. n_i = i+1, p_i = (i+1)^2), Lean's x / 0 = 0 lets State μ 0 σ lam (lam/σ) σ hold while |support b| / p_i ≤ n_i / p_i → 0 ≠ vLimit ε (lam/σ) > 0. Every call site (Main.lean:3400, 3827, 4766 via 4908, 5554) and theorem2_1 satisfy 0 < δ."
+      },
+      {
+        "name": "vershynin_op_bound",
+        "location": "Main.lean:2698",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Includes IsProbabilityMeasure μ, 0 < δ, and WorkingDimensions n p δ; asserts high-probability operator norm bound ‖X^T u‖ ≤ M‖u‖ and ‖X v‖ ≤ M‖v‖ for i.i.d. N(0, 1/n) design X. Directly matches Vershynin [36] Thm. 5.31 / Cor. 5.35 (cited in Lemmas A.2, B.1, B.5, D.1) and is sound across all σ ∈ ℝ."
+      },
+      {
+        "name": "bayatiMontanari_score_count",
+        "location": "Main.lean:2986",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "Formalizes fixed-λ, σ > 0 KKT subgradient tail frequency from Bayati & Montanari [3] Thm. 1.8 and eq. (3.21) for slope ∈ (0, 1) (strictly away from the ±1 clipping atoms, so the limiting boundary has probability 0 for every μ). Sound for 0 < δ, but omits (hd : 0 < δ): at δ = 0 with n_i = i+1 and p_i = ceil(exp(n_i^6)), State μ 0 1 1 1 1 holds via x / 0 = 0 while ‖r‖_2 = O(n_i^{-2}) forces (near (score) (1/2)).card / p_i → 0 ≠ selected μ (1/2) 1 > 0. Satisfied at every call site (Main.lean:3350, 3401, 4767 via 4908) and theorem2_1."
+      },
+      {
+        "name": "bayatiMontanari_coefficient_tail",
+        "location": "Main.lean:2998",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "Formalizes fixed-λ, σ > 0 fitted coefficient tail #{j : |b_j| ≥ threshold} / p → selected μ (a + threshold/τ) τ for threshold > 0 from Bayati & Montanari [3] Thm. 1.5 (continuous limit off the atom at 0). Sound for 0 < δ, but omits (hd : 0 < δ): at δ = 0 with n_i = i+1, p_i = (i+1)^2, State μ 0 1 1 1 1 holds via x / 0 = 0 while (large b 1).card / p_i ≤ n_i / p_i → 0 ≠ selected μ 2 1 > 0. Satisfied at every call site (Main.lean:3403, 4769 via 4908) and theorem2_1."
+      },
+      {
+        "name": "vershynin_coordinate_net",
+        "location": "Main.lean:3039",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Asserts existence of an r-net N on the unit Euclidean sphere supported on S with |N| ≤ (1 + 2/r)^|S| for any r > 0 and S : Finset (Fin p). Sound for all p, S (including S = ∅ where N = ∅), and r > 0 by standard volume packing (Vershynin [36] Lemma 5.2). Used to prove restricted_all_tall rather than axiomatizing σ_min concentration or Prop. 3.6."
+      },
+      {
+        "name": "gaussian_unit_projection",
+        "location": "Main.lean:3046",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Asserts that X ↦ X w pushes designLaw n p forward to i.i.d. N(0, 1/n)^n whenever ‖w‖ = 1. Sound for all n, p (vacuous if p = 0, trivial subsingleton if n = 0, and exact Gaussian linear-combination law for n, p ≥ 1). Listed as a standard classical tool in paper_spec.json."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Fixed-lambda noisy AMP asymptotics (External.bayatiMontanari_state at Main.lean:2678, External.bogdan_fixed_counts at Main.lean:2688, plus verified equivalence to Gaussian soft-thresholding expectations (A.1) in state_iff_gaussian_equations at Main.lean:5867).",
+        "P2: Uniform l_2-stability and compact-interval uniform convergence (B1_correlation_count at Main.lean:170, restricted_all_tall at Main.lean:3165, bayatiMontanari_restricted at Main.lean:3308, unified B5_uniform_coefficients at Main.lean:3472, from-scratch explicit-rate B2_displacement at Main.lean:2717, fixed_bands at Main.lean:3364, local_path_oscillation at Main.lean:3551, compactness-based A2_of_local at Main.lean:3656, and uniform_counts_to_tradeoff at Main.lean:2865).",
+        "P3: Variational lower-envelope optimization and analytic properties of q* (C1_cosh_average/C1_secants/C1_chord at Main.lean:885-1215, pointwise-chord integration state_feasible at Main.lean:1918, Donoho-Tanner Boundary & boundary_exists at Main.lean:1309-1440, C2_power_bound at Main.lean:781, Boundary.largest_root at Main.lean:1543, branchDenominator_antitone & C5_q_strictMono & Boundary.q_cont at Main.lean:2094-2292, BoundC3 & state_tradeoff at Main.lean:1585, 1996, and complete three-atom sharpness in sharpness_small_noise_family/sharpness_empirical/theorem2_1d at Main.lean:5219-5621).",
+        "P4: Large-lambda support sparsity bound and upper tail reduction (D1_support_energy at Main.lean:177, response_energy via Strong LLN at Main.lean:3751, D1 at Main.lean:413, and penalty_tail at Main.lean:2380).",
+        "P5: Noiseless vanishing-noise limit (sigma = 0) and full assembly of Theorem 2.1 (a)–(d) (state_compact_rectangle at Main.lean:4449, residual_fit_nonexpansive at Main.lean:319, displacement_diff_response at Main.lean:4633, D12_local at Main.lean:4669, noise_proxy_uniform at Main.lean:4846, tradeoff_tolerances at Main.lean:5057, theorem2_1a/2_1b/2_1c/2_1d/theorem2_1 at Main.lean:3836, 5195-5650)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Replaces Lemma B.5's three-way aspect-ratio split (Kashin's theorem for δ < 1, Wishart smallest singular value, and Lemmas B.3–B.4 numerical constants for δ = 1) with a unified large/tail-coordinate decomposition using restricted_all_tall across all δ > 0.",
+          "evidence": "Main.lean:3165-3306, Main.lean:3472-3549"
+        },
+        {
+          "summary": "Replaces Lemma D.1's projection/invertibility argument (requiring Tibshirani [33]) with the direct two-line KKT energy inequality |support b| * lam^2 ≤ (M * ‖y‖)^2.",
+          "evidence": "Main.lean:177-202, Main.lean:413-447"
+        },
+        {
+          "summary": "Proves Bayati-Montanari Lemma 3.1 (strengthened rate) and Proposition 3.6 (at the t → ∞ Lasso solution) from scratch rather than citing them externally, and uses a compactness finite open cover (A2_of_local) instead of a uniform m-knot mesh.",
+          "evidence": "Main.lean:1742-1819, Main.lean:2717-2796, Main.lean:3308-3362, Main.lean:3656-3727"
+        },
+        {
+          "summary": "Proves residual and fitted-value non-expansiveness directly from KKT variational inequalities rather than metric projection I - P onto the dual polytope.",
+          "evidence": "Main.lean:291-345"
+        },
+        {
+          "summary": "Establishes the noiseless σ = 0 bound via a uniform-in-σ compact-rectangle proxy coupling (noise_proxy_uniform) directly on [lo, hi] rather than taking a pointwise σ → 0+ limit followed by re-invoking Appendix B at σ = 0.",
+          "evidence": "Main.lean:4449-4482, Main.lean:4846-5193"
+        },
+        {
+          "summary": "Proves Lemma C.5 strict monotonicity by showing branchDenominator_antitone directly rather than splitting into f_1 - f_2 + 2.",
+          "evidence": "Main.lean:2085-2227"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Lemma C.4 falsely claims eq. (C.6) has a unique root in (α_0, ∞) (fails at t = 0 when δ > 1 and admits two roots when δ < 1).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Reversed Jensen's inequality step in Appendix C (p. 33) treating random Π*/τ as deterministic.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Noiseless (σ = 0) gaps in Appendix D (pp. 41–44): unproved σ → 0+ limits of (α, τ) and Prop. 3.6 constants, unproved uniform lift of Lemmas A.2/B.2 to σ = 0, and (D.10)–(D.11) stated only for total support size rather than separate V, T.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unproved strengthening of Lemma 3.1 (footnote 6), t → ∞ and compact-λ uniformity of Prop. 3.6, and mesh-uniform choices of (a, ν) in Appendix B.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Omitted formal proof of tightness (Theorem 2.1(d)) and eq. (2.5) (especially at σ = 0) and omitted derivative checks in Lemma C.5.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor algebraic and typographical slips (q*(0) = 0 vs q* > 0, Lemma B.1 sqrt(c), Lemma A.2 1/m and S(λ) typos, Lemma B.5 dropped factor of 2, Lemma D.1 I_{|S(λ)|} typo).",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_B delivers a mathematically faithful, non-vacuous, zero-sorry formalization of Theorem 2.1 (a)–(d) across all (δ, ε) regimes and both σ = 0 and σ > 0, genuinely proving all five macro proof pillars and rigorously closing every observed paper error and gap (including the reversed Jensen step, Lemma C.4 root multiplicity, Appendix B uniformity/strengthening, all four σ = 0 Appendix D gaps, and full three-atom sharpness). Proof-Route Faithfulness is High (5/5). Statement & Axiom Faithfulness is Medium-High (4/5) solely due to a single call-site-safe precondition slip: three fixed-λ AMP axioms (bogdan_fixed_counts, bayatiMontanari_score_count, bayatiMontanari_coefficient_tail) omit (hd : 0 < δ), allowing δ = 0 via Lean's x / 0 = 0 even though 0 < δ is present in theorem2_1 and satisfied at every call site."
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "paper_id": "arxiv09",
+  "paper_label": "arXiv 09",
+  "target_theorem": "Theorem 1",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 3,
+    "lines_per_min": 53.6
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 2068,
+    "custom_axiom_count": 3,
+    "custom_axioms_transitive_closure": [
+      "SGD.pinelis_scalar_remainder",
+      "SGD.rio_martingale_increment",
+      "SGD.wu_shao_diaconis_freedman"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Jiaqi Li, Zhipeng Lou, Stefan Richter, and Wei Biao Wu (2026), Theorem 1 (Geometric moment contraction)",
+    "candidate_id": "cand_I",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Assumptions.loss_measurable is carried faithfully in the structure but unused in the proof because loss_integrable, gradient, gradient_continuous, and grad_measurable already suffice for the line-segment FTC + Fubini proof of m(theta*) = 0 (benign Type-B).",
+          "evidence": "ModelBase.lean:25; Model.lean:19-115"
+        },
+        {
+          "summary": "The target theorem is proved for an arbitrary nontrivial separable real Hilbert space (theorem1) and specialized to EuclideanSpace ℝ (Fin d) with [NeZero d] (theorem1_euclidean), strictly generalizing ℝ^d while preserving exact Euclidean specialization.",
+          "evidence": "Theorem1.lean:17-105"
+        },
+        {
+          "summary": "The SGD recursion and synchronous stationary coupling are formulated canonically via Markov-kernel pushforwards and coupled product-measure laws (iterateLaw, jointIterates) with explicit marginal verification, faithfully capturing all distributional and L_p-moment claims of Theorem 1 without needing an ambient two-sided sample space.",
+          "evidence": "Iteration.lean:15-37, 166-238; Stationary.lean:45-70; Theorem1.lean:28-37"
+        },
+        {
+          "summary": "In Clause 4 (p >= 2 stationary O(gamma) bound), the conclusion allows 0 <= C (sharper in the noiseless B = 0 edge case and trivially implying exists C > 0), expresses the stationary norm via piLaw (identical to theta_k°(gamma) for all k >= 0 by verified stationarity), and states 0 < delta without restricting delta <= stepLimit in the signature while witnessing delta = min(stepLimit p mu L, mu / ((6*p-5)*L^2)) <= stepLimit in the proof.",
+          "evidence": "Theorem1.lean:39-44, 61-74"
+        },
+        {
+          "summary": "Theorem1.lean imports LowerMoments and Composition, whose proved helper lemmas (lower_order_coupling for eq. (52) and compositionLaw_eq_iterateLaw for eqs. (53)-(54)) are not invoked in the proof term of theorem1; these unused modules are excluded from credit per Rule 5.",
+          "evidence": "Theorem1.lean:4-5; LowerMoments.lean:23-45; Composition.lean:48-74"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All core statistical assumptions in Assumptions (ModelBase.lean:24-39) — grad_measurable, loss_integrable, gradient, gradient_continuous, minimum, p_gt_one, mu_pos, L_pos, strong_monotone, base_moment, difference_moment, and stochastic_lipschitz — are actively used across ModelBase.lean, Model.lean, FiniteMoment.lean, Stationary.lean, and Theorem1.lean.",
+        "Only loss_measurable (ModelBase.lean:25) is uninvoked, which is a benign standing measurability hypothesis (Type-B) superseded by loss_integrable and pointwise C^1 differentiability.",
+        "All custom definitions (meanGradient, update, moment, lp, inLp, contractionPower, rho, stepLimit, stepLaw, iterateLaw, coupleMap, jointIterates, initialCoupling, Stationary) faithfully encode the paper's objects with zero conclusion hardcoding and proper MemLp/Integrable guards preventing Bochner 0-default traps.",
+        "The theorem is non-vacuous (e.g., satisfied by standard quadratic loss on EuclideanSpace ℝ (Fin 1) with deterministic or bounded-noise data) and [Nontrivial E] is satisfied automatically by EuclideanSpace ℝ (Fin d) with [NeZero d] (Theorem1.lean:77-105)."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "SGD.pinelis_scalar_remainder",
+        "location": "Analytic.lean:185-187",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "States (1 - w)^p - w^p + p * w^(p - 1) <= 2^(2 - p) for 1 < p < 2 and 0 < w < 1/2, matching Pinelis (2015) Prop. 1.8 as cited in Supplement Appendix C.1 (p. 15). All rpow bases are strictly positive and the inequality is mathematically true for all 1 < p < 2 and 0 < w < 1/2 (indeed provable via (p - 1)-Holder continuity of t |-> |t|^(p-1) sgn(t) with constant 2^(2-p))."
+      },
+      {
+        "name": "SGD.wu_shao_diaconis_freedman",
+        "location": "Iteration.lean:149-162",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Law formulation of Wu & Shao (2004) Theorem 2 & Remark 1 and Diaconis & Freedman (1999) Theorem 1 for a measurable iterated random function F : E x A -> E on a complete separable real Hilbert space E (Polish with Borel sigma-algebra) with p > 0, finite p-th moment at x0 (inLp), and uniform n-step L_p-contraction with 0 <= q < 1. Mathematically sound in full generality without missing preconditions: countable product probability spaces exist on arbitrary MeasurableSpace A, backward iterations converge a.s. and in L_p (by Borel-Cantelli + completeness of E + Fatou), the 1-step contraction yields invariance of the limit law without continuity of F, and dominated convergence on bounded continuous functions yields uniqueness among all probability measures on E. Does not swallow finite p-th moment of piLaw or GMC coupling (14), both of which are proved independently."
+      },
+      {
+        "name": "SGD.rio_martingale_increment",
+        "location": "Stationary.lean:74-84",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "States ||u(X) + v(X, Z)||_p^2 <= ||u(X)||_p^2 + (p - 1)||v(X, Z)||_p^2 on the product probability measure piLaw.prod nu for p >= 2 and Hilbert-space-valued u, v in L_p with explicit integrability and conditional centering (forall x, Integrable (v (x, .)) nu and integral = 0). Matches Rio (2009) / Pinelis (1994) 2-smoothness of L_p(H) with constant sqrt(p - 1) for real Hilbert space E, avoids all Bochner 0-default traps via explicit MemLp and Integrable hypotheses, and fixes the paper's unconditional-mean misstatement."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Well-posedness of step-size boundary gamma(p) and strict contraction rho_{gamma,p}^p < 1 (Boundary.lean:9-91; Contraction.lean:119-173; ModelBase.lean:110-115; Theorem1.lean:49-57).",
+        "P2: Dimension-free Euclidean L_p-power expansion inequalities / Lemma 1 for both p >= 2 and 1 < p < 2 (Analytic.lean:54-256).",
+        "P3: One-step L_p-contraction of F_X via radial double-integral Taylor identity, Fubini, Holder-Minkowski bound, and strong monotonicity for both regimes (Taylor.lean:12-294; Contraction.lean:25-115; ModelBase.lean:79-126).",
+        "P4: Base-point moment (50), n-step contraction induction (51), Wu-Shao / Diaconis-Freedman existence-uniqueness-weak-convergence theorem, self-contained proof of finite p-th moment of pi_gamma via uniform forward moment recursion and Portmanteau lower semicontinuity, and multi-step GMC coupling (14) with verified marginals (ModelBase.lean:128-133; Iteration.lean:56-238; FiniteMoment.lean:55-191; Stationary.lean:23-70).",
+        "P5: Rigorous derivation of m(theta*) = 0 via FTC + Fubini, drift-plus-noise decomposition, conditional centering verification, Rio/Pinelis L_p^2 martingale increment inequality, and stationary small-step-size O(gamma) bound for p >= 2 (Model.lean:19-115; FiniteMoment.lean:15-48; Stationary.lean:74-212; Theorem1.lean:61-74)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "For P1 (p >= 2), proves existence and uniqueness of gamma(p) via derivative at 0, IVT, and strict convexity of u |-> u^p (strictConvexOn_rpow) rather than the paper's integral representation of h_p(u), and deduces contractionPower >= 0 from the one-step moment contraction using [Nontrivial E].",
+          "evidence": "Boundary.lean:9-62; Contraction.lean:143-173; ModelBase.lean:110-115"
+        },
+        {
+          "summary": "For P2 (p >= 2), uses convexity of u |-> u^(p/2) directly on ||x + y||^2 = t(a+b)^2 + (1-t)(a-b)^2 together with endpoint_compare, and proves remainder_nonneg via convexity of t |-> t^p, avoiding the paper's coordinate decomposition and -R/(2*delta) derivative analysis.",
+          "evidence": "Analytic.lean:54-181"
+        },
+        {
+          "summary": "For P3 (p >= 2), proves the exact double-integral identity radial_taylor_integral and integrates out the outer variable s via integration by parts (radial_taylor_weighted) before applying Fubini and the Holder-Minkowski integrand bound.",
+          "evidence": "Taylor.lean:12-294"
+        },
+        {
+          "summary": "For P4, invokes wu_shao_diaconis_freedman directly at exponent p > 1 (avoiding the unnecessary p' <= 1 Holder reduction eq. (52) in the theorem1 proof term) and proves finite p-th moment of pi_gamma via uniform forward L_p bounds and Portmanteau lower semicontinuity.",
+          "evidence": "FiniteMoment.lean:55-191; Stationary.lean:23-41"
+        },
+        {
+          "summary": "For P5, bounds the deterministic drift pointwise via ||u(x)||^2 <= (1 - 2*gamma*mu + gamma^2*L^2)||x - star||^2 lifted directly to L_p (avoiding the paper's defective Minkowski split) and solves the stationary recursion algebraically in one step using R < infty instead of summing a geometric series.",
+          "evidence": "Stationary.lean:115-142, 184-212"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Unverified nonnegativity of rho_{gamma,p}^p and possible degeneracy rho_{gamma,2} = 0 (paper states rho_{gamma,p} in (0, 1))",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Domain/sign omissions in Lemma 1(i) (R > 2*delta, p = 2, nonnegativity of f(u), and x = 0 convention)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Exponent typo ('for any p > 1') and p = 2 corner case in the double-integral Holder step (p/(p-2) and p/2 require p > 2)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Algebraic typo in the Holder lower-moment reduction eq. (52) setting rho_{gamma,p'} = rho_{gamma,p}^{p'/p}",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Incorrect cross-references to eq. (8) on Supplement p. 17 for finite p-th moment of pi_gamma and GMC coupling (14)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit interchange of differentiation and expectation (m(theta*) = 0) and scalar sample-space notation F : R^d x R -> R^d in eq. (9)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Technical gaps in the p >= 2 O(gamma) stationary bound: missing gamma -> 0+ threshold in Theorem 1, buggy intermediate Minkowski split on pp. 17-18, unconditional-mean misstatement and unstated Hilbert-space scope for Rio's inequality, and '=' instead of '<=' in the geometric series conclusion",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_I delivers a completely verified, mathematically faithful Lean 4 formalization of Theorem 1 covering both 1 < p < 2 and p >= 2 regimes, all four mandatory clauses, and all uniformity quantifiers, with a direct specialization to EuclideanSpace ℝ (Fin d). All five macro proof pillars (P1-P5) are genuinely verified in Lean while catching and fixing nearly every technical typo and gap in the paper (including proving m(theta*) = 0 via FTC+Fubini and finite p-th moment of pi_gamma via Portmanteau lower semicontinuity). Its three custom axioms correspond cleanly to the paper's three deep external citations (Pinelis 2015, Wu-Shao 2004 / Diaconis-Freedman 1999, and Rio 2009 / Pinelis 1994) and are mathematically sound in full generality with zero missing preconditions."
+  }
+}

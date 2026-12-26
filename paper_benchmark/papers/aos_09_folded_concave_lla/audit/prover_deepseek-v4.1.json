@@ -1,0 +1,126 @@
+{
+  "paper_id": "aos09",
+  "paper_label": "AoS 09",
+  "target_theorem": "Theorem 1",
+  "system": "Statopia Prover + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 16.0
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": null,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Fan, Xue, Zou (2014 / arXiv:1210.5992v1), Theorem 1",
+    "candidate_id": "cand_D",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Explicit nonemptiness witnesses hA and hAc are assumed so the paper's literal min/max norms (minAbsOn via Finset.inf' and maxAbsOn via Finset.sup') are well-defined in ℝ, excluding only the degenerate edge cases A = ∅ and A^c = ∅.",
+          "evidence": "Base.lean:22-27; Main.lean:11-12, 33, 36-37"
+        },
+        {
+          "summary": "Standing paper assumptions carried faithfully in the signature (hOracle_min, ha2, ha, ha1, and the first four conjuncts of IsFoldedConcavePenalty: MonotoneOn P, ConcaveOn P, HasDerivAt P, HasDerivWithinAt P) are unused in the proof body (Type-B benign): hOracle_min is implied by convexity, differentiability, and eq. (3) (hOracle_stat), while penalty concavity/monotonicity/differentiability justify LLA and bind Pderiv to P even though Theorem 1's proof only invokes the derivative bounds (ii)–(iv).",
+          "evidence": "Base.lean:37-44; Main.lean:18-20, 28-30, 77"
+        },
+        {
+          "summary": "Formalizes Theorem 1 deterministically (realization-wise on the two inequalities defining E_1) and unconstrained over Set.univ : Set (Fin p → ℝ), faithfully matching Section 2's statement (open convex domains U ⊆ ℝ^p are only used in optional Section 3.3).",
+          "evidence": "Main.lean:14, 35-45"
+        },
+        {
+          "summary": "Base.lean declares a private interface stub with sorry having the identical signature, while Main.lean provides the compiled, sorry-free, zero-custom-axiom proof (confirmed by machine_facts.json).",
+          "evidence": "Base.lean:52-91; Main.lean:8-158"
+        },
+        {
+          "summary": "Helper theorem penalty_weight_dichotomy_4e8d6020 in ProvedNodes/Node_3481949722_4e8d6020_15611e53.lean is transitively imported via ProvedNodes.lean but unused by Main.lean (earns zero credit; Main.lean reproves the exact same weight dichotomy inline).",
+          "evidence": "ProvedNodes.lean:2; ProvedNodes/Node_3481949722_4e8d6020_15611e53.lean:11-72; Main.lean:48-108"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition-hardcoding bypass: coordSupport (Base.lean:14-15), coordComplement (Base.lean:18-19), minAbsOn/maxAbsOn (Base.lean:22-27), gradient via fderiv on Pi.single j 1 (Base.lean:30-31), a0 = min 1 a2 (Base.lean:34), IsFoldedConcavePenalty (Base.lean:37-44), and llaWeightedObjective (Base.lean:47-49) are faithful non-circular definitions matching Section 2.",
+        "Non-vacuous: hypotheses are jointly satisfiable by standard examples (e.g., quadratic loss on ℝ^2 with SCAD or MCP penalty and well-separated nonzero β⋆).",
+        "All core domain and statistical hypotheses are genuinely used in the proof: hConv (Node_3701245549_fe769dcc_d8ea58a0.lean:90), hDiff (Node_3701245549_fe769dcc_d8ea58a0.lean:80), hOracle_ac (Node_3701245549_fe769dcc_d8ea58a0.lean:119, 133; Main.lean:150), hOracle_stat (Node_3701245549_fe769dcc_d8ea58a0.lean:125), hOracle_unique (Main.lean:157), hlam (Main.lean:70, 76), penalty bounds hPen0/hPenInter/hPenZero (Main.lean:94, 105, 108), hA0 (Main.lean:83), hE1_init via Pi l_∞ norm (Main.lean:54-59), and hE1_grad (Node_3701245549_fe769dcc_d8ea58a0.lean:53).",
+        "Unused parameters in the proof body (hOracle_min at Main.lean:18-20; ha2/ha/ha1 at Main.lean:28-30; and the MonotoneOn/ConcaveOn/HasDerivAt/HasDerivWithinAt conjuncts of hPenalty discarded at Main.lean:77) are Type-B benign standing assumptions of the paper's setup whose omission from the proof steps mirrors Section 5.1 itself."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Initial Support Separation and LLA Adaptive Weight Reduction — proved inline in Main.lean:48-108 (hcoord, ha0_le_one, ha0_le_a2, hcoord_lam, hcoord_a2, hW_A using hA0 + triangle inequality + condition (iv), and hW_C using condition (ii) at 0 and condition (iii) on (0, a2*lam]), together with the eq. (9) reduction of the weighted LLA penalty sum to A^c in ProvedNodes/Node_3701245549_fe769dcc_d8ea58a0.lean:127-156 (horacle_pen, hbeta_pen, hpen_diff).",
+        "P2: First-Order Convex Supporting Hyperplane Bound at the Oracle Estimator — proved in ProvedNodes/Node_3701245549_fe769dcc_d8ea58a0.lean:67-126 via the 1D directional slice φ(t) = loss (betaOracle + t • (beta - betaOracle)), chain rule (hpath, hcomp), 1D convexity and ConvexOn.deriv_le_slope (hφconv, hslope, hconv_ineq), basis expansion of fderiv (hvsum, hlin), and simplification via eq. (3) (hOracle_stat) and hOracle_ac to eq. (10) (hlinC).",
+        "P3: Strict Suboptimality Outside the True Support — proved in ProvedNodes/Node_3701245549_fe769dcc_d8ea58a0.lean:46-55, 157-232 via strict positivity of inactive gap coefficients hCoeff (0 < Pderiv(|betaInit j|) - |gradient loss betaOracle j|), the lower bound hLower combining hconv_ineq, hlinC, hpen_diff, and neg_abs_le (hterm), nonnegativity of the lower bound (lines 190-192), and strict positivity whenever some β_j ≠ 0 for j ∈ A^c (sum_pos_of_exists, hsum_pos, hdiff_pos).",
+        "P4: Restriction to the True Support and Global Uniqueness of the Step-1 Solution — proved in Main.lean:112-157 by establishing global optimality horacle_le from hgap.1 and hgap.2.1, deducing β_{A^c} = 0 for any global minimizer via contradiction against hgap.2.2 (hbeta_C, hbeta_out), showing both penalty sums vanish on {β : β_{A^c} = 0} (hsumBeta, hsumOracle) so loss beta = loss betaOracle (hloss_eq), and applying hOracle_unique to conclude beta = betaOracle."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Derives the multivariate convex supporting hyperplane inequality via the 1D directional slice φ(t) = loss (betaOracle + t • v) and Mathlib's ConvexOn.deriv_le_slope rather than a general subgradient theorem.",
+          "evidence": "ProvedNodes/Node_3701245549_fe769dcc_d8ea58a0.lean:67-103"
+        },
+        {
+          "summary": "Uses neg_abs_le to bound ∇_j ℓ_n(β̂^oracle) β_j ≥ -|∇_j ℓ_n(β̂^oracle)| |β_j| directly with the tighter coefficient Pderiv(|betaInit j|) - |∇_j ℓ_n(β̂^oracle)| instead of introducing sign(β_j) and replacing Pderiv(|betaInit j|) by a_1 λ inside the sum.",
+          "evidence": "ProvedNodes/Node_3701245549_fe769dcc_d8ea58a0.lean:46-55, 165-177"
+        },
+        {
+          "summary": "Takes eq. (3) (hOracle_stat) directly as part of the regular oracle hypothesis rather than proving it from hOracle_min via Fermat's theorem on the support subspace.",
+          "evidence": "Main.lean:24-25; ProvedNodes/Node_3701245549_fe769dcc_d8ea58a0.lean:125"
+        },
+        {
+          "summary": "Inlines the P1 adaptive weight dichotomy (hW_A, hW_C) inside Main.lean rather than invoking the imported helper penalty_weight_dichotomy_4e8d6020.",
+          "evidence": "Main.lean:48-108"
+        },
+        {
+          "summary": "Proves global optimality and minimizer uniqueness sequentially (first ∀ β, Q_1(β̂^oracle) ≤ Q_1(β), then any global minimizer equals β̂^oracle) rather than proving ∀ β ≠ β̂^oracle, Q_1(β̂^oracle) < Q_1(β) in a single case split.",
+          "evidence": "Main.lean:38-45, 112-157"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Sign typo in Section 5.1 (p. 21) writing P'_λ(|β̂^(0)_j|) - ∇_j ℓ_n(β̂^oracle) * sign(β_j) instead of + ∇_j ℓ_n(β̂^oracle) * sign(β_j) after eq. (10)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Typo in Algorithm 1 Step (2.a) (p. 7) writing min_β instead of argmin_β",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit positivity of λ and finiteness of right-derivative P'_λ(0+)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Terminology in penalty condition (i) (p. 5) calling P_λ 'increasing' rather than non-decreasing (weakly increasing)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unstated domain convention for constrained open convex domains U ⊆ ℝ^p (Theorem 1 formalized unconstrained on ℝ^p as in Section 2; open convex U only needed for optional Section 3.3)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Undefined empty-set conventions for ||β⋆_A||_min when A = ∅ and ||∇_{A^c} ℓ_n(β̂^oracle)||_max when A^c = ∅ (resolved by adding explicit Nonempty hypotheses hA and hAc for Finset.inf'/Finset.sup')",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Slack in assumption (A0) (strict > (a+1)λ vs. non-strict ≥ (a+1)λ; keeps the paper's strict (A0) and bridges to [aλ, ∞) via le_of_lt)",
+          "handling": "avoided_via_alternative_step"
+        }
+      ]
+    },
+    "concise_verdict": "cand_D provides a completely faithful, sorry-free, zero-custom-axiom Lean 4 formalization of Fan, Xue, and Zou's Theorem 1 with all core statistical objects, non-asymptotic uniformity quantifiers, folded concave penalty conditions (i)–(iv), and unique global optimality conclusions accurately encoded. Every macro proof pillar (P1–P4) from Section 5.1 is genuinely verified in the exact logical progression of the paper using clean local techniques that naturally resolve the paper's sign typo and implicit regularity assumptions."
+  }
+}

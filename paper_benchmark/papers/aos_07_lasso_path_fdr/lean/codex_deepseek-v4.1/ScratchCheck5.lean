@@ -1,0 +1,4 @@
+import Mathlib
+#check Measurable.stronglyMeasurable
+#check StronglyMeasurable.measurable
+#check stronglyMeasurable_iff_measurable

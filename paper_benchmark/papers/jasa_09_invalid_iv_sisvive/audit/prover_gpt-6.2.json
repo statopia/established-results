@@ -1,0 +1,128 @@
+{
+  "paper_id": "jasa09",
+  "paper_label": "JASA 09",
+  "target_theorem": "Theorem 2",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 1,
+    "lines_per_min": 64.2
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 1999,
+    "custom_axiom_count": 1,
+    "custom_axioms_transitive_closure": [
+      "ext_lemma_5_1_of_cai_and_zhang_2013_db4d645b"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Hyunseung Kang, Anru Zhang, T. Tony Cai, and Dylan S. Small (2016), Theorem 2 (Estimation performance of sisVIVE)",
+    "candidate_id": "cand_D",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Carries explicit standing assumptions from Sections 2.1, 2.2, and 3.2 of the paper in Theorem_2 (and partially Subtask_1) — i.i.d. sampling of (YRaw, DRaw, ZRaw), E[eps_i | Z_{i.}] = 0 with Integrable eps_i, covariate Gram invertibility IsUnit ((xAt w)ᵀ * xAt w), sample centering (∑ y_i = 0, ∑ d_i = 0, ∑ z_{ij} = 0), and unit column scaling (sisVIVEL2 z_{.j} = 1) — which the deterministic finite-sample proof does not need to invoke (benign Type-B standing-assumption carryover; note that while paper_spec.json attributed unit column scaling only to Corollary 2, Section 3.2 p. 16 of main.txt explicitly states 'Without loss of generality, we assume that the columns of Z are scaled to unit length' before Theorem 2). All hypotheses remain jointly satisfiable (non-vacuous), and no unstated distributional assumptions (e.g., Gaussianity, exogeneity of D, uniqueness, or asymptotics) are added.",
+          "evidence": "Main.lean:10-66, 83; Subtask_1/Main.lean:9-39"
+        },
+        {
+          "summary": "Defines P_Z = Z (Zᵀ Z)⁻¹ Zᵀ via sisVIVEProj with IsUnit (z.transpose * z), matching Section 2.1 of main.txt verbatim (whereas using an abstract orthogonal projection onto col(Z) would also allow L > n as mentioned in optional Appendix C).",
+          "evidence": "Base.lean:26-28; Main.lean:67"
+        },
+        {
+          "summary": "Generalizes beyond the minimal 0 < s, covariate-free specification by incorporating optional covariate residualization (sisVIVEResidualize, reducing to identity at p = 0 where IsUnit on the 0×0 Gram matrix holds trivially), flexible column-scaling unit conventions (alphaFixedInAnalyzedUnits), and an explicit separate proof of the s = 0 all-valid regime |betaHat - betaStar| ≤ firstTerm.",
+          "evidence": "Base.lean:31-36; Main.lean:25-39, 72, 289-336"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or conclusion bypass: sisVIVEObjective (Base.lean:55-59) faithfully encodes the joint l_1-penalized IV objective (10), sisVIVEUpperRIP and sisVIVELowerRIP (Base.lean:44-53) faithfully encode Definition 2 (11) via IsLeast/IsGreatest, and the two-step equivalence (Theorem 3) is genuinely proved in Subtask_1/Main.lean:9-117 rather than assumed.",
+        "Non-vacuity verified: all hypotheses of Theorem_2 (Main.lean:10-71) are simultaneously satisfiable (e.g., p = 0, constant colScale = 1, n = 8, L = 6 centered orthonormal Hadamard columns Z, endogenous D = Z 1 + eps, independent zero-mean eps, s = 1, yielding deltaZLower = deltaZUpper = 1 and deltaDUpper ≈ 1/3 with 2*1 > 1 + 2/3).",
+        "All core deterministic model objects and domain restrictions (realized linear model hModel, invertible Gram matrix hGram, dHat ≠ 0, lam > 0, dual noise bound hScore, joint optimality hMin, RIP constants and separation condition 2 * deltaZLower > deltaZUpper + 2 * deltaDUpper for 0 < s) are actively used in Main.lean:83-379. The hypotheses discarded at Main.lean:83 and Subtask_1/Main.lean:39 are strictly paper standing assumptions from Sections 2.1, 2.2, and 3.2 (i.i.d. observations, conditional mean zero, centering, unit column length, covariate Gram invertibility), which is benign Type-B carryover."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ext_lemma_5_1_of_cai_and_zhang_2013_db4d645b",
+        "location": "ExternalNodes/Node_db4d645b77957b8d955d.lean:19-33",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithfully formalizes Cai and Zhang (2013), Lemma 5.1 (explicitly cited in Appendix E.3 of the paper). All preconditions are explicitly present in the axiom signature: 1 ≤ s ≤ p (ensuring s > 0 and p ≥ 1), disjoint supports of u and v, |supp(u)| ≤ s, and theta characterized via IsLeast over nonnegative ROC upper bounds (ensuring 0 ≤ theta). Using the supremum norm ‖v‖ on Fin p → ℝ, the inequality |⟨M u, M v⟩| ≤ theta * ‖u‖_2 * sqrt(s) * max(‖v‖_∞, ‖v‖_1 / s) is unconditionally true in all edge cases (including n = 0, u = 0, v = 0, s = p) and follows directly from sparse polytope representation. At its sole call site (ProvedNodes/Node_587171917_953fb65c_6d401d32.lean:216-217), every precondition including hLeast (IsLeast C (sInf C), proved via IsClosed C at lines 187-206) is verified. Note that the two axiom declarations in Interfaces/Result_r1_*.lean are resolved to sorry-free proved theorems in Subtask_1/Main.lean and Subtask_2/Main.lean (confirmed by machine_facts.json)."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Two-Step Orthogonal Decomposition of sisVIVE (Theorem 3 Equivalence) — fully proved in Subtask_1/ProvedNodes/Node_4074663116_66c20dc9_a321c972.lean:13-71 (sisvive_rank_one_residual_split_66c20dc9) and Subtask_1/Main.lean:9-117 (paper_422a0935dab441029212cab68102f3ff), and applied at Main.lean:84-89.",
+        "P2: Restricted Orthogonality Constant (ROC) Upper Bound via RIP (Lemma 1) — fully proved in Subtask_2/ProvedNodes/Node_2270965594_957a09fa_bc1978d5.lean:11-125 (rip_endpoint_bounds_957a09fa) and Subtask_2/Main.lean:8-175 (paper_5cbd69039d64412b8466e306f4f74ff6) via unit-norm polarization, and bridged into Lemma 2 at ProvedNodes/Node_587171917_953fb65c_6d401d32.lean:133-208.",
+        "P3: Lasso Cone Condition and Top-s l_2 Error Bound under RIP (Lemma 2) — cone inequality ‖v‖_1 ≤ 2‖u‖_1 and top-s decomposition proved in ProvedNodes/Node_1438878607_9de0efb4_ba1144ac.lean:13-173 (lasso_head_tail_cone_9de0efb4); dual feasibility (KKT), cross-term bound via Lemma 1 and Cai & Zhang (2013) Lemma 5.1, and top-s l_2 bound at r = 3 proved in ProvedNodes/Node_587171917_953fb65c_6d401d32.lean:18-298 (lasso_rip_head_bound_953fb65c).",
+        "P4: Step 1 Model Reduction and RIP Transfer from Z to P_{D_hat^⊥} Z — orthogonal projection algebra, transformed model hResponse, dual noise identity hMScore, Pythagorean decomposition hPyth, and RIP transfer hRIP all proved in Main.lean:96-201, 267-286, 337-366.",
+        "P5: Step 2 Causal-Effect Error Decomposition and Sparse Polytope Bound on ‖P_{D_hat} Z h‖_2 — Step 2 error bridge hBridge proved in Main.lean:203-262; Cai & Zhang (2014) Lemma 1.1 proved from scratch in ProvedNodes/Node_1675110150_78327e92_9e4b67f9.lean:15-241; sparse projected error transfer proved in ProvedNodes/Node_4265097645_642adc6b_fbf6bd82.lean:14-158; final eq. (13) assembly proved in Main.lean:367-379."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves Cai & Zhang (2014) Lemma 1.1 (sparse polytope representation) completely from scratch via strong induction on strictly interior coordinates and convexHull membership rather than axiomatizing it.",
+          "evidence": "ProvedNodes/Node_1675110150_78327e92_9e4b67f9.lean:15-241"
+        },
+        {
+          "summary": "Proves the Lasso first-order dual feasibility bound ‖Mᵀ(y - M α_hat)‖_∞ ≤ λ directly via 1D coordinate perturbations aHat + w instead of invoking abstract convex KKT/subgradient theory.",
+          "evidence": "ProvedNodes/Node_587171917_953fb65c_6d401d32.lean:45-103"
+        },
+        {
+          "summary": "Specializes Lemma 2 directly to r = 3 (the exact instantiation required by Theorem 2) rather than stating it for general r > 1.",
+          "evidence": "ProvedNodes/Node_1438878607_9de0efb4_ba1144ac.lean:13-25; ProvedNodes/Node_587171917_953fb65c_6d401d32.lean:18-39"
+        },
+        {
+          "summary": "Passes the transferred 2s-sparse quadratic RIP bounds (a - b)‖x‖_2^2 ≤ ‖P_{D_hat^⊥} Z x‖_2^2 ≤ U‖x‖_2^2 directly into Lemma 2 without introducing separate intermediate inf/sup RIP constants δ_{2s}^±(P_{D_hat^⊥} Z).",
+          "evidence": "Main.lean:354-366"
+        },
+        {
+          "summary": "Proves the Theorem 3 objective split via the exact rank-one completing-the-square identity F(a, b) = H(a) + (‖dHat‖_2^2 / 2)(b - c(a))^2.",
+          "evidence": "Subtask_1/ProvedNodes/Node_4074663116_66c20dc9_a321c972.lean:13-71; Subtask_1/Main.lean:77-94"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Missing explicit λ > 0 hypothesis in Lemma 2 (and implicit in Theorem 2) needed to divide by λ in the cone inequality and prevent degenerate minimizers at λ = 0.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing explicit non-degeneracy hypothesis D_hat = P_Z D ≠ 0 in Theorem 2 and Theorem 3 despite dividing by ‖D_hat‖_2 and ‖D_hat‖_2^2.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Degeneracy at s = 0 where Definition 2 RIP constants δ_0^± are ill-defined and Appendix E.3 divides by s.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Section 2.1 defines P_Z = Z(ZᵀZ)⁻¹Zᵀ assuming ZᵀZ invertible whereas Appendix C discusses n < L designs (Theorem_2 and Subtask_1 explicitly add IsUnit (zᵀz) to make Section 2.1's formula sound; optional Appendix C is not formalized).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Typographical slips in Appendix E.3 (δ_s^± vs δ_{2s}^± in Lemma 2, '=' vs '∈' in eq. (20), misattributed inequality (21) vs Cauchy-Schwarz, '=' vs '≥' in lower RIP bound, dividing by ‖h_{max(s)}‖_2 without checking = 0, dropped ∞ subscript, P_Z ε vs P_{D_hat^⊥} P_Z ε, and 2 δ_{2s}^-(P_{D_hat^⊥} Z) > δ_{2s}^-(P_{D_hat^⊥} Z)).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Imprecise uniqueness phrasing in Appendix E.5 (Proof of Theorem 3) despite potential non-uniqueness of minimizers.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Typos in optional Appendix C (p. 58, reversed RIP/MIP implication and δ_{3s}^+(Z) typo — optional supplement discussion outside Theorem 2's proof and appropriately omitted; Theorem_2 uses the exact δ_{2s}^+(Z) from eq. (12)).",
+          "handling": "bypassed_and_missed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_D delivers a fully compiled, sorry-free, and mathematically sound Lean 4 formalization of Theorem 2 of Kang et al. (2016) that captures the exact joint sisVIVE optimization problem, Definition 2 RIP constants, uniformity quantifiers, and eq. (13) bound (plus the all-valid s = 0 case and optional covariate residualization) with only one completely sound external citation axiom (Cai & Zhang 2013, Lemma 5.1). All five macro proof pillars (P1–P5) are genuinely verified—including from-scratch proofs of Theorem 3, Lemma 1, KKT dual feasibility, and Cai & Zhang (2014) Lemma 1.1—and every gap and typo in Appendix E.3 and E.5 is rigorously fixed. Carrying explicit paper standing assumptions from Sections 2.1–3.2 (i.i.d. observations, E[ε_i | Z_{i.}] = 0, centering, unit column length, and ZᵀZ invertibility) in the theorem signature while the deterministic proof avoids invoking them is benign Type-B carryover with zero fidelity penalty."
+  }
+}

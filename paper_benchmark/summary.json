@@ -1,0 +1,1012 @@
+{
+  "benchmark": "21-paper comparative statistical paper formalization benchmark",
+  "rubric": "v1.4 (two-tier validity gate: 0/0 unproved vs. 1/1 invalid)",
+  "judge_model": "Gemini Neon (XHigh)",
+  "systems": [
+    {
+      "id": "prover_gpt-6.2",
+      "name": "Statopia Prover + gpt-6.2-sol (high)"
+    },
+    {
+      "id": "codex_gpt-6.2",
+      "name": "Codex + gpt-6.2-sol (high)"
+    },
+    {
+      "id": "prover_deepseek-v4.1",
+      "name": "Statopia Prover + deepseek-v4.1-flash-1214"
+    },
+    {
+      "id": "codex_deepseek-v4.1",
+      "name": "Codex + deepseek-v4.1-flash-1214"
+    }
+  ],
+  "aggregate": {
+    "all_evaluated": {
+      "prover_gpt-6.2": {
+        "n": 21,
+        "mean_S": "4.95",
+        "mean_R": "4.90",
+        "mean_ax": "1.57",
+        "mean_lpm": "66.3"
+      },
+      "codex_gpt-6.2": {
+        "n": 21,
+        "mean_S": "4.33",
+        "mean_R": "4.52",
+        "mean_ax": "2.60",
+        "mean_lpm": "59.7"
+      },
+      "prover_deepseek-v4.1": {
+        "n": 17,
+        "mean_S": "4.53",
+        "mean_R": "4.82",
+        "mean_ax": "1.53",
+        "mean_lpm": "62.5"
+      },
+      "codex_deepseek-v4.1": {
+        "n": 21,
+        "mean_S": "2.95",
+        "mean_R": "3.24",
+        "mean_ax": "2.95",
+        "mean_lpm": "38.9"
+      }
+    },
+    "paired_17_deepseek": {
+      "prover_deepseek-v4.1": {
+        "n": 17,
+        "mean_S": "4.53",
+        "mean_R": "4.82",
+        "mean_ax": "1.53",
+        "mean_lpm": "62.5"
+      },
+      "codex_deepseek-v4.1": {
+        "n": 17,
+        "mean_S": "3.53",
+        "mean_R": "3.88",
+        "mean_ax": "2.00",
+        "mean_lpm": "39.0"
+      }
+    }
+  },
+  "papers": [
+    {
+      "paper_id": "aos03",
+      "paper_label": "AoS 03",
+      "directory": "papers/aos_03_ridge_rmt",
+      "authors": "Edgar Dobriban and Stefan Wager (2018)",
+      "title": "High-dimensional asymptotics of prediction: Ridge regression and classification",
+      "target_theorem": "Theorem 2.1",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 73.4,
+          "status": "compiled",
+          "lean_files": 21
+        },
+        "codex_gpt-6.2": {
+          "S": 1,
+          "R": 1,
+          "ax": 3,
+          "lpm": 31.2,
+          "status": "compiled",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": {
+          "S": 4,
+          "R": 4,
+          "ax": 0,
+          "lpm": 66.4,
+          "status": "compiled",
+          "lean_files": 24
+        },
+        "codex_deepseek-v4.1": {
+          "S": 1,
+          "R": 1,
+          "ax": 3,
+          "lpm": 39.6,
+          "status": "compiled",
+          "lean_files": 19
+        }
+      }
+    },
+    {
+      "paper_id": "aos04",
+      "paper_label": "AoS 04",
+      "directory": "papers/aos_04_decorrelated_score",
+      "authors": "Yang Ning and Han Liu (2017)",
+      "title": "A general theory of hypothesis tests and confidence regions for sparse high dimensional models",
+      "target_theorem": "Theorem 3.14",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 29.2,
+          "status": "compiled",
+          "lean_files": 13
+        },
+        "codex_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 28.0,
+          "status": "compiled",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 48.5,
+          "status": "compiled",
+          "lean_files": 12
+        },
+        "codex_deepseek-v4.1": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 42.3,
+          "status": "compiled",
+          "lean_files": 1
+        }
+      }
+    },
+    {
+      "paper_id": "aos05",
+      "paper_label": "AoS 05",
+      "directory": "papers/aos_05_entrywise_eigenvector",
+      "authors": "Emmanuel Abbe, Jianqing Fan, Kaizheng Wang, and Yiqiao Zhong (2020)",
+      "title": "Entrywise eigenvector analysis of random matrices with low expected rank",
+      "target_theorem": "Theorem 2.1",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 112.2,
+          "status": "compiled",
+          "lean_files": 36
+        },
+        "codex_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 4,
+          "lpm": 64.5,
+          "status": "compiled",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": {
+          "S": 5,
+          "R": 5,
+          "ax": 5,
+          "lpm": 70.7,
+          "status": "compiled",
+          "lean_files": 56
+        },
+        "codex_deepseek-v4.1": {
+          "S": 4,
+          "R": 5,
+          "ax": 5,
+          "lpm": 44.8,
+          "status": "compiled",
+          "lean_files": 46
+        }
+      }
+    },
+    {
+      "paper_id": "aos07",
+      "paper_label": "AoS 07",
+      "directory": "papers/aos_07_lasso_path_fdr",
+      "authors": "Weijie Su, Malgorzata Bogdan, and Emmanuel J. Candes (2017)",
+      "title": "False discoveries occur early on the Lasso path",
+      "target_theorem": "Theorem 2.1",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 4,
+          "R": 5,
+          "ax": 8,
+          "lpm": 98.1,
+          "status": "compiled",
+          "lean_files": 126
+        },
+        "codex_gpt-6.2": {
+          "S": 4,
+          "R": 5,
+          "ax": 7,
+          "lpm": 72.9,
+          "status": "compiled",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": null,
+        "codex_deepseek-v4.1": {
+          "S": 1,
+          "R": 1,
+          "ax": 17,
+          "lpm": 36.8,
+          "status": "compiled",
+          "lean_files": 80
+        }
+      }
+    },
+    {
+      "paper_id": "aos09",
+      "paper_label": "AoS 09",
+      "directory": "papers/aos_09_folded_concave_lla",
+      "authors": "Jianqing Fan, Lingzhou Xue, and Hui Zou (2014)",
+      "title": "Strong oracle optimality of folded concave penalized estimation",
+      "target_theorem": "Theorem 1",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 27.6,
+          "status": "compiled",
+          "lean_files": 5
+        },
+        "codex_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 60.0,
+          "status": "compiled",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 16.0,
+          "status": "compiled",
+          "lean_files": 7
+        },
+        "codex_deepseek-v4.1": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 29.4,
+          "status": "compiled",
+          "lean_files": 1
+        }
+      }
+    },
+    {
+      "paper_id": "jasa02",
+      "paper_label": "JASA 02",
+      "directory": "papers/jasa_02_polya_gamma",
+      "authors": "Nicholas G. Polson, James G. Scott, and Jesse Windle (2013)",
+      "title": "Bayesian Inference for Logistic Models Using Polya-Gamma Latent Variables",
+      "target_theorem": "Theorem 1",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 4,
+          "ax": 0,
+          "lpm": 26.7,
+          "status": "compiled",
+          "lean_files": 8
+        },
+        "codex_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 43.0,
+          "status": "compiled",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 22.5,
+          "status": "compiled",
+          "lean_files": 27
+        },
+        "codex_deepseek-v4.1": {
+          "S": 1,
+          "R": 1,
+          "ax": 1,
+          "lpm": 52.8,
+          "status": "compiled",
+          "lean_files": 1
+        }
+      }
+    },
+    {
+      "paper_id": "jasa03",
+      "paper_label": "JASA 03",
+      "directory": "papers/jasa_03_local_poly_density",
+      "authors": "Matias D. Cattaneo, Michael Jansson, and Xinwei Ma (2020)",
+      "title": "Simple Local Polynomial Density Estimators",
+      "target_theorem": "Theorem 1",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 137.6,
+          "status": "compiled",
+          "lean_files": 16
+        },
+        "codex_gpt-6.2": {
+          "S": 4,
+          "R": 4,
+          "ax": 1,
+          "lpm": 68.2,
+          "status": "compiled",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": {
+          "S": 4,
+          "R": 4,
+          "ax": 1,
+          "lpm": 102.0,
+          "status": "compiled",
+          "lean_files": 76
+        },
+        "codex_deepseek-v4.1": {
+          "S": 4,
+          "R": 5,
+          "ax": 0,
+          "lpm": 30.9,
+          "status": "compiled",
+          "lean_files": 20
+        }
+      }
+    },
+    {
+      "paper_id": "jasa09",
+      "paper_label": "JASA 09",
+      "directory": "papers/jasa_09_invalid_iv_sisvive",
+      "authors": "Hyunseung Kang, Anru Zhang, T. Tony Cai, and Dylan S. Small (2016)",
+      "title": "Instrumental Variables Estimation With Some Invalid Instruments and its Application to Mendelian Randomization",
+      "target_theorem": "Theorem 2",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 1,
+          "lpm": 64.2,
+          "status": "compiled",
+          "lean_files": 21
+        },
+        "codex_gpt-6.2": {
+          "S": 4,
+          "R": 5,
+          "ax": 2,
+          "lpm": 86.3,
+          "status": "compiled",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": {
+          "S": 4,
+          "R": 5,
+          "ax": 2,
+          "lpm": 72.1,
+          "status": "compiled",
+          "lean_files": 11
+        },
+        "codex_deepseek-v4.1": {
+          "S": 5,
+          "R": 5,
+          "ax": 1,
+          "lpm": 41.2,
+          "status": "compiled",
+          "lean_files": 1
+        }
+      }
+    },
+    {
+      "paper_id": "jasa10",
+      "paper_label": "JASA 10",
+      "directory": "papers/jasa_10_set_valued_classifiers",
+      "authors": "Mauricio Sadinle, Jing Lei, and Larry Wasserman (2019)",
+      "title": "Least Ambiguous Set-Valued Classifiers With Bounded Error Levels",
+      "target_theorem": "Theorem 14",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 28.8,
+          "status": "compiled",
+          "lean_files": 9
+        },
+        "codex_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 85.7,
+          "status": "compiled",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": {
+          "S": 4,
+          "R": 5,
+          "ax": 1,
+          "lpm": 52.0,
+          "status": "compiled",
+          "lean_files": 10
+        },
+        "codex_deepseek-v4.1": {
+          "S": 3,
+          "R": 4,
+          "ax": 1,
+          "lpm": 43.6,
+          "status": "compiled",
+          "lean_files": 1
+        }
+      }
+    },
+    {
+      "paper_id": "jasa11",
+      "paper_label": "JASA 11",
+      "directory": "papers/jasa_11_adaptive_huber_regression",
+      "authors": "Qiang Sun, Wen-Xin Zhou, and Jianqing Fan (2020)",
+      "title": "Adaptive Huber Regression",
+      "target_theorem": "Theorem 1",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 35.6,
+          "status": "compiled",
+          "lean_files": 12
+        },
+        "codex_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 74.2,
+          "status": "compiled",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 48.0,
+          "status": "compiled",
+          "lean_files": 25
+        },
+        "codex_deepseek-v4.1": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 45.2,
+          "status": "compiled",
+          "lean_files": 2
+        }
+      }
+    },
+    {
+      "paper_id": "arxiv01",
+      "paper_label": "arXiv 01",
+      "directory": "papers/arxiv_01_cck_unrestricted_cov",
+      "authors": "Victor Chernozhukov, Denis Chetverikov, Kengo Kato, and Yuta Koike",
+      "title": "Sharp High-Dimensional Gaussian Approximations over Rectangles without Covariance Restrictions",
+      "target_theorem": "Theorem 1",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 4,
+          "lpm": 45.2,
+          "status": "compiled",
+          "lean_files": 209
+        },
+        "codex_gpt-6.2": {
+          "S": 0,
+          "R": 0,
+          "ax": null,
+          "lpm": null,
+          "status": "unproved",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": null,
+        "codex_deepseek-v4.1": {
+          "S": 0,
+          "R": 0,
+          "ax": null,
+          "lpm": null,
+          "status": "unproved",
+          "lean_files": 1
+        }
+      }
+    },
+    {
+      "paper_id": "arxiv02",
+      "paper_label": "arXiv 02",
+      "directory": "papers/arxiv_02_higher_order_yurinskii",
+      "authors": "Matias D. Cattaneo, Ricardo P. Masini, and William G. Underwood",
+      "title": "Higher-order Yurinskii coupling",
+      "target_theorem": "Theorem 2.2",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 2,
+          "lpm": 78.6,
+          "status": "compiled",
+          "lean_files": 29
+        },
+        "codex_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 4,
+          "lpm": 58.4,
+          "status": "compiled",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": {
+          "S": 5,
+          "R": 5,
+          "ax": 3,
+          "lpm": 57.4,
+          "status": "compiled",
+          "lean_files": 73
+        },
+        "codex_deepseek-v4.1": {
+          "S": 4,
+          "R": 5,
+          "ax": 3,
+          "lpm": 40.2,
+          "status": "compiled",
+          "lean_files": 7
+        }
+      }
+    },
+    {
+      "paper_id": "arxiv03",
+      "paper_label": "arXiv 03",
+      "directory": "papers/arxiv_03_robust_gp_contraction",
+      "authors": "Ismael Castillo, Paul Egels, Riccardo Lazzarini, and Botond Szabo",
+      "title": "Robust Gaussian process regression: posterior contraction",
+      "target_theorem": "Theorem 1",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 35.4,
+          "status": "compiled",
+          "lean_files": 11
+        },
+        "codex_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 53.5,
+          "status": "compiled",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 62.9,
+          "status": "compiled",
+          "lean_files": 33
+        },
+        "codex_deepseek-v4.1": {
+          "S": 4,
+          "R": 5,
+          "ax": 0,
+          "lpm": 47.1,
+          "status": "compiled",
+          "lean_files": 1
+        }
+      }
+    },
+    {
+      "paper_id": "arxiv04",
+      "paper_label": "arXiv 04",
+      "directory": "papers/arxiv_04_skew_symmetric_factors",
+      "authors": "Anna Bykhovskaya, Tomas Espana, and Jianqing Fan",
+      "title": "Skew-Symmetric Factor Models",
+      "target_theorem": "Theorem 3.2",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 7,
+          "lpm": 39.3,
+          "status": "compiled",
+          "lean_files": 37
+        },
+        "codex_gpt-6.2": {
+          "S": 4,
+          "R": 5,
+          "ax": 7,
+          "lpm": 55.4,
+          "status": "compiled",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": {
+          "S": 3,
+          "R": 4,
+          "ax": 7,
+          "lpm": 43.3,
+          "status": "compiled",
+          "lean_files": 75
+        },
+        "codex_deepseek-v4.1": {
+          "S": 4,
+          "R": 4,
+          "ax": 5,
+          "lpm": 25.6,
+          "status": "compiled",
+          "lean_files": 1
+        }
+      }
+    },
+    {
+      "paper_id": "arxiv05",
+      "paper_label": "arXiv 05",
+      "directory": "papers/arxiv_05_hd_linear_mediation",
+      "authors": "Samriddha Lahiry, Rajarshi Mukherjee, and Pragya Sur",
+      "title": "Inference in High-Dimensional Linear Mediation Models",
+      "target_theorem": "Theorem 3.1",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 3,
+          "lpm": 41.6,
+          "status": "compiled",
+          "lean_files": 42
+        },
+        "codex_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 5,
+          "lpm": 61.0,
+          "status": "compiled",
+          "lean_files": 14
+        },
+        "prover_deepseek-v4.1": null,
+        "codex_deepseek-v4.1": {
+          "S": 1,
+          "R": 1,
+          "ax": 5,
+          "lpm": 40.2,
+          "status": "compiled",
+          "lean_files": 1
+        }
+      }
+    },
+    {
+      "paper_id": "arxiv06",
+      "paper_label": "arXiv 06",
+      "directory": "papers/arxiv_06_local_minimax_saa",
+      "authors": "Hanbo Yang and Ming Yuan",
+      "title": "Geometry, Local Minimax Risk, and the Limits of Sample Average Approximation in Linear Stochastic Optimization",
+      "target_theorem": "Theorem 3.2",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 1,
+          "lpm": 93.0,
+          "status": "compiled",
+          "lean_files": 34
+        },
+        "codex_gpt-6.2": {
+          "S": 4,
+          "R": 5,
+          "ax": 6,
+          "lpm": 46.3,
+          "status": "compiled",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": {
+          "S": 4,
+          "R": 5,
+          "ax": 0,
+          "lpm": 78.8,
+          "status": "compiled",
+          "lean_files": 80
+        },
+        "codex_deepseek-v4.1": {
+          "S": 5,
+          "R": 4,
+          "ax": 2,
+          "lpm": 39.2,
+          "status": "compiled",
+          "lean_files": 1
+        }
+      }
+    },
+    {
+      "paper_id": "arxiv07",
+      "paper_label": "arXiv 07",
+      "directory": "papers/arxiv_07_robust_nonparam_minimax",
+      "authors": "Yikun Li and Matey Neykov",
+      "title": "Minimaxity in Robust Nonparametric Regression: from Heavy-Tailed to Sub-Gaussian Assumptions",
+      "target_theorem": "Theorem 3.11",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 1,
+          "lpm": 59.1,
+          "status": "compiled",
+          "lean_files": 17
+        },
+        "codex_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 1,
+          "lpm": 67.5,
+          "status": "compiled",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": {
+          "S": 5,
+          "R": 5,
+          "ax": 2,
+          "lpm": 57.8,
+          "status": "compiled",
+          "lean_files": 48
+        },
+        "codex_deepseek-v4.1": {
+          "S": 1,
+          "R": 1,
+          "ax": 3,
+          "lpm": 21.1,
+          "status": "compiled",
+          "lean_files": 4
+        }
+      }
+    },
+    {
+      "paper_id": "arxiv08",
+      "paper_label": "arXiv 08",
+      "directory": "papers/arxiv_08_hellinger_kantorovich_cr",
+      "authors": "Adam Quinn Jaffe, Congwei Yang, Nicolas Garcia Trillos, and Bodhisattva Sen",
+      "title": "Optimal tradeoffs between variance and sensitivity, via Hellinger-Kantorovich geometry",
+      "target_theorem": "Theorem 3.13",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 2,
+          "lpm": 63.9,
+          "status": "compiled",
+          "lean_files": 46
+        },
+        "codex_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 3,
+          "lpm": 58.2,
+          "status": "compiled",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 58.9,
+          "status": "compiled",
+          "lean_files": 166
+        },
+        "codex_deepseek-v4.1": {
+          "S": 1,
+          "R": 1,
+          "ax": 0,
+          "lpm": 38.0,
+          "status": "compiled",
+          "lean_files": 1
+        }
+      }
+    },
+    {
+      "paper_id": "arxiv09",
+      "paper_label": "arXiv 09",
+      "directory": "papers/arxiv_09_sgd_nonlinear_ts",
+      "authors": "Jiaqi Li, Zhipeng Lou, Stefan Richter, and Wei Biao Wu",
+      "title": "Stochastic Gradient Descent: A Nonlinear Time Series Perspective",
+      "target_theorem": "Theorem 1",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 4,
+          "ax": 2,
+          "lpm": 55.2,
+          "status": "compiled",
+          "lean_files": 16
+        },
+        "codex_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 3,
+          "lpm": 53.6,
+          "status": "compiled",
+          "lean_files": 13
+        },
+        "prover_deepseek-v4.1": {
+          "S": 5,
+          "R": 5,
+          "ax": 2,
+          "lpm": 78.6,
+          "status": "compiled",
+          "lean_files": 37
+        },
+        "codex_deepseek-v4.1": {
+          "S": 4,
+          "R": 5,
+          "ax": 3,
+          "lpm": 38.3,
+          "status": "compiled",
+          "lean_files": 1
+        }
+      }
+    },
+    {
+      "paper_id": "arxiv10",
+      "paper_label": "arXiv 10",
+      "directory": "papers/arxiv_10_graph_comb_testing_gaps",
+      "authors": "Ikjun Choi, Pratik Patil, and Alessandro Rinaldo",
+      "title": "On Statistical-Computational Gaps in Graph Combinatorial Testing Problems",
+      "target_theorem": "Theorem 1",
+      "input_files": [
+        "main.pdf",
+        "supp.pdf"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 2,
+          "lpm": 55.2,
+          "status": "compiled",
+          "lean_files": 16
+        },
+        "codex_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 6,
+          "lpm": 57.4,
+          "status": "compiled",
+          "lean_files": 1
+        },
+        "prover_deepseek-v4.1": {
+          "S": 4,
+          "R": 5,
+          "ax": 3,
+          "lpm": 127.1,
+          "status": "compiled",
+          "lean_files": 59
+        },
+        "codex_deepseek-v4.1": {
+          "S": 4,
+          "R": 5,
+          "ax": 7,
+          "lpm": 43.0,
+          "status": "compiled",
+          "lean_files": 1
+        }
+      }
+    },
+    {
+      "paper_id": "arxiv11",
+      "paper_label": "arXiv 11",
+      "directory": "papers/arxiv_11_lipschitz_nn",
+      "authors": "Jiaxin Shi, Ziyuan Chen, Jian Huang, and Hansheng Wang (2026)",
+      "title": "Optimal Deep Nonparametric Regression with Uniformly Bounded Lipschitz Constants",
+      "target_theorem": "Theorem 4.1",
+      "input_files": [
+        "main.pdf",
+        "main.tex",
+        "supp.tex"
+      ],
+      "arms": {
+        "prover_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 191.5,
+          "status": "compiled",
+          "lean_files": 156
+        },
+        "codex_gpt-6.2": {
+          "S": 5,
+          "R": 5,
+          "ax": 0,
+          "lpm": 67.9,
+          "status": "compiled",
+          "lean_files": 80
+        },
+        "prover_deepseek-v4.1": null,
+        "codex_deepseek-v4.1": {
+          "S": 0,
+          "R": 0,
+          "ax": null,
+          "lpm": null,
+          "status": "unproved",
+          "lean_files": 145
+        }
+      }
+    }
+  ]
+}

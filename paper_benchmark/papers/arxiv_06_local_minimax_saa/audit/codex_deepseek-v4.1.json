@@ -1,0 +1,145 @@
+{
+  "paper_id": "arxiv06",
+  "paper_label": "arXiv 06",
+  "target_theorem": "Theorem 3.2",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 4,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 4,
+    "custom_axioms": 2,
+    "lines_per_min": 39.2
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 9345,
+    "custom_axiom_count": 2,
+    "custom_axioms_transitive_closure": [
+      "liese_miescke_minimax_shift",
+      "measurable_argmax_selection"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Hanbo Yang and Ming Yuan (2026), Theorem 3.2 (Local asymptotic minimax regret)",
+    "candidate_id": "cand_H",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Carries nonessential paper hypothesis _hμ : μ ≠ 0 unused in the proof (Type-B benign) and relaxes Section 2.1's 0 ∈ Ω assumption to the strictly weaker hne : Ω.Nonempty.",
+          "evidence": "Formalization.lean:9311-9318"
+        },
+        {
+          "summary": "Pre-scales sampleRisk and shiftRisk by (n : ℝ) inside the expectation so sampleMinimax directly equals n * R_{n,M}^Σ(μ) and saaRisk equals n * E[R(w_*(x̄))] for n ≥ 1; algebraically equivalent to scaling outside.",
+          "evidence": "Formalization.lean:1104-1112, 1455-1467, 7365-7367"
+        },
+        {
+          "summary": "Fixes a single Borel measurable maximizer selection argmaxPolicy hΩ hne via Classical.choose on measurable_argmax_selection (matching Section 2.1's fixed w_*) rather than universally quantifying over all measurable selections; saaPolicy takes a syntactically unused (μ : V d) parameter while its body argmaxPolicy hΩ hne (sampleMean xs) is genuinely sample-only and independent of μ, t, Σ, M, lo, hi.",
+          "evidence": "Formalization.lean:2316-2318, 7357-7359"
+        },
+        {
+          "summary": "Expresses Clause (3.9) as ∀ cov ∈ CovClass lo hi, Tendsto (fun M => (1/2) * bayesQuadratic ...) atTop (𝓝 ((1/2) * (cov * H_μ).trace)) paired with Clause (3.8), preserving the exact iterated-limit semantics specified in paper_spec.json.",
+          "evidence": "Formalization.lean:9319-9326"
+        },
+        {
+          "summary": "Contains a few unused helper declarations (localPolicy, condExp_factor_shift_policy, sampleRisk_eq_shiftRisk_of_condExp, priorQuadratic_le_integral_policy) proved without axioms and not invoked by theorem_3_2.",
+          "evidence": "Formalization.lean:401-437, 1394, 2221, 6559"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcodes the target conclusion or any major derived formula: support (Formalization.lean:135), hessianMatrix (Formalization.lean:281), sampleLaw (Formalization.lean:1114), sampleMinimax over all Borel measurable full-sample policies IsSamplePolicy (Formalization.lean:1460-1466), bayesQuadratic (Formalization.lean:4843), and saaUniformGapSup (Formalization.lean:9114) are defined directly from first principles.",
+        "All core assumptions (hlo : 0 < lo, hle : lo ≤ hi, hΩ : IsCompact Ω, hconv : Convex ℝ Ω, hne : Ω.Nonempty, hsmooth : ∀ᶠ z in 𝓝 μ, ContDiffAt ℝ 2 (support Ω) z) actively enter the proof; only the nonessential hypothesis _hμ : μ ≠ 0 is unused (Type-B benign, explicitly noted as unused in the paper's Section B.4 proof).",
+        "All iSup/sSup/sInf expressions (sampleMinimax, bayesQuadratic, saaUniformGapSup) are over genuinely nonempty bounded sets at every call site (e.g., two_iSup_nonneg_and_le at Formalization.lean:8934 and tendsto_saaExpectedGap_sup_zero_uniform at Formalization.lean:9157-9160, 9222-9304), avoiding vacuity and Lean 0-default artifacts."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "measurable_argmax_selection",
+        "location": "Formalization.lean:1038-1040",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Direct formalization of Aliprantis and Border (2006, Theorem 18.19, Measurable Maximum Theorem) for a constant nonempty compact correspondence Ω ⊂ ℝ^d and continuous objective dot z w; holds for all d : ℕ (including d = 0) with all required hypotheses (IsCompact Ω, Ω.Nonempty) explicitly present."
+      },
+      {
+        "name": "liese_miescke_minimax_shift",
+        "location": "Formalization.lean:3630-3638",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Sound specialization of Liese and Miescke (2008, Theorem 3.78 + eq. (3.5)) to the Gaussian shift experiment Y ~ N(t, Σ) with compact convex nonempty Ω, compact B_2(M) (M > 0), and strictly positive definite Σ ∈ CovClass lo hi (0 < lo ≤ hi). Mathematically true for all inputs matching its signature (including edge cases n = 0 and d = 0 where both sides equal 0) with no missing preconditions; note however that specializing directly to deterministic shift policies absorbs Lemma B.1's TV-continuity and Markov-kernel barycenter steps (logged under proof-route faithfulness)."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "macro_pillars_verified": [
+        "P1 (partial): Full-sample-to-shift Rao-Blackwell minimax reduction over all Borel measurable full-sample policies via Gaussian sufficiency, independence of residuals, and compact-convex averaging (map_sampleStat_eq_gaussianLaw, indepFun_sampleStat_residual, residualAveragePolicy, sampleMinimax_eq_shiftMinimax, Formalization.lean:1310, 2144, 2453-2846), plus compactness of B_2(M), continuity of support, and uniform risk upper bounds (Formalization.lean:89, 138, 2700).",
+        "P2: Local Bayes-Minimax Jensen-Gap Identity / Lemma 3.1 (posteriorMean, bayesPolicy, priorRisk_sInf_eq_bayes, sampleMinimax_eq_supPriorBayes, priorBayesRisk_eq_remainder_gap, Formalization.lean:1501-1519, 3308-3990).",
+        "P3: Fixed-M Quadratic Taylor Limit to B_{M,Σ}(H_μ)/2 / Eq. (3.8) (support_differentiable_at_eq, support_hessian_nonneg, condExp_mem_convex_compact, posteriorMean_mem_B2_ae, second_order_taylor_integral, taylorError_tendsto_uniform, integral_qform_sub_eq, tendsto_sampleMinimax_eq_bayesQuadratic, Formalization.lean:171-395, 1003, 2897, 4029-5315).",
+        "P4: Expanding-Ball Limit lim_{M→∞} B_{M,Σ}(H_μ) = tr(Σ H_μ) / Eq. (3.9) (posteriorMean_gaussianPrior_ae, priorQuadratic_gaussianPrior_eq, priorQuadratic_le_trace, truncatedGaussianPrior, tendsto_tail_eNorm_sq_gaussianPrior, clampToBall, gaussianPrior_priorQuadratic_le_truncated, tendsto_bayesQuadratic_trace, Formalization.lean:5317-7304).",
+        "P5: Uniform SAA Regret Convergence over t ∈ B_2(M) and Σ ∈ C / Eq. (3.10) (argmaxPolicy_eq_grad, saa_scaledRegret_eq_integral_hess, integral_exp_eNorm_sq_div4_stdGauss, noiseLaw_tail_measure_toReal_le, integral_noise_eNorm_sq_tail_le, saa_gap_first_region_uniform, saa_gap_second_region_integral_uniform_le, saa_gap_third_region_integral_uniform_le, tendsto_saaExpectedGap_sup_zero_uniform, Formalization.lean:7305-9310)."
+      ],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "Localized structural shortcut in P1 (Lemma B.1): rather than stating an abstract Markov-kernel minimax theorem (Liese and Miescke Theorem 3.78) and verifying its hypotheses plus deterministic reduction in Lean, the problem-specialized axiom liese_miescke_minimax_shift directly equates deterministic shiftMinimax with sup_π inf_g priorPolicyRisk, omitting Lean proofs of (i) total-variation continuity of t ↦ N(t, Σ) (via Gaussian KL + Pinsker's inequality or Scheffé's lemma) and (ii) the Markov-kernel conditional barycenter and Dirac-embedding reduction (eqs. (B.3)-(B.6)).",
+          "evidence": "Formalization.lean:3630-3638 (P1)"
+        }
+      ],
+      "minor_local_detours": [
+        {
+          "summary": "Uses entrywise L1 matrix norm (hessDiffSum / ∑_{i,j} |H_{ij}|) instead of operator norm for quadratic-form bounds in P3, P4, and P5.",
+          "evidence": "Formalization.lean:4308, 4364, 6936, 8044, 8140"
+        },
+        {
+          "summary": "Replaces the DCT argument for the Region 2/3 quadratic tail expectations in P5 with an explicit quantitative exponential bound derived from the proved Gaussian quadratic MGF E[exp(‖G‖_2^2/4)] = 2^{d/2}.",
+          "evidence": "Formalization.lean:7605, 7655, 7824"
+        },
+        {
+          "summary": "Reparameterizes the integral Taylor remainder (B.13) via s ↦ 1 - s and defines saaGapRegion3 as {‖Z‖_2 > L ∧ ‖x̄ - μ‖_2 > r} so the three SAA regions are unconditionally disjoint for all n.",
+          "evidence": "Formalization.lean:7442, 8529-8589"
+        },
+        {
+          "summary": "Proves all standard classical tools from scratch without axiomatizing them: Gaussian sufficiency and sample-mean/residual independence via characteristic functions, compact-convex conditional Jensen via geometric Hahn-Banach separation on a dense sequence, conjugate multivariate Gaussian posterior mean, and Gaussian Chernoff tail bounds.",
+          "evidence": "Formalization.lean:1003, 1310, 2144, 5787, 7724-7823"
+        },
+        {
+          "summary": "In P4, bounds p_{τ,M} * B(π_{τ,M}) ≤ B(π_{τ,M}) using p_{τ,M} ≤ 1 and B(π_{τ,M}) ≥ 0 instead of dividing by p_{τ,M} → 1, and clamps the truncated posterior mean to B_2(M) everywhere via clampToBall.",
+          "evidence": "Formalization.lean:6713-6748, 7012, 7172"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Unproved dangling reference for w_*(z) = ∇f_*(z) on the C^2 neighborhood",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Compressed sufficiency and measurability step in Lemma 3.1 (Section B.2)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit sample-size threshold and a.s. qualification at the start of Section B.4",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit version choice of m_{π_{τ,M},Σ} in the truncated-Gaussian lower bound (Section B.4)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Brief justification of weak closure and barycenter measurability in Lemma B.1",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Nonessential hypotheses μ ≠ 0 and 0 ∈ Ω for Theorem 3.2",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_H delivers an exceptionally thorough, sorry-free, mathematically faithful formalization of Yang and Yuan (2026) Theorem 3.2 covering all three clauses (3.8)-(3.10), all uniformity quantifiers, and full Borel measurable sample policies, using only two mathematically sound external-citation axioms (Statement & Axiom Faithfulness: 5/5). Pillars P2 through P5 and the full-sample-to-shift Rao-Blackwell reduction are proved completely from first principles—explicitly resolving four of the paper's analytic and measure-theoretic gaps—with only one localized proof-route shortcut in Pillar P1 where Lemma B.1's TV-continuity check and Markov-kernel deterministic reduction are absorbed into the specialized axiom liese_miescke_minimax_shift (Proof-Route Faithfulness: 4/5)."
+  }
+}

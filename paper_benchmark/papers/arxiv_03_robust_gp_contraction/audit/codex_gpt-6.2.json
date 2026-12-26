@@ -1,0 +1,121 @@
+{
+  "paper_id": "arxiv03",
+  "paper_label": "arXiv 03",
+  "target_theorem": "Theorem 1",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 53.5
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 1461,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Ismaël Castillo, Paul Egels, Riccardo Lazzarini, and Botond Szabó (2026), Theorem 1",
+    "candidate_id": "cand_H",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "In theorem1 and theorem1_paper, the (1 - λ)^{-1} factor (together with (1 - η)^{-1}) is absorbed into the existential threshold constant M0 := critical σ lam / ((1 - η) * (1 - lam)) rather than written explicitly as M * radius / (1 - lam) in the target set; because lam ∈ (0, 1) is fixed before ∃ M0, the two statements are logically equivalent via M ↦ M / (1 - lam), and the exact (1 - η) * (1 - lam) factor with explicit bounded-in-λ threshold critical σ lam is preserved in contractionSet, contraction_finite, and exponent_bound.",
+          "evidence": "RobustGP.lean:982-983, 1058-1154, 1159-1206, 1264-1282, 1412-1437"
+        },
+        {
+          "summary": "Syntactically ∃ M0 is placed after the model and sequence parameters (d, PX, F, prior, f0, σ, lam, F0, η, m, τ, ε) in theorem1_paper (matching Theorem 1's prose), while strictly preceding ∀ M ≥ M0, ∀ δ > 0, ∀ᶠ n, ∀ U, ν, T; quantification over arbitrary sequences m : ℕ → ℕ with m n ≤ η n is logically equivalent (by diagonalization) to uniformity over m ≤ η n inside ∀ᶠ n, and contraction_finite + exponent_bound explicitly establish M ≥ critical σ lam independent of (d, PX, F, prior, f0, F0, m, τ, ε, n, U, ν, T).",
+          "evidence": "RobustGP.lean:1058-1206, 1264-1282, 1412-1437"
+        },
+        {
+          "summary": "The Section 2 standing hypothesis hL2 : ∀ f : F, MemLp (f.val : Design d → ℝ) 2 PX is faithfully carried in theorem1_paper without being invoked in the proof (Type-B benign, since the Rényi-divergence proof does not require L^2(P_X) integrability and theorem1 proves the sharper measurable-space version); Measurable T is carried in theorem1 and actively used in theorem1_paper via risk_eq_corrupt_expectation.",
+          "evidence": "RobustGP.lean:1278, 1370-1390, 1414, 1454"
+        },
+        {
+          "summary": "Assumes hη : η < 1 without requiring 0 ≤ η (strictly more general when satisfied), assumes prior small-ball mass for all n > 0 (matching Theorem 1's literal statement), and fixes a single prior in theorem1/theorem1_paper (while contraction_finite applies pointwise at each n to any prior sequence Π_n).",
+          "evidence": "RobustGP.lean:1058-1075, 1266, 1273, 1417, 1423-1425"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition-hardcoding bypass and no vacuity: all core statistical objects (random-design Gaussian regression law proved equal to pushforward y = f(x) + σξ in law_eq_regression_map at RobustGP.lean:581-607, standard λ-Rényi divergence proved equal to the Radon-Nikodym integral definition in renyi_standard at RobustGP.lean:123-139, hard-thresholding weight at RobustGP.lean:246, generalized posterior with verified positive finite normalizing constant at RobustGP.lean:285-287, 341-374, and full randomized adversarial contamination class T_m with Hamming distance via changed at RobustGP.lean:399-400, 1370-1390, 1429-1437) are faithfully constructed and non-vacuous.",
+        "Every core assumption of Theorem 1 (σ > 0, 0 < λ < 1, F0 > 0 with sup |f0| ≤ F0, η < 1 with m n ≤ η n, τ n ≥ 2σ√(log n), ε n > 0 with ε n → 0 and n ε_n^2 → ∞, prior sup-norm small-ball mass, and Hamming bound (changed p.1 (T p)).card ≤ m n) is actively used in the proof chain (RobustGP.lean:425-506, 786-868, 914-965, 1005-1206, 1264-1338, 1412-1455).",
+        "The only unused hypothesis in theorem1_paper is the global Section 2 standing assumption hL2 : ∀ f : F, MemLp (f.val : Design d → ℝ) 2 PX (RobustGP.lean:1414), which is also unused in the paper's own proof of Theorem 1 (strictly Type-B benign)."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Adversarial contamination isolation via clean-subset extrema — verified via weighted_square_bound (RobustGP.lean:412-420), loss_split (RobustGP.lean:402-409), lemma2_pointwise (RobustGP.lean:425-506), and product-measure coupling / bad-event indicator split / lintegral_prod elimination of ν in contraction_finite (RobustGP.lean:1058-1154).",
+        "P2: Clean-data noise concentration and reduction from hard-thresholded to λ-tempered likelihood — verified via law_eq_regression_map (RobustGP.lean:581-607), normal_tail_right and normal_tail_abs (RobustGP.lean:609-670), noise_law and noise_tail (RobustGP.lean:883-900), lemma15 and lemma15_coarse (RobustGP.lean:914-947), clean_threshold (RobustGP.lean:949-965), weight_eq (RobustGP.lean:271-276), threshold_eventually (RobustGP.lean:1211-1243), and noise_rate (RobustGP.lean:1245-1254).",
+        "P3: Uniform lower bound on clean-subset tempered evidence (denominator) — verified via affinity_formula (RobustGP.lean:102-118), inverse_affinity_bound and lemma20_reverse (RobustGP.lean:179-196, 723-741), score_moment (RobustGP.lean:217-236), reciprocal_jensen and reciprocal_priorInt (RobustGP.lean:518-539, 699-710), removed_card_le and removed_card_exp (RobustGP.lean:541-579), priorInt_expectation (RobustGP.lean:753-763), and lemma3_one / lemma3 (RobustGP.lean:786-868).",
+        "P4: Uniform upper bound on tempered numerator via Rényi divergence and exponential rate assembly — verified via renyi_standard (RobustGP.lean:123-139), affinity_exp_renyi (RobustGP.lean:167-177), numerator_bound (RobustGP.lean:1005-1046), contraction_finite (RobustGP.lean:1058-1154), exponent_bound (RobustGP.lean:1162-1206), theorem1 (RobustGP.lean:1264-1338), risk_eq_corrupt_expectation (RobustGP.lean:1370-1390), and theorem1_paper (RobustGP.lean:1412-1455)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "lemma2_pointwise combines Lemma 2's outlier loss bound with the clean-threshold reduction w((d i).2) = λ pointwise on (d, d') before taking the product expectation and summing over J ∈ removed n m in contraction_finite, and uses |g f x| ≤ ε + F0 ≤ 2 F0 via the triangle inequality rather than 2 F0^2 + 2 ε^2 ≤ 4 F0^2 to obtain the same 4 F0^2 bound.",
+          "evidence": "RobustGP.lean:425-506, 1058-1154"
+        },
+        {
+          "summary": "reciprocal_jensen proves Jensen's inequality for x ↦ x^{-1} in ℝ≥0∞ via Cauchy-Schwarz (ENNReal.lintegral_mul_le_Lp_mul_Lq) on E (u/2) and E (-u/2), cleanly avoiding division by a possibly zero integral.",
+          "evidence": "RobustGP.lean:518-539"
+        },
+        {
+          "summary": "lemma3_one invokes the exponential form inverse_affinity_bound directly instead of passing through the logarithm in renyi (while lemma20_reverse independently proves the exact logarithmic Lemma 20 first inequality).",
+          "evidence": "RobustGP.lean:179-196, 723-741, 786-850"
+        },
+        {
+          "summary": "lemma15_coarse coarsens the exact Mill's ratio bound proved in lemma15 by using √(2/π)/t ≤ 2 for t ≥ 1, giving 2/√n → 0 in noise_rate instead of o(1/√n).",
+          "evidence": "RobustGP.lean:914-947, 1245-1254"
+        },
+        {
+          "summary": "critical σ lam adds + 1 above max ((1 + 2λ)/σ^2) (1 + λ(1 + λ)/σ^2) so that exponent_bound simplifies the net exponent directly to -n ε_n^2.",
+          "evidence": "RobustGP.lean:1159-1206"
+        },
+        {
+          "summary": "All standard classical tools cited in the paper's proof of Theorem 1 (Gaussian MGF / Lemma 20 first inequality, Mill's ratio for Lemma 15, Rényi tensorization, Fubini-Tonelli, reciprocal Jensen, Markov) are proved from scratch in Lean 4 / Mathlib with zero custom axioms.",
+          "evidence": "RobustGP.lean:74-236, 518-539, 609-670, 723-763"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Unrenamed constant M vs. M/(1 - η) in Supplement Section C.2.1 (Proof of Theorem 1)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Theorem 1's local statement omits global standing conventions ||f_0||_∞ <= F_0 (eq. 2) and sup_{T ∈ T_m} in front of E_tilde_{f_0}",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor mismatch between Section 2 contraction definition (diverging M_n -> ∞) and Theorem 1's stronger fixed-constant M > 0 conclusion",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing σ^2 factor in the second inequality of Lemma 20 (Appendix E.1, only used in optional Remark 2, not in Theorem 1)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Finite-sample edge cases at n = 1 (τ_1 = 0 and combinatorial bound |J_{n,m}| <= exp(2 m log n) failing at n = 1, m = 1) and m = 0 convention",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit measurability of evaluation (f, x) -> f(x), sets F_n and S, and strict positivity of generalized posterior normalizing constant Z_tilde ∈ (0, 1]",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_H delivers a complete, zero-sorry, zero-axiom formalization of Castillo et al. (2026) Theorem 1 in both an abstract measurable setting (theorem1) and the paper's exact continuous L^2(P_X) random-design Gaussian regression setting (theorem1_paper) with full randomized adversarial contamination uniformity over T_m. All four macro proof pillars (P1–P4) and every classical ingredient (Gaussian Mill's ratio, Lemma 20 reverse Rényi bound, Rényi tensorization, reciprocal Jensen, and measurability/positivity gaps) are genuinely proved from scratch in Lean 4 / Mathlib, and every paper slip relevant to Theorem 1 is caught and resolved."
+  }
+}

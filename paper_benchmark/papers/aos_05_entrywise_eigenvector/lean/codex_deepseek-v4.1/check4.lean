@@ -1,0 +1,15 @@
+import Mathlib
+open Matrix
+#check Matrix.isHermitian_iff_isSymm
+#check Matrix.IsHermitian
+#check Matrix.IsSymm
+#check Matrix.conjTranspose_eq_transpose_of_trivial
+#check Matrix.IsSymm.isHermitian
+#check Matrix.IsHermitian.isSymm
+#check Matrix.IsHermitian.eigenvalues
+#check Matrix.IsHermitian.eigenvectorUnitary
+#check Matrix.IsHermitian.spectral_theorem
+#check Matrix.mul_eq_one_comm_of_equiv
+#check mul_eq_one_comm
+#check Matrix.IsHermitian.eigenvalues₀_antitone
+#check Matrix.IsHermitian.eigenvalues_antitone

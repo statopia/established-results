@@ -7,9 +7,10 @@ Technical report: Ziyuan Chen, Tong Gan, Wei Zhang, Ruofei Fang, Boyue Tang, Zhe
 - [Statopia Prover](https://prover.statopia.ai/)
 - [Statlib](https://statlib.statopia.ai/)
 
-The collection contains 83 statistics problems, six guided IMO results, eighteen papers (21 main developments and 80 supporting tasks), and a neural-network approximation component.
+The collection contains 83 statistics problems, six guided IMO results, 38 papers (41 main developments and 106 supporting tasks), a 21-paper comparative formalization benchmark, and a neural-network approximation component.
 
 - [Paper results](papers/README.md)
+- [Paper formalization benchmark](paper_benchmark/README.md)
 - [Statistics benchmark](statistics-benchmark/README.md)
 - [IMO results](imo-2026/README.md)
 - [Neural-network approximation](statlib-contributions/neural-network-approximation/SUMMARY.md)
@@ -38,6 +39,26 @@ The archived proofs depend on our internal Statlib library. The dependency cache
 | [CQR — Theorem 1 (lower-coverage core)](papers/cqr/README.md) | 6 | 394 | 5 | 0 | 6/6 (1+5) |
 | [Dobriban — Theorem 1 (certificate)](papers/dobriban/README.md) | 6 | 1,789 | 1 | 0 | 1/1 (1+0) |
 | [Lei — Theorem 3.1 (interfaces)](papers/lei/README.md) | 17 | 2,786 | 1 | 0 | 3/3 (1+2) |
+| [Ridge regression and classification — Theorem 2.1](papers/ridge-regression-rmt/README.md) | 21 | 5,699 | 330 | 0 | 1/1 (1+0) |
+| [Decorrelated score tests for sparse high-dimensional models — Theorem 3.14](papers/decorrelated-score/README.md) | 13 | 2,221 | 0 | 0 | 2/2 (1+1) |
+| [Entrywise eigenvector analysis of random matrices — Theorem 2.1](papers/entrywise-eigenvector/README.md) | 36 | 6,631 | 330 | 0 | 3/3 (1+2) |
+| [False discoveries on the Lasso path — Theorem 2.1](papers/lasso-path-fdr/README.md) | 126 | 30,601 | 330 | 8 | 6/6 (1+5) |
+| [Strong oracle optimality of folded concave penalized estimation — Theorem 1](papers/folded-concave-lla/README.md) | 5 | 298 | 0 | 0 | 1/1 (1+0) |
+| [Polya-Gamma latent variables for logistic models — Theorem 1](papers/polya-gamma/README.md) | 8 | 759 | 0 | 0 | 1/1 (1+0) |
+| [Simple local polynomial density estimators — Theorem 1](papers/local-polynomial-density/README.md) | 16 | 5,659 | 125 | 0 | 1/1 (1+0) |
+| [Instrumental variables estimation with invalid instruments (sisVIVE) — Theorem 2](papers/invalid-iv-sisvive/README.md) | 21 | 2,167 | 0 | 1 | 3/3 (1+2) |
+| [Least ambiguous set-valued classifiers — Theorem 14](papers/set-valued-classifiers/README.md) | 9 | 1,179 | 0 | 0 | 1/1 (1+0) |
+| [Adaptive Huber regression — Theorem 1](papers/adaptive-huber-regression/README.md) | 12 | 1,575 | 0 | 0 | 1/1 (1+0) |
+| [High-dimensional Gaussian approximations without covariance restrictions — Theorem 1](papers/cck-unrestricted-cov/README.md) | 209 | 60,987 | 367 | 4 | 10/10 (1+9) |
+| [Higher-order Yurinskii coupling — Theorem 2.2](papers/higher-order-yurinskii/README.md) | 29 | 6,334 | 68 | 2 | 2/2 (1+1) |
+| [Robust Gaussian process posterior contraction — Theorem 1](papers/robust-gp-contraction/README.md) | 11 | 1,798 | 0 | 0 | 1/1 (1+0) |
+| [Skew-symmetric factor models — Theorem 3.2](papers/skew-symmetric-factors/README.md) | 37 | 7,913 | 310 | 7 | 2/2 (1+1) |
+| [Inference in high-dimensional linear mediation models — Theorem 3.1](papers/hd-linear-mediation/README.md) | 42 | 8,950 | 346 | 3 | 3/3 (1+2) |
+| [Geometry, local minimax risk, and SAA in linear stochastic optimization — Theorem 3.2](papers/local-minimax-saa/README.md) | 34 | 5,588 | 330 | 1 | 2/2 (1+1) |
+| [Minimaxity in robust nonparametric regression — Theorem 3.11](papers/robust-nonparam-minimax/README.md) | 17 | 4,272 | 0 | 1 | 1/1 (1+0) |
+| [Variance-sensitivity tradeoffs via Hellinger-Kantorovich geometry — Theorem 3.13](papers/hellinger-kantorovich-cr/README.md) | 46 | 9,472 | 0 | 2 | 3/3 (1+2) |
+| [Stochastic gradient descent: a nonlinear time series perspective — Theorem 1](papers/sgd-nonlinear-ts/README.md) | 16 | 3,058 | 0 | 2 | 1/1 (1+0) |
+| [Statistical-computational gaps in graph combinatorial testing — Theorem 1](papers/graph-combinatorial-testing/README.md) | 16 | 3,886 | 4 | 2 | 1/1 (1+0) |
 
 Used external references count distinct citation axioms in the actual recursive proof dependencies of the selected main theorem(s), counted once per paper. Citations used only by independent supporting tasks, unused declarations, library imports and explicit theorem hypotheses are excluded. Passed/tasks gives the total with its main/supporting split.
 
@@ -67,6 +88,27 @@ Used external references count distinct citation axioms in the actual recursive 
 - **Lipschitz-controlled approximation** — Jiaxin Shi, Ziyuan Chen, Jian Huang and Hansheng Wang (2026). [*Optimal Deep Nonparametric Regression with Uniformly Bounded Lipschitz Constants*](https://arxiv.org/abs/2611.23979v1). arXiv:2611.23979v1. [Archived result](papers/lipschitz-approximation/README.md).
 
 - **Tensor recovery** — Zhixin Huang, Ziyuan Chen, Fang Yao and Ying Yang (2026). [*Tensor Recovery with Heterogeneous Mode Structures*](https://arxiv.org/abs/2611.30435v1). arXiv:2611.30435v1. [Archived results](papers/tensor-recovery/README.md).
+
+- **Ridge regression and classification** — Edgar Dobriban and Stefan Wager (2018). [*High-dimensional asymptotics of prediction: Ridge regression and classification*](https://doi.org/10.1214/17-AOS1549). *The Annals of Statistics, 46(1), 247-279*. Archived preprint: [arXiv:1507.03003](https://arxiv.org/abs/1507.03003). [Archived result](papers/ridge-regression-rmt/README.md).
+- **Decorrelated score tests for sparse high-dimensional models** — Yang Ning and Han Liu (2017). [*A general theory of hypothesis tests and confidence regions for sparse high dimensional models*](https://doi.org/10.1214/16-AOS1448). *The Annals of Statistics, 45(1), 158-195*. Archived preprint: [arXiv:1412.8765](https://arxiv.org/abs/1412.8765). [Archived result](papers/decorrelated-score/README.md).
+- **Entrywise eigenvector analysis of random matrices** — Emmanuel Abbe, Jianqing Fan, Kaizheng Wang, and Yiqiao Zhong (2020). [*Entrywise eigenvector analysis of random matrices with low expected rank*](https://doi.org/10.1214/19-AOS1854). *The Annals of Statistics, 48(3), 1452-1474*. Archived preprint: [arXiv:1709.09565](https://arxiv.org/abs/1709.09565). [Archived result](papers/entrywise-eigenvector/README.md).
+- **False discoveries on the Lasso path** — Weijie Su, Malgorzata Bogdan, and Emmanuel J. Candes (2017). [*False discoveries occur early on the Lasso path*](https://doi.org/10.1214/16-AOS1521). *The Annals of Statistics, 45(5), 2133-2150*. Archived preprint: [arXiv:1511.01957](https://arxiv.org/abs/1511.01957). [Archived result](papers/lasso-path-fdr/README.md).
+- **Strong oracle optimality of folded concave penalized estimation** — Jianqing Fan, Lingzhou Xue, and Hui Zou (2014). [*Strong oracle optimality of folded concave penalized estimation*](https://doi.org/10.1214/13-AOS1198). *The Annals of Statistics, 42(3), 819-849*. Archived preprint: [arXiv:1210.5992v1](https://arxiv.org/abs/1210.5992v1). [Archived result](papers/folded-concave-lla/README.md).
+- **Polya-Gamma latent variables for logistic models** — Nicholas G. Polson, James G. Scott, and Jesse Windle (2013). [*Bayesian Inference for Logistic Models Using Polya-Gamma Latent Variables*](https://doi.org/10.1080/01621459.2013.829001). *Journal of the American Statistical Association, 108(504), 1339-1349*. Archived preprint: [arXiv:1205.0310v3](https://arxiv.org/abs/1205.0310v3). [Archived result](papers/polya-gamma/README.md).
+- **Simple local polynomial density estimators** — Matias D. Cattaneo, Michael Jansson, and Xinwei Ma (2020). [*Simple Local Polynomial Density Estimators*](https://doi.org/10.1080/01621459.2019.1635480). *Journal of the American Statistical Association, 115(531), 1449-1455*. Archived preprint: [arXiv:1811.11512v2](https://arxiv.org/abs/1811.11512v2). [Archived result](papers/local-polynomial-density/README.md).
+- **Instrumental variables estimation with invalid instruments (sisVIVE)** — Hyunseung Kang, Anru Zhang, T. Tony Cai, and Dylan S. Small (2016). [*Instrumental Variables Estimation With Some Invalid Instruments and its Application to Mendelian Randomization*](https://doi.org/10.1080/01621459.2014.994705). *Journal of the American Statistical Association, 111(513), 132-144*. Archived preprint: [arXiv:1401.5755v3](https://arxiv.org/abs/1401.5755v3). [Archived result](papers/invalid-iv-sisvive/README.md).
+- **Least ambiguous set-valued classifiers** — Mauricio Sadinle, Jing Lei, and Larry Wasserman (2019). [*Least Ambiguous Set-Valued Classifiers With Bounded Error Levels*](https://doi.org/10.1080/01621459.2017.1395341). *Journal of the American Statistical Association, 114(525), 223-234*. Archived preprint: [arXiv:1609.00451v2](https://arxiv.org/abs/1609.00451v2). [Archived result](papers/set-valued-classifiers/README.md).
+- **Adaptive Huber regression** — Qiang Sun, Wen-Xin Zhou, and Jianqing Fan (2020). [*Adaptive Huber Regression*](https://doi.org/10.1080/01621459.2018.1543124). *Journal of the American Statistical Association, 115(529), 254-265*. Archived preprint: [arXiv:1706.06991v2](https://arxiv.org/abs/1706.06991v2). [Archived result](papers/adaptive-huber-regression/README.md).
+- **High-dimensional Gaussian approximations without covariance restrictions** — Victor Chernozhukov, Denis Chetverikov, Kengo Kato, and Yuta Koike (2026). [*Sharp High-Dimensional Gaussian Approximations over Rectangles without Covariance Restrictions*](https://arxiv.org/abs/2611.21474v2). arXiv:2611.21474v2. [Archived result](papers/cck-unrestricted-cov/README.md).
+- **Higher-order Yurinskii coupling** — Matias D. Cattaneo, Ricardo P. Masini, and William G. Underwood (2026). [*Higher-order Yurinskii coupling*](https://arxiv.org/abs/2611.41795v1). arXiv:2611.41795v1. [Archived result](papers/higher-order-yurinskii/README.md).
+- **Robust Gaussian process posterior contraction** — Ismael Castillo, Paul Egels, Riccardo Lazzarini, and Botond Szabo (2026). [*Robust Gaussian process regression: posterior contraction*](https://arxiv.org/abs/2611.11582v1). arXiv:2611.11582v1. [Archived result](papers/robust-gp-contraction/README.md).
+- **Skew-symmetric factor models** — Anna Bykhovskaya, Tomas Espana, and Jianqing Fan (2026). [*Skew-Symmetric Factor Models*](https://arxiv.org/abs/2611.28301v1). arXiv:2611.28301v1. [Archived result](papers/skew-symmetric-factors/README.md).
+- **Inference in high-dimensional linear mediation models** — Samriddha Lahiry, Rajarshi Mukherjee, and Pragya Sur (2026). [*Inference in High-Dimensional Linear Mediation Models*](https://arxiv.org/abs/2611.25864v2). arXiv:2611.25864v2. [Archived result](papers/hd-linear-mediation/README.md).
+- **Geometry, local minimax risk, and SAA in linear stochastic optimization** — Hanbo Yang and Ming Yuan (2026). [*Geometry, Local Minimax Risk, and the Limits of Sample Average Approximation in Linear Stochastic Optimization*](https://arxiv.org/abs/2611.25007v1). arXiv:2611.25007v1. [Archived result](papers/local-minimax-saa/README.md).
+- **Minimaxity in robust nonparametric regression** — Yikun Li and Matey Neykov (2026). [*Minimaxity in Robust Nonparametric Regression: from Heavy-Tailed to Sub-Gaussian Assumptions*](https://arxiv.org/abs/2611.17744v1). arXiv:2611.17744v1. [Archived result](papers/robust-nonparam-minimax/README.md).
+- **Variance-sensitivity tradeoffs via Hellinger-Kantorovich geometry** — Adam Quinn Jaffe, Congwei Yang, Nicolas Garcia Trillos, and Bodhisattva Sen (2026). [*Optimal tradeoffs between variance and sensitivity, via Hellinger-Kantorovich geometry*](https://arxiv.org/abs/2610.35858v1). arXiv:2610.35858v1. [Archived result](papers/hellinger-kantorovich-cr/README.md).
+- **Stochastic gradient descent: a nonlinear time series perspective** — Jiaqi Li, Zhipeng Lou, Stefan Richter, and Wei Biao Wu (2026). [*Stochastic Gradient Descent: A Nonlinear Time Series Perspective*](https://arxiv.org/abs/2610.20894v1). arXiv:2610.20894v1. [Archived result](papers/sgd-nonlinear-ts/README.md).
+- **Statistical-computational gaps in graph combinatorial testing** — Ikjun Choi, Pratik Patil, and Alessandro Rinaldo (2026). [*On Statistical-Computational Gaps in Graph Combinatorial Testing Problems*](https://arxiv.org/abs/2610.41995v1). arXiv:2610.41995v1. [Archived result](papers/graph-combinatorial-testing/README.md).
 
 ## License and permitted use
 

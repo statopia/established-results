@@ -1,0 +1,114 @@
+{
+  "paper_id": "aos04",
+  "paper_label": "AoS 04",
+  "target_theorem": "Theorem 3.14",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 28.0
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 1101,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Yang Ning and Han Liu (2017), Theorem 3.14",
+    "candidate_id": "cand_A",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Rates uses a single uniform factor : ℝ≥0 for all five events F1–F5 rather than five separate constants C_1,...,C_5 > 0; this is mathematically equivalent by taking factor = max_k C_k without affecting RateConditions.",
+          "evidence": "Theorem314.lean:725-734"
+        },
+        {
+          "summary": "PaperExperiment takes a single Observation : Type* independent of n (while parameter dimension k : ℕ → ℕ grows arbitrarily with n, and the general theorem314_of_model allows Ω : ℕ → Type* varying with n); a fixed ambient Observation type (e.g., ℝ × (ℕ → ℝ) or Σ n, Obs n) still accommodates growing-dimension triangular-array models.",
+          "evidence": "Theorem314.lean:435-445, Theorem314.lean:1000-1005, Theorem314.lean:1017-1068"
+        },
+        {
+          "summary": "Standing paper conditions SparsityBound.sublinear (s*/n → 0) and UniformAssumptions.rates_zero for j ∈ {0, 2, 3} (η_1, η_3, η_4 → 0) are faithfully carried in the theorem signature but not invoked in the proof (Type-B benign, matching the paper where s* ≪ n and individual convergence of η_1, η_3, η_4 are unused once Assumptions 3.9–3.13 and the score rate product condition hold).",
+          "evidence": "Theorem314.lean:808, Theorem314.lean:1083-1094"
+        },
+        {
+          "summary": "trueInformation defines I* entrywise via Bochner integral without requiring an explicit Integrable hypothesis on the Hessian entries; for every model where E_{β*}[∇²ℓ(0,γ*)] exists it matches identically, and omitting Integrable only makes the zero-axiom Lean theorem slightly more general without soundness risk.",
+          "evidence": "Theorem314.lean:456-463"
+        },
+        {
+          "summary": "Explicitly includes necessary regularity and well-posedness hypotheses left implicit in the paper: global differentiability of loss and its Fréchet derivative (strictly weaker than C², from which symmetry of ∇²ℓ and I* is proved), NullMeasurableSet for the uncountable-intersection event F4, IsUnit (nuisanceBlock I*).det for the inverse (I*_{γγ})⁻¹ when n > 0, and 0 < n guards on partial_lower and hInv to avoid vacuity at n = 0.",
+          "evidence": "Theorem314.lean:38-42, Theorem314.lean:440-441, Theorem314.lean:459-463, Theorem314.lean:812, Theorem314.lean:817, Theorem314.lean:1090"
+        },
+        {
+          "summary": "Optional supplement extensions (Remark 3.15 honest Type I error, Section 3.3 local alternatives, Section 3.4 one-step estimator, Sections 4–6 model instantiations and extensions) are omitted, which is strictly benign.",
+          "evidence": "Theorem314.lean:1088-1094"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All core statistical objects (i.i.d. product density law Measure.pi of withDensity, empirical negative log-likelihood loss, Fréchet gradient and Hessian, sparse null space SparseNull, population Fisher information trueInformation, population decorrelation weight trueWeight, partial information truePartial, decorrelated score functions oracleScore/estimatedScore, estimated partial information estimatedPartial, oracle-normalized statistic trueNormalized, CLT statistic cltStatistic, studentized score statistic scoreStatistic, and standard normal CDF Φ) are defined from first principles with zero definition hardcoding (Theorem314.lean:10-42, 138-180, 226, 428-493, 1017-1078).",
+        "Every core assumption of Theorem 3.14 is actively used in the proof: differentiableLoss and differentiableGradient in hessian_comm/trueInformation_comm (Theorem314.lean:38-42, 459-463), scoreGood_of_F1234 (Theorem314.lean:829-830), and measurability lemmas (Theorem314.lean:536-589); F1–F4 (Assumptions 3.9–3.11) in scoreGood_of_F1234 and F1234_bad_small (Theorem314.lean:829-841); F5 (Assumption 3.13) in F12345_bad_small and information_error_on_events (Theorem314.lean:843-846, 860-862); clt and partial_lower (Assumption 3.12) in normalized_score_error, lemmaA1_normal, scoreStatistic_eq_mul, and informationRatio_small (Theorem314.lean:888-964); all three RateConditions in informationEnvelope_small and lemmaA1_normal (Theorem314.lean:864-879, 916-921); and hInv in cltStatistic_eq_oracle/lemmaA1_normal (Theorem314.lean:495-499, 905-911).",
+        "Non-vacuity verified: SparseNull is proved Nonempty via 0 (Theorem314.lean:431-432), n = 0 edge cases are explicitly guarded by 0 < n in partial_lower (Theorem314.lean:817) and hInv (Theorem314.lean:1090) while all remaining hypotheses are satisfied at n = 0 (e.g., F4 at n = 0 is univ), and standard smooth i.i.d. parametric families such as Gaussian linear models satisfy all fields of PaperExperiment, UniformAssumptions, RateConditions, and hInv.",
+        "Unused standing signature fields SparsityBound.sublinear (Theorem314.lean:1085) and UniformAssumptions.rates_zero for j ∈ {0, 2, 3} (Theorem314.lean:808) are benign Type-B standing paper conditions not needed in the paper's own proof of Theorem 3.14."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Mean-value score expansion along the segment from γ* to γ_hat and uniform score approximation (Lemma A.1, eq. A.1) verified in score_segment_hasDerivAt (Theorem314.lean:78-101), score_expansion (Theorem314.lean:104-120), abs_dot_le (Theorem314.lean:44-54), score_error (Theorem314.lean:123-136), scoreGood_of_F1234 (Theorem314.lean:829-830), F1234_bad_small (Theorem314.lean:832-841), and lemmaA1_score (Theorem314.lean:849-853).",
+        "P2: Uniform weak convergence of oracle-standardized score statistic U_n (Lemma A.1, eq. A.2) verified via direction_score (Theorem314.lean:174-176), direction_information (Theorem314.lean:178-196), cltStatistic_eq_oracle (Theorem314.lean:495-499), gaussian_cdf_modulus (Theorem314.lean:239-265), distribution_shift_upper/distribution_shift_error (Theorem314.lean:278-305), uniformNormal_of_close (Theorem314.lean:700-721), normalized_score_error (Theorem314.lean:888-899), and lemmaA1_normal (Theorem314.lean:902-927).",
+        "P3: Uniform consistency and positive lower bound of partial information estimator I_hat_{θ|γ} (Appendix A.2, eq. A.3 and denominator bound) verified in information_error (Theorem314.lean:199-224), information_error_on_events (Theorem314.lean:860-862), informationEnvelope/informationEnvelope_small (Theorem314.lean:855-879), inverse_sqrt_ratio_bound (Theorem314.lean:410-425), and the ≥ lower/2 positivity derivation inside informationRatio_small (Theorem314.lean:941-964).",
+        "P4: Uniform multiplicative perturbation / Slutsky passage from U_n to U_hat_n (Appendix A.2, eq. A.4 and final upper/lower CDF bounds) verified via gaussian_cdf_tail_symmetry (Theorem314.lean:344-353), gaussian_mills_bound (Theorem314.lean:356-391), normal_tails_vanish (Theorem314.lean:393-407), normal_tail_bound (Theorem314.lean:307-322), studentized_tail_split (Theorem314.lean:325-339), scoreStatistic_eq_mul (Theorem314.lean:932-938), informationRatio_small (Theorem314.lean:941-964), studentized_close (Theorem314.lean:967-997), uniformNormal_of_close (Theorem314.lean:700-721), theorem314_of_model (Theorem314.lean:1000-1007), and theorem314 (Theorem314.lean:1088-1094)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Uses a fixed per-ε shift q = ε / (4 * (gaussianDensityBound + 1)) in uniformNormal_of_close and a fixed per-(ε, q) threshold δ = min q (L + 1)⁻¹ > 0 in studentized_close instead of constructing explicit vanishing sequences q(n) → 0 and δ_n = C ψ_n^{1/2} → 0+; this preserves the exact shifted-CDF and (A.4) product-event split while avoiding the paper's ψ_n = 0 division-by-zero and sup_{δ_n ∈ ℝ} issues.",
+          "evidence": "Theorem314.lean:700-721, Theorem314.lean:967-997"
+        },
+        {
+          "summary": "Parameterizes segmentPoint as γ* + v(γ_hat - γ*) = (1 - v)γ* + v γ_hat rather than v γ* + (1 - v)γ_hat; since v ↦ 1 - v is a bijection on [0, 1], this defines the exact same segment and event F4.",
+          "evidence": "Theorem314.lean:31-32, Theorem314.lean:758-761"
+        },
+        {
+          "summary": "Uses Lean's totalized real square root and division for scoreStatistic (evaluating to 0 when estimatedPartial ≤ 0) so scoreStatistic = trueNormalized * informationRatio holds everywhere for n > 0, while restricting to F12345 in informationRatio_small to enforce estimatedPartial ≥ lower/2 > 0 and bound the second term of (A.4) by P(F12345ᶜ).",
+          "evidence": "Theorem314.lean:492-493, Theorem314.lean:932-964"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Appendix A.2 (p. 36) defines ψ_n dropping the η_5(n) and η_2(n)η_5(n) terms from eq. (A.3), causing ψ_n = 0 and undefined δ_n⁻¹ when w* = 0 and I*_{θγ} = 0.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Appendix A.2 (eq. A.4 and p. 37) factors U_hat_n - U_n unconditionally without restricting to F^{β*} where I_hat_{θ|γ} ≥ C'/2 > 0 and claims P(|1 - I_hat_{θ|γ}^{-1/2} I*_{θ|γ}^{1/2}| ≥ δ_n²) = 0 for large n instead of bounding it by P(F̄^{β*}) → 0.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Appendix A.2 (p. 37) erroneously takes sup_{δ_n ∈ ℝ} inside lim sup_{n→∞} sup_{β* ∈ Ω_0} P_{β*}(|U_n| ≥ δ_n⁻¹) ≤ 0.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Section 3.2 (Assumptions 3.9–3.13) leaves uniformity of C' and hidden ≲ constants, differentiability of ℓ(0,·), symmetry of ∇²ℓ and I*, and invertibility of I*_{γγ} implicit.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor cross-reference typos in Section 3.2 ('3.12' for '3.4'), Appendix A.2 ('corollary' for 'theorem'), and Appendix G.1 (citing Assumptions 3.9–3.12 instead of 3.9–3.11 for cap_{i=1}^4 F_i^{β*}).",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_A is an exemplary, zero-sorry, zero-axiom formalization of Ning and Liu (2017) Theorem 3.14 that faithfully captures the high-dimensional i.i.d. parametric likelihood model, sparse null space, Fréchet gradient/Hessian Fisher information objects, and all doubly uniform quantifiers. All four macro proof pillars (Lemma A.1 score expansion and oracle-standardized uniform CLT, uniform consistency and positivity of I_hat_{θ|γ}, and uniform multiplicative Slutsky passage with from-scratch Gaussian Lipschitz and Mill's ratio proofs) are completely verified in Lean while catching and fixing every observed gap and typo in the paper's proof."
+  }
+}

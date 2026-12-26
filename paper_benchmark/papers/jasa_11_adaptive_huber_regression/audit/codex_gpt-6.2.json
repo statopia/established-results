@@ -1,0 +1,113 @@
+{
+  "paper_id": "jasa11",
+  "paper_label": "JASA 11",
+  "target_theorem": "Theorem 1",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 74.2
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 1142,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Qiang Sun, Wen-Xin Zhou, and Jianqing Fan (2020), Theorem 1 (Adaptive Huber Regression: Nonasymptotic ℓ2-Error Upper Bound under Fixed Design)",
+    "candidate_id": "cand_C",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Condition 1 is formalized in its exact Rayleigh-quotient equivalence GramBounds x cl cu with 0 < cl (which implies positive definiteness and nonsingularity of S_n) rather than via Matrix.eigenvalues; cu is faithfully carried in the hypothesis and unused in the proof as in the paper.",
+          "evidence": "Theorem1.lean:193-195, Theorem1.lean:967-968"
+        },
+        {
+          "summary": "The universal scaling constant C(L, c_l) is instantiated as the explicit positive function sampleConstant L cl := 1 + 8 * L ^ 4 / cl ^ 2 + 32 * L ^ 2 / cl depending solely on L and c_l, defined globally before theorem1 (the additive + 1 lets t ≤ n follow directly without proving c_l ≤ L^2).",
+          "evidence": "Theorem1.lean:841-847, Theorem1.lean:973"
+        },
+        {
+          "summary": "theorem1 explicitly requires 0 < τ₀ (avoiding the degenerate τ = 0 noiseless edge case, demonstrated in zero_tuning_degenerate) and states the high-probability event G uniformly over all unconstrained global minimizers b, complemented by exists_huber_estimate and theorem1_probability for any measurable minimizer βhat.",
+          "evidence": "Theorem1.lean:100-109, Theorem1.lean:220-275, Theorem1.lean:966-979, Theorem1.lean:1115-1134"
+        },
+        {
+          "summary": "hmean omits a redundant Integrable (ε i) μ hypothesis because FiniteMoment μ ε (1 + δ) with δ > 0 and Measurable (ε i) already implies integrability (proved inside theorem1), preventing any Bochner integral 0-default issue; nu explicitly guards the second moment with FiniteMoment μ ε 2 so infinite-variance errors do not default to 0.",
+          "evidence": "Theorem1.lean:896-900, Theorem1.lean:970-971, Theorem1.lean:1064-1067"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All statistical objects and definitions (huber at Theorem1.lean:14-15, loss at Theorem1.lean:92-93, IsHuberEstimate at Theorem1.lean:95-97, GramBounds at Theorem1.lean:193-195, moment/FiniteMoment at Theorem1.lean:398-402, designMax at Theorem1.lean:692-695, nu at Theorem1.lean:896-900) are pure mathematical definitions with zero hardcoded conclusions or intermediate bounds.",
+        "Every essential hypothesis of theorem1 (Theorem1.lean:966-979) is actively used in the proof: hgram in designMax_pos (Theorem1.lean:987) and lemma3_local_curvature (Theorem1.lean:1087); hi in outlier_fraction_tail (Theorem1.lean:1063) and score_union_tail (Theorem1.lean:1069); hmean in score_union_tail (Theorem1.lean:1070); hv and hν in moment_calibration (Theorem1.lean:994); hs in sample_calibration (Theorem1.lean:991). Only cu in GramBounds x cl cu is unused, matching the paper.",
+        "Non-vacuity is established: exists_huber_estimate (Theorem1.lean:220-275) proves an unconstrained global minimizer exists for every response vector under 0 < n, 0 < τ, 0 < cl, and GramBounds x cl cu."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Convex Localization Reduction without Parameter Constraints — verified via hasDerivAt_huber (Theorem1.lean:51-90), loss_line_derivative (Theorem1.lean:120-134), gradient_at_estimate (Theorem1.lean:136-146), loss_line_score_monotone (Theorem1.lean:165-179), lemma2_symmetricBregman (Theorem1.lean:181-190), localized_estimate_bound (Theorem1.lean:336-390), and exists_huber_estimate (Theorem1.lean:220-275).",
+        "P2: High-Probability Local Strong Convexity of the Empirical Huber Loss — verified via lemma3_local_curvature (Theorem1.lean:282-333), expected_outlier_bound (Theorem1.lean:472-493), outlier_fraction_tail using Mathlib Hoeffding sub-Gaussian MGF concentration (Theorem1.lean:496-534), and local curvature calibration to a₀ = cl / 2 in theorem1 (Theorem1.lean:997-1042, 1085-1091).",
+        "P3: Exponential Concentration of the Score Vector ∇L_τ(β*) under (1+δ)-th Moments — verified via clip_one_exp (Theorem1.lean:548-586), clip_log_bounds (Theorem1.lean:589-597), weighted_clip_exp (Theorem1.lean:600-615), score_weighted_tail (Theorem1.lean:622-682), score_coordinate (Theorem1.lean:751-759), score_norm_bound (Theorem1.lean:762-773), and score_union_tail (Theorem1.lean:776-816).",
+        "P4: Union Bound, Parameter Calibration, and Phase-Transition Assembly (δ ∈ (0, 1] and δ > 1) — verified via lower_moment (Theorem1.lean:413-427), moment_lyapunov (Theorem1.lean:430-461), powers_complement (Theorem1.lean:827-838), sample_calibration (Theorem1.lean:849-888), moment_calibration (Theorem1.lean:903-955), theorem1 (Theorem1.lean:966-1112), and theorem1_probability (Theorem1.lean:1115-1134)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "lemma3_local_curvature bounds the symmetric Bregman divergence directly via pairwise monotonicity of clip τ and the observation that |e_i| ≤ τ / 2 and M * r ≤ τ / 2 imply |e_i - q_i| ≤ τ, avoiding the non-existent classical Hessian at Huber kinks and eliminating the (2Mr/τ)^2 c_l loss.",
+          "evidence": "Theorem1.lean:282-333, Theorem1.lean:336-390"
+        },
+        {
+          "summary": "weighted_clip_exp proves exp(a * clip 1 u) ≤ 1 + a * u + |u|^p directly via convexity of exp (convexOn_exp) and a sign split on a rather than passing through the log bound (50) and Bernoulli's inequality (while eq. (50) is still proved separately in clip_log_bounds).",
+          "evidence": "Theorem1.lean:589-615"
+        },
+        {
+          "summary": "score_weighted_tail applies Chernoff directly at threshold 2 * t without dividing by v_δ, and theorem1 handles all t > 0 uniformly without short-circuiting t < 1.",
+          "evidence": "Theorem1.lean:622-682, Theorem1.lean:966-1112"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Omitted explicit reduction for δ > 1 in Appendix C.3",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Algebraic typo in the MGF derivation in Appendix C.3 (p. 44, top: '+' instead of '×' and Bernoulli inequality quoted for 0 < v ≤ 1 rather than 0 ≤ v ≤ 1)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Degenerate noiseless edge case v_δ = 0 and τ_0 = 0 (plus division by v_δ in z = 2t/(v_δ n))",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Non-existence of classical Hessian at Huber kinks |y_i - ⟨x_i, β⟩| = τ",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Missing explicit existence verification for global minimizer β̂_τ",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Model/assumption presentation slippage between Section 2 and Section 3.1 (fixed design heteroscedastic errors, quantifier order for t > 0, explicit c_l > 0)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor editorial typos (Lemma 2 notation D_L^s(β_η - β*), Lemma 3 strict '>' vs '≥ 1 - e^{-t}', and Appendix C.3 WLOG t ≥ 1 assumption)",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_C is a complete, compiled, zero-sorry, zero-custom-axiom Lean 4 formalization of Sun, Zhou, and Fan (2020) Theorem 1 that faithfully captures the fixed-design heteroscedastic linear model, all constants and uniformity quantifiers, and both the heavy-tailed (0 < δ < 1, infinite variance allowed) and finite-variance (δ ≥ 1) regimes. All four macro proof pillars (P1–P4) are genuinely proved from Mathlib while cleanly resolving every noted paper rigor gap and edge case, earning 5/5 on both Statement & Axiom Faithfulness and Proof-Route Faithfulness."
+  }
+}

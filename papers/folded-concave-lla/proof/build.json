@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "key": "papers/folded-concave-lla",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_6a88d4c8_2d62_4595_a910_f8ac740be703.Base",
+        "ProverJobs.job_6a88d4c8_2d62_4595_a910_f8ac740be703.PaperProofInterfaces.Result_r1_876d97549c784ec88f674269c14aa10d",
+        "ProverJobs.job_6a88d4c8_2d62_4595_a910_f8ac740be703.ProvedNodes",
+        "ProverJobs.job_6a88d4c8_2d62_4595_a910_f8ac740be703.ProvedNodes.Node_1191428881_13337976_07139b82",
+        "ProverJobs.job_6a88d4c8_2d62_4595_a910_f8ac740be703.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_6a88d4c8_2d62_4595_a910_f8ac740be703.PaperProofInterfaces.Result_r1_876d97549c784ec88f674269c14aa10d",
+          "declaration": "PaperProofTasks.job_6a88d4c8_2d62_4595_a910_f8ac740be703.Statlib.Imported.Theorem_1",
+          "allowedAxioms": []
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "modules": []
+  },
+  "leanVersion": "Lean (version 4.28.0-rc1, x86_64-unknown-linux-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+  "mathlibRevision": "5352afccd6866369be9de43f5b7ec47203555f44"
+}

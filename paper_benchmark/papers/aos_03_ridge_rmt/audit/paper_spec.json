@@ -1,0 +1,137 @@
+{
+  "paper_id": "aos03",
+  "paper_target": "Dobriban & Wager (2018) [arXiv:1507.03003v2, 2015], Theorem 2.1 (High-Dimensional Asymptotics of Prediction: Ridge Regression and Classification)",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "High-dimensional random-design linear model: training design matrix X in R^{n x p} generated as X = Z Sigma^{1/2} (rows x_i^T, i = 1, ..., n), where Z in R^{n x p} has i.i.d. entries with E[Z_{ij}] = 0 and Var(Z_{ij}) = 1, and Sigma = Sigma_p in R^{p x p} is a deterministic symmetric positive semidefinite population covariance matrix.",
+      "Training responses Y = X w + eps in R^n (y_i = x_i . w + eps_i) with random-effects regression weight vector w in R^p satisfying E[w] = 0 and Var(w) = (alpha^2 / p) I_p (expected signal strength alpha^2 = E[||w||_2^2] > 0), and centered noise vector eps in R^n with independent coordinates satisfying E[eps_i] = 0 and Var(eps_i) = 1.",
+      "Independent test observation (x, y) drawn from the same data-generating model sharing the same random weight vector w: y = x . w + eps_0 with E[x] = 0, Cov(x) = Sigma, E[eps_0] = 0, Var(eps_0) = 1, and (x, eps_0) independent of (X, eps, w).",
+      "Sample covariance matrix Sigma_hat = n^{-1} X^T X in R^{p x p}, companion Gram matrix Sigma_hat_under = n^{-1} X X^T in R^{n x n}, and empirical aspect ratio gamma_p = p / n converging to gamma in (0, infinity).",
+      "Ridge regression estimator w_hat_lambda = (X^T X + lambda n I_p)^{-1} X^T Y = (Sigma_hat + lambda I_p)^{-1} (n^{-1} X^T Y) and linear predictor y_hat_lambda = w_hat_lambda . x for regularization parameter lambda > 0.",
+      "Conditional out-of-sample predictive risk r_lambda(X) = E[(y - y_hat_lambda)^2 | X], where the expectation averages over the test observation (x, eps_0), training noise eps, and random effects w conditional on the training design matrix X (must be defined genuinely from squared prediction error rather than hardcoded as the trace formula).",
+      "Population spectral distribution (PSD) H supported on [0, infinity) (weak limit of F_{Sigma_p}(t) = p^{-1} sum_{i=1}^p 1{lambda_i(Sigma_p) <= t}), limiting empirical spectral distribution (ESD) F of Sigma_hat, and companion limiting ESD F_under = gamma F + (1 - gamma) delta_0 of Sigma_hat_under.",
+      "Stieltjes transform m(z) = integral_0^infinity (l - z)^{-1} dF(l) and companion Stieltjes transform v(z) = integral_0^infinity (l - z)^{-1} dF_under(l) for z in C \\ R_+, related by gamma (m(z) + 1/z) = v(z) + 1/z (Eq. (4)) and uniquely determined by the Silverstein equation -1/v(z) = z - gamma integral_0^infinity (t / (1 + t v(z))) dH(t) (Eq. (12)), along with the derivative v'(z) = (d/dz) v(z) = integral_0^infinity (l - z)^{-2} dF_under(l) evaluated at z = -lambda (Footnote 1: v'(-lambda) denotes (dv/dz)|_{z=-lambda} > 0, NOT (d/dlambda)[v(-lambda)] = -v'(-lambda)).",
+      "Finite-sample optimal ridge parameter sequence lambda_p* = gamma_p alpha^{-2} and limiting optimal ridge parameter lambda* = gamma alpha^{-2}."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "Assumption A1: X = Z Sigma^{1/2} in R^{n x p} where Z has i.i.d. entries with E[Z_{ij}] = 0 and Var(Z_{ij}) = 1, and Sigma = Sigma_p is a deterministic p x p positive semidefinite matrix (no strictly positive lower bound on lambda_min(Sigma_p) is assumed in Theorem 2.1).",
+      "Assumption A2: Joint high-dimensional asymptotics n -> infinity and p -> infinity with gamma_p = p / n -> gamma in (0, infinity) (no convergence rate on |p/n - gamma| is assumed).",
+      "Assumption A3: The spectral distribution F_{Sigma_p} converges weakly to a limit probability distribution H supported on [0, infinity).",
+      "Assumption B and model independence: Random regression coefficients w in R^p with E[w] = 0 and Var(w) = p^{-1} alpha^2 I_p with alpha^2 > 0 (implicitly positive so lambda_p* = gamma_p alpha^{-2} and lambda* = gamma alpha^{-2} are well-defined); noise coordinates eps_i independent, centered, unit variance, and independent of (X, w); w independent of X (or at least E[w | X] = 0, Cov(w | X) = p^{-1} alpha^2 I_p, and w, eps conditionally independent given X); test pair (x, eps_0) independent of (X, eps, w).",
+      "Uniform upper bound on covariance eigenvalues: ||Sigma_p||_op <= C for all p.",
+      "Uniform 12th moment bound on standardized design entries: E[Z_{ij}^{12}] < C for all p.",
+      "Strictly positive regularization parameter lambda > 0.",
+      "Sequence of random matrices X = X_p defined on a common probability space so that almost-sure convergence as n, p -> infinity is well-defined."
+    ],
+    "uniformity_quantifiers": [
+      "Operator norm bound constant C in ||Sigma_p||_op <= C must be chosen before quantifying over dimension p and sample size n (uniform across the entire sequence Sigma_p).",
+      "Moment bound constant C in E[Z_{ij}^{12}] < C must be chosen before quantifying over p, n, i, j (allowing the entry law of Z to vary with p as long as the 12th moment stays uniformly bounded by C).",
+      "Signal strength alpha^2 > 0 and limiting aspect ratio gamma > 0 are fixed constants independent of p and n, while Var(w) = p^{-1} alpha^2 I_p scales inversely with p so E[||w||_2^2] = alpha^2 remains constant across p.",
+      "Part 1 quantifies over the p-dependent drifting parameter sequence lambda_p* = gamma_p alpha^{-2} -> lambda* = gamma alpha^{-2} and asserts almost-sure convergence r_{lambda_p*}(X) -> R*(H, alpha^2, gamma) as p -> infinity.",
+      "Part 2 quantifies as: for every fixed lambda > 0, r_lambda(X) ->_{a.s.} R_lambda(H, alpha^2, gamma) (the full-measure event may depend on lambda, though it can be upgraded to a single full-measure event simultaneous in all lambda > 0 via equicontinuity/monotonicity).",
+      "Optimality of lambda* = gamma alpha^{-2} holds universally over all lambda > 0 (and over all valid bounded-support PSDs H, alpha^2 > 0, gamma > 0): R_{lambda*}(H, alpha^2, gamma) <= R_lambda(H, alpha^2, gamma) for all lambda > 0.",
+      "In the proof's equicontinuity (P4) and Vitali analytic-continuation/differentiation (P3) steps, uniform bounds must hold uniformly in p and X (deterministically) on subdomains bounded away from (-infinity, 0] (e.g., |k_p'(lambda, X)| <= C / delta^2 for lambda >= delta > 0, and |f_p(z)| <= C / dist(-z, [0, infinity)))."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "Clause 1a (Exact finite-sample predictive risk identity at lambda_p*, Eq. (6)): For gamma_p = p/n and lambda_p* = gamma_p alpha^{-2}, r_{lambda_p*}(X) = 1 + (gamma_p / p) tr(Sigma (Sigma_hat + (gamma_p / alpha^2) I_p)^{-1}) (derived as a specialization of the general finite-sample identity Eq. (14) for all lambda > 0: r_lambda(X) = 1 + (gamma_p / p) tr(Sigma (Sigma_hat + lambda I_p)^{-1}) + (lambda alpha^2 - gamma_p) (lambda / p) tr(Sigma (Sigma_hat + lambda I_p)^{-2})).",
+      "Clause 1b (Part 1 — Almost-sure convergence along drifting optimal sequence lambda_p*): r_{lambda_p*}(X) ->_{a.s.} R*(H, alpha^2, gamma) := 1 / (lambda* v(-lambda*)), where lambda* = gamma alpha^{-2}.",
+      "Clause 2a (Part 2 — Almost-sure convergence for arbitrary fixed lambda > 0): For every lambda > 0, r_lambda(X) ->_{a.s.} R_lambda(H, alpha^2, gamma) := (1 / (lambda v(-lambda))) * {1 + (lambda alpha^2 / gamma - 1) * (1 - lambda v'(-lambda) / v(-lambda))}.",
+      "Clause 2b (Part 2 — Asymptotic optimality of lambda*): The choice lambda* = gamma alpha^{-2} minimizes lambda |-> R_lambda(H, alpha^2, gamma) over all lambda > 0 (with minimum value R_{lambda*}(H, alpha^2, gamma) = R*(H, alpha^2, gamma)).",
+      "Required generality across regimes: General deterministic PSD covariance sequences Sigma_p with ||Sigma_p||_op <= C and F_{Sigma_p} => H (NOT restricted to Sigma = I_p and NOT requiring lambda_min(Sigma_p) >= b > 0), all aspect ratios gamma in (0, infinity) (covering underdetermined gamma > 1, critical gamma = 1, and overdetermined gamma < 1), all signal strengths alpha^2 > 0, and general non-Gaussian i.i.d. Z_{ij} with E[Z_{ij}^{12}] < C."
+    ],
+    "optional_supplement_extensions": [
+      "Closed-form specialization for identity covariance Sigma = I_p (H = delta_1): explicit formulas for m_I(-lambda; gamma), R_lambda(alpha^2, gamma), and R*(alpha^2, gamma) (Main text Section 2 Eqs. (7)-(8); Supplement Section 6.2).",
+      "Weak-signal (alpha^2 -> 0) and strong-signal (alpha^2 -> infinity) regimes of learning and sharp phase transition at gamma < 1, gamma = 1, gamma > 1 (Main text Section 2.1 Eqs. (9)-(10); Supplement Section 6.3, Lemma 6.2; requires the stronger assumption that H is supported on a compact set bounded away from 0).",
+      "Inaccuracy principle linking limiting predictive risk R_P and limiting estimation risk R_E (Main text Section 2.2, Corollary 2.2: 1 - 1/R_P = gamma (1 - R_E / alpha^2), simplifying to R_E R_P = alpha^2 for gamma = 1).",
+      "Numerical computation of v(z) and v'(z) via the Silverstein-Choi functional inverse z(v) = -1/v + gamma integral t dH(t)/(1 + t v) and Spectrode (Supplement Section 5, Eqs. (12)-(13)).",
+      "Simultaneous almost-sure convergence of r_lambda(X) -> R_lambda uniformly on compact subsets of (0, infinity) on a single full-measure event (stronger than the pointwise-in-lambda a.s. statement of Part 2).",
+      "All Regularized Discriminant Analysis (RDA) classification results (Main text Section 3: Theorems 3.1, 3.2, 3.5, Corollaries 3.3, 3.4, 3.6; Supplement Section 7)."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "Finite-Sample Bias-Variance Trace Decomposition of Predictive Risk",
+      "paper_location": "Main text Section 2 Proof outline (pp. 9-10, Eq. (6)) and Supplement Section 6.1 (p. 30, Eq. (14))",
+      "description": "Expand r_lambda(X) = E[(x . (w_hat_lambda - w) - eps_0)^2 | X] = 1 + E[(w_hat_lambda - w)^T Sigma (w_hat_lambda - w) | X] using independence of the test pair (x, eps_0), substitute w_hat_lambda - w = -lambda n (X^T X + lambda n I_p)^{-1} w + (X^T X + lambda n I_p)^{-1} X^T eps, eliminate the cross term via conditional independence of w and eps given X, evaluate quadratic-form expectations using Cov(w | X) = (alpha^2 / p) I_p and Cov(eps | X) = I_n, introduce Sigma_hat = n^{-1} X^T X and gamma_p = p/n, and split Sigma_hat = (Sigma_hat + lambda I_p) - lambda I_p to derive Eq. (14) for all lambda > 0 and Eq. (6) at lambda = lambda_p* = gamma_p alpha^{-2}.",
+      "replaceable_local_techniques": [
+        "Any equivalent algebraic, SVD, or trace-cyclicity derivation of Eq. (14) and Eq. (6) from the conditional expectation r_lambda(X) = E[(y - y_hat_lambda)^2 | X]."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "First-Order Resolvent Trace Limit via Marchenko-Pastur and Ledoit-Peche",
+      "paper_location": "Main text Section 1.4 (p. 8, Eqs. (3)-(5)), Supplement Section 6.1 (pp. 30-31), and Supplement Section 7.4 (p. 46)",
+      "description": "Invoke the Marchenko-Pastur / Silverstein theorem (existence of limiting ESD F, companion ESD F_under, Stieltjes transform m(z), and companion Stieltjes transform v(z) satisfying gamma(m(z) + 1/z) = v(z) + 1/z) together with Lemma 2 of Ledoit & Peche (2011) (extended from z in C^+ to negative real z = -lambda and C \\ [0, infinity)) to establish almost-sure convergence of the first trace functional: k_p(lambda, X) := p^{-1} tr(Sigma (Sigma_hat + lambda I_p)^{-1}) ->_{a.s.} kappa(lambda) := gamma^{-1} ((lambda v(-lambda))^{-1} - 1) for lambda > 0.",
+      "replaceable_local_techniques": [
+        "Extending Ledoit-Peche from C^+ to (-infinity, 0) via Vitali/Montel analytic continuation and conjugate symmetry vs. invoking a deterministic-equivalent theorem directly on C \\ [0, infinity) or (-infinity, 0)."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Second-Order Resolvent Trace Limit via Analytic Derivative Trick (Vitali) and Limit Risk Assembly",
+      "paper_location": "Supplement Section 6.1 (pp. 30-31), referencing Lemma 7.4 and Lemma 7.8 in Supplement Section 7.1.4 (pp. 40-42)",
+      "description": "View f_p(lambda; Sigma, Sigma_hat) = p^{-1} tr(Sigma (Sigma_hat + lambda I_p)^{-1}) as a sequence of analytic functions of lambda on an open domain in C \\ (-infinity, 0] bounded away from (-infinity, 0], with derivative f_p'(lambda; Sigma, Sigma_hat) = -p^{-1} tr(Sigma (Sigma_hat + lambda I_p)^{-2}). Using the uniform upper bound ||Sigma_p||_op <= C (noting that the lower bound on Sigma in Lemma 7.4 is unused here), apply Vitali's convergence theorem (Lemma 7.8 / Bai & Silverstein Lemma 2.14) to differentiate the almost-sure limit kappa(lambda), yielding p^{-1} tr(Sigma (Sigma_hat + lambda I_p)^{-2}) ->_{a.s.} -kappa'(lambda) = (v(-lambda) - lambda v'(-lambda)) / (gamma (lambda v(-lambda))^2). Combine with P1 (Eq. (14)), P2, and gamma_p -> gamma, and simplify algebraically to obtain Part 2's formula for R_lambda(H, alpha^2, gamma).",
+      "replaceable_local_techniques": [
+        "Real-variable convex-function derivative convergence (Griffiths' lemma): for every realization X, lambda |-> k_p(lambda, X) is convex and smooth on (0, infinity) (k_p''(lambda, X) = (2/p) tr(Sigma (Sigma_hat + lambda I_p)^{-3}) >= 0), and kappa is differentiable on (0, infinity); pointwise a.s. convergence on Q_{>0} immediately implies convergence of derivatives -k_p'(lambda, X) -> -kappa'(lambda) for all lambda > 0 on a single probability-1 event without complex analysis.",
+        "Cauchy's integral formula on a closed disk around lambda > 0 inside C \\ (-infinity, 0] in place of Vitali's theorem."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Drifting Optimal Parameter Convergence (lambda_p* -> lambda*)",
+      "paper_location": "Main text Section 2 Proof outline (p. 10) and Supplement Section 6.1 ('Second part: Convergence', p. 31)",
+      "description": "Deduce Part 1's almost-sure convergence along the drifting sequence lambda_p* = gamma_p alpha^{-2} -> lambda* = gamma alpha^{-2} by combining k_p(lambda*, X) ->_{a.s.} kappa(lambda*) with uniform equicontinuity (uniform Lipschitz continuity on a neighborhood [delta, infinity) of lambda* > 0 via |k_p'(lambda, X)| <= C / delta^2) to conclude k_p(lambda_p*, X) ->_{a.s.} kappa(lambda*), and substituting into Eq. (6) with gamma_p -> gamma to get r_{lambda_p*}(X) ->_{a.s.} 1 + gamma kappa(lambda*) = 1 / (lambda* v(-lambda*)).",
+      "replaceable_local_techniques": [
+        "Direct resolvent identity: (Sigma_hat + lambda_p* I_p)^{-1} - (Sigma_hat + lambda* I_p)^{-1} = (lambda* - lambda_p*) (Sigma_hat + lambda_p* I_p)^{-1} (Sigma_hat + lambda* I_p)^{-1}, giving the direct deterministic bound |k_p(lambda_p*, X) - k_p(lambda*, X)| <= (C / (lambda_p* lambda*)) |lambda_p* - lambda*| -> 0.",
+        "Monotonicity sandwiching: since lambda |-> k_p(lambda, X) is nonincreasing on (0, infinity), sandwich k_p(lambda_p*, X) between k_p(lambda* + eps, X) and k_p(lambda* - eps, X) for arbitrary eps > 0 and let eps -> 0 using continuity of kappa."
+      ]
+    },
+    {
+      "pillar_id": "P5",
+      "name": "Asymptotic Optimality of lambda* = gamma alpha^{-2}",
+      "paper_location": "Supplement Section 6.1 ('Optimality of lambda*', pp. 31-32, Lemma 6.1)",
+      "description": "Prove that lambda* = gamma alpha^{-2} minimizes R_lambda(H, alpha^2, gamma) over all lambda > 0. The paper observes that r_lambda(X) depends on (w, eps) only through first and second moments, hence coincides with the Gaussian linear model where lambda_p* = gamma_p alpha^{-2} is the finite-sample Bayes-optimal tuning parameter minimizing r_lambda(X), and then passes to the limit p -> infinity via Lemma 6.1 (limit of minimizers of an equicontinuous converging family minimizes the limit function).",
+      "replaceable_local_techniques": [
+        "Direct finite-sample calculus/matrix optimality without Gaussian Bayes theory: differentiate Eq. (14) directly to obtain (d/dlambda) r_lambda(X) = (2 (lambda alpha^2 - gamma_p) / p) tr(Sigma (Sigma_hat + lambda I_p)^{-3} Sigma_hat), which has the sign of lambda - lambda_p* because Sigma >= 0 and (Sigma_hat + lambda I_p)^{-3} Sigma_hat >= 0, yielding r_{lambda_p*}(X) <= r_lambda(X) deterministically for all X and all lambda > 0.",
+        "Direct pointwise limit passage without Lemma 6.1 or equicontinuity: for each fixed lambda > 0, intersect the two probability-1 events {r_{lambda_p*}(X) -> R_{lambda*}} (from Part 1) and {r_lambda(X) -> R_lambda} (from Part 2) to pass r_{lambda_p*}(X) <= r_lambda(X) directly to R_{lambda*} <= R_lambda.",
+        "Direct analytic differentiation of R_lambda(H, alpha^2, gamma) via (d/dlambda) R_lambda = (lambda alpha^2 - gamma) (-2 kappa'(lambda) - lambda kappa''(lambda)) and proving -2 kappa'(lambda) - lambda kappa''(lambda) >= 0 (either via the Silverstein equation or by taking the limit of (2/p) tr(Sigma (Sigma_hat + lambda I_p)^{-3} Sigma_hat) >= 0)."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "Marchenko & Pastur (1967); Silverstein (1995); Bai & Silverstein (2010)",
+      "role_in_proof": "Almost-sure weak convergence of the sample covariance empirical spectral distribution F_{Sigma_hat} to the limiting ESD F (and companion ESD F_under of n^{-1} X X^T), almost-sure and in-expectation convergence of the Stieltjes transform m_{Sigma_hat}(z) -> m(z), and the companion relation gamma (m(z) + 1/z) = v(z) + 1/z (Main text Section 1.4, Eqs. (3)-(4)).",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Silverstein & Combettes (1992); Silverstein & Choi (1995)",
+      "role_in_proof": "Unique characterization of the companion Stieltjes transform v(z) via the Silverstein fixed-point equation -1/v(z) = z - gamma integral (t / (1 + t v(z))) dH(t) and its analytic/inversion properties (Supplement Section 5, Eqs. (12)-(13)).",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Ledoit & Peche (2011), Lemma 2 ('Eigenvectors of some large sample covariance matrix ensembles', Probab. Theory Related Fields 151:233-264)",
+      "role_in_proof": "Core random matrix result establishing p^{-1} tr(Sigma (Sigma_hat + lambda I_p)^{-1}) ->_{a.s.} kappa(lambda) = gamma^{-1} ((lambda v(-lambda))^{-1} - 1) under finite 12th moment of Z_{ij} and ||Sigma||_op <= C (Main text Eq. (5), Proof outline p. 10, Supplement Sections 6.1, 7.1.4, and 7.4).",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Vitali's convergence theorem (Bai & Silverstein (2010), Lemma 2.14; stated as Lemma 7.8 in Supplement Section 7.1.4)",
+      "role_in_proof": "Differentiation of uniformly bounded convergent sequences of analytic functions on a complex domain to obtain p^{-1} tr(Sigma (Sigma_hat + lambda I_p)^{-2}) = -f_p'(lambda; Sigma, Sigma_hat) ->_{a.s.} -kappa'(lambda) (Supplement Section 6.1 and Section 7.1.4).",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Classical Gaussian Bayesian optimality of ridge regression (cf. Hoerl & Kennard (1970); noted in Main text Section 1.1 p. 3 and Supplement Section 6.1 p. 31)",
+      "role_in_proof": "Used in Supplement Section 6.1 ('Optimality of lambda*') to identify lambda_p* = gamma_p alpha^{-2} as the finite-sample minimizer of r_lambda(X) by matching the first two moments of (w, eps) with a Gaussian linear model.",
+      "depth": "standard_classical_tool"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "Missing 1/lambda^2 factor in the equicontinuity bound (Supplement Section 6.1, p. 31): The paper writes |k_p'(lambda, X)| = |p^{-1} tr(Sigma (Sigma_hat + lambda I_p)^{-2})| <= |tr(Sigma)/p| <= K, omitting the 1/lambda^2 factor from ||(Sigma_hat + lambda I_p)^{-2}||_op <= 1/lambda^2. The bound is invalid for 0 < lambda < 1; the correct bound is |k_p'(lambda, X)| <= tr(Sigma) / (p lambda^2) <= C / lambda^2, which still yields uniform Lipschitz equicontinuity on [delta, infinity) for any delta > 0 (sufficient near lambda* > 0).",
+    "Invalid claim of equicontinuity on lambda >= 0, uncountable probability-1 intersection, and codomain typo in Lemma 6.1 (Supplement Section 6.1, pp. 31-32): On p. 32, the paper claims f_p(lambda) = r_{lambda, p}(X) is equicontinuous on lambda >= 0, which fails at/near lambda = 0 (r_0(X) is undefined when Sigma_hat is singular, e.g., p > n, and derivatives blow up as lambda -> 0+) and lacks a uniform Lipschitz constant as lambda -> infinity; equicontinuity holds only on compact subintervals [eps, M] subset (0, infinity). Moreover, fixing X on 'the event having probability one where r_{lambda, p}(X) -> R_lambda' implicitly intersects uncountably many lambda-dependent a.s. events without passing through a countable dense subset (though for optimality, Lemma 6.1 is unnecessary since for each fixed lambda > 0 intersecting just the two a.s. events at lambda_p* and lambda suffices). Lemma 6.1 (p. 31) also mistypes the codomain as f_n(x) : I -> I instead of f_n : I -> R.",
+    "Vitali domain/uniformity gaps and sketched extension to negative reals (Supplement Section 7.1.4 pp. 41-42 and Section 7.4 p. 46, invoked in Section 6.1): Lemma 7.4 claims |f_p(lambda; Sigma, Sigma_hat_c)| <= ||Sigma||_2 / lambda <= B / lambda on the entire slit plane S = C \\ (-infinity, 0], which is invalid for complex lambda (B/lambda is complex and ||(Sigma_hat + lambda I_p)^{-1}||_op <= 1 / dist(-lambda, [0, infinity)) is unbounded near (-infinity, 0]). Vitali's theorem must be applied on subdomains bounded away from (-infinity, 0] (e.g., {Re(lambda) > delta}), on a single probability-1 event obtained by intersecting over a countable subset with an accumulation point. Similarly, Section 7.4 sketches the extension of Ledoit & Peche (2011) Lemma 2 from z in C^+ to real z < 0 only as 'by standard arguments'. On p. 41, a wording slip states f_p is analytic with derivative kappa'(lambda) (referring to the limit kappa rather than f_p).",
+    "Missing factor of n/p = gamma_p^{-1} in Main Text Proof outline of Eq. (6) (Main text Section 2, p. 10): Line 3 of the displayed equation writes 1 + lambda_p^{*2} alpha^2 n tr(Sigma (X^T X + lambda_p* n I_p)^{-2}) + ..., whereas the correct coefficient (derived properly in Supplement Section 6.1, p. 30) is (lambda_p* n)^2 (alpha^2 / p) = lambda_p^{*2} alpha^2 n^2 / p.",
+    "Argument sign typo in kappa during risk assembly (Supplement Section 6.1, p. 31): Under 'Simplified expression for R_lambda', the first line writes R_lambda = 1 + gamma kappa(-lambda) + (lambda alpha^2 - gamma) lambda [-kappa'(-lambda)] instead of kappa(lambda) and -kappa'(lambda) (the next equality substitutes the correct formulas for kappa(lambda) and -kappa'(lambda)).",
+    "Minor implicit assumptions and notation slips: (i) alpha^2 > 0 is needed for lambda_p* = gamma_p alpha^{-2} and lambda* = gamma alpha^{-2} to be defined, but not explicitly written in Assumption B or Theorem 2.1; (ii) independence of w and X (or conditional mean/covariance of w given X and conditional independence of w, eps given X) is used in Section 6.1 but omitted from the formal wording of Assumption B; (iii) Section 7.4 remarks that Ledoit-Peche requires a 12th moment on Sigma^{-1/2} x_i even though Theorem 2.1 allows singular PSD Sigma (putting the 12th moment directly on Z_{ij} in X = Z Sigma^{1/2}); (iv) Section 6.1 p. 30 writes lambda* = gamma_p alpha^{-2} instead of lambda_p* = gamma_p alpha^{-2}; (v) Section 1.4 p. 8 writes m'(z) = integral dG(l)/(l-z)^2 using G instead of F."
+  ]
+}

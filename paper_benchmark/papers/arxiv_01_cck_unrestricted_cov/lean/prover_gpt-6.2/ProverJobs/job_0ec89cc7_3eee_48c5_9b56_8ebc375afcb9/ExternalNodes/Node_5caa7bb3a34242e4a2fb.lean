@@ -1,0 +1,5 @@
+import Lean
+import ProverJobs.job_0ec89cc7_3eee_48c5_9b56_8ebc375afcb9.PaperProofInterfaces.Result_r1_e2bcd504702d4abe9d1a578e472f86e4
+
+namespace PaperProofTasks.job_0ec89cc7_3eee_48c5_9b56_8ebc375afcb9
+

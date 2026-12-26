@@ -1,0 +1,149 @@
+{
+  "paper_id": "arxiv05",
+  "paper_label": "arXiv 05",
+  "target_theorem": "Theorem 3.1",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 3,
+    "lines_per_min": 41.6
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 8268,
+    "custom_axiom_count": 3,
+    "custom_axioms_transitive_closure": [
+      "ext_lemma_d_1_adapting_bai_and_silverstein_spectral_6515c10a",
+      "ext_yin_and_zhou_theorem_2_3_gaussian_identity_6515c10a (child Subtask_ref)",
+      "ext_marcenko_pastur_theorem_gaussian_sample_6515c10a (child Subtask_ref)"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Samriddha Lahiry, Rajarshi Mukherjee, and Pragya Sur (2026), Theorem 3.1 (Asymptotic normality of the sample-split plug-in estimator for the global mediation effect in high-dimensional linear mediation models)",
+    "candidate_id": "cand_A",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Strict positivity `0 < sigmaSq` (remarked before Theorem 3.1 and in Appendix A.2) is not stated as an explicit conjunct in `Theorem_3_1`, matching the paper's boxed theorem statement; nonnegativity `0 ≤ 2 * sigmaSq` is genuinely proved via `V₁, V₂, V₃ : NNReal` and `hVarSum`, so `(2 * sigmaSq).toNNReal` is exact without truncation.",
+          "evidence": "Main.lean:71-75, Main.lean:1141, Main.lean:1437-1453"
+        },
+        {
+          "summary": "`Array.hatThetaM` directly uses the residualized partial-ridge formula `(Maᵀ * Pperp * Ma + lambda1 • 1)⁻¹ *ᵥ ((Maᵀ * Pperp) *ᵥ Ya)` from eq. (3.1) rather than re-deriving the block Schur-complement equivalence from `E_2 (X_aᵀ X_a + λ_1 I_22)⁻¹ X_aᵀ Y_a`, mirroring the paper's own starting point in Lemma 3.1.",
+          "evidence": "Base.lean:97-108, Main.lean:1529-1538"
+        },
+        {
+          "summary": "Standing assumptions of Assumption 1 (`hBmean`, `hBcov`, `hSigma`, `hSigmaLo`, `hSpectrum`, `htau`) and the equivalent total-sample aspect-ratio hypotheses (`hs1`, `hs2`, `hpRatio`, `hdRatio`) are carried faithfully in the signature but not invoked in the proof body once eqs. (2.3)–(2.4), `hBiid`, `htauLim`, `hc1`, and `hc2` are provided, mirroring Appendix B.1 (Benign Type-B).",
+          "evidence": "Main.lean:18-53"
+        },
+        {
+          "summary": "The whitened unit-variance setting `V = I_p` and `σ_D^2 = 1` from Remark 2.2 is made explicit in `hE` and `hD`, and even sample sizes `m = 2n` with `d + 1 < n` are indexed by `foldSize k := k + 2` (`sampleSize k := 2 * foldSize k`), covering all admissible even sample sizes.",
+          "evidence": "Base.lean:16-18, Main.lean:55-63"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or conclusion bypass: `hatThetaM`, `hatBetaA`, `hatGamma`, `finiteG2`, `finiteF1`, `biasFactor`, `f1`, `f2`, `g1`, `g2`, `resolventCoupling`, `h1`, and `variance` faithfully encode the paper's estimators and Marcenko-Pastur/resolvent formulas without embedding target limits or decompositions (Base.lean:66-143).",
+        "Non-vacuous hypotheses: all 30 hypotheses of `Theorem_3_1` (Main.lean:12-70) are jointly satisfiable (e.g., i.i.d. standard Gaussian design `B` with `Σ_B = I`, `d k = k / 2`, `p k = residSize k`, unit-norm orthogonal `betaA, thetaM`, `kappa = 1`).",
+        "Core model objects and assumptions (`hd`, `hc1`, `hc2`, `hmeas`, `hmodel`, `hBiid`, `hGram`, `htauLim`, `hRank`, `hE`, `hD`, `hInd`, `hbA`, `htM`, `hBetaLim`, `hThetaLim`, `hGammaLim`, `ha`, `hkappa`) are all actively used in the proof (Main.lean:77-1652). Unused hypotheses (`hs1`, `hs2`, `hpRatio`, `hdRatio`, `hBmean`, `hBcov`, `hSigma`, `hSigmaLo`, `hSpectrum`, `htau`) are benign Type-B standing or equivalent paper assumptions not needed in Appendix B.1."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ext_lemma_d_1_adapting_bai_and_silverstein_spectral_6515c10a",
+        "location": "ExternalNodes/Node_6515c10a3b2a6920f75d.lean:40",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Formalizes Lemma D.1 (adapted from Bai & Silverstein 2010, Lemma B.26) in three conjuncts: general `k ≥ 1` moment bound, `k = 4` operator-norm bound `C * q^2`, and a.s. convergence `q⁻¹ * (Xᵀ A X - Tr A) → 0`. All three conjuncts are mathematically sound across all edge cases (including `q = 0`, `k = 1`, non-symmetric `A`, and arbitrary cross-`q` coupling via Borel-Cantelli I); measurability and integrability are explicitly required in `standard` and `momentBound`. Only conjunct 2 (`.2.1`) is called, at `ProvedNodes/Node_1690177181_ef7b796f_a99a068e.lean:176`, with all preconditions verified."
+      },
+      {
+        "name": "ext_yin_and_zhou_theorem_2_3_gaussian_identity_6515c10a",
+        "location": "Subtask_1/ExternalNodes/Node_6515c10a3b2a6920f75d.lean:52",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Formalizes the Gaussian identity-covariance specialization of Yin & Zhou (2023) Theorem 2.3 at fixed real `z < 0` for the normalized Wishart matrix `S = (p / sqrt(p^2 + 2p)) * (n⁻¹ X Xᵀ)` and finite-`n` centering `q_k / z = -finiteF1(p_k, n_k, -z)`. All hypotheses (`n_k, p_k > 0`, `n_k → ∞`, `p_k / n_k → c > 0`, i.i.d. `N(0,1)` entries, weak convergence of `radialLaw`, unit vectors, resolvent norm and `|q_k| ≤ 1` bounds, Gram limits `r_{jl}`) are explicitly stated; the variance/covariance formulas match `h1(c, z)` with `h2 ≡ 0` (independently consistent with Haar `O(p)` Weingarten variance `-f1' - f1^2 = (κ f1)^4 h1(-κ, c)`), and Mathlib's `IsGaussian` accommodates degenerate 2D Gaussians as instantiated at `Subtask_1/Main.lean:212`."
+      },
+      {
+        "name": "ext_marcenko_pastur_theorem_gaussian_sample_6515c10a",
+        "location": "Subtask_2/ExternalNodes/Node_6515c10a3b2a6920f75d.lean:39",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Formalizes the classical Marcenko-Pastur a.s. ESD weak convergence and bounded-continuous trace limit for i.i.d. `N(0,1)` matrices `L_n ∈ ℝ^{n × P(n)}` with `P(n)/n → c > 0` (Couillet & Liao 2022 / Bai & Silverstein 2010). Sound without requiring independence across `n`, since Gaussian concentration + Mirsky/Hoffman-Wielandt gives `exp(-Ω(n P(n) ε^2)) = exp(-Ω(n^2 ε^2))` tails for singular-value Lipschitz functionals (e.g., resolvents `(x + κ)⁻¹`), yielding a.s. weak convergence via Borel-Cantelli I on a countable convergence-determining set. Invoked with all preconditions verified at `Subtask_2/ProvedNodes/Node_524271222_4044a28f_d99ecd6e.lean:254`."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Partial-ridge algebraic reduction (Lemma 3.1), symmetric idempotent orthonormal factorization, exact projected Wishart representation on R_{a,n}, OLS identity, 3-term decomposition Δ₁ + Δ₂ + Δ₃, and rank localization on R_n (ProvedNodes/Node_1328900879_9db3404a_e2b279d7.lean:16, ProvedNodes/Node_2854995070_79a90396_4b9d1e3e.lean:18, Main.lean:345, Main.lean:497-554, Main.lean:1471-1652).",
+        "P2: Full Lemma D.5 proof via right-orthogonal Gaussian invariance, measurable ordered eigenvalue diagonalization, Haar O(p) spectral decomposition law, exact Haar fourth-moment and diagonal quadratic variance formulas, Markov concentration, polarization, Marcenko-Pastur trace convergence, and differentiation under the integral for G_κ, G_κ², G_κ S G_κ (Subtask_2/Main.lean:12 and all 8 Subtask_2/ProvedNodes/*; plus Main.lean:414-449, Main.lean:936-960).",
+        "P3: Conditional Gaussianity of Δ₁ and variance convergence V₁ →_P V₄ via Lemma B.1 using Lemma D.1 fourth-moment bound and deterministic spectral norm bound (4κ)⁻¹, Lemma B.2 via fold-law transfer B_a =^d B_b, and Lemma B.3 via Lemma D.5 + Wishart transfer (ProvedNodes/Node_1690177181_ef7b796f_a99a068e.lean:18, ProvedNodes/Node_3773868143_050bc3c8_0af102f4.lean:17, ProvedNodes/Node_4672167_1d51c8d3_0d6c5c99.lean:16, Main.lean:693-778, Main.lean:1263-1437).",
+        "P4: Conditional Gaussianity of Δ₂ and Lemma B.4 variance convergence W₂ →_P W₄ via the 3-term quadratic expansion of ‖(I - κ G)θ_M‖² combined with Lemma D.5 and Assumptions 1 & 3 (Main.lean:872-942, Main.lean:1083-1141).",
+        "P5: Full Lemma D.2 and Lemma B.5 via Gaussian polar decomposition, radialLaw weak convergence to δ₁, existence/uniqueness/convergence of finite-n center f_{1,n}(κ) → f₁(κ, c), deterministic resolvent rescaling bound for a_p S_{0n} → S_{0n} at √p scale, Yin-Zhou Theorem 2.3 specialization, Slutsky's theorem proved from scratch, and rank-localized Wishart transfer with exact sign tracking (Subtask_1/Main.lean:11 and all 6 Subtask_1/ProvedNodes/*; ProvedNodes/Node_1690399380_c35ea60f_7adc1aa8.lean:16; ProvedNodes/Node_1692925321_e7dc8d24_76842e72.lean:18; Main.lean:579-637, Main.lean:788-817).",
+        "P6: Lemma D.6 proved from scratch via conditional characteristic functions, dominated convergence, and Lévy's continuity theorem; two sequential applications combining Δ₂ + Δ₃ and Δ₁ + (Δ₂ + Δ₃) at total-sample √m scale; exact assembly of 2σ² with proved nonnegativity (ProvedNodes/Node_1876729547_c489ffe3_3566f642.lean:17, Main.lean:1143-1152, Main.lean:1439-1453)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Identifies the Marcenko-Pastur Stieltjes integral `WishartD5.f1 kappa c` with the closed-form algebraic formula `Mediation31.f1 kappa c` by comparing the limits from Subtask 1 (Lemma D.2) and Subtask 2 (Lemma D.5) on the same Wishart sequence, avoiding direct contour/density integration.",
+          "evidence": "ProvedNodes/Node_1958964521_325499f5_49111d29.lean:21-147"
+        },
+        {
+          "summary": "Replaces stochastic `O_p(1)` operator-norm bounds with deterministic spectral inequalities `‖(a_p S_0 + κ I)⁻¹ - (S_0 + κ I)⁻¹‖ ≤ (1 - a_p) κ⁻¹` and `‖G S G‖ ≤ (4κ)⁻¹`.",
+          "evidence": "Subtask_1/ProvedNodes/Node_2893922182_d64c1da2_74bc69ef.lean:15-211, ProvedNodes/Node_3773868143_050bc3c8_0af102f4.lean:17-132"
+        },
+        {
+          "summary": "Proves Lemma D.6 directly via 1D iterated conditional characteristic functions and Lévy's continuity theorem rather than coupling an auxiliary standard normal variable `ξ` and applying 2D characteristic functions.",
+          "evidence": "ProvedNodes/Node_1876729547_c489ffe3_3566f642.lean:17-211"
+        },
+        {
+          "summary": "Works directly at the total-sample `√m = √(2n)` normalization inside `Δ₁, Δ₂, Δ₃` (carrying the factor of 2 in `V₁, V₂, V₃`) rather than proving the `√n`-normalized limit first and rescaling by `√2` at the end.",
+          "evidence": "Main.lean:573-1453"
+        },
+        {
+          "summary": "States Yin & Zhou Theorem 2.3 directly in its Gaussian identity-covariance specialization at real `z < 0` (where `h_2 ≡ 0`) while proving all surrounding Lemma D.2 steps (polar law, radial limit, finite-n root stability, resolvent rescaling, and Slutsky rescaling) in Lean.",
+          "evidence": "Subtask_1/ExternalNodes/Node_6515c10a3b2a6920f75d.lean:52-99, Subtask_1/Main.lean:11-413"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Notation collision for `c_1` and `c_{1,n}` (overloaded between residual aspect ratio and bias-correction factor)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unstated rescaling for `σ_D^2 ≠ 1` between Assumption 2 and Remark 2.2 / formula (3.8)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unverified denominator nonvanishing and nonnegativity of variance components in Appendix A.2 (nonnegativity of all three variance components V_4, W_4, V is proved via probabilistic limit nonnegativity rather than Appendix A.2's unproved algebraic claims, while strict positivity σ^2 > 0 is omitted from the target display)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Missing existence, uniqueness, and convergence proof for `f_{1,n}(κ_1)` inside Appendix D",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Informal conditional application of Lemma D.1, missing operator-norm scaling, and omitted `n⁻¹ Tr(K) = O_p(1)` check in Lemmas B.1–B.2",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Informal rank-event omission in Appendix B.1.1, silent minus-sign drop in Lemma B.5, and implicit fold-symmetry transfer from `B_a` to `B_b`",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing underline on companion Stieltjes transform `m̄(z)` in Lemma D.2's derivation of `h_2(z) = 0`",
+          "handling": "swallowed_by_axiom"
+        }
+      ]
+    },
+    "concise_verdict": "Candidate `cand_A` delivers a faithful, mathematically true, non-vacuous Lean 4 formalization of Lahiry, Mukherjee, and Sur's Theorem 3.1 with zero `sorry` and three mathematically sound external axioms corresponding precisely to the paper's cited external results (Bai-Silverstein Lemma B.26, Marcenko-Pastur ESD convergence, and the Gaussian specialization of Yin-Zhou Theorem 2.3). All six macro proof pillars—including the Haar-O(p) fourth-moment proof of Lemma D.5, Gaussian polar decomposition, rigorous finite-n centering existence/uniqueness/stability, projected Wishart localization, Lemma B.1 concentration, and characteristic-function conditional Gaussian assembly (Lemma D.6)—are genuinely verified in Lean while catching and fixing nearly all gaps and informalities in the paper's appendix."
+  }
+}

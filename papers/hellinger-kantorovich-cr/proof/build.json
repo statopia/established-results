@@ -1,0 +1,83 @@
+{
+  "cases": [
+    {
+      "key": "papers/hellinger-kantorovich-cr",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.Base",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ExternalNodes.Node_4e38c0b212aeaf238af1",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ExternalNodes.Node_9d5005413b8045f0a26f",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ExternalNodes.Node_f023a24134fb4bc6ac36",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.PaperProofInterfaces.Result_r1_b04fd81a8702430fb600617d702dabce",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.PaperProofInterfaces.Result_r1_c86f66d60bef4ad9ba0c7b2ac6772712",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.PaperProofInterfaces.Result_r1_ec6bad3cf3e848c797974a1074abbee8",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ProvedNodes",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ProvedNodes.Node_1638444651_2b8f45d4_7aeab4d5",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ProvedNodes.Node_194810808_d6fb0ceb_da5e51d6",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ProvedNodes.Node_2007864621_6c09a4c3_ca102128",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ProvedNodes.Node_2160375090_46f0bbdf_127d1d36",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ProvedNodes.Node_2303378080_414f70e9_5f915deb",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ProvedNodes.Node_2326654982_c143fc4b_f85c432a",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ProvedNodes.Node_2356397369_28c769bf_310d5f12",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ProvedNodes.Node_2948789917_664ec6b0_1f627ab7",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ProvedNodes.Node_3000259040_0a2c4364_b41cb920",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ProvedNodes.Node_3065197846_46deac9d_4343a7fc",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ProvedNodes.Node_3293065900_5c7c233a_e22d6a7b",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ProvedNodes.Node_38336818_89a5f57a_879d0999",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ProvedNodes.Node_3835759081_fbfd2a2e_c8a0fcfa",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ProvedNodes.Node_4227941651_ed91e409_155667cc",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ProvedNodes.Node_4253124687_717bb471_57166e25",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.ProvedNodes.Node_431060879_945edc77_23d7d5bd",
+        "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.Vocabulary",
+        "ProverJobs.job_paper_768a09fec23f4871b55eb8805e5502f9.Base",
+        "ProverJobs.job_paper_768a09fec23f4871b55eb8805e5502f9.ExternalNodes.Node_4e38c0b212aeaf238af1",
+        "ProverJobs.job_paper_768a09fec23f4871b55eb8805e5502f9.ProvedNodes",
+        "ProverJobs.job_paper_768a09fec23f4871b55eb8805e5502f9.ProvedNodes.Node_1370070023_0526ea1e_932ce5d3",
+        "ProverJobs.job_paper_768a09fec23f4871b55eb8805e5502f9.ProvedNodes.Node_1460871722_cf0134a2_934fb1c3",
+        "ProverJobs.job_paper_768a09fec23f4871b55eb8805e5502f9.ProvedNodes.Node_3324547149_1a15bbf9_4c9ffbd3",
+        "ProverJobs.job_paper_768a09fec23f4871b55eb8805e5502f9.ProvedNodes.Node_3577935253_6de0e841_aa50de22",
+        "ProverJobs.job_paper_768a09fec23f4871b55eb8805e5502f9.ProvedNodes.Node_3959721997_8d896a12_ab0e723d",
+        "ProverJobs.job_paper_768a09fec23f4871b55eb8805e5502f9.ProvedNodes.Node_4044857858_e31afbd8_a8f4e679",
+        "ProverJobs.job_paper_768a09fec23f4871b55eb8805e5502f9.Vocabulary",
+        "ProverJobs.job_paper_c3ab47a9c8b24320b4e5e42219b96daa.Base",
+        "ProverJobs.job_paper_c3ab47a9c8b24320b4e5e42219b96daa.ExternalNodes.Node_db4d645b77957b8d955d",
+        "ProverJobs.job_paper_c3ab47a9c8b24320b4e5e42219b96daa.ProvedNodes",
+        "ProverJobs.job_paper_c3ab47a9c8b24320b4e5e42219b96daa.ProvedNodes.Node_1626053625_13e370c7_328cb601",
+        "ProverJobs.job_paper_c3ab47a9c8b24320b4e5e42219b96daa.ProvedNodes.Node_2606866127_ca555b90_eaec4ff3",
+        "ProverJobs.job_paper_c3ab47a9c8b24320b4e5e42219b96daa.ProvedNodes.Node_2654249548_117a349e_45faea37",
+        "ProverJobs.job_paper_c3ab47a9c8b24320b4e5e42219b96daa.ProvedNodes.Node_3000388346_0f0f8d56_1729e353",
+        "ProverJobs.job_paper_c3ab47a9c8b24320b4e5e42219b96daa.ProvedNodes.Node_3024044276_008dceda_4de69889",
+        "ProverJobs.job_paper_c3ab47a9c8b24320b4e5e42219b96daa.ProvedNodes.Node_37516973_74343f63_2a1e1cb4",
+        "ProverJobs.job_paper_c3ab47a9c8b24320b4e5e42219b96daa.ProvedNodes.Node_719294368_1d6af315_f43a6208",
+        "ProverJobs.job_paper_c3ab47a9c8b24320b4e5e42219b96daa.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.PaperProofInterfaces.Result_r1_ec6bad3cf3e848c797974a1074abbee8",
+          "declaration": "PaperProofTasks.job_226f99d3_d205_4147_83fe_f52617aceafe.Statlib.Imported.Theorem_3_13",
+          "allowedAxioms": [
+            "PaperProofTasks.job_226f99d3_d205_4147_83fe_f52617aceafe.ext_proposition_2_6_4e38c0b2",
+            "PaperProofTasks.job_paper_c3ab47a9c8b24320b4e5e42219b96daa.ext_mollifier_convergence_at_lebesgue_points_leo17_db4d645b"
+          ]
+        },
+        {
+          "module": "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.PaperProofInterfaces.Result_r1_b04fd81a8702430fb600617d702dabce",
+          "declaration": "PaperProofTasks.job_paper_768a09fec23f4871b55eb8805e5502f9.Statlib.Imported.paper_768a09fec23f4871b55eb8805e5502f9",
+          "allowedAxioms": []
+        },
+        {
+          "module": "ProverJobs.job_226f99d3_d205_4147_83fe_f52617aceafe.PaperProofInterfaces.Result_r1_c86f66d60bef4ad9ba0c7b2ac6772712",
+          "declaration": "PaperProofTasks.job_paper_c3ab47a9c8b24320b4e5e42219b96daa.Statlib.Imported.paper_c3ab47a9c8b24320b4e5e42219b96daa",
+          "allowedAxioms": [
+            "PaperProofTasks.job_paper_c3ab47a9c8b24320b4e5e42219b96daa.ext_mollifier_convergence_at_lebesgue_points_leo17_db4d645b"
+          ]
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "modules": []
+  },
+  "leanVersion": "Lean (version 4.28.0-rc1, x86_64-unknown-linux-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+  "mathlibRevision": "5352afccd6866369be9de43f5b7ec47203555f44"
+}

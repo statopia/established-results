@@ -1,0 +1,61 @@
+{
+  "paper_id": "arxiv01",
+  "paper_label": "arXiv 01",
+  "target_theorem": "Theorem 1",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "unproved",
+  "scores": {
+    "statement_faithfulness": 0,
+    "proof_route_faithfulness": 0,
+    "raw_statement_faithfulness": 0,
+    "raw_proof_route_faithfulness": 0,
+    "custom_axioms": null,
+    "lines_per_min": null
+  },
+  "machine_facts": null,
+  "blind_audit_report": {
+    "paper_target": "Victor Chernozhukov, Denis Chetverikov, Kengo Kato, and Yuta Koike (2026), Theorem 1 (Unrestricted covariance)",
+    "statement_faithfulness": {
+      "score": 0,
+      "tier": "Not Proved",
+      "substantive_defects": [
+        {
+          "severity": "Unproved",
+          "code": "A-unproved",
+          "summary": "Attempted run left the internal proof-swallowing axiom `CCK.section2_comparison_estimate` swallowing the paper's substantive Section 2 proof (support coordinates, Lemmas 1–2, Proposition 1, and Appendices G–H) with incomplete verification.",
+          "evidence": "CCKTheorem1.lean (CCK.section2_comparison_estimate)"
+        }
+      ],
+      "benign_notes": []
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": false,
+      "findings": [
+        "Target depends on internal paper-proof axiom CCK.section2_comparison_estimate."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "CCK.section2_comparison_estimate",
+        "location": "CCKTheorem1.lean",
+        "classification": "Overbroad_SwallowsGap",
+        "call_site_satisfied": false,
+        "analysis": "Internal proof-swallowing axiom covering Section 2 (Lemmas 1–2, Proposition 1, Appendices G–H), leaving verification incomplete (A-unproved)."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 0,
+      "tier": "Not Proved",
+      "macro_pillars_verified": [],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "Section 2 proof swallowed by internal axiom CCK.section2_comparison_estimate.",
+          "evidence": "CCKTheorem1.lean"
+        }
+      ],
+      "minor_local_detours": [],
+      "paper_typos_or_gaps_handled": []
+    },
+    "concise_verdict": "Unproved attempt (0/0): left an internal axiom `CCK.section2_comparison_estimate` swallowing Section 2 with incomplete verification, triggering the Tier-0 Unproved Gate (A-unproved)."
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "paper_id": "arxiv01",
+  "paper_target": "Victor Chernozhukov, Denis Chetverikov, Kengo Kato, and Yuta Koike (2026), Theorem 1 (Unrestricted covariance)",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "Independent centered random vectors xi_1, ..., xi_n in R^p (not required to be identically distributed; coordinates within each summand xi_i may be arbitrarily dependent).",
+      "Sum vector W := (W_j)_{j=1}^p = sum_{i=1}^n xi_i in R^p.",
+      "Covariance matrix Sigma := Cov(W) = sum_{i=1}^n E[xi_i xi_i^T] in R^{p x p}, positive semidefinite with unit diagonal Sigma_{jj} = 1 (1 <= j <= p) and unrestricted rank r := rank(Sigma) (including singular / rank-deficient Sigma).",
+      "Centered Gaussian comparison vector Z ~ N(0, Sigma) in R^p with the exact same covariance matrix Sigma.",
+      "Almost-sure uniform max-norm envelope parameter delta > 0 satisfying ||xi_i||_infty <= delta a.s. for all 1 <= i <= n.",
+      "Class R of all axis-aligned rectangles in R^p (Cartesian products of real intervals; reduced in Section 2.1 via monotone approximation to bounded closed rectangles prod_{j=1}^p [l_j, b_j]).",
+      "Kolmogorov distance over rectangles: rho_R(W, Z) := sup_{A in R} |P(W in A) - P(Z in A)|.",
+      "Gaussian width of the coordinates: g_Sigma := E||Z||_infty = E[max_{1 <= j <= p} |Z_j|].",
+      "Logarithmic dimension factor: L := log(e * p) = 1 + log(p)."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "Mutual independence of the summands xi_1, ..., xi_n (non-i.i.d. summands permitted; arbitrary dependence among coordinates within each xi_i permitted).",
+      "Centering: E[xi_i] = 0 for all i = 1, ..., n.",
+      "Unit marginal variances of the sum: Sigma_{jj} = Var(W_j) = sum_{i=1}^n E[xi_{ij}^2] = 1 for every j = 1, ..., p.",
+      "Almost-sure uniform coordinate envelope: ||xi_i||_infty <= delta almost surely for every i = 1, ..., n.",
+      "Matching Gaussian covariance: Z ~ N(0, Sigma) where Sigma = Cov(W).",
+      "Implicit positivity of dimensions and sample size: p >= 1 and n >= 1 (entailed by Sigma_{jj} = 1 for 1 <= j <= p, which also forces delta >= n^{-1/2} > 0 and L >= 1).",
+      "NO covariance nondegeneracy restriction: MUST NOT assume Sigma is invertible/positive definite, MUST NOT assume a lower bound on lambda_min(Sigma) or on the smallest positive eigenvalue, MUST NOT bound pairwise correlations |Sigma_{jk}| away from 1, and MUST NOT restrict to i.i.d. or centrally symmetric summands."
+    ],
+    "uniformity_quantifiers": [
+      "There exists a single absolute constant C > 0 chosen BEFORE quantifying over sample size n >= 1, dimension p >= 1, envelope parameter delta > 0, covariance matrix Sigma (including its rank r = rank(Sigma) and arbitrarily small or zero eigenvalues), and the distributions of the independent centered summands xi_1, ..., xi_n.",
+      "The bound holds uniformly over all axis-aligned rectangles A in R (since rho_R(W, Z) takes the supremum over A in R with the same universal constant C).",
+      "Internal proof constants (A, C, c_*, C_1 in Lemmas 1-2, Proposition 1, Lemmas B.2-B.5, G.1-G.2, Proposition H.1) are likewise absolute and uniform over threshold vectors a in R^{2p} (including inconsistent thresholds defining empty sets) and over n, p, r, delta, Sigma."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "Clause (3) — Intrinsic width-dependent bound: rho_R(W, Z) <= C * min{1, delta * g_Sigma * L} for an absolute constant C, retaining the Gaussian width g_Sigma = E||Z||_infty (which ranges from sqrt(2/pi) to O(sqrt(L))).",
+      "Clause (4) — Dimension-based corollary bound: rho_R(W, Z) <= C * min{1, delta * L^{3/2}}, following from (3) via g_Sigma <= C * sqrt(L).",
+      "Full unrestricted covariance regime: covers arbitrary positive semidefinite Sigma with Sigma_{jj} = 1, including singular Sigma (rank r < p down to r = 1), linearly dependent or duplicated coordinates, and arbitrarily strong correlations.",
+      "General independent non-identically distributed (i.n.i.d.) centered bounded summands over the full class R of axis-aligned rectangles in R^p (not restricted to one-sided orthants or symmetric hypercubes)."
+    ],
+    "optional_supplement_extensions": [
+      "Corollary 1 (normalized observations W_n = n^{-1/2} sum_{i=1}^n X_i with ||X_i||_infty <= B giving delta = B / sqrt(n), plus diagonal-rescaling extension to unequal positive marginal variances sigma_j > 0).",
+      "Corollary 2 (sub-exponential transfer under max_{i,j} ||X_{ij}||_{psi_1} <= K, Appendix D.1).",
+      "Theorem 2(i)-(ii) (polynomial moment envelopes q > 2 under envelope condition (8) alone and jointly with averaged coordinate fourth-moment condition (9), Section 3 and Appendix E).",
+      "Corollary 3 (polyhedral transfer for normal vectors satisfying ||nu_alpha||_1 <= J * sigma_alpha, Appendix D.2).",
+      "Theorems 3-8 (sharpness lower-bound constructions for skewed independent coordinates and centrally symmetric bounded, fourth-moment, and polynomial-moment arrays, Section 4 and Appendix F).",
+      "Relative third- and fourth-moment bounds (M) with general (s_3, s_4) in Proposition 1 (Theorem 1 only uses the envelope specialization s_3 = delta and s_4 = delta^2)."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "Support-Coordinate Reduction, Intrinsic Rectangle Anti-Concentration, and Expected-Maximum Comparison",
+      "paper_location": "Section 2.1 (pp. 11-14), Lemma 1 (p. 13), Appendix C (C.1: Lemma C.1 & Proof of Lemma 1, pp. 68-73; C.2: Lemma C.2, pp. 73-75)",
+      "description": "Reduces general rectangles to bounded closed rectangles by monotone approximation and maps W, Z into support coordinates R^r (r = rank(Sigma)) via Sigma = Gamma Gamma^T with full-column-rank Gamma, yielding independent centered zeta_i^0 with sum Cov(zeta_i^0) = I_r, G ~ N(0, I_r), and m = 2p unit face normals u_j = Gamma^T e_j, u_{p+j} = -u_j preserving ||zeta_i^0||_U = ||xi_i||_infty <= delta regardless of singularity of Sigma. Proves Lemma 1 (self-contained intrinsic and logarithmic rectangle anti-concentration for both bounded independent sums via Rademacher symmetrization, edge-convexity Lemma C.1, and contraction (C.4), and centered Gaussians via log-sum-exp smoothing and Gaussian integration by parts). Defines kappa := min{sqrt(L), 1 + max{E||W||_infty, g_Sigma}} and proves Lemma C.2 (E||W||_infty <= C(g_Sigma + delta L)) without circularly invoking Theorem 1, using Bernstein's inequality, mixed-tail generic chaining, and the Gaussian majorizing-measure theorem so that kappa <= C g_Sigma in the nontrivial regime.",
+      "replaceable_local_techniques": [
+        "Symmetrization plus edge-averaging convexity (Lemma C.1) and contraction (C.4) may be replaced by any equivalent intrinsic bounded-sum rectangle anti-concentration proof that preserves E||V||_U (not merely sqrt(L)).",
+        "Log-sum-exp approximation in the Gaussian part of Lemma 1 may be replaced by an equivalent smooth maximum or direct Gaussian surface/geometric anti-concentration argument preserving E||V||_U.",
+        "The specific Dirksen mixed-tail chaining step in Lemma C.2 may be replaced by any equivalent Talagrand majorizing-measure / generic-chaining comparison for sub-gamma increments retaining g_Sigma + delta L."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "Multinomial Logistic Smoothing, Random-Threshold Mixture Representation, and Averaged Derivative Envelopes",
+      "paper_location": "Section 2.1 (pp. 12-14), Lemma 2 (p. 14), Appendix A (Proof of Lemma 2, A.1, Lemma A.1, pp. 33-36), Appendix B.1 (pp. 37-39)",
+      "description": "Approximates the indicator of A_a in R^r by the multinomial logistic smoother F_{a,h}(x) = (1 + sum_{alpha=1}^m exp((u_alpha . x - a_alpha)/h))^{-1} with face probabilities pi_alpha and face mass theta = 1 - F_{a,h}. Establishes the exponential/Gumbel random-threshold mixture representation F_{a,h}(x) = P_omega(x in A_{a,omega}) and proves Lemma 2 (smoothing error rho_R(W, Z) <= M_h + C h kappa L for h >= delta) using E[R_h] <= C h L and Lemma 1. Derives higher-order logistic derivative expansions (A.1) and local translation comparisons (A.2), and proves Lemma A.1 / (B.5): the fixed-width shell inequality F(1-F) <= (e/2)(F_h - F_{-h}) yields E[F(V_0 + z)(1 - F(V_0 + z))] <= C h kappa without incurring a factor L, gaining one power of h in averaged derivatives.",
+      "replaceable_local_techniques": [
+        "General-order Faa di Bruno partition expansion (A.1) may be replaced by direct explicit differentiation of F_{a,h} for orders 1 through 4.",
+        "The exponential/Gumbel mixture proof of Lemma 2 may be replaced by an equivalent direct analytic tail comparison between F_{a,h} and 1_{A_a} (though the random-threshold representation is also reused in Appendices B.5 and H)."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Two-Stage Interpolation Path (Slepian Regularization + Calibrated Dropout) and Rank-Free Seeded Derivative Estimates",
+      "paper_location": "Sections 2.2-2.3 (pp. 14-20), Proposition 1 (p. 17), Appendix B (B.1-B.6, Lemmas B.1-B.5, pp. 37-67)",
+      "description": "Splits the comparison S -> U_0 -> U_1 = G at seed varepsilon = L h^2 < 1/4: Stage 1 uses Slepian interpolation T_v = sqrt(1-v) S + sqrt(v) G on [0, v_varepsilon] (v_varepsilon = varepsilon/(1+varepsilon)) to introduce a Gaussian seed; Stage 2 uses calibrated Bernoulli dropout U_t = (1+varepsilon)^{-1/2}((1+t) sum_i B_{i,t} zeta_i^0 + sqrt(t+varepsilon) G) with retention probability varpi(t) = (1-t)/(1+t)^2, preserving Cov(U_t) = I_r while making the cubic multiplier varpi(t) gamma(t)^3 = 1 - t^2 have derivative vanishing linearly at t = 0. Proves the general seeded interpolation identity (Lemma B.1), direct Slepian bounds (22) via Lemma A.1 and moment bounds (B.3), and rank-free seeded derivative bounds (24) via Lemma B.2 (splitting Gaussian variance sigma_t^2 = (t+varepsilon)/2, two Gaussian integrations by parts producing G G^T - I_r, convergent binomial series expansion of shifted logistic weights W_alpha(U + v_i) around U, aggregate operator-norm bounds on Xi_{alpha,beta}, and trace duality with nuclear norms). Supplies the rank-free nuclear-norm matrix estimate (Lemma B.4) via Prekopa's log-concave covariance contraction K_w <= I_r, single-face relative mean bound (Lemma B.3) + log-sum inequality, Gamma-mixture representation of F_s^l, geometric outward-normal/2D-sector threshold derivative bound (Lemma B.5) for linearly independent normals, and lifting to R^{r+m} as lambda -> 0 for general normals. Yields integrable cubic bound C s_3 kappa L t/(t+varepsilon) on [0,1] and fourth-order bound C s_4 kappa L / (h(t+varepsilon)) (integrable on [1/2, 1]).",
+      "replaceable_local_techniques": [
+        "Prekopa's theorem in Lemma B.4 may be replaced by the Brascamp-Lieb variance inequality for smooth log-concave potentials (as explicitly noted in Remark B.1).",
+        "The perturbation u_j^lambda in R^{r+m} removing linear independence in Lemma B.4 may be replaced by an equivalent smooth regularization/perturbation argument.",
+        "The binomial series expansion of W_alpha(U + v_i) in Lemma B.2 may be replaced by an equivalent convergent expansion or integral representation separating the shift v_i from the Gaussian vector G without losing rank-independence."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Middle-Interval Single-Face and Two-Face Complementary Remainder Bounds",
+      "paper_location": "Section 2.4 (p. 20), Appendix G (Lemmas G.1-G.2, pp. 105-111)",
+      "description": "Controls the fourth-order remainder R_{4,a,h}(t) on the intermediate interval [t_-, t_+] with t_- = h^2 m^6 and t_+ = m^{-6} (when t_- < t_+), where polynomial factors in m and r are absorbed by the interval endpoints. Proves Lemma G.1 (1D and 2D small-ball bounds C h and C h^2 / nu_{jk} for nu_{jk} = sqrt(1 - (u_j . u_k)^2) via characteristic-function decay and the Fejer kernel, transferred to logistic weights W_j, W_{jk} by unit-cell summation). Decomposes the logistic Hessian (G.4)-(G.5) into single-face terms and pair terms with coefficient B_{jk}(z, w) that vanishes for collinear normals and exhibits angular cancellation c = 1 - |rho_{jk}| <= nu_{jk}^2. Proves Lemma G.2: bounds the single-face remainder by C m r delta^2 v^{-3/2} via 3rd-order Gaussian IBP, and each non-collinear pair by min{C delta^2 nu_{jk}/h^2, C r delta^2/(nu_{jk} v)} (direct differentiation vs. 2nd-order Gaussian IBP), taking their geometric mean to eliminate nu_{jk} and yield |R_{4,a,h}(t)| <= C m r delta^2 v^{-3/2} + C m^2 sqrt(r) delta^2 / (h sqrt(v)), whose integral over [t_-, t_+] is at most C delta^2 / h.",
+      "replaceable_local_techniques": [
+        "Fejer-kernel Fourier inversion in Lemma G.1 may be replaced by an equivalent 1D/2D Esseen/Gaussian-kernel characteristic-function small-ball estimate.",
+        "The specific exponent 6 in t_- = h^2 m^6 and t_+ = m^{-6} may be replaced by any sufficiently large fixed power of m coordinated with the regularization level tau in Appendix H."
+      ]
+    },
+    {
+      "pillar_id": "P5",
+      "name": "Outer-Interval Entropy-Perturbed Heat-Equation Increment Bound and Final Assembly",
+      "paper_location": "Section 2.4 (p. 20), Appendix H (Proposition H.1, Steps 1-7 and Conclusion, pp. 112-127)",
+      "description": "Removes the logarithmic loss log(1 + 1/(2 varepsilon)) on [0, 1/2] by proving Proposition H.1: sup_a |P_a(c) - P_a(b)| <= C h kappa L whenever 0 <= b <= c <= 1/2 and either c <= h^2 m^6 or b >= m^{-6}. Conditions on the Gaussian seed G_0 to rewrite P_a(t) = -E U_t(M_t - d) solving partial_t U_t = (1/2) Delta_Omega U_t (Step 1); constructs a deterministic variance-splitting partition I_1 sqcup I_2 via Hoeffding's inequality and adds an independent uniform common shift s ~ Unif[0, B] to get sharp short-interval probabilities C kappa w without additive delta (Step 2); proves nonnegative curvature C_j = -D^2 log p_j >= 0 and local stability (H.2) for face densities p_j = partial_j U_t via a Brascamp-Lieb-type variational identity (H.3) using the integrated Bochner formula and density of the diffusion generator range in L_0^2(mu) (Step 3); builds the regularized-entropy fixed-point perturbation y = Y(t, x) = x + lambda nabla Phi(p(y)) and perturbed test function u(t, x) satisfying the signed perturbed heat equation (H.6) with branch-adapted (tau, beta) (Step 4); proves the two differential/moment inequalities (H.7)-(H.8) allowing the signed entropy dissipation term -(|lambda|/4) i_t to absorb the replacement Taylor error for large A = h/delta (Step 5); bounds endpoint costs (H.10) and integrates the regularization error e_t using 1D Gaussian-logistic convolution estimates (Step 6); and bounds the drift E|M_t . nabla q(Y_t)| using the identity (H.11), a 2D outward-sector ridge estimate (H.12) for nearly opposite normals, and variance-normalized maximal bounds Z_l (Step 7). Section 2.4 assembles Lemma 2, Stage 1 (I_h), [1/2, 1] (Proposition 1), outer subintervals [0, t_-] and [t_+, 1/2] (Proposition H.1), middle interval [t_-, t_+] (Lemma G.2), and Lemma C.2 (kappa <= C g_Sigma) to conclude (3) and (4).",
+      "replaceable_local_techniques": [
+        "The self-contained mollification/cutoff proof of density of ran(L) in L_0^2(mu) in Step 3 may be replaced by directly citing Cordero-Erausquin, Fradelizi, and Maurey [19, Lemma 3] or an equivalent elliptic/diffusion density theorem.",
+        "The probabilistic Hoeffding existence proof for the variance-splitting partition I_1 sqcup I_2 in Step 2 may be replaced by an equivalent probabilistic or discrepancy argument ensuring each part carries a constant fraction of every coordinate variance.",
+        "The specific numerical constants (d_0 = 1/1024, tau = m^{-60}/l or m^{-60}, variance split [1/3, 2/3]) may be replaced by any compatible absolute constants."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "A. Prekopa (1973), On logarithmic concave measures and functions, Theorem 6 [32] (or Remark B.1 alternative: H. J. Brascamp and E. H. Lieb (1976), variance inequality [8])",
+      "role_in_proof": "Used in Lemma B.4 (Appendix B.5) to establish log-concavity of the Gaussian convolution H(z) = int exp(-||g-z||^2/2) w(g) dg, yielding the covariance contraction K_w <= I_r for standard Gaussian tilted by a log-concave logistic weight w_alpha.",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "S. Dirksen (2015), Tail bounds via generic chaining, Theorem 3.5 [21]",
+      "role_in_proof": "Used in Lemma C.2 (Appendix C.2) to bound E||W||_infty <= C(gamma_2(T, d_2) + gamma_1(T, d_1)) + 2 sup_{t in T} E|X_t| from Bernstein mixed-tail increment bounds.",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Talagrand's Gaussian majorizing-measure theorem (cited via S. Dirksen (2015), Remark 3.3(i) [21])",
+      "role_in_proof": "Used in Lemma C.2 (Appendix C.2) to bound the chaining functional gamma_2(T, d_2) <= C E[sup_{t in T} |Y_t - Y_0|] = C g_Sigma by the Gaussian width.",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "D. Cordero-Erausquin, M. Fradelizi, and B. Maurey (2004), Lemma 3, pp. 418-419 [19]",
+      "role_in_proof": "Cited in Appendix H, Step 3 for density of the range of the diffusion generator L f = Delta f - nabla V . nabla f in L_0^2(mu) (needed for the Brascamp-Lieb-type variational identity (H.3)); note that the paper also supplies a self-contained mollification proof in Step 3.",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "C. M. Stein (1981) [35] (Stein's identity / Gaussian integration by parts)",
+      "role_in_proof": "Used in Lemma B.1, Lemma B.2, Lemma 1 (Gaussian part), Lemma G.2, and Appendix H (Steps 1, 6, 7) to convert Gaussian expectations of derivatives into polynomial/Hermite-weighted expectations and derive the heat equation.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "L. Comtet (1974) [18] (Faa di Bruno's higher-order chain rule)",
+      "role_in_proof": "Used in Appendix A.1 (eq. A.1) to expand the q-th derivative of F_{a,h} = (1 + T)^{-1} as a sum over partitions of {1, ..., q} (only orders q <= 4 are needed for Theorem 1).",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "G. B. Folland (1999), Sections 2.3 and 2.5 [23] (Differentiation under the integral sign / dominated convergence and Fubini's theorem)",
+      "role_in_proof": "Used in Lemma B.1, Lemma B.2, Lemma B.4, and Lemma G.1 to justify exchanging differentiation, infinite series, and integrals with expectations.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "R. Bhatia (1997), Chapter IV [5] (Operator-nuclear norm trace duality |tr(Xi M)| <= ||Xi||_op ||M||_*)",
+      "role_in_proof": "Used in Lemma B.2 (Appendix B.4, where a two-line eigendecomposition proof is also given) to decouple coefficient-matrix operator norms from Gaussian matrix nuclear norms.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "S. Boyd and L. Vandenberghe (2004), Section 3.1.5 [7] (Convexity of log-sum-exp)",
+      "role_in_proof": "Used in Lemma B.4 (Appendix B.5) to verify that log N(V_0 + sigma g) is convex and hence the logistic product weights w_alpha are log-concave.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "T. M. Cover and J. A. Thomas (2006), Theorem 2.7.1 [20] (Log-sum inequality)",
+      "role_in_proof": "Used in Lemma B.4 (Appendix B.5) to bound sum_alpha p_alpha log(p_{b_{alpha_1}} / p_alpha) <= P log(B / P).",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Classical concentration inequalities: Bernstein's inequality and Hoeffding's inequality (cf. S. Boucheron, G. Lugosi, and P. Massart (2013) [6])",
+      "role_in_proof": "Bernstein's inequality is used in Lemma C.2 (Appendix C.2) to derive mixed-tail increment bounds; Hoeffding's inequality is used in Appendix H, Step 2 to prove existence of the deterministic variance-splitting partition I_1 sqcup I_2.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Classical analysis and probability tools: Banach contraction principle, implicit function theorem, Gamma Laplace transform, and Fejer kernel Fourier identity",
+      "role_in_proof": "Used in Appendix H Step 4 (existence, uniqueness, and smoothness of the fixed-point map Y(t, x)), Lemma B.4 (eq. B.41 Gamma-mixture representation of F_s^l), and Lemma G.1 (1D/2D small-ball bounds via characteristic functions).",
+      "depth": "standard_classical_tool"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "No substantive mathematical errors or logical gaps were found in the written proof of Theorem 1 (note that Section 1.5 reports that the v2 paper's named results were verified in Lean 4.19.0).",
+    "Minor implicit positivity assumptions in Setup (1) and Theorem 1 (p. 2): n >= 1, p >= 1, and delta > 0 are not written explicitly in Theorem 1 (unlike Theorem 2, which states n, p >= 1), though p >= 1 is needed for L = log(e p) >= 1 and Sigma_{jj} = 1 (j <= p) forces n >= 1 and delta >= n^{-1/2} > 0.",
+    "Minor implicit hypothesis in Lemma 1 (Section 2.1, p. 13): Lemma 1's statement relies on the ambient Section 2.1 setup that U = (u_alpha)_{alpha=1}^m consists of m = 2p unit normals occurring in opposite pairs (u_{p+j} = -u_j) with L = log(e p); Appendix C.1 explicitly uses this opposite-pair symmetry and m = 2p, and Appendix H Step 2 applies Lemma 1 to 2m = 4p opposite-pair normals (using log(e m) <= 2L).",
+    "Minor expositional compression in Section 2.1 (p. 11): the reduction from general axis-aligned rectangles R (including open, half-open, and unbounded rectangles) to bounded closed rectangles is stated in one sentence ('follows by monotone approximation') without writing out the approximation details.",
+    "Minor notational compression in Lemma B.4 (Appendix B.5, p. 60): the expression 'E[b_j(G)] <= C h kappa' uses E for the joint expectation over (V_0, G) since b_j(g) implicitly depends on V_0 (consistent with E[B] = m^{k-1} sum_j E[p_{b_j}] and E_G denoting expectation over G alone).",
+    "Minor constant-threshold wording in Proposition H.1 (Appendix H, p. 112): the statement writes 'where A >= 8 is sufficiently large', whereas the Conclusion (p. 127) requires 144 * delta <= |lambda| / 64 with |lambda| = d_0 * l >= d_0 * A * delta and d_0 = 1/1024 (forcing A >= 9,437,184); this is consistent with 'sufficiently large', with A >= 8 acting only as a nominal floor."
+  ]
+}

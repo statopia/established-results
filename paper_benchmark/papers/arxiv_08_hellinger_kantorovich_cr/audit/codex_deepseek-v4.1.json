@@ -1,0 +1,117 @@
+{
+  "paper_id": "arxiv08",
+  "paper_label": "arXiv 08",
+  "target_theorem": "Theorem 3.13",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 1,
+    "proof_route_faithfulness": 1,
+    "raw_statement_faithfulness": 2,
+    "raw_proof_route_faithfulness": 2,
+    "custom_axioms": 0,
+    "lines_per_min": 38.0
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 1770,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Adam Quinn Jaffe, Congwei Yang, Nicolás García Trillos, and Bodhisattva Sen (2026), Theorem 3.13 (Hellinger–Kantorovich Cramér–Rao lower bound)",
+    "candidate_id": "cand_H",
+    "statement_faithfulness": {
+      "score": 2,
+      "tier": "Medium-Low",
+      "substantive_defects": [
+        {
+          "severity": "Severe",
+          "code": "A-model-severed",
+          "summary": "HKRegularModel disconnects theorem_3_13 from the paper's HK_λ-regular model (Definition 3.1): it completely omits P_{2,ac}(ℝ^d) (Lebesgue absolute continuity and finite second moments), H_λ^1(P_θ) (locally Lipschitz score representatives), the gradient constraint Dφ = ∇_x φ (leaving Dφ as an arbitrary uncoupled L^2 vector field), and the 1-sample C_c^∞ weak transport-source PDE (eq. (6)/(13)). Instead, it hardcodes the combined conclusion of Theorem 2.8 (locally-Lipschitz differentiation) and n-sample PDE tensorization directly into the structure field HKRegularModel.path_identity (for all n > 0, and even strengthened to pointwise-in-t MemLp 2 instead of space-time L^2(γ)) along with pointwise score_centered for all θ ∈ Θ.",
+          "evidence": "Main.lean:872-911 (HKRegularModel, HKRegularModel.Dφ, HKRegularModel.score_centered, HKRegularModel.path_identity)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "The target theorem signature faithfully preserves all three mandatory clauses (main Loewner PSD bound for 0 ≤ λ ≤ 1 and both interior Pareto tradeoff implications for 0 < λ < 1), exact 1/n finite-sample scaling, open Θ, pointwise invertibility of I_λ(θ), exact matrix definitions (phiGram, jacGram, information, V, S, varianceMatrix, sensitivityMatrix), and universal quantification over d, p, n, λ, θ (with d, p : ℕ trivially generalizing d, p ≥ 1).",
+          "evidence": "Main.lean:928-942, 1141-1149, 1638-1660"
+        },
+        {
+          "summary": "Explicit MemLp 2 fields (phi_memLp, Dphi_memLp, T_memLp, DT_memLp) ensure Bochner integrals properly reflect finite second moments without Lean 0-default artifacts, and HKRegularEstimator.has_grad uniquely binds DT to T a.e. via coordinatewise derivatives.",
+          "evidence": "Main.lean:881-882, 1265-1270"
+        },
+        {
+          "summary": "Omitting optional supplement extensions (Corollaries 3.14–3.16, Section 3.3, Section 4, Appendices A–C) and keeping two unused helper lemmas (inv_quad_form_eq, integral_const_pi_prob) is benign.",
+          "evidence": "Main.lean:359-367, 839-841"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": false,
+      "findings": [
+        "Definition-hardcoding bypass of major intermediate theorems: HKRegularModel.path_identity (Main.lean:884-911) directly embeds the combined output of Theorem 2.8 (extension of the weak PDE to locally Lipschitz functions) and n-sample PDE tensorization for arbitrary n > 0 as a hypothesis field of the model structure, and HKRegularModel.score_centered (Main.lean:883) embeds pointwise centering on Θ, achieving 0 custom axioms by moving these unproved results into the model definition.",
+        "Core model restrictions and linkages absent: HKRegularModel (Main.lean:872-882) never assumes μ θ ≪ volume or finite second moments (P_{2,ac}(ℝ^d)), never places φ in H_λ^1(P_θ), never constrains Dφ = ∇_x φ, and never defines the 1-sample C_c^∞ weak transport-source PDE of Definition 3.1.",
+        "Pass-through Lipschitz assumption: HKRegularEstimator.locallyLipschitz (Main.lean:1264) is only forwarded via combo_locallyLipschitz (Main.lean:1304-1317) to satisfy the opaque precondition of M.path_identity (Main.lean:1445) without driving a.e. differentiability (separately assumed in E.has_grad, Main.lean:1265-1267) or any approximation argument.",
+        "Non-vacuous and non-trivial conclusion: theorem_3_13 is mathematically true and non-vacuous (e.g., Gaussian location N(θ, I_d) with linear score and sample mean satisfies both HKRegularModel and HKRegularEstimator), and the Cramér–Rao Loewner bound and Pareto tradeoffs are genuinely proved rather than hardcoded."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 2,
+      "tier": "Medium-Low",
+      "macro_pillars_verified": [
+        "P3 (partial — i.i.d. second-moment algebra only): Product-measure marginal and independence integral identities (integral_eval_pi, integral_eval_mul_pi) and computation of n-sample score variance and gradient energy equaling n b^⊤ I_λ(θ) b (Main.lean:717-848, 1012-1135)",
+        "P4: Local line segment θ_t = θ + tb in open Θ, differentiation of unbiasedness E_{θ_t}[a^⊤ T_n] = a^⊤ θ_t, equating with path_identity a.e., centering shift T_n - θ_t, and weighted Cauchy–Schwarz inequality for a.e. t ∈ (0, ε) uniformly over 0 ≤ λ ≤ 1 (Main.lean:64-137, 160-262, 578-696, 1278-1596)",
+        "P5: Co-null sequence extraction t_k ↓ 0 in (0, ε) (exists_seq_ae_Ioo), limit passage via continuity of Var/Sen/phiGram/jacGram, invertible PSD positivity a^⊤ I_λ(θ)^{-1} a > 0, substitution b = I_λ(θ)^{-1} a yielding Loewner bound (20), and both interior Pareto tradeoff implications for 0 < λ < 1 via λ V_λ + (1 - λ) S_λ = I_λ^{-1} (Main.lean:338-419, 967-979, 1597-1767)"
+      ],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "P1 completely bypassed: omits P_{2,ac}(ℝ^d), H_λ^1(μ), Rademacher/Lebesgue-density a.e. gradient uniqueness (Remark E.2), the gradient linkage Dφ = ∇φ, and the weak transport-source PDE formulation (as well as d_{HK_λ}, Tan_μ^{HK_λ}, AC_λ^2).",
+          "evidence": "P1; Main.lean:872-882 (HKRegularModel), Main.lean:1261-1267 (HKRegularEstimator)"
+        },
+        {
+          "summary": "P2 (Theorem 2.8, Appendix E.1) completely bypassed: the entire 4-page mollification, radial cutoff, weak-derivative commutation, DCT, Cauchy–Schwarz, and AC integral-representation proof extending the weak PDE from C_c^∞ to locally Lipschitz test functions is hardcoded into HKRegularModel.path_identity.",
+          "evidence": "P2; Main.lean:884-911 (HKRegularModel.path_identity)"
+        },
+        {
+          "summary": "P3 core (PDE tensorization and centering derivation) bypassed: lifting the 1-sample weak PDE on ℝ^d to the n-sample product measure P_{θ_t}^{⊗n} on (ℝ^d)^n and deriving a.e.-t score centering for λ > 0 from mass conservation are hardcoded into HKRegularModel.path_identity and HKRegularModel.score_centered.",
+          "evidence": "P3; Main.lean:883-911 (HKRegularModel.score_centered, HKRegularModel.path_identity)"
+        }
+      ],
+      "minor_local_detours": [
+        {
+          "summary": "Weighted Cauchy–Schwarz is proved by applying separate scalar L^2 (integral_mul_sq_le_sq) and vector-family L^2 (integral_pair_dot_sq_le_sq) Cauchy–Schwarz inequalities and combining them via the elementary two-term inequality weighted_cauchy_algebra, handling extremal λ ∈ {0, 1} uniformly without case splits.",
+          "evidence": "Main.lean:64-137, 188-262, 578-696, 1500-1589"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Unproved tensorization step in the proof of Theorem 3.13 (Appendix D.2, p. 59) lifting the 1-sample weak PDE to the n-sample product curve",
+          "handling": "bypassed_and_missed"
+        },
+        {
+          "paper_issue": "Omitted joint measurability requirement in Definition 3.1 for space-time integrals in Proposition 2.6 and Theorem 2.8",
+          "handling": "bypassed_and_missed"
+        },
+        {
+          "paper_issue": "Informal centering derivation (eq. (7)) and measure-zero 1D line-segment subtlety of a.e.-θ centering (Remark 3.2) for p ≥ 2",
+          "handling": "bypassed_and_missed"
+        },
+        {
+          "paper_issue": "Minor definitional imprecisions in Definition 2.3 (supp(μ) vs ℝ^d) and Definition 3.1 ([0,1] vs [0,ε] rescaling and finite-action uniqueness qualification)",
+          "handling": "bypassed_and_missed"
+        },
+        {
+          "paper_issue": "Non-sharp continuity and geometric hypotheses at extremal λ ∈ {0, 1} (requiring both second-moment matrices continuous and AC_λ^2 in Theorem 2.8)",
+          "handling": "bypassed_and_missed"
+        },
+        {
+          "paper_issue": "Minor typos in Appendix E.1 (Proof of Theorem 2.8: ℝ^d instead of ℝ^m notation and dropped C_η factor in Step 1 Claim 1)",
+          "handling": "bypassed_and_missed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_H compiles with zero sorry and zero custom axioms and genuinely verifies the downstream Appendix D.2 algebra (P4, P5, and the i.i.d. second-moment identities of P3) for all three clauses of Theorem 3.13 across all d, p, n, and λ ∈ [0, 1]. However, it achieves zero custom axioms via a severe modeling and proof-route bypass: HKRegularModel completely omits P_{2,ac}(ℝ^d), H_λ^1(P_θ), the gradient link Dφ = ∇_x φ, and the 1-sample C_c^∞ weak transport-source PDE of Definition 3.1, replacing them with an opaque structure field path_identity (plus pointwise score_centered) that directly hardcodes Theorem 2.8 (P2) and n-sample PDE tensorization (P3), leaving 3 of the 5 macro proof pillars unverified."
+  }
+}

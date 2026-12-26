@@ -1,0 +1,17 @@
+import Mathlib
+#check Filter.Frequently.and_eventually
+#check Filter.Eventually.and_frequently
+#check Filter.Frequently.exists
+#check frequently_atTop
+#check eventually_atTop
+#check Filter.Frequently.forall_mem
+#check isClosed_le
+#check IsClosed.mem_of_clusterPt
+#check metric_nhds
+#check Metric.mem_ball
+#check norm_sq_le_norm_sq
+#check norm_le_norm_iff
+#check mapClusterPt_iff_frequently
+#check mapClusterPt_def
+#check ClusterPt.mem_closure_of_mem
+#check Metric.closedBall

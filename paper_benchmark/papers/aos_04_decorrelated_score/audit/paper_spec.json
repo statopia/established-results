@@ -1,0 +1,111 @@
+{
+  "paper_id": "aos04",
+  "paper_target": "Yang Ning and Han Liu (2017), Theorem 3.14",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "Correctly specified high-dimensional parametric model P = {P_beta : beta in Omega} for n i.i.d. multivariate observations U_1, ..., U_n, with d-dimensional parameter beta = (theta, gamma) partitioned into a univariate parameter of interest theta in R and a (d - 1)-dimensional nuisance parameter gamma in R^(d-1) (where dimension d may grow with n, including d >> n).",
+      "Null sparse parameter space Omega_0 = {(0, gamma) : ||gamma||_0 <= s*, for some s* << n}, representing true null parameters beta* = (0, gamma*) in Omega_0 under H_0 : theta* = 0, with joint probability law P_{beta*} and expectation E_{beta*}.",
+      "Empirical negative log-likelihood ell(theta, gamma) = (1/n) sum_{i=1}^n ell_i(theta, gamma) with ell_i(theta, gamma) = -log f(U_i; theta, gamma), gradient nabla ell(beta) = (nabla_theta ell(beta), nabla_gamma ell(beta)^T)^T, and Hessian nabla^2 ell(beta) partitioned into nabla^2_{theta,theta} ell(beta) in R, nabla^2_{theta,gamma} ell(beta) = (nabla^2_{gamma,theta} ell(beta))^T in R^(1 x (d-1)), and nabla^2_{gamma,gamma} ell(beta) in R^((d-1) x (d-1)).",
+      "Population Fisher information matrix I* = E_{beta*}(nabla^2 ell(0, gamma*)) (implicitly depending on beta* and symmetric), partitioned into I*_{theta,theta}, I*_{theta,gamma}, I*_{gamma,theta}, I*_{gamma,gamma}; population decorrelation vector w* = (I*_{gamma,gamma})^(-1) I*_{gamma,theta} in R^(d-1) (equivalently w*^T = I*_{theta,gamma} (I*_{gamma,gamma})^(-1)); projection vector v* = (1, -w*^T)^T in R^d; and partial Fisher information I*_{theta|gamma} = I*_{theta,theta} - I*_{theta,gamma} (I*_{gamma,gamma})^(-1) I*_{gamma,theta} = I*_{theta,theta} - w*^T I*_{gamma,theta} = v*^T I* v*.",
+      "Population decorrelated score function S(theta, gamma) = nabla_theta ell(theta, gamma) - w*^T nabla_gamma ell(theta, gamma), so that at beta* = (0, gamma*) one has S(beta*) = S(0, gamma*) = v*^T nabla ell(0, gamma*).",
+      "Estimators beta_hat = (theta_hat, gamma_hat) of beta* (motivated by penalized M-estimation (1.1), or constrained null estimation per Remark 2.3) and w_hat in R^(d-1) of w* (motivated by Dantzig-type (2.5) or penalized M-estimators (2.7)-(2.8)), treated abstractly in Theorem 3.14 via the uniform concentration events F_1^{beta*}, ..., F_5^{beta*}.",
+      "Estimated decorrelated score function evaluated at theta = 0: S_hat(0, gamma_hat) = nabla_theta ell(0, gamma_hat) - w_hat^T nabla_gamma ell(0, gamma_hat) (eq. 2.6), and estimated partial Fisher information I_hat_{theta|gamma} = nabla^2_{theta,theta} ell(beta_hat) - w_hat^T nabla^2_{gamma,theta} ell(beta_hat) (eq. 2.9).",
+      "Decorrelated score test statistic U_hat_n = n^(1/2) S_hat(0, gamma_hat) I_hat_{theta|gamma}^(-1/2) (eq. 3.5), standard normal CDF Phi(t) = int_{-infty}^t (2 pi)^(-1/2) exp(-x^2/2) dx, and the intermediate oracle-standardized statistic U_n = n^(1/2) S_hat(0, gamma_hat) (I*_{theta|gamma})^(-1/2) used in Lemma A.1 and Appendix A.2."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "Deterministic nonnegative rate sequences eta_1(n), eta_2(n), eta_3(n), eta_4(n), eta_5(n) -> 0 as n -> infty (independent of beta* in Omega_0).",
+      "Assumption 3.9 (Uniform Estimation Error Bound): lim_{n->infty} inf_{beta* in Omega_0} P_{beta*}(F_1^{beta*}) = 1 and lim_{n->infty} inf_{beta* in Omega_0} P_{beta*}(F_2^{beta*}) = 1, where F_1^{beta*} = {||gamma_hat - gamma*||_1 <= C_1 eta_1(n)} and F_2^{beta*} = {||w_hat - w*||_1 <= C_2 eta_2(n)}.",
+      "Assumption 3.10 (Uniform Noise Condition): lim_{n->infty} inf_{beta* in Omega_0} P_{beta*}(F_3^{beta*}) = 1, where F_3^{beta*} = {||nabla_gamma ell(0, gamma*)||_infty <= C_3 eta_3(n)}.",
+      "Assumption 3.11 (Uniform Stability Condition): lim_{n->infty} inf_{beta* in Omega_0} P_{beta*}(F_4^{beta*}) = 1, where F_4^{beta*} = {sup_{v in [0,1]} ||nabla^2_{theta,gamma} ell(0, gamma_v) - w_hat^T nabla^2_{gamma,gamma} ell(0, gamma_v)||_infty <= C_4 eta_4(n)} with gamma_v = v gamma* + (1 - v) gamma_hat for v in [0, 1].",
+      "Assumption 3.12 (Uniform CLT and Partial Information Bound): For v* = (1, -w*^T)^T, lim_{n->infty} sup_{beta* in Omega_0} sup_{t in R} |P_{beta*}(n^(1/2) v*^T nabla ell(beta*) / (v*^T I* v*)^(1/2) <= t) - Phi(t)| = 0, and C' <= I*_{theta|gamma} < infty for a constant C' > 0 (implicitly encoding the second Bartlett / information equality for the correctly specified log-likelihood).",
+      "Assumption 3.13 (Uniform Convergence of Hessian Matrix): lim_{n->infty} inf_{beta* in Omega_0} P_{beta*}(F_5^{beta*}) = 1, where F_5^{beta*} = {||nabla^2 ell(beta_hat) - I*||_max <= C_5 eta_5(n)}.",
+      "Theorem 3.14 rate-product conditions: sup_{beta* in Omega_0} ||w*||_1 eta_5(n) = o(1), sup_{beta* in Omega_0} eta_2(n) ||I*_{theta,gamma}||_infty = o(1), and n^(1/2) (eta_2(n) eta_3(n) + eta_1(n) eta_4(n)) = o(1) as n -> infty.",
+      "Implicit smoothness and symmetry conditions required by the proof: differentiability of gamma -> nabla_theta ell(0, gamma) - w_hat^T nabla_gamma ell(0, gamma) along the line segment {v gamma* + (1 - v) gamma_hat : v in [0,1]} with gradient nabla^2_{theta,gamma} ell(0, gamma) - w_hat^T nabla^2_{gamma,gamma} ell(0, gamma) (e.g., ell(0, .) is C^2), and symmetry of nabla^2 ell(beta_hat) and I* so that nabla^2_{gamma,theta} ell(beta_hat) = (nabla^2_{theta,gamma} ell(beta_hat))^T, I*_{gamma,theta} = (I*_{theta,gamma})^T, and v*^T I* v* = I*_{theta,theta} - w*^T I*_{gamma,theta} = I*_{theta|gamma}."
+    ],
+    "uniformity_quantifiers": [
+      "The deterministic rate sequences eta_1(n), ..., eta_5(n) must be fixed before quantifying over beta* in Omega_0 (Section 3.2 explicitly states they do not depend on beta*).",
+      "All generic constants C_1, ..., C_5 > 0 implicit in the <= C_k eta_k(n) (asymp / lesssim) bounds defining F_1^{beta*}, ..., F_5^{beta*} must be fixed uniformly before quantifying over n (including ambient dimension d_n and sparsity s*_n) and beta* in Omega_0.",
+      "The positive lower bound C' > 0 in Assumption 3.12 (I*_{theta|gamma} >= C') must be uniform over all beta* in Omega_0 and all n (chosen before quantifying over n and beta* in Omega_0), as both Lemma A.1 (bounding (I*_{theta|gamma})^(-1/2) <= (C')^(-1/2)) and Theorem 3.14 (ensuring I_hat_{theta|gamma} >= C'/2 on F^{beta*} for large n) depend on it.",
+      "In Assumptions 3.9, 3.10, 3.11, and 3.13, inf_{beta* in Omega_0} sits inside lim_{n->infty}: for every eps > 0 there exists N(eps) independent of beta* in Omega_0 such that P_{beta*}(F_k^{beta*}) >= 1 - eps for all n >= N(eps) and all beta* in Omega_0.",
+      "In the Theorem 3.14 rate-product conditions, sup_{beta* in Omega_0} sits inside o(1) as n -> infty, accounting for the implicit dependence of w* and I*_{theta,gamma} on beta*.",
+      "Both Assumption 3.12 and the conclusion (eq. 3.8) of Theorem 3.14 require doubly uniform convergence over beta* in Omega_0 and t in R: for every eps > 0 there exists N(eps) independent of both beta* in Omega_0 and t in R such that |P_{beta*}(U_hat_n <= t) - Phi(t)| < eps for all n >= N(eps), all beta* in Omega_0, and all t in R.",
+      "The proof is dimension-free (valid for triangular arrays with growing d = d_n >> n and s* = s*_n << n): no constant or threshold N(eps) may depend on d or s* except through eta_1(n), ..., eta_5(n) and the uniform assumptions."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "Single core conclusion of Theorem 3.14 (eq. 3.8): under Assumptions 3.9-3.13 and the rate-product conditions sup_{beta* in Omega_0} ||w*||_1 eta_5(n) = o(1), sup_{beta* in Omega_0} eta_2(n) ||I*_{theta,gamma}||_infty = o(1), and n^(1/2) (eta_2(n) eta_3(n) + eta_1(n) eta_4(n)) = o(1), the estimated decorrelated score test statistic U_hat_n = n^(1/2) S_hat(0, gamma_hat) I_hat_{theta|gamma}^(-1/2) satisfies lim_{n->infty} sup_{beta* in Omega_0} sup_{t in R} |P_{beta*}(U_hat_n <= t) - Phi(t)| = 0."
+    ],
+    "optional_supplement_extensions": [
+      "Remark 3.15 (uniform Type I error honesty of the two-sided score test T_n = 1(|U_hat_n| > Phi^(-1)(1 - alpha/2)) in eq. 3.7): lim_{n->infty} sup_{beta* in Omega_0} sup_{alpha in (0,1)} |P_{beta*}(T_n = 1) - alpha| = 0, and Remark 3.25 for the analogous one-sided test T'_n = 1(U_hat_n < -Phi^(-1)(1 - alpha)).",
+      "Remark 2.3 variant: plugging in the constrained null penalized M-estimator (0, gamma_hat_0) in place of the full-model estimator beta_hat = (theta_hat, gamma_hat).",
+      "Section 3.3 / Theorem 3.22 and Appendix A.3 / Lemma A.2: uniform weak convergence of U_hat_n under sparse local alternatives beta* in Omega_1(C_tilde, phi) with theta* = C_tilde n^(-phi) across the three regimes phi > 1/2, phi = 1/2, and phi < 1/2 (plus Remarks 3.23-3.26 on uniform asymptotic power).",
+      "Section 3.4 / Theorem 3.31: asymptotic normality and semiparametric efficiency of the one-step estimator theta_tilde (eq. 2.9) and optimality of the resulting confidence interval.",
+      "Sections 4-5 and Appendices B-C (e.g., Remark 4.6, Theorem 4.15, Theorems 5.3-5.5): model-specific verification of Assumptions 3.9-3.13 for high-dimensional linear models (known or unknown variance sigma^2) and generalized linear models.",
+      "Section 6 and Appendices D-F (Theorems 6.6, 6.15, 6.21): extensions to high-dimensional null hypotheses H_0^{d_0} via multiplier bootstrap, misspecified models (oracle parameter beta^o), and generalized score tests for non-likelihood loss functions."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "Mean-Value Score Expansion and Uniform Score Approximation",
+      "paper_location": "Appendix A.2 (Lemma A.1, eq. A.1) and Appendix G.1 (Proof of Lemma A.1, first part), mirroring Section 3.1 (Proof of Theorem 3.5, eq. 3.3)",
+      "description": "Expand S_hat(0, gamma_hat) = nabla_theta ell(0, gamma_hat) - w_hat^T nabla_gamma ell(0, gamma_hat) around gamma* via the Mean Value Theorem along gamma_v = v gamma* + (1 - v) gamma_hat (v in [0,1]) to decompose S_hat(0, gamma_hat) - S(beta*) = (w* - w_hat)^T nabla_gamma ell(beta*) + (nabla^2_{theta,gamma} ell(0, gamma_tilde) - w_hat^T nabla^2_{gamma,gamma} ell(0, gamma_tilde))(gamma_hat - gamma*). Bound both remainder terms via Holder's (ell_1-ell_infty) inequality on the intersection event F_1^{beta*} cap F_2^{beta*} cap F_3^{beta*} cap F_4^{beta*} by O(eta_2(n) eta_3(n) + eta_1(n) eta_4(n)), and apply a union bound over Assumptions 3.9-3.11 to establish eq. (A.1) uniformly over beta* in Omega_0.",
+      "replaceable_local_techniques": [
+        "Applying the 1D Mean Value Theorem directly to u -> S_hat(0, gamma* + u(gamma_hat - gamma*)) versus using the integral remainder form int_0^1 (nabla^2_{theta,gamma} ell(0, gamma_v) - w_hat^T nabla^2_{gamma,gamma} ell(0, gamma_v))(gamma_hat - gamma*) dv.",
+        "Explicit coordinatewise sum/triangle inequality bounding versus abstract ell_1-ell_infty Holder duality."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "Uniform Weak Convergence of Oracle-Standardized Score Statistic U_n",
+      "paper_location": "Appendix A.2 (Lemma A.1, eq. A.2) and Appendix G.1 (Proof of Lemma A.1, second part)",
+      "description": "Set U_n = n^(1/2) S_hat(0, gamma_hat) (I*_{theta|gamma})^(-1/2) and deterministic perturbation q(n) = C n^(1/2)(eta_2(n) eta_3(n) + eta_1(n) eta_4(n)) -> 0 (using the uniform lower bound I*_{theta|gamma} >= C' > 0 from Assumption 3.12). Split {U_n <= t} on the good event F^{beta*} = cap_{k=1}^4 F_k^{beta*} and its complement to sandwich P_{beta*}(U_n <= t) between P_{beta*}(n^(1/2) S(beta*) (I*_{theta|gamma})^(-1/2) <= t - q(n)) - P_{beta*}(F_bar^{beta*}) and P_{beta*}(n^(1/2) S(beta*) (I*_{theta|gamma})^(-1/2) <= t + q(n)) + P_{beta*}(F_bar^{beta*}). Combine Assumption 3.12 (Uniform CLT), the global Lipschitz bound |Phi(t +/- q(n)) - Phi(t)| <= (2 pi)^(-1/2) q(n), and sup_{beta* in Omega_0} P_{beta*}(F_bar^{beta*}) -> 0 to obtain lim_{n->infty} sup_{beta* in Omega_0} sup_{t in R} |P_{beta*}(U_n <= t) - Phi(t)| = 0.",
+      "replaceable_local_techniques": [
+        "Any equivalent uniform additive Slutsky lemma in Kolmogorov distance (e.g., using uniform continuity of Phi rather than the sharp (2 pi)^(-1/2) Lipschitz constant, or proving upper and lower bounds simultaneously via a general lemma for |P(X + Y <= t) - Phi(t)|)."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Uniform Consistency and Positive Lower Bound of Partial Information Estimator I_hat_{theta|gamma}",
+      "paper_location": "Appendix A.2 (Proof of Theorem 3.14, eq. A.3 and denominator bound on p. 37), extending Appendix A.1 (Proof of Corollary 3.7)",
+      "description": "On the high-probability event F^{beta*} = cap_{k=1}^5 F_k^{beta*} (specifically using F_2^{beta*} and F_5^{beta*} from Assumptions 3.9 and 3.13), decompose I_hat_{theta|gamma} - I*_{theta|gamma} = (nabla^2_{theta,theta} ell(beta_hat) - I*_{theta,theta}) + w*^T (I*_{gamma,theta} - nabla^2_{gamma,theta} ell(beta_hat)) + (w* - w_hat)^T nabla^2_{gamma,theta} ell(beta_hat) and apply triangle plus ell_1-ell_infty Holder inequalities to obtain |I_hat_{theta|gamma} - I*_{theta|gamma}| <= C (eta_5(n)(1 + ||w*||_1) + eta_2(n)(||I*_{theta,gamma}||_infty + eta_5(n))) = o(1) uniformly over beta* in Omega_0. Combine with I*_{theta|gamma} >= C' > 0 (Assumption 3.12) to deduce that for sufficiently large n (uniformly over beta* in Omega_0), on F^{beta*} one has I_hat_{theta|gamma} >= C'/2 > 0 and |1 - I_hat_{theta|gamma}^(-1/2) (I*_{theta|gamma})^(1/2)| = |I_hat_{theta|gamma} - I*_{theta|gamma}| / ((I_hat_{theta|gamma}^(1/2) + (I*_{theta|gamma})^(1/2)) I_hat_{theta|gamma}^(1/2)) <= C'' psi_n -> 0.",
+      "replaceable_local_techniques": [
+        "Alternative telescoping of I_hat_{theta|gamma} - I*_{theta|gamma} (e.g., adding and subtracting w_hat^T I*_{gamma,theta} instead of w*^T nabla^2_{gamma,theta} ell(beta_hat)).",
+        "Bounding |1 - I_hat_{theta|gamma}^(-1/2) (I*_{theta|gamma})^(1/2)| via the Mean Value Theorem on x -> x^(-1/2) over [C'/2, infty) or elementary inequalities for |1 - (1 + u)^(-1/2)| instead of rationalizing I_hat_{theta|gamma}^(1/2) - (I*_{theta|gamma})^(1/2)."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Uniform Multiplicative Perturbation (Uniform Slutsky Passage) from U_n to U_hat_n",
+      "paper_location": "Appendix A.2 (Proof of Theorem 3.14, eq. A.4 and final upper/lower bounds on pp. 36-37)",
+      "description": "Choose a deterministic positive sequence delta_n -> 0+ with psi_n / delta_n^2 -> 0 and decompose P_{beta*}(U_hat_n <= t) - Phi(t) = [P_{beta*}(U_hat_n <= t) - P_{beta*}(U_n <= t + delta_n)] + [P_{beta*}(U_n <= t + delta_n) - Phi(t + delta_n)] + [Phi(t + delta_n) - Phi(t)] = I_1 + I_2 + I_3 (and symmetrically with t - delta_n for the lower bound). Bound I_1 uniformly over t in R by restricting to F^{beta*} (paying P_{beta*}(F_bar^{beta*}) -> 0 uniformly), factoring U_hat_n - U_n = U_n (I_hat_{theta|gamma}^(-1/2) (I*_{theta|gamma})^(1/2) - 1) on F^{beta*}, and bounding P_{beta*}(|U_hat_n - U_n| >= delta_n, F^{beta*}) <= P_{beta*}(|U_n| >= delta_n^(-1)) + P_{beta*}(|1 - I_hat_{theta|gamma}^(-1/2) (I*_{theta|gamma})^(1/2)| >= delta_n^2, F^{beta*}); the first term vanishes uniformly via Lemma A.1 (P2) plus Gaussian tail decay P(|N| >= delta_n^(-1)) -> 0, and the second term is zero for sufficiently large n by P3. Bound I_2 uniformly by Lemma A.1 (P2) and I_3 by (2 pi)^(-1/2) delta_n -> 0, yielding both lim sup <= 0 and lim inf >= 0 for eq. (3.8).",
+      "replaceable_local_techniques": [
+        "Direct multiplicative scaling on F^{beta*} instead of additive shift +/- delta_n with truncation at delta_n^(-1): rewrite {U_hat_n <= t} = {U_n <= t (I_hat_{theta|gamma} / I*_{theta|gamma})^(1/2)} and use sup_{t in R} |Phi(c t) - Phi(t)| <= (|c - 1| / min(c, 1)) sup_{u >= 0} u phi(u) -> 0 as c -> 1 (avoiding Gaussian tail bounds altogether).",
+        "Using uniform tightness / continuity of Phi (or simple Chebyshev/tail limits P(|N| >= M) -> 0) instead of the explicit Mill's ratio upper bound 2 (2 pi)^(-1/2) delta_n exp(-1 / (2 delta_n^2))."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "Mean Value Theorem (real analysis)",
+      "role_in_proof": "Used in Lemma A.1 (Appendix G.1, mirroring Theorem 3.5) to expand S_hat(0, gamma_hat) around gamma* along the line segment gamma_v = v gamma* + (1 - v) gamma_hat.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Holder's inequality (ell_1-ell_infty duality)",
+      "role_in_proof": "Used in Lemma A.1 (Appendix G.1) and Theorem 3.14 (Appendix A.2, eq. A.3) to bound inner products |u^T v| <= ||u||_1 ||v||_infty.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Standard normal CDF Phi Lipschitz bound and Gaussian tail bound (Mill's ratio)",
+      "role_in_proof": "Used in Lemma A.1 (Appendix G.1) and Theorem 3.14 (Appendix A.2) to bound |Phi(t + h) - Phi(t)| <= (2 pi)^(-1/2) |h| and P(|N| >= delta_n^(-1)) <= 2 (2 pi)^(-1/2) delta_n exp(-1/(2 delta_n^2)) -> 0; no deep external literature is cited in the proof of Theorem 3.14.",
+      "depth": "standard_classical_tool"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "Gap in Appendix A.2 (Proof of Theorem 3.14, p. 36): after deriving |I_hat_{theta|gamma} - I*_{theta|gamma}| <= C(eta_5(n)(1 + ||w*||_1) + eta_2(n)(||I*_{theta,gamma}||_infty + eta_5(n))) in eq. (A.3), the paper defines psi_n = eta_5(n) sup_{beta* in Omega_0} ||w*||_1 + eta_2(n) sup_{beta* in Omega_0} ||I*_{theta,gamma}||_infty, erroneously dropping the eta_5(n) and eta_2(n) eta_5(n) terms. When w* = 0 and I*_{theta,gamma} = 0 on Omega_0 (e.g., orthogonal covariates), this gives psi_n = 0, violating |I_hat_{theta|gamma} - I*_{theta|gamma}| <= C psi_n and making delta_n = C psi_n^(1/2) = 0 so delta_n^(-1) is undefined. Replacing psi_n by eta_5(n)(1 + sup_{beta* in Omega_0} ||w*||_1) + eta_2(n)(sup_{beta* in Omega_0} ||I*_{theta,gamma}||_infty + eta_5(n)) (still o(1) since eta_2(n), eta_5(n) -> 0) and taking delta_n > 0 (e.g., max(C psi_n^(1/2), a_n) with a_n -> 0+) fixes this gap.",
+    "Gap in Appendix A.2 (Proof of Theorem 3.14, eq. A.4 and p. 37): the paper writes U_hat_n - U_n = U_n(I_hat_{theta|gamma}^(-1/2) (I*_{theta|gamma})^(1/2) - 1) unconditionally without first restricting to the good event F^{beta*} where I_hat_{theta|gamma} >= C'/2 > 0 (outside F^{beta*}, I_hat_{theta|gamma} need not be positive), and then claims P_{beta*}(|1 - I_hat_{theta|gamma}^(-1/2) (I*_{theta|gamma})^(1/2)| >= delta_n^2) = 0 for sufficiently large n. In truth, the bound |1 - I_hat_{theta|gamma}^(-1/2) (I*_{theta|gamma})^(1/2)| <= C'' psi_n < delta_n^2 only holds on F^{beta*}, so the probability is bounded by P_{beta*}(F_bar^{beta*}) -> 0 uniformly over beta* in Omega_0 rather than being identically 0 for finite n.",
+    "Notation/quantifier error in Appendix A.2 (Proof of Theorem 3.14, p. 37): when bounding the first term of eq. (A.4), the paper takes sup_{delta_n in R} inside lim sup_{n->infty} sup_{beta* in Omega_0} P_{beta*}(|U_n| >= delta_n^(-1)) <= 0. Since delta_n is a fixed deterministic sequence tending to 0+, taking sup_{delta_n in R} is invalid (delta_n = 0 is undefined and delta_n < 0 yields probability 1); the supremum over delta_n should simply be omitted.",
+    "Implicit uniformity and regularity gaps in Section 3.2 (Assumptions 3.9-3.13): (i) Assumption 3.12 states C' <= I*_{theta|gamma} < infty without explicitly stating inf_{beta* in Omega_0} I*_{theta|gamma} >= C' uniformly in beta* and n (and similarly the hidden constants in lesssim in F_1^{beta*}, ..., F_5^{beta*} must be uniform); (ii) differentiability of ell(0, .) needed for the Mean Value Theorem in Lemma A.1 and symmetry of nabla^2 ell / I* are used without being explicitly listed in Assumptions 3.9-3.13.",
+    "Minor cross-reference typos: (i) Section 3.2 (p. 13, paragraph before Theorem 3.14) says 'assume 3.1, 3.2, 3.3, 3.12 and 3.6 hold' where '3.12' should be '3.4'; (ii) Appendix A.2 (p. 36) says 'By assumptions in the corollary, psi_n = o(1)' where 'corollary' should be 'theorem'; (iii) Appendix G.1 (Proof of Lemma A.1, p. 57) cites 'Assumption 3.9-3.12' for inf_{beta* in Omega_0} P_{beta*}(cap_{i=1}^4 F_i^{beta*}) -> 1, whereas those four events come from Assumptions 3.9-3.11 (Assumption 3.12 is used subsequently for eq. A.2)."
+  ]
+}

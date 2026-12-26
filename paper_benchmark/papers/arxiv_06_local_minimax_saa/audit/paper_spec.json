@@ -1,0 +1,139 @@
+{
+  "paper_id": "arxiv06",
+  "paper_target": "Hanbo Yang and Ming Yuan (2026), Theorem 3.2 (Local asymptotic minimax regret)",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "Compact convex feasible set Ω ⊂ ℝ^d containing 0 (Section 2.1), with finite radius R_Ω := sup_{w ∈ Ω} ‖w‖_2 < ∞.",
+      "Support function f_*(z) := max_{w ∈ Ω} w⊤ z and optimal solution correspondence W_*(z) := arg max_{w ∈ Ω} w⊤ z for z ∈ ℝ^d.",
+      "A fixed Borel measurable maximizer selection w_* : ℝ^d → Ω satisfying w_*(z) ∈ W_*(z) for all z ∈ ℝ^d.",
+      "Linear optimization decision regret R_z(w) := f_*(z) - w⊤ z for true mean vector z ∈ ℝ^d and decision w ∈ Ω; under local alternative μ_{n,t} := μ + t / √n, R(w) denotes R_{μ_{n,t}}(w) = ℓ_n(t, w) = f_*(μ_{n,t}) - w⊤ μ_{n,t}.",
+      "Local support-function remainder r_μ(u) := f_*(μ + u) - f_*(μ) - w_*(μ)⊤ u (nonnegative, convex, r_μ(0) = 0).",
+      "Spectral-bounded symmetric positive definite covariance class C := {Γ = Γ⊤ ∈ ℝ^{d×d} : λ_min_bound I_d ⪯ Γ ⪯ λ_max_bound I_d} (denoted with underbar/overbar λ in the paper) for fixed constants 0 < λ_min_bound ≤ λ_max_bound < ∞.",
+      "Gaussian i.i.d. local sampling experiment x_1, ..., x_n ~ N(μ_{n,t}, Σ) (joint law P_{t,Σ}^{(n)} = N(μ + t / √n, Σ)^{⊗n} on (ℝ^d)^n), sample mean x̄ := (1/n) ∑_{i=1}^n x_i, and the sample-only SAA plug-in policy ŵ_SAA := w_*(x̄).",
+      "Local minimax regret R_{n,M}^Σ(μ) := inf_{ŵ} sup_{t ∈ B_2(M)} E_{μ_{n,t},Σ}[f_*(μ_{n,t}) - ŵ(x_1, ..., x_n)⊤ μ_{n,t}], where B_2(M) := {t ∈ ℝ^d : ‖t‖_2 ≤ M} and the infimum is over ALL Borel measurable policies ŵ : (ℝ^d)^n → Ω (must NOT be restricted to functions of x̄ or plug-in rules, and must NOT be hardcoded to the Bayes supremum).",
+      "Hierarchical local Gaussian shift model for each prior π ∈ P(B_2(M)) (Borel probability measures supported on B_2(M)): T ~ π, Z ~ N(0, Σ) independent of T, Y := T + Z (matching √n(x̄ - μ) in law), and posterior mean m_{π,Σ}(Y) := E_{π,Σ}[T | Y].",
+      "Support-function Hessian H_μ := ∇^2 f_*(μ) (genuinely the second derivative of f_* at μ, symmetric positive semidefinite by convexity) and quadratic Bayes minimax functional B_{M,Σ}(H_μ) := sup_{π ∈ P(B_2(M))} E_{π,Σ}[(T - m_{π,Σ}(Y))⊤ H_μ (T - m_{π,Σ}(Y))]."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "Dimension d ≥ 1, feasible set Ω ⊂ ℝ^d, reference mean μ ∈ ℝ^d, and spectral bounds 0 < λ_min_bound ≤ λ_max_bound < ∞ defining C are fixed as n → ∞.",
+      "Ω ⊂ ℝ^d is compact and convex, with 0 ∈ Ω stated in the Section 2.1 problem setup (guaranteeing nonemptiness and R_Ω < ∞).",
+      "w_* : ℝ^d → Ω is a fixed Borel measurable selection with w_*(z) ∈ W_*(z) for all z ∈ ℝ^d.",
+      "μ ≠ 0 and f_* is twice continuously differentiable (C^2) on an open neighborhood of μ.",
+      "Local radius M > 0 is fixed when taking n → ∞, and B_2(M) = {t ∈ ℝ^d : ‖t‖_2 ≤ M} uses the Euclidean norm.",
+      "Covariance Σ ∈ C (hence symmetric positive definite with λ_min_bound I_d ⪯ Σ ⪯ λ_max_bound I_d).",
+      "No nondegeneracy assumption on H_μ is imposed: H_μ = 0 and rank(H_μ) < d - 1 are permitted (note H_μ μ = 0 always holds by degree-1 positive homogeneity of f_*, so H_μ is never strictly positive definite for μ ≠ 0), and d = 1 is also permitted."
+    ],
+    "uniformity_quantifiers": [
+      "Outer fixed parameters: d ≥ 1, 0 < λ_min_bound ≤ λ_max_bound < ∞ (hence C), Ω, w_*, and μ are fixed before taking n → ∞ or M → ∞; convergence thresholds N(ε) may depend on all of these fixed quantities and on M.",
+      "Inside R_{n,M}^Σ(μ): the policy ŵ : (ℝ^d)^n → Ω is chosen BEFORE quantifying over t ∈ B_2(M) (ŵ may depend on n, M, μ, Σ, Ω, d, but NOT on the unknown local perturbation t).",
+      "Clause (3.8): stated for every fixed M > 0 and every fixed Σ ∈ C as n → ∞ (the supplement proof B.4 additionally notes that the error bound 2ε_{n,M} is uniform over Σ ∈ C for each fixed M > 0).",
+      "Clause (3.9): strictly iterated limit for each fixed Σ ∈ C — FIRST take lim_{n → ∞} n R_{n,M}^Σ(μ) with M > 0 held fixed, THEN take lim_{M → ∞} (must NOT be swapped or replaced by a joint limit).",
+      "Clause (3.10): the SAA policy w_*(x̄) is a SINGLE sample-only measurable rule that does NOT depend on μ, t, Σ, M, λ_min_bound, or λ_max_bound; for every fixed M > 0, convergence of n E_{μ_{n,t},Σ}[R_{μ_{n,t}}(w_*(x̄))] to (1/2) tr(Σ H_μ) as n → ∞ must be SIMULTANEOUSLY UNIFORM over BOTH Σ ∈ C AND t ∈ B_2(M) (i.e., ∀ M > 0, ∀ ε > 0, ∃ N depending on d, Ω, μ, λ_min_bound, λ_max_bound, M, ε, such that ∀ n ≥ N, ∀ Σ ∈ C, ∀ t ∈ B_2(M), |n E_{μ_{n,t},Σ}[R_{μ_{n,t}}(w_*(x̄))] - (1/2) tr(Σ H_μ)| ≤ ε)."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "Clause (3.8) — Fixed-radius local asymptotic minimax limit: for every fixed M > 0 and Σ ∈ C, lim_{n → ∞} n R_{n,M}^Σ(μ) = (1/2) B_{M,Σ}(H_μ).",
+      "Clause (3.9) — Expanding-radius sharp local asymptotic minimax limit: for every fixed Σ ∈ C, lim_{M → ∞} lim_{n → ∞} n R_{n,M}^Σ(μ) = (1/2) tr(Σ H_μ) (equivalently, lim_{M → ∞} B_{M,Σ}(H_μ) = tr(Σ H_μ) together with (3.8)).",
+      "Clause (3.10) — Uniform sharp attainment by ordinary SAA: for every fixed M > 0, lim_{n → ∞} sup_{Σ ∈ C} sup_{t ∈ B_2(M)} |n E_{μ_{n,t},Σ}[R_{μ_{n,t}}(w_*(x̄))] - (1/2) tr(Σ H_μ)| = 0.",
+      "Full C^2 regime at μ ≠ 0: covers all compact convex Ω ⊂ ℝ^d (d ≥ 1) and all μ ≠ 0 where f_* is C^2 on a neighborhood of μ, including degenerate curvature points where H_μ = 0 or rank(H_μ) < d - 1."
+    ],
+    "optional_supplement_extensions": [
+      "Uniformity of (3.8) over Σ ∈ C noted in Supplement Section B.4: sup_{Σ ∈ C} |n R_{n,M}^Σ(μ) - (1/2) B_{M,Σ}(H_μ)| ≤ 2 ε_{n,M} → 0 as n → ∞ for each fixed M > 0 (stronger than the main-text statement of (3.8) which fixes Σ ∈ C).",
+      "Generality of Lemma B.1 beyond Θ = B_2(M) × {Σ} and W = Ω (namely arbitrary compact Θ ⊆ B_2(M) × C and restricted compact convex decision subsets W ⊆ Ω) and Lemma B.2 (restricted decision set Ω_{n,L}), which are not used in Theorem 3.2 and serve later KL-neighborhood results.",
+      "Separate downstream results in Sections 3.4–5: general non-quadratic scaling a(ε) and convex profile ψ (Theorem 3.3 / Supplement Section C), finite-sample symmetric modulus bounds (Proposition 3.4), ambiguity-distance rescaling and inverse principal boundary curvature formulas (Corollaries 4.2 and 4.3), matched ellipsoidal Gaussian C^2 benchmark (Corollary 5.1), and KL-neighborhood smooth minimax constant (Corollary 5.3)."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "Compact Minimax Duality and Deterministic Reduction (Lemma B.1)",
+      "paper_location": "Online Supplement Section B.1 (Lemma B.1)",
+      "description": "For fixed n, M > 0, μ ∈ ℝ^d, and Σ ∈ C (applying Lemma B.1 to Θ = B_2(M) × {Σ} and W = Ω), proves strong minimax duality inf_{ŵ} sup_{t ∈ B_2(M)} E_{μ_{n,t},Σ}[ℓ_n(t, ŵ)] = sup_{π ∈ P(B_2(M))} inf_{ŵ} E_{π,Σ}[ℓ_n(T, ŵ)] over Borel measurable deterministic policies ŵ : (ℝ^d)^n → Ω. First establishes minimax equality over randomized policies (Markov kernels δ ∈ D_n^r(Ω)) via Liese and Miescke (2008, Theorem 3.78), verifying bounded joint continuity of ℓ_n and total-variation continuity of t ↦ P_{t,Σ}^{(n)} via the Gaussian KL formula and Pinsker's inequality. Then equates randomized and deterministic risks by taking the conditional barycenter w_δ(x_1, ..., x_n) := ∫_Ω w δ(dw | x_1, ..., x_n) ∈ Ω (using compactness and convexity of Ω plus affinity of ℓ_n(t, ·)) and embedding deterministic rules as Dirac kernels.",
+      "replaceable_local_techniques": [
+        "Applying Sion's, Fan's, or Wald's minimax theorem (with weak* compactness of randomized decision rules) instead of Liese and Miescke (2008, Theorem 3.78).",
+        "Verifying TV-continuity of t ↦ P_{t,Σ}^{(n)} directly via Scheffé's lemma / L^1 continuity of Gaussian densities or Hellinger affinity instead of the Gaussian KL formula plus Pinsker's inequality.",
+        "Establishing the finite-M upper bound limsup_{n → ∞} n R_{n,M}^Σ(μ) ≤ (1/2) B_{M,Σ}(H_μ) by proving strong minimax duality directly in the limiting quadratic Gaussian shift experiment Y = t + Z and transferring an ε-minimax estimator T̂(Y) ∈ B_2(M) via the plug-in rule w_*(μ + T̂(Y)/√n), while using only the trivial weak minimax inequality (inf sup ≥ sup inf) for the lower bound."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "Local Bayes–Minimax Jensen-Gap Identity (Lemma 3.1)",
+      "paper_location": "Main text Section 3.2 (Lemma 3.1) and Online Supplement Section B.2",
+      "description": "Under the hierarchical model T ~ π ∈ P(B_2(M)), x_1, ..., x_n | T ~ N(μ_{n,T}, Σ) i.i.d., sets Z := √n(x̄ - μ_{n,T}) ~ N(0, Σ) independent of T and Y := √n(x̄ - μ) = T + Z. Using sufficiency of x̄ (hence Y) and linearity of regret in w, identifies the Bayes policy ŵ_π^B(x_1, ..., x_n) = w_*(μ + m_{π,Σ}(Y)/√n) and its minimum Bayes risk E_{π,Σ}[f_*(μ + T/√n) - f_*(μ + m_{π,Σ}(Y)/√n)]. Canceling constant and linear terms via E_{π,Σ}[m_{π,Σ}(Y)] = E_{π,Σ}[T] and combining with P1 yields the exact identity R_{n,M}^Σ(μ) = sup_{π ∈ P(B_2(M))} E_{π,Σ}[r_μ(T/√n) - r_μ(m_{π,Σ}(Y)/√n)].",
+      "replaceable_local_techniques": [
+        "Proving E_{π,Σ}[T | x_1, ..., x_n] = E_{π,Σ}[T | Y] a.s. directly via explicit factorization of the joint Gaussian density rather than invoking an abstract sufficiency theorem.",
+        "Working directly with f_*(μ + T/√n) - f_*(μ + m_{π,Σ}(Y)/√n) and canceling the gradient term ∇f_*(μ)⊤(T - m_{π,Σ}(Y)) via tower expectation instead of introducing the remainder r_μ."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Fixed-M Quadratic Taylor Limit to B_{M,Σ}(H_μ)/2 (Eq. (3.8))",
+      "paper_location": "Main text Section 3.3 (Theorem 3.2, eq. (3.8)) and Online Supplement Section B.4 (first part and uniform-in-Σ remark)",
+      "description": "Uses convexity and local C^2 smoothness of f_* at μ to deduce H_μ = ∇^2 f_*(μ) ⪰ 0 and w_*(μ) = ∇f_*(μ), and bounds the uniform second-order Taylor remainder ε_{n,M} := sup_{t ∈ B_2(M)} |n r_μ(t/√n) - (1/2) t⊤ H_μ t| ≤ (M^2/2) sup_{‖h‖_2 ≤ M/√n} ‖∇^2 f_*(μ + h) - H_μ‖_op → 0 as n → ∞. Since T, m_{π,Σ}(Y) ∈ B_2(M) a.s. (by conditional Jensen's inequality), the normalized Bayes Jensen gap approximates (1/2) E_{π,Σ}[T⊤ H_μ T - m_{π,Σ}(Y)⊤ H_μ m_{π,Σ}(Y)] within 2 ε_{n,M} uniformly over π ∈ P(B_2(M)) (and over Σ ∈ C). Applying conditional orthogonality E_{π,Σ}[T⊤ H_μ T - m_{π,Σ}(Y)⊤ H_μ m_{π,Σ}(Y)] = E_{π,Σ}[(T - m_{π,Σ}(Y))⊤ H_μ (T - m_{π,Σ}(Y))] and taking sup_π with P2 proves (3.8).",
+      "replaceable_local_techniques": [
+        "Using integral, Lagrange/mean-value, or Peano uniform forms of the second-order Taylor theorem on compact balls.",
+        "Applying the second-order expansion directly to f_*(μ + t/√n) rather than r_μ(t/√n)."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Expanding-Ball Limit lim_{M → ∞} B_{M,Σ}(H_μ) = tr(Σ H_μ) (Eq. (3.9))",
+      "paper_location": "Main text Section 3.3 (Theorem 3.2, eq. (3.9)) and Online Supplement Section B.4 (second part)",
+      "description": "Establishes both inequalities for B_{M,Σ}(H_μ) at fixed Σ ∈ C. Upper bound: for every π ∈ P(B_2(M)), orthogonal decomposition of T - Y = (T - m_{π,Σ}(Y)) + (m_{π,Σ}(Y) - Y) together with H_μ ⪰ 0 yields E_{π,Σ}[(T - m_{π,Σ}(Y))⊤ H_μ (T - m_{π,Σ}(Y))] ≤ E[Z⊤ H_μ Z] = tr(Σ H_μ), hence B_{M,Σ}(H_μ) ≤ tr(Σ H_μ) for all M > 0. Lower bound: evaluates the conjugate untruncated Gaussian prior π_τ = N(0, τ^2 Σ) with Bayes risk B(π_τ) = (τ^2 / (1 + τ^2)) tr(Σ H_μ), truncates it to π_{τ,M} := π_τ(· | ‖T‖_2 ≤ M) ∈ P(B_2(M)), uses Bayes optimality of m_{π_τ,Σ} against m_{π_{τ,M},Σ} under π_τ to obtain B(π_τ) ≤ p_{τ,M} B(π_{τ,M}) + 4 ‖H_μ‖_op E_{π_τ}[‖T‖_2^2 1{‖T‖_2 > M}], lets M → ∞ (so p_{τ,M} → 1 and tail expectation → 0), and then lets τ → ∞ to conclude liminf_{M → ∞} B_{M,Σ}(H_μ) ≥ tr(Σ H_μ).",
+      "replaceable_local_techniques": [
+        "For the upper bound, directly invoking Bayes optimality of m_{π,Σ}(Y) relative to the unbiased estimator T̂(Y) = Y (whose quadratic risk is E[Z⊤ H_μ Z] = tr(Σ H_μ)).",
+        "For the lower bound, applying the multivariate van Trees (Bayesian Cramér–Rao) inequality to a sequence of smooth compactly supported priors on B_2(M) whose Fisher information vanishes as O(M^{-2}), or diagonalizing Σ^{1/2} H_μ Σ^{1/2} to reduce to independent 1D bounded priors."
+      ]
+    },
+    {
+      "pillar_id": "P5",
+      "name": "Uniform SAA Regret Convergence over t ∈ B_2(M) and Σ ∈ C (Eq. (3.10))",
+      "paper_location": "Main text Section 3.3 (Theorem 3.2, eq. (3.10)) and Online Supplement Section B.4 (third and fourth parts)",
+      "description": "Writes x̄ = μ_{n,t} + Z / √n with Z = Σ^{1/2} G, G ~ N(0, I_d), chooses a closed C^2-ball {z : ‖z - μ‖_2 ≤ r} with finite uniform Hessian norm bound C := sup_{‖z - μ‖_2 ≤ r} ‖∇^2 f_*(z)‖_op, and decomposes |n E_{μ_{n,t},Σ}[R(w_*(x̄))] - (1/2) tr(Σ H_μ)| ≤ I_{1,n}(t) + I_{2,n}(t) + I_{3,n}(t) using an auxiliary cutoff L > 0: (i) on {‖Z‖_2 ≤ L}, w_*(x̄) = ∇f_*(x̄) and the integral Taylor identity n R(w_*(x̄)) = ∫_0^1 (1-s) Z⊤ ∇^2 f_*(μ + (t + (1-s)Z)/√n) Z ds (eq. (B.13)) give I_{1,n}(t) ≤ (L^2/2) sup_{‖z-μ‖_2 ≤ (M+L)/√n} ‖∇^2 f_*(z) - H_μ‖_op → 0 uniformly in (t, Σ); (ii) on {‖Z‖_2 > L, ‖x̄ - μ‖_2 ≤ r}, (B.13) and Σ ⪯ λ_max_bound I_d give sup_{Σ,t} I_{2,n}(t) ≤ C λ_max_bound E[‖G‖_2^2 1{‖G‖_2 > L / √λ_max_bound}] → 0 as L → ∞ by DCT; (iii) on {‖x̄ - μ‖_2 > r} ⊆ {‖Z‖_2 > r √n / 2}, combining global regret boundedness 0 ≤ R(w_*(x̄)) ≤ 2 R_Ω(‖μ‖_2 + M/√n) with Chernoff's bound 2^{d/2} exp(-r^2 n / (16 λ_max_bound)) and DCT for the quadratic tail gives sup_{Σ,t} I_{3,n}(t) → 0 as n → ∞. Taking limsup_{n → ∞} then L → ∞ yields (3.10).",
+      "replaceable_local_techniques": [
+        "Replacing the exponential Chernoff bound on P(‖Z‖_2 > r √n / 2) with any polynomial moment tail bound (e.g., Markov's inequality on E‖G‖_2^4 gives n P(‖G‖_2 > c √n) = O(n^{-1}) → 0) or coordinatewise sub-Gaussian tail bounds.",
+        "Using the Lagrange/mean-value form of Taylor's theorem instead of the integral remainder formula (B.13).",
+        "Using a direct uniform-integrability or single dominated-convergence argument via G ~ N(0, I_d) (with envelope C λ_max_bound ‖G‖_2^2 on {‖x̄ - μ‖_2 ≤ r}) instead of splitting into an explicit auxiliary radius L."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "Aliprantis and Border (2006), Theorem 18.19 (Measurable Maximum Theorem)",
+      "role_in_proof": "Guarantees the existence of a Borel measurable selection w_*(z) ∈ W_*(z) = arg max_{w ∈ Ω} w⊤ z for compact Ω (Section 2.1), ensuring measurability of w_*(x̄) and of the Bayes rule ŵ_π^B(x_1, ..., x_n) = w_*(μ + m_{π,Σ}(Y)/√n).",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Liese and Miescke (2008), Theorem 3.78 (with Definition 3.19 and eq. (3.5))",
+      "role_in_proof": "Provides strong minimax duality inf_{δ ∈ D_n^r(W)} sup_{θ ∈ Θ} ρ_δ(θ) = sup_{Π ∈ P(Θ)} inf_{δ ∈ D_n^r(W)} ∫ ρ_δ dΠ over Markov kernels under compact metric spaces, bounded jointly continuous loss, and TV-continuous dominated model (condition (A7)), together with the affine-loss conditional barycenter reduction (eq. (3.5)) in Lemma B.1.",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Pinsker's inequality and multivariate Gaussian KL divergence formula",
+      "role_in_proof": "Used in Lemma B.1 to prove total-variation continuity of (t, Σ) ↦ P_{t,Σ}^{(n)} (verifying condition (A7) of Liese and Miescke, 2008).",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Sufficiency of the sample mean and conjugate multivariate Gaussian posterior formula",
+      "role_in_proof": "Sufficiency of x̄ (hence Y) reduces Bayes optimality over (x_1, ..., x_n) to conditioning on Y in Lemma 3.1 (Section B.2); the conjugate Gaussian posterior T | Y ~ N(τ^2(1+τ^2)^{-1} Y, τ^2(1+τ^2)^{-1} Σ) for T ~ N(0, τ^2 Σ) yields B(π_τ) = τ^2(1+τ^2)^{-1} tr(Σ H_μ) in Section B.4.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Convex support-function differential properties (w_*(z) = ∇f_*(z) where f_* is differentiable; convexity ⇒ ∇^2 f_*(μ) ⪰ 0) and multivariate Taylor's theorem with integral remainder",
+      "role_in_proof": "Provides H_μ ⪰ 0, w_*(μ) = ∇f_*(μ), w_*(x̄) = ∇f_*(x̄) on the C^2 neighborhood, the uniform remainder bound ε_{n,M} → 0, and the exact integral regret formula (B.13) in Section B.4.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Chernoff's inequality (with Gaussian quadratic MGF bound E[exp(‖G‖_2^2 / 4)] = 2^{d/2}), conditional Jensen's inequality, and Dominated Convergence Theorem (DCT)",
+      "role_in_proof": "Conditional Jensen's inequality gives ‖m_{π,Σ}(Y)‖_2 ≤ M a.s.; Chernoff's inequality and DCT control the tail events I_{2,n} and I_{3,n} uniformly over Σ ∈ C and t ∈ B_2(M) in Section B.4.",
+      "depth": "standard_classical_tool"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "Unproved dangling reference for w_*(z) = ∇f_*(z): Supplement Section B.4 opens with 'As argued before, w_*(μ) = ∇f_*(μ)' and later implicitly uses w_*(x̄) = ∇f_*(x̄) on {‖z - μ‖_2 ≤ r} in (B.13), but this subdifferential identity was never actually proved or stated earlier in the main text or supplement (it holds readily from convexity since every w ∈ W_*(z) is a subgradient of f_* at z, so differentiability at z implies W_*(z) = {∇f_*(z)}).",
+    "Compressed sufficiency and measurability step in Lemma 3.1 (Section B.2): The proof reduces the infimum over all measurable sample policies ŵ(x_1, ..., x_n) to conditioning on Y with a one-sentence appeal to sufficiency of x̄, without explicitly writing E_{π,Σ}[μ_{n,T} | x_1, ..., x_n] = E_{π,Σ}[μ_{n,T} | Y] a.s. or verifying Borel measurability of the posterior mean version m_{π,Σ}(Y).",
+    "Implicit sample-size threshold and a.s. qualification at the start of Section B.4: The uniform Taylor bound ε_{n,M} ≤ (M^2/2) sup_{‖h‖_2 ≤ M/√n} ‖∇^2 f_*(μ+h) - H_μ‖_op implicitly assumes n is large enough that M/√n ≤ r (where r is the C^2-neighborhood radius introduced only later in the SAA proof), and the proof states 'Both T and m_{π,Σ}(Y) lie in B_2(M)' without noting 'a.s.' or citing conditional Jensen's inequality (proved in Lemma B.2).",
+    "Implicit version choice of m_{π_{τ,M},Σ} in the truncated-Gaussian lower bound (Section B.4): Evaluating m_{π_{τ,M},Σ}(Y) under the untruncated law π_τ and bounding ‖m_{π_{τ,M},Σ}(Y)‖_2 ≤ M on {‖T‖_2 > M} silently relies on the fact that the marginal laws of Y under π_{τ,M} and π_τ are mutually equivalent (both have strictly positive Lebesgue densities) and that the explicit Bayes-formula version of m_{π_{τ,M},Σ}(y) satisfies ‖m_{π_{τ,M},Σ}(y)‖_2 ≤ M for every y ∈ ℝ^d.",
+    "Brief justification of weak closure and barycenter measurability in Lemma B.1: The proof notes that D_n^r(W) is weakly closed because it is the entire ambient space of Markov kernels into W (relying silently on the background Wald/Le Cam weak compactness of all Markov kernels built into Liese and Miescke Theorem 3.78), and asserts measurability and W-membership of the conditional barycenter w_δ(x_1, ..., x_n) = ∫_W w δ(dw | x_1, ..., x_n) without proof.",
+    "Nonessential hypotheses μ ≠ 0 and 0 ∈ Ω for Theorem 3.2: Although Theorem 3.2 assumes μ ≠ 0 (and Section 2.1 assumes 0 ∈ Ω), the proof in Section B.4 never uses μ ≠ 0 or 0 ∈ Ω beyond nonemptiness of Ω (if μ = 0 and f_* is C^2 near 0, positive homogeneity forces Ω to be a singleton and (3.8)–(3.10) hold trivially with 0 = 0)."
+  ]
+}

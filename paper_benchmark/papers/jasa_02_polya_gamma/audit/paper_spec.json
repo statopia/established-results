@@ -1,0 +1,114 @@
+{
+  "paper_id": "jasa02",
+  "paper_target": "Nicholas G. Polson, James G. Scott, and Jesse Windle (2013), Theorem 1",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "The Pólya–Gamma distribution family PG(b, c) for parameters b > 0 and c ∈ R, genuinely defined via Definition 1 (Eq. (1)) as the law of the infinite weighted sum X =^D (1 / (2π²)) ∑_{k=1}^∞ g_k / ((k - 1/2)² + c² / (4π²)) = ∑_{k=1}^∞ g_k / d_k(c), where g_k ~ Ga(b, 1) are mutually independent gamma random variables and d_k(c) = 2π²(k - 1/2)² + c²/2. MUST NOT be bypassed by defining PG(b, 0) merely as an abstract distribution with Laplace transform cosh^{-b}(√(t/2)) or defining PG(b, c) solely as the exponential tilt of PG(b, 0) without proving equivalence to Definition 1.",
+      "The base (untilted) distribution ω ~ PG(b, 0) supported on (0, ∞) and its probability density function p(ω) = p(ω | b, 0) with respect to Lebesgue measure on (0, ∞) (equivalently, the probability measure PG(b, 0) proved to be absolutely continuous with respect to Lebesgue measure on (0, ∞) with density p(ω)).",
+      "The binomial / logistic log-odds likelihood kernel (e^ψ)^a / (1 + e^ψ)^b and the shifted linear-exponential parameter κ = a - b/2.",
+      "The Gaussian scale-mixture integral ∫_0^∞ e^{-ωψ²/2} p(ω) dω = E_{ω ~ PG(b, 0)}[e^{-ωψ²/2}].",
+      "The exponentially tilted conditional distribution (ω | ψ) arising from treating the integrand e^{-ωψ²/2} p(ω) in Eq. (7) as an unnormalized density in ω: p(ω | ψ) = e^{-ωψ²/2} p(ω) / ∫_0^∞ e^{-ω'ψ²/2} p(ω') dω' (measure-theoretically, the probability measure obtained by exponentially tilting PG(b, 0) by ω ↦ e^{-ωψ²/2})."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "Shape parameter b is an arbitrary strictly positive real number: b > 0 (must NOT be restricted to b = 1 or b ∈ N).",
+      "Exponent parameter a is an arbitrary real number: a ∈ R, with κ := a - b/2.",
+      "Log-odds / tilting parameter ψ is an arbitrary real number: ψ ∈ R (covering ψ > 0, ψ = 0, and ψ < 0).",
+      "In Definition 1, (g_k)_{k=1}^∞ are mutually independent random variables each distributed as Ga(b, 1) (shape b > 0, rate 1, Laplace transform E[e^{-s g_k}] = (1 + s)^{-b} for s ≥ 0).",
+      "The normalizing integral ∫_0^∞ e^{-ωψ²/2} p(ω) dω is finite and strictly positive (equal to cosh^{-b}(ψ/2) ∈ (0, 1]), ensuring p(ω | ψ) is a well-defined probability density on (0, ∞)."
+    ],
+    "uniformity_quantifiers": [
+      "Theorem 1 is an exact non-asymptotic identity holding simultaneously for all b > 0, all a ∈ R, and all ψ ∈ R (no asymptotic thresholds, unspecified constants, or restrictions to bounded ψ or integer b).",
+      "In Clause 1 (Eq. (7)), the mixing distribution ω ~ PG(b, 0) and its density p(ω) depend only on b and are independent of both a and ψ.",
+      "In Clause 2, the conditional distribution (ω | ψ) ~ PG(b, ψ) depends only on b and ψ and is independent of a.",
+      "In the supporting Laplace transform identities Eqs. (3) and (6), the formulas hold for all b > 0, all c ∈ R, and all t ≥ 0 (and extend analytically to t > -π²/2 - c²/2)."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "Clause 1 (Fundamental integral / Gaussian scale-mixture identity, Eq. (7)): For all b > 0, a ∈ R, and ψ ∈ R, with κ = a - b/2 and p(ω) the density of ω ~ PG(b, 0) on (0, ∞), (e^ψ)^a / (1 + e^ψ)^b = 2^{-b} e^{κψ} ∫_0^∞ e^{-ωψ²/2} p(ω) dω.",
+      "Clause 2 (Conditional distribution / exponential tilting closure): For all b > 0 and ψ ∈ R, the normalized conditional distribution p(ω | ψ) = e^{-ωψ²/2} p(ω) / ∫_0^∞ e^{-ω'ψ²/2} p(ω') dω' belongs to the Pólya–Gamma family and specifically satisfies (ω | ψ) ~ PG(b, ψ) (matching Definition 1).",
+      "Full real parameter regime: Both clauses must hold across all real b > 0, all real a ∈ R (Clause 1), and all real ψ ∈ R including the zero case ψ = 0 and negative values ψ < 0 (using cosh(|ψ|/2) = cosh(ψ/2) and PG(b, -ψ) = PG(b, ψ))."
+    ],
+    "optional_supplement_extensions": [
+      "Two-block Bayesian logistic regression Gibbs sampler derivation for y_i ~ Binom(n_i, 1/(1 + e^{-x_i^T β})) with Gaussian prior β ~ N(b, B) (Main text Section 3.1, pp. 6–8, immediately following Theorem 1).",
+      "Additional properties of PG(b, c) in Main text Section 2.3: explicit alternating-sign inverse-Gaussian series formula for f(x | b, 0) and f(x | b, c) (via Biane et al., 2001), closed-form mean E[ω] = (b / (2c)) tanh(c/2), and closure under convolution PG(b_1, z) + PG(b_2, z) ~ PG(b_1 + b_2, z) for independent variates.",
+      "Accept/reject sampler for PG(1, z) = J*(1, z/2)/4, optimality of truncation point t* ≈ 0.64, uniform acceptance-rate bound 0.99919, and partial-sum tail probabilities (Main text Section 4, Propositions 2–3; Supplement Section S1, Algorithms 1–3, and non-integral b approximation).",
+      "Mixed-effects logit models, negative-binomial regression, and spatial Gaussian-process count models and empirical benchmarks (Main text Sections 3.3 and 5; Supplement Sections S2–S5).",
+      "Contingency table and multinomial logistic regression extensions applying Theorem 1: 2×2×N tables (Supplement Section S6.1), higher-order J×K×N tables with matrix-normal priors (Supplement Section S6.2), and multinomial logistic regression via the Holmes–Held conditional binomial reduction (Supplement Section S6.3)."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "Construction, Convergence, and Density of PG(b, c)",
+      "paper_location": "Section 1 (Definition 1, Eq. (1)), Section 2.1, Section 2.2 (Eq. (5)), Section 2.3",
+      "description": "Define PG(b, c) for all b > 0 and c ∈ R as the distribution of the infinite weighted sum (1/(2π²)) ∑_{k=1}^∞ g_k / ((k - 1/2)² + c²/(4π²)) = ∑_{k=1}^∞ g_k / d_k(c) where g_k ~ Ga(b, 1) are mutually independent and d_k(c) = 2π²(k - 1/2)² + c²/2. Establish almost-sure convergence to a finite strictly positive random variable on (0, ∞) (defining a proper probability measure) and existence of a Lebesgue density p(ω | b, c) on (0, ∞) (in particular p(ω) = p(ω | b, 0) as used in Theorem 1).",
+      "replaceable_local_techniques": [
+        "Proving a.s. convergence of the infinite gamma series via Tonelli/Monotone Convergence on E[∑ g_k / d_k(c)] = b ∑_{k=1}^∞ d_k(c)^{-1} ≤ b/4 < ∞, Kolmogorov's two/three-series theorem, or L¹/L² convergence of partial sums.",
+        "Constructing the probability space carrying i.i.d. Ga(b, 1) variables via infinite product measures, Kolmogorov extension, or constructing PG(b, c) directly as a weak limit of finite convolutions of Gamma laws.",
+        "Proving existence of a Lebesgue density p(ω | b, c) on (0, ∞) by splitting off the first summand g_1 / d_1(c) (convolution of an absolutely continuous Gamma law with an independent measure on [0, ∞)), via Fourier inversion from L¹ integrability of the characteristic function, or via the alternating-series Jacobi-theta density of Biane et al. (2001)."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "Infinite-Product Laplace Transform of the Gamma Series",
+      "paper_location": "Section 2.1 (Eq. (3), first equality) and Section 2.2 (Eq. (6), third equality)",
+      "description": "For all b > 0, c ∈ R, and t ≥ 0, prove that the Laplace transform of the Definition 1 infinite series ω = ∑_{k=1}^∞ g_k / d_k(c) equals the convergent infinite product ∏_{k=1}^∞ (1 + t / d_k(c))^{-b}, by computing the Laplace transform of the N-th partial sum using mutual independence and the Ga(b, 1) Laplace transform (1 + s)^{-b} and passing to the limit N → ∞.",
+      "replaceable_local_techniques": [
+        "Passing from finite partial sums S_N to the infinite series ω via the Dominated Convergence Theorem (using 0 ≤ e^{-t S_N} ≤ 1 for t ≥ 0), Monotone Convergence applied to 1 - e^{-t S_N}, or weak convergence of partial-sum distributions.",
+        "Deriving E[e^{-s g_k}] = (1 + s)^{-b} directly by change of variables in the Gamma integral or via standard library Gamma MGF/Laplace-transform results."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Weierstrass Product Factorization of cosh and Closed-Form PG Laplace Transforms",
+      "paper_location": "Section 2.1 (Eq. (3), second equality) and Section 2.2 (Eq. (6), first and second equalities)",
+      "description": "Use the infinite product identity cosh(z) = ∏_{k=1}^∞ (1 + z² / (π²(k - 1/2)²)) to evaluate the infinite-product Laplace transform from P2 in closed form: E_{ω ~ PG(b, 0)}[e^{-ωt}] = cosh^{-b}(√(t/2)) (Eq. (3)) for c = 0 and t ≥ 0, and E_{ω ~ PG(b, c)}[e^{-ωt}] = cosh^b(c/2) / cosh^b(√((c²/2 + t)/2)) (Eq. (6)) for general c ∈ R and t ≥ 0.",
+      "replaceable_local_techniques": [
+        "Proving cosh(z) = ∏_{k=1}^∞ (1 + z² / (π²(k - 1/2)²)) via complex-analytic Weierstrass factorization of cosh or cos, via Euler's infinite product for sin/sinh combined with cosh(z) = sinh(2z) / (2 sinh(z)), via partial-fraction expansion of tanh(z) (or cot) followed by integration, or via elementary real limits of finite trigonometric products."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Algebraic Reduction and Fundamental Integral Identity (Theorem 1, Part 1)",
+      "paper_location": "Section 3.1 (Theorem 1, Eq. (7), and first paragraph of proof)",
+      "description": "For all b > 0, a ∈ R, and ψ ∈ R with κ = a - b/2, factor 1 + e^ψ = 2 e^{ψ/2} cosh(ψ/2) to rewrite (e^ψ)^a / (1 + e^ψ)^b = 2^{-b} e^{κψ} cosh^{-b}(ψ/2). Apply Eq. (3) (from P2–P3) at t = ψ²/2 ≥ 0, invoking evenness cosh(|ψ|/2) = cosh(ψ/2), to identify cosh^{-b}(ψ/2) = E_{ω ~ PG(b, 0)}[e^{-ωψ²/2}] = ∫_0^∞ e^{-ωψ²/2} p(ω) dω, yielding Eq. (7).",
+      "replaceable_local_techniques": [
+        "Any equivalent algebraic or logarithmic manipulation verifying (e^ψ)^a / (1 + e^ψ)^b = 2^{-b} e^{(a - b/2)ψ} cosh^{-b}(ψ/2) for all b > 0, a ∈ R, ψ ∈ R."
+      ]
+    },
+    {
+      "pillar_id": "P5",
+      "name": "Exponential Tilting Identification of Conditional Law (ω | ψ) ~ PG(b, ψ) (Theorem 1, Part 2)",
+      "paper_location": "Section 2.2 (Eqs. (5)–(6)) and Section 3.1 (second clause of Theorem 1 and second paragraph of proof)",
+      "description": "Establish that for all b > 0 and ψ ∈ R, the normalizing constant ∫_0^∞ e^{-ωψ²/2} p(ω) dω = cosh^{-b}(ψ/2) is finite and strictly positive, and that the exponentially tilted conditional distribution p(ω | ψ) = e^{-ωψ²/2} p(ω) / ∫_0^∞ e^{-ω'ψ²/2} p(ω') dω' (Eq. (5) with c = ψ) equals PG(b, ψ) as defined in Definition 1. In the paper's proof, this follows by computing the Laplace transform of the tilted density as cosh^b(ψ/2) / cosh^b(√((ψ²/2 + t)/2)), rewriting it via Weierstrass's product as ∏_{k=1}^∞ (1 + t / d_k(ψ))^{-b} (Eq. (6)), and invoking uniqueness of Laplace transforms on [0, ∞).",
+      "replaceable_local_techniques": [
+        "Identifying the exponentially tilted law with Definition 1's PG(b, ψ) via uniqueness of Laplace transforms on [0, ∞) (e.g., via Stone–Weierstrass on C([0, 1]) with x ↦ e^{-x} or Lerch's theorem), or via uniqueness of characteristic functions / Fourier transforms.",
+        "Direct term-by-term exponential tilting on finite partial sums S_N(0) = ∑_{k=1}^N g_k / d_k(0): tilting each independent Ga(b, 1) variable by exp(-(ψ² / (2 d_k(0))) g_k) shifts its rate to 1 + ψ² / (2 d_k(0)), so g_k / d_k(0) becomes Ga(b, d_k(0) + ψ²/2) = Ga(b, d_k(ψ)) =^D g_k / d_k(ψ); passing to N → ∞ via Dominated Convergence on bounded continuous test functions directly identifies the tilted limit law as PG(b, ψ) without needing Laplace-transform uniqueness."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "Weierstrass factorization theorem (specifically the infinite product expansion cosh(z) = ∏_{k=1}^∞ (1 + z² / (π²(k - 1/2)²)))",
+      "role_in_proof": "Explicitly cited in Section 2.1 (Eq. (3)) and Section 2.2 (Eq. (6)) to evaluate the infinite-product Laplace transform of the Gamma series in Definition 1 as cosh^{-b}(√(t/2)) (for c = 0) and cosh^b(c/2) / cosh^b(√((c²/2 + t)/2)) (for general c ∈ R).",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Uniqueness / inversion theorem for Laplace transforms of probability measures on [0, ∞)",
+      "role_in_proof": "Explicitly invoked in Section 2.1 ('By inverting the Laplace transform') and implicitly in Section 2.2 (Eq. (6)) to conclude that the exponentially tilted PG(b, 0) distribution (Eq. (5)), whose Laplace transform equals ∏_{k=1}^∞ (1 + t / d_k(c))^{-b}, coincides in distribution with the infinite convolution of Gamma random variables PG(b, c) in Definition 1.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Biane, Pitman, and Yor (2001), 'Probability laws related to the Jacobi theta and Riemann zeta functions, and Brownian excursions', Bulletin of the American Mathematical Society 38:435–465",
+      "role_in_proof": "Cited in Section 2.1 (Eq. (4)) and Section 2.3 for the J*(b) law (with PG(b, 0) =^D J*(b)/4) and its explicit alternating-series Jacobi-theta probability density f(x | b, 0) on (0, ∞). Not directly used in Theorem 1's proof itself (which goes through Definition 1 and Eq. (3)), but may legitimately be cited if a formalization uses the explicit Section 2.3 density formula (provided equivalence to Definition 1 is still proved rather than axiomatizing Eq. (3) directly).",
+      "depth": "deep_external_literature"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "Typo in Eq. (3) (Section 2.1, p. 4): The product is misprinted as ∏_{i=1}^t (1 + t / (2π²(k - 1/2)²))^{-b} (wrong index variable i and upper limit t); it should be ∏_{k=1}^∞ (1 + t / (2π²(k - 1/2)²))^{-b}.",
+    "Missing convergence proof for Definition 1 (Section 1, Eq. (1)): The paper never proves that the infinite series of independent Ga(b, 1) random variables converges almost surely to a finite positive random variable (easily filled since terms are nonnegative and E[∑_{k=1}^∞ g_k / d_k(c)] = b ∑_{k=1}^∞ (2π²(k - 1/2)² + c²/2)^{-1} ≤ b/4 < ∞).",
+    "Unproved existence of Lebesgue density p(ω | b, 0): Eq. (5) (Section 2.2) and Theorem 1 (Section 3.1) assume PG(b, 0) has a Lebesgue density p(ω) on (0, ∞) without deriving absolute continuity from Definition 1 (Section 2.3 quotes the explicit alternating-series density of J*(b) from Biane et al. (2001) without proof; mathematically, absolute continuity follows directly from Definition 1 because g_1 / d_1(0) has a Gamma density and is independent of the remainder sum).",
+    "Unstated domain of t and omitted limit interchange in Eqs. (3) and (6) (Sections 2.1–2.2): The paper does not specify the domain t ≥ 0 (or t > -π²/2 - c²/2) for the Laplace transform formulas and omits justification (e.g., Dominated Convergence Theorem for t ≥ 0) for taking the Laplace transform limit from finite partial sums to the infinite series.",
+    "Implicit quantifier on ψ and minor omissions in Theorem 1 (Section 3.1, p. 7): Theorem 1 states b > 0 and 'for all a ∈ R' while leaving ψ ∈ R implicit; its proof applies Eq. (3) at t = ψ²/2 without noting √(ψ²/4) = |ψ|/2 and cosh(|ψ|/2) = cosh(ψ/2) for ψ < 0; and E_ω{exp(-ωψ²/2} is missing a closing parenthesis.",
+    "Downstream typos immediately after Theorem 1 in Section 3.1 (pp. 7–8, Bayesian logistic regression Gibbs derivation, outside Theorem 1 itself): in L_i(β), the denominator 1 + exp(x_i^T β) is missing exponent n_i and the integral omits dω_i; in p(β | ω, y), exp{(ω_i/2)(x_i^T β - κ_i/ω_i)²} is missing a minus sign, and z = (κ_1/ω_1, ..., κ_n/ω_N) mixes n and N."
+  ]
+}

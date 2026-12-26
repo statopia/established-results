@@ -1,0 +1,114 @@
+{
+  "paper_id": "aos09",
+  "paper_label": "AoS 09",
+  "target_theorem": "Theorem 1",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 27.6
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 228,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Fan, Xue, Zou (2014 / arXiv:1210.5992v1), Theorem 1",
+    "candidate_id": "cand_B",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Standing paper assumptions hA1, hA2, hA (positivity and a2 < a) and hPenaltyMonotone, hPenaltyConcave, hPenaltyDifferentiable, hPenaltyRightDerivative (penalty regularity (i)-(ii)) are carried faithfully in the signature without being invoked in the proof term once the derivative bounds hSlopeAtZero, hSlopeNearZero, hSlopeFlat are assumed; this mirrors Section 5.1 of the paper and is benign Type-B.",
+          "evidence": "Main.lean:11,20-24"
+        },
+        {
+          "summary": "Theorem 1 is formalized deterministically (realization-wise) over the unconstrained space univ : Set (Fin p → ℝ) matching Section 2 verbatim, and handles edge cases p = 0, A = ∅, and A^c = ∅ cleanly via coordinate-wise quantification; constrained open-domain applications (Section 3.3) are optional extensions.",
+          "evidence": "Main.lean:9,12-13,29-35"
+        },
+        {
+          "summary": "Base.lean:36-64 contains a private theorem Theorem_1 interface stub with sorry, and unimported PaperProofInterfaces/Result_r1_876d97549c784ec88f674269c14aa10d.lean:38-65 contains an interface axiom Theorem_1; neither is referenced by the compiled, sorry-free, custom-axiom-free proof of Submission.Theorem_1 in Main.lean (confirmed by machine_facts.json).",
+          "evidence": "Base.lean:36-64"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or vacuity: llaOracleDomain (Base.lean:14-15), llaLossPartial (Base.lean:18-20), llaPenaltySlope (Base.lean:24-25), and llaStepObjective (Base.lean:28-30) faithfully define the oracle subspace, coordinate partial derivative, penalty right/ordinary derivative via derivWithin on Ici 0, and step-1 LLA weighted l1 objective, and the hypotheses are concretely satisfiable (e.g. quadratic loss with SCAD penalty).",
+        "Every core assumption governing Theorem 1 is actively invoked in the proof (Main.lean:42-129; ProvedNodes/Node_1191428881_13337976_07139b82.lean:13-82): hLam, hLossConvex, hLossDifferentiable, hOracleFeasible, hOracleMin, hOracleUnique, hOracleStationary, hSlopeAtZero, hSlopeNearZero, hSlopeFlat, hSignal, hInitial, and hOffSupport.",
+        "Benign Type-B unused standing assumptions: hA1, hA2, hA (Main.lean:11) and hPenaltyMonotone, hPenaltyConcave, hPenaltyDifferentiable, hPenaltyRightDerivative (Main.lean:20-24) remain unused in the proof term just as in Section 5.1 of the paper while ensuring genuine derivative semantics for llaPenaltySlope."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Initial Support Separation and LLA Adaptive Weight Reduction — Main.lean:42-72 (hCoord, hwOff, hwOn, hFeas) extracts coordinate bounds from hInitial via norm_le_pi_norm, deduces a1 * lam <= w j on A^c via hSlopeAtZero/hSlopeNearZero and w j = 0 on A via hSignal/hSlopeFlat, and shows F y = loss y on llaOracleDomain betaStar.",
+        "P2: First-Order Convex Supporting Hyperplane Bound at the Oracle Estimator — ProvedNodes/Node_1191428881_13337976_07139b82.lean:13-82 (lla_coordinate_supporting_bound_13337976) proves sum_j llaLossPartial loss b j * (x j - b j) <= loss x - loss b from ConvexOn and DifferentiableAt, applied at betaOracle in Main.lean:75-83 and simplified using hOracleStationary (Main.lean:100-101) and hOracleFeasible (Main.lean:86,91).",
+        "P3: Strict Suboptimality Outside the True Support — Main.lean:73-112 (hStrict) combines the supporting bound, hwOff, and hOffSupport to establish (a1 * lam - |g j|) * |x j| <= T j on A^c and T j = 0 on A, concluding F betaOracle < F x via Finset.sum_pos' whenever x has a nonzero coordinate in A^c.",
+        "P4: Restriction to the True Support and Global Uniqueness of the Step-1 Solution — Main.lean:113-129 proves IsMinOn F univ betaOracle by case-splitting on x ∈ llaOracleDomain betaStar (hFeas + hOracleMin on-support, hStrict off-support) and proves uniqueness by forcing any minimizer x into llaOracleDomain betaStar via hStrict and invoking hOracleUnique."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Bounds g j * x j >= -|g j| * |x j| directly via neg_abs_le instead of introducing sign(beta_j), avoiding the sign typo in Section 5.1 of the paper (0 score penalty).",
+          "evidence": "Main.lean:87-93"
+        },
+        {
+          "summary": "Proves the coordinate supporting-hyperplane inequality via 1D line restriction phi(t) = loss (b + t • (x - b)), ConvexOn.le_slope_of_hasDerivWithinAt, and standard-basis expansion of fderiv under DifferentiableAt (0 score penalty).",
+          "evidence": "ProvedNodes/Node_1191428881_13337976_07139b82.lean:13-82"
+        },
+        {
+          "summary": "Assumes oracle stationarity eq. (3) as an explicit regular-oracle hypothesis hOracleStationary rather than deriving it via Fermat's theorem on llaOracleDomain (0 score penalty).",
+          "evidence": "Main.lean:18-19,100"
+        },
+        {
+          "summary": "States (A0) and the off-support gradient bound coordinate-wise instead of via auxiliary ||·||_min / ||·||_max norms, and establishes global minimality plus uniqueness of any global minimizer (equivalent to strict global minimality for beta ≠ betaOracle) (0 score penalty).",
+          "evidence": "Main.lean:29,31-35,113-129"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Sign typo in Section 5.1 (p. 21): paper writes P'_λ(|β̂^(0)_j|) - ∇_j ℓ_n(β̂^oracle) * sign(β_j) instead of + ∇_j ℓ_n(β̂^oracle) * sign(β_j).",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Typo in Algorithm 1 Step (2.a) (p. 7): writes min_β instead of argmin_β.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit positivity of λ and finiteness of right-derivative P'_λ(0+) in Section 2.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Penalty condition (i) (p. 5) states 'increasing' rather than non-decreasing (contradicting P'_λ = 0 on [aλ, ∞) if interpreted strictly) and is not invoked directly once (ii)-(iv) hold.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unstated domain convention for constrained convex domains in Section 3.3 ({Θ ≻ 0}) versus unconstrained R^p in Section 2.",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Empty support / inactive-set norm conventions for ||β⋆_A||_min when A = ∅ and ||∇_{A^c} ℓ_n(β̂^oracle)||_max when A^c = ∅.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Slack in assumption (A0) where non-strict ||β⋆_A||_min >= (a + 1)λ also suffices because (iv) holds on [aλ, ∞).",
+          "handling": "avoided_via_alternative_step"
+        }
+      ]
+    },
+    "concise_verdict": "cand_B delivers a completely verified, sorry-free, and custom-axiom-free formalization of Fan, Xue, and Zou's Theorem 1 with full fidelity to the general differentiable convex loss, folded concave penalty conditions (i)-(iv), unique regular oracle estimator, non-asymptotic uniformity over all parameters, and exact one-step LLA recovery and uniqueness. All four macro proof pillars (P1-P4) of Section 5.1 are genuinely proved in Lean, including a first-principles derivation of the coordinate supporting-hyperplane bound and a clean neg_abs_le inequality that avoids the paper's sign typo.",
+    "_source": "pilot_v1_1_verified:7e477662-3adf-48d5-aed4-2c5abf6bb755"
+  }
+}

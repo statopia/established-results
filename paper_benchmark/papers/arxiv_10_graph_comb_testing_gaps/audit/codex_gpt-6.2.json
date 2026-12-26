@@ -1,0 +1,172 @@
+{
+  "paper_id": "arxiv10",
+  "paper_label": "arXiv 10",
+  "target_theorem": "Theorem 1",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 6,
+    "lines_per_min": 57.4
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 1529,
+    "custom_axiom_count": 6,
+    "custom_axioms_transitive_closure": [
+      "GraphTesting.ahle_subPoisson_moment",
+      "GraphTesting.bretagnolle_huber",
+      "GraphTesting.finner_pair_product",
+      "GraphTesting.gaussian_full_overlap",
+      "GraphTesting.gaussian_low_degree_overlap",
+      "GraphTesting.hoeffding_convex_order"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Theorem 1 (On Statistical-Computational Gaps in Graph Combinatorial Testing Problems, arXiv:2610.41995v1)",
+    "candidate_id": "cand_B",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "The uniform prior on k-vertex cliques is constructed directly as the uniform average over VertexSet m k (C(m, k) subsets) rather than via a random permutation A_dot as in Equation (8); both induce the exact same uniform distribution nu_dot on all k-vertex cliques.",
+          "evidence": "Formalization.lean:11,48-49,541-542"
+        },
+        {
+          "summary": "lowDegreeSecond is defined directly via Lemma 2's variational supremum (Equation (6) over MvPolynomial (Edge m) R) rather than L^2(Q_n) orthogonal projection Proj_n^{<=D}, and gaussian_low_degree_overlap combines Equation (6) with Proposition 1's low-degree overlap formula; both expressions are mathematically identical on Gaussian product measures and both are external literature citations unproved in the paper.",
+          "evidence": "Formalization.lean:578-591,603-605"
+        },
+        {
+          "summary": "The unconditional strong-separation obstruction lemma2_no_strong_separation is proved in the same file (with StrongSeparation omitting absolute value around the numerator mean shift, harmless up to sign flip f -> -f), though theorem1 itself uses WorkingLowDegree (Conjecture 1) directly, matching Definition 3 and Appendix B.5.",
+          "evidence": "Formalization.lean:758-765,1088-1159,1506-1525"
+        },
+        {
+          "summary": "The statistical-computational gap comparison (C5) is not stated as a separate 5th conjunct of theorem1, matching Theorem 1's exact four-branch statement on p. 13 and following immediately from Branches 1, 3, and 4.",
+          "evidence": "Formalization.lean:1506-1510"
+        },
+        {
+          "summary": "PolynomialTime models polynomial-size real-arithmetic straight-line programs (RealProgram) without bit-uniformity constraints; the upper-bound witnesses (average_polynomialTime and outlier_polynomialTime) are explicit uniform O(m^2) programs, and computational lower bounds are explicitly conditional on WorkingLowDegree.",
+          "evidence": "Formalization.lean:943-1009,1027-1040"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "Target theorem GraphTesting.theorem1 (Formalization.lean:1506-1525) is non-vacuous and faithfully captures all four piecewise threshold branches for StatisticalThreshold and ComputationalThreshold under cliqueSize k.",
+        "Every core hypothesis is genuinely used in the proof: cliqueSize k enters all eight upper/lower sub-proofs via cliqueSize_eventually (Formalization.lean:1062-1066) to guarantee 2 <= k m <= m; each PolyBelow regime hypothesis is actively used in sparse_stat_full_bounded (1229-1255), dense_stat_full_bounded (1258-1279), sparse_comp_low_bounded (1423-1469), and dense_comp_low_bounded (1471-1497); eventual positivity of mu is used throughout; and WorkingLowDegree k mu is discharged via a genuine proof of its antecedent in conjecture1_apply (1499-1501).",
+        "No target conclusion or intermediate inequality is hardcoded into any model or threshold definition (Edge, VertexSet, gaussianProduct, alternative, risk, likelihood, fullSecond, lowDegreeSecond, PolynomialTime, PolyBelow, StatisticalThreshold, ComputationalThreshold at Formalization.lean:10-14,526-591,943-1046)."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "GraphTesting.hoeffding_convex_order",
+        "location": "Formalization.lean:69-72",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "States Hoeffding (1963) Theorem 4 for Hypergeometric(m, k, k) dominated in convex order by Binomial(k, k/m) for any f convex on [0, infinity), with k <= m and 0 < m. Sound for all inputs including boundary cases k = 0, k = m, and even functions with an upward jump at 0 since P(H = 0) <= P(B = 0) always holds."
+      },
+      {
+        "name": "GraphTesting.finner_pair_product",
+        "location": "Formalization.lean:99-102",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "States Finner (1992) Theorem 2.1 (Appendix A Lemma 6) specialized to unordered pairs of k >= 2 i.i.d. Bernoulli(p) coordinates (0 <= p <= 1) with identical nonnegative factor g >= 0 and exponent p_e = k - 1 >= 1 (each vertex appears in k - 1 pairs). Sound across all valid parameters including p = 0, p = 1, and k = 2."
+      },
+      {
+        "name": "GraphTesting.ahle_subPoisson_moment",
+        "location": "Formalization.lean:192-197",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "States Ahle (2022) Corollary 1 (Appendix A Lemma 5) for a nonnegative finitely supported probability distribution on {0, ..., N} with mean lam > 0 and sub-Poissonian MGF bound for all t > 0, giving E[X^r] <= (r / log(1 + r / lam))^r for integer r > 0. Unconditionally sound (follows directly from x^r <= (r/(e*t))^r * exp(t*x) at t = log(1 + r/lam) > 0)."
+      },
+      {
+        "name": "GraphTesting.gaussian_full_overlap",
+        "location": "Formalization.lean:597-601",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "States Proposition 1's full Gaussian likelihood-ratio overlap identity (Arias-Castro et al. 2008; Banks et al. 2017) together with alternative << nullLaw and L^2(nullLaw) integrability of the Radon-Nikodym density for k <= m and any mu in R. Mathematically sound for all m, k <= m, mu (including degenerate m <= 1, k <= 1, k = m, mu <= 0)."
+      },
+      {
+        "name": "GraphTesting.gaussian_low_degree_overlap",
+        "location": "Formalization.lean:603-605",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Combines the variational characterization of lowDegreeSecond (Lemma 2 Eq. (6), Bandeira et al. 2022 Prop. 6.2) with Proposition 1's Gaussian low-degree overlap formula (Hopkins 2018; Kunisky et al. 2019) for k <= m, mu in R, D : N. Because all multivariate polynomials belong to L^2(nullLaw m) and insert 0 handles constant/empty cases (D = 0 or m <= 1), both sides equal E_Q[(L^{<=D})^2] identically for all inputs."
+      },
+      {
+        "name": "GraphTesting.bretagnolle_huber",
+        "location": "Formalization.lean:618-623",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "States the testing form of the Bretagnolle-Huber inequality (Tsybakov 2009 Section 2.4.1, Eq. (16) in Appendix B.1) for probability measures P << Q with integrable log(dP/dQ) under P and measurable set A. Sound for all inputs: P, Q probability measures guarantee HaveLebesgueDecomposition and finite measures, hLog prevents Bochner 0-default bugs, and D_KL(P || Q) >= 0 ensures 1 - exp(-D_KL) in [0, 1)."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Full and low-degree second-moment reductions verified via proposition1_full (Formalization.lean:607-609), proposition1_low_degree (611-613), overlap_edges/overlap_card (37-45), Appendix B.1 Lemma 1 via log_likelihood_le/lemma1/bounded_full_no_detection (626-682, 1069-1085), Lemma 2 variational bound via polynomial_ratio_bound/degreeRatios_bdd/lemma2/lemma2_no_strong_separation (687-765, 1088-1159), and WorkingLowDegree/conjecture1_apply (1027-1031, 1499-1501).",
+        "P2: Testing upper bounds and runtimes verified from scratch via gaussian_sum_mgf/gaussian_upper_tail/gaussian_lower_tail (Formalization.lean:771-822), outlierTest/averageTest/scanTest and outlier_risk/average_risk/scan_risk (826-937), explicit O(m^2) polynomial-time proofs average_polynomialTime and outlier_polynomialTime (943-1009), and asymptotic detection proofs dense_average_detection/sparse_outlier_detection/sparse_scan_detection (1282-1383).",
+        "P3: Statistical lower bound via Hoeffding convex ordering and Finner's inequality verified step-by-step via convex_exp_pairs (Formalization.lean:225-239), binomial_overlap_exp (241-246), bernoulli_count/bernoulli_pair_exp/finner_bernoulli_pairs (78-146), finner_exponential_bound matching Eq. (18) (291-316), and both regimes lemma3_sparse and lemma3_dense with exact constants (319-363).",
+        "P4: Low-degree computational lower bound via Hoeffding convex ordering and Ahle's sub-Poissonian moment inequality verified via binomial_mgf/binomial_firstMoment/binomial_subPoisson/ahle_binomial_moment (Formalization.lean:148-212), binomial_overlap_pow/overlap_moment_bound/low_degree_series matching Eq. (19) (248-252, 366-424), and both regimes lemma4_sparse and lemma4_dense (427-522).",
+        "P5: Polynomial-regime assembly across all four statistical and computational threshold branches verified via PolyBelow/polyBelow_iff (Formalization.lean:1012-1013, 1163-1175), degree/degree_sufficient (1387-1420), sparse_stat_full_bounded/dense_stat_full_bounded/sparse_comp_low_bounded/dense_comp_low_bounded (1229-1279, 1423-1497), and theorem1 (1506-1525)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "In sparse_outlier_detection and sparse_scan_detection, uses midpoint thresholds t_out = mu/2 and t_scan = mu*C(k,2)/2 together with C(m, k) <= m^k (yielding exponential risk decay 2*exp(-m^a) -> 0) rather than Proposition 2's delta_m = 1/log m schedule and k*log(em/k) entropy bound.",
+          "evidence": "Formalization.lean:1313-1383"
+        },
+        {
+          "summary": "In lemma4_sparse, bounds d^d / d! <= e^d to obtain a direct geometric majorant (1/2)^d rather than using the paper's consecutive-term ratio test T_{d+1}/T_d <= 1/2.",
+          "evidence": "Formalization.lean:427-480"
+        },
+        {
+          "summary": "In Theorem 1's computational lower-bound assembly, fixes degree m := floor((log m)^2) with Conjecture 1 exponent epsilon = 1/2 rather than selecting regime-dependent 0 < epsilon < delta < 0.1, while lemma4_sparse and lemma4_dense remain proved for arbitrary D.",
+          "evidence": "Formalization.lean:1387-1497"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "G1_degree_log_n_vs_log_m_and_missing_floor: passing from D_m = floor((log m)^{1+epsilon}) to Conjecture 1's D_n >= (log n)^{1+epsilon'} with n = C(m, 2).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G2_implicit_definition_and_range_of_k: informal 'positive polynomial order' and implicit integer range 2 <= k_m <= m eventually.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G3_critical_boundary_regimes_omitted: piecewise << and >> regimes exclude critical boundary scales k ~ m^{2/3} and k ~ m^{1/2}.",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "G4_sign_convention_on_mu: Section 1.1 uses |mu| whereas Section 2 Eq. (5) and Proposition 2 restrict to mu > 0.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G5_unproved_foundational_statements_in_main_text: Proposition 1 and Lemma 2 (Eq. (6)) are externally cited without proofs in Appendix B (here Proposition 1 + Eq. (6) are cleanly axiomatized as external citations while Lemma 2's strong-separation implication is proved).",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "G6_informal_polytime_model_and_conjecture_status: informal polynomial-time model on R^n and reliance on Conjecture 1 (here formalized via explicit RealProgram register machines and conditional WorkingLowDegree hypothesis).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G7_small_m_and_delta_dependence_in_lemma_4: implicit m >= 3 for dividing by sqrt(D) and delta-dependence of C in Lemma 4(i) (here lemma4_sparse avoids dividing by sqrt(D) and tracks all constants explicitly).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G8_meta_page_span_includes_corollary_1: Appendix B.6 random-size clique extension (optional extension E1) sits adjacent to Appendix B.5 (Theorem 1).",
+          "handling": "avoided_via_alternative_step"
+        }
+      ]
+    },
+    "concise_verdict": "cand_B is a zero-sorry, completely faithful formalization of Theorem 1 (5/5 Statement & Axiom Faithfulness, 5/5 Proof-Route Faithfulness). All six custom axioms correspond one-to-one with legitimate external literature citations in paper_spec.json and are mathematically sound across all edge cases, while every macro proof pillar from Appendices B.1-B.5—including concrete O(m^2) real-arithmetic programs for the outlier and average tests and an explicit fix for the log(C(m, 2)) vs. floor((log m)^2) degree gap—is rigorously verified in Lean."
+  }
+}

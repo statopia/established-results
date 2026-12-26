@@ -1,0 +1,130 @@
+{
+  "paper_id": "arxiv03",
+  "paper_label": "arXiv 03",
+  "target_theorem": "Theorem 1",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 35.4
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 1717,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Ismaël Castillo, Paul Egels, Riccardo Lazzarini, and Botond Szabó (2026), Theorem 1",
+    "candidate_id": "cand_A",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Standing L^2(P_X) membership hypothesis hF (MemLp f.1 2 PX) is faithfully carried in Theorem_1 and passed to clean_denominator_floor_1e3e227f, where it is not invoked (Type-B benign standing assumption from Section 2: neither the paper's proof nor the Lean proof of Theorem 1 requires L^2(P_X) integrability since D_lam(P_f, P_{f_0}) is finite for all continuous f when lam in (0, 1)).",
+          "evidence": "Main.lean:17, Main.lean:180, ProvedNodes/Node_843195003_1e3e227f_3ade6b6e.lean:24-25"
+        },
+        {
+          "summary": "ProvedNodes/Node_843195003_1e3e227f_3ade6b6e.lean:5 has an unused module-level import of ExternalNodes/Node_4e38c0b212aeaf238af1.lean, which declares axiom ext_lemma_20_linking_renyi_to_l2_and_l_norms_with_4e38c0b2 (whose unused second conjunct reproduces the paper's missing-sigma^2 typo in optional Remark 2 / Lemma 20). However, the axiom is never invoked anywhere in Theorem_1 or any lemma it calls (custom_axiom_count = 0 in machine_facts.json; zero custom axioms in #print axioms Submission.Theorem_1), so per Rules 2, 4, and 5 it incurs 0 penalty. Likewise, Base.lean:109 is a standard private interface stub with sorry and ProvedNodes/Node_2153170053_0c7f4d52_17adac5c.lean is an unused proved helper lemma.",
+          "evidence": "ProvedNodes/Node_843195003_1e3e227f_3ade6b6e.lean:5, ExternalNodes/Node_4e38c0b212aeaf238af1.lean:24-43, Base.lean:81-109, ProvedNodes/Node_2153170053_0c7f4d52_17adac5c.lean:19"
+        },
+        {
+          "summary": "Theorem_1 takes a single fixed prior (prior : ProbabilityMeasure F) matching the literal statement of Theorem 1 in Section 3.1 (rather than an n-dependent sequence Pi_n), and states the prior small-ball condition (10) for all n > 0 with explicit 0 < tau n to avoid the n = 1 edge case where 2*sigma*sqrt(log 1) = 0.",
+          "evidence": "Main.lean:20-27"
+        },
+        {
+          "summary": "Quantifying universally over sequences tau : Nat -> Real and m : Nat -> Nat before Tendsto is mathematically equivalent to taking a supremum over all valid (m_n, tau_n) inside Tendsto because tau and m are constrained only pointwise in n; moreover, Main.lean's explicit asymptotic upper bound exp(-r n) + beta n + exp(-c * r n) is manifestly independent of m, tau, and adversary.",
+          "evidence": "Main.lean:20-39, Main.lean:72-92"
+        },
+        {
+          "summary": "Helper lemma threshold_posterior_comparison_c50f9602 accepts hprior : 0 < prior B without needing to invoke it in ENNReal division, while Main.lean proves hprior_pos from hprior and clean_denominator_floor_1e3e227f genuinely uses the full exponential lower bound hmass.",
+          "evidence": "ProvedNodes/Node_2616965510_c50f9602_01356e8f.lean:24-25, Main.lean:177, ProvedNodes/Node_843195003_1e3e227f_3ade6b6e.lean:244-275"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or vacuity: all definitions in Base.lean (theorem1ObservationLaw at Base.lean:25-28, theorem1SampleLaw at Base.lean:31-33, theorem1Changed at Base.lean:36-38, Theorem1Contamination at Base.lean:43-49, theorem1CorruptedLaw at Base.lean:52-55, theorem1Renyi at Base.lean:58-59, theorem1ThresholdWeight at Base.lean:62-63, theorem1PosteriorWeight at Base.lean:66-70, theorem1Posterior at Base.lean:73-77) faithfully encode the statistical model, contamination class T_m, hard-thresholding weights, generalized posterior, and lambda-Renyi divergence.",
+        "Non-vacuous hypotheses: satisfied by standard concrete instances (e.g., sigma = 1, lam = 1/2, eta = 1/2, d = 1, PX = dirac 0, f0 = 0, F0 = 1, eps n = n^(-1/4), tau n = 2*sqrt(log n) + 1, m n = 0 or floor(n/2)).",
+        "Every core statistical and domain assumption is genuinely invoked in the proof: hsigma (Main.lean:47,66,210,270; Node_54287114:54; Node_843195003:115; Node_3486412668:36), hlam (Main.lean:42-46,158; Node_2616965510:59,86; Node_269266270:115,150-151,212), heta and hfrac (Main.lean:44-45,51,97-100; Node_269266270:202-209,220), hf0 and hF0 (Main.lean:71,216,280; Node_2616965510:115), htau (Main.lean:101-102,211,222,270-285), heps/heps0/hr (Main.lean:71,84-86,103,337), hprior (Main.lean:176-180; Node_843195003:226,244), and adversary.measurable_T / adversary.changes_le / adversary.nu (Node_2616965510:127,247,266).",
+        "Only hF (MemLp f.1 2 PX, Main.lean:17, passed to Node_843195003:24) is unused in the proof body; this is a Type-B benign standing assumption from Section 2 that Theorem 1's own proof does not require."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ext_lemma_20_linking_renyi_to_l2_and_l_norms_with_4e38c0b2",
+        "location": "ExternalNodes/Node_4e38c0b212aeaf238af1.lean:24",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "UNUSED dead declaration with 0 call sites (custom_axiom_count = 0 in machine_facts.json; NOT present in #print axioms Submission.Theorem_1). Imported at module level by ProvedNodes/Node_843195003_1e3e227f_3ade6b6e.lean:5 but never invoked anywhere because clean_denominator_floor_1e3e227f proves the single-observation Gaussian MGF bound directly from scratch via mgf_id_gaussianReal (Node_843195003:95-133). Its first conjunct (D_{1+lam}(P_{f_0}, P_f) <= ((1+lam)/(2*sigma^2)) * ||f - f_0||_infty^2 with an explicit = top guard, lines 35-38) is mathematically true; its unused second conjunct (optional Remark 2's L^2 lower bound, lines 39-43) reproduces the paper's missing-sigma^2 typo in Lemma 20 and is false for large sigma. Because Submission.Theorem_1 does not depend on this axiom in the Lean kernel (Rules 2, 4, and 5), it has 0 call sites and incurs 0 score penalty."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Adversarial contamination isolation via clean-subset extrema (Lemma 2) — completely proved in threshold_posterior_comparison_c50f9602 (ProvedNodes/Node_2616965510_c50f9602_01356e8f.lean:16-269), splitting on corrupted indices O (|O| <= m), bounding w(y)(a - y)^2 <= 2*lam*(tau^2 + 4*F0^2) on F_n, rescaling by exp(L_{O^c,w}(f_0)), taking sup/inf over J with |J| <= m, and pushing back from Q_{f_0} = P_{f_0}^n x nu to P_{f_0}^n.",
+        "P2: Clean-data Gaussian noise concentration (Lemma 15) and reduction from hard-thresholded to lam-tempered likelihood (eq. 49) — completely proved in clean_gaussian_noise_event_8d62f9ee (ProvedNodes/Node_54287114_8d62f9ee_bc188254.lean:16-168, proving Mill's ratio from FTC and union bound) combined with Main.lean:207-238 (hscaled, hresponse, hweight, hIW proving |y_i| <= tau_n and w(y_i) = lam on B_n).",
+        "P3: Uniform lower bound on clean-subset tempered evidence (Lemma 3) — completely proved in clean_denominator_floor_1e3e227f (ProvedNodes/Node_843195003_1e3e227f_3ade6b6e.lean:21-275) with exact threshold gamma_{n,m} = 2*m*log n + (1 + lam*(1+lam)/sigma^2)*n*eps^2 and tail exp(-(lam*(1+lam)/(2*sigma^2))*n*eps^2), plus Main.lean:104-136 proving |J_{n,m}| <= exp(2*m*log n) for all n >= 2 and m >= 0 (including m = 0).",
+        "P4: Uniform upper bound on tempered numerator via Renyi divergence and exponential rate assembly — completely proved in clean_renyi_numerator_2a2bdc90 (ProvedNodes/Node_269266270_2a2bdc90_d88b18c7.lean:20-290) using retained_gaussian_likelihood_ratio_48f48e74 (ProvedNodes/Node_3486412668_48f48e74_7c4eda77.lean:16-149) for dP_f/dP_{f_0}, Fubini-Tonelli, product factorization, n - |J| >= (1 - eta)*n, and max_J <= sum_J, combined with Main.lean:239-345 assembling P1-P4 via 4*log n <= tau_n^2/sigma^2, 4*F0^2 <= tau_n^2, and the energy balance henergy to conclude uniform convergence over T in T_{m_n} for all M >= M0."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "In P3, computes E_{f_0}[exp(L_{J^c,lam}(f) - L_{J^c,lam}(f_0))] directly via Mathlib's Gaussian MGF (mgf_id_gaussianReal) and product independence rather than routing through D_{1+lam} notation and Lemma 20 (explicitly listed as a valid replaceable technique in paper_spec.json P3, and eliminates reliance on external Lemma 20).",
+          "evidence": "ProvedNodes/Node_843195003_1e3e227f_3ade6b6e.lean:95-174"
+        },
+        {
+          "summary": "In P3, proves Pi(B)^2 <= I_H(z) * K_H(z) directly via ENNReal Cauchy-Schwarz/Holder (ENNReal.lintegral_mul_le_Lp_mul_Lq with p = q = 2 on exp(s/2) and exp(-s/2)) instead of normalizing Pi_bar = Pi(. | B) and applying Jensen's inequality to x -> x^(-1) (algebraically equivalent).",
+          "evidence": "ProvedNodes/Node_843195003_1e3e227f_3ade6b6e.lean:186-218"
+        },
+        {
+          "summary": "In P4, proves (n - |J|)-fold product factorization directly via iIndepFun_pi and lintegral_prod_eq_prod_lintegral_of_indepFun rather than invoking the general Renyi tensorization lemma proved in Node_2153170053_0c7f4d52_17adac5c.lean.",
+          "evidence": "ProvedNodes/Node_269266270_2a2bdc90_d88b18c7.lean:189-199"
+        },
+        {
+          "summary": "In P1, derives |f(x)| <= 2*F0 on F_n via triangle inequality |f(x)| <= |f(x) - f0(x)| + |f0(x)| <= eps + F0 <= 2*F0 (yielding f(x)^2 <= 4*F0^2) instead of Young's inequality 2*F0^2 + 2*eps^2 <= 4*F0^2.",
+          "evidence": "ProvedNodes/Node_2616965510_c50f9602_01356e8f.lean:109-112"
+        },
+        {
+          "summary": "In P2, proves the classical Gaussian Mill's ratio tail bound from scratch via the fundamental theorem of calculus on (t, infty) instead of taking it as an external citation.",
+          "evidence": "ProvedNodes/Node_54287114_8d62f9ee_bc188254.lean:70-149"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Unrenamed constant M vs. M/(1 - eta) in Proof of Theorem 1 (Supplement Section C.2.1)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Theorem 1 local statement omits standing uniform boundedness ||f_0||_infty <= F_0 (eq. 2) and sup_{T in T_m} outside E_tilde_{f_0}",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Mismatch between Section 2 diverging M_n -> infty definition and Theorem 1 fixed large constant M > 0 (formalized cleanly via exists M0 > 0, forall M >= M0)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing sigma^2 factor in the second inequality of Lemma 20 (Appendix E.1, p. 81, used only in optional Remark 2; copied in unused dead ExternalNodes/Node_4e38c0b212aeaf238af1.lean:41-42, never invoked by Theorem_1)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Finite-sample edge cases at n = 1 (tau_1 = 0 and |J_{1,1}| <= exp(0) failure) and m = 0 convention",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit measurability of evaluation, F_n, S, clean events, posterior map, and finiteness/positivity of normalizing constants",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "Submission cand_A provides a complete, sorry-free, kernel-axiom-free (0 custom axioms in #print axioms Submission.Theorem_1) Lean 4 formalization of Theorem 1 that faithfully captures the random-design Gaussian regression model, unrestricted adversarial contamination class T_m, hard-thresholding generalized posterior, lambda-Renyi divergence radius M*zeta_{n,m}^2/(1-lam), and full uniformity of M0 and sup_{T in T_m}. All four macro proof pillars (P1-P4: Lemmas 2, 15, 3, and the Renyi numerator/rate assembly) are genuinely proved from scratch in Lean, catching and fixing the paper's M vs. M/(1-eta) constant bug, missing standing hypotheses, measurability gaps, and n = 1 / m = 0 edge cases. An unused module import of ExternalNodes/Node_4e38c0b212aeaf238af1.lean contains a dead Lemma 20 axiom whose unused second conjunct copies the paper's missing-sigma^2 typo, but it has zero call sites and is not in Theorem_1's kernel axiom closure."
+  }
+}

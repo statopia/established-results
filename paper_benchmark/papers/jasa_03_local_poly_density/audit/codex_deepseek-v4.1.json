@@ -1,0 +1,129 @@
+{
+  "paper_id": "jasa03",
+  "paper_label": "JASA 03",
+  "target_theorem": "Theorem 1",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 30.9
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": null,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Cattaneo, Jansson, and Ma (2020), Simple Local Polynomial Density Estimators, Theorem 1 (Distributional Approximation)",
+    "candidate_id": "cand_D",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-scope-minor",
+          "summary": "DGP restricts the support strictly to a compact bounded interval [xL, xU] (finite xL < xU with f = 0 outside [xL, xU]) and imposes global C^{p+1} smoothness and global positivity f > 0 on all of [xL, xU]. While this mirrors Supplemental Appendix Section 1 and SA Assumption 1 verbatim, it omits unbounded supports (R, [xL, inf), (-inf, xU], e.g., Gaussian or Exponential distributions) and locally smooth or endpoint-vanishing densities explicitly required by Main Paper Section 2 / Assumption 1 and the support-generality clause in paper_spec.json.",
+          "evidence": "LocalPolyDensity.lean:398-412 (structure DGP) and ScratchFinal.lean:1989-2003 (theorem1_distributional_approximation)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Defines densityEstimator directly via the SA matrix normal-equation form h⁻¹ e₁' G⁻¹ r using Mathlib Matrix.inv (Ring.inverse), which agrees identically with the weighted least-squares argmin on the asymptotically full-probability nonsingular event IsUnit G and gives a measurable convention on the vanishing singular event.",
+          "evidence": "LocalPolyDensity.lean:880-901, Theorem1.lean:127"
+        },
+        {
+          "summary": "Includes ∫ u in (-1)..1, K u = 1 in Kernel (matching SA Assumption 2); positive rescaling of K cancels identically in densityEstimator, biasScalar, and varianceScalar, and ContinuousOn on [-1, 1] permits boundary-discontinuous kernels such as the uniform kernel.",
+          "evidence": "LocalPolyDensity.lean:903-909"
+        },
+        {
+          "summary": "Realizes standardNormal on the unused none coordinate of SampleSpace := Option ℕ → ℝ so Mathlib's TendstoInDistribution directly states weak convergence to gaussianReal 0 1 without affecting the i.i.d. sample obs i = ω (some i).",
+          "evidence": "LocalPolyDensity.lean:28-75"
+        },
+        {
+          "summary": "EvaluationSequence slightly generalizes the bounded-support regimes by permitting c ∈ [0, 1] (including c = 1) for lower/upper boundary sequences and moving interior sequences x n ∈ [xL + h n, xU - h n], strictly subsuming all fixed interior points, exact boundaries (c = 0), and drifting near-boundary sequences (c ∈ [0, 1)).",
+          "evidence": "LocalPolyDensity.lean:414-421, ScratchFinal.lean:1990"
+        },
+        {
+          "summary": "Omits optional Supplemental Appendix extensions (smoothed CDF v = 0, higher derivatives 2 ≤ v ≤ p, multivariate Lemma 3, Theorem 2 variance estimator), which are strictly optional for Main Paper Theorem 1.",
+          "evidence": "ScratchFinal.lean:1989-2003"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "Non-vacuous: DGP p is satisfied by standard compactly supported smooth densities (e.g., Uniform(0, 1) or truncated normal on [xL, xU]); Kernel is satisfied by uniform, triangular, and Epanechnikov kernels; EvaluationSequence and bandwidth hypotheses hold for all MSE-optimal sequences h n = c * n^(-1/(2p+1)) (p ≥ 1) across interior, exact boundary, and drifting near-boundary points (LocalPolyDensity.lean:398-421, 903-909; ScratchFinal.lean:1989-1997).",
+        "Zero definition bypasses: densityEstimator is built purely from raw observations via empiricalCDF, gramSample, and rhsSample without taking xL, xU, pt, or c as arguments (LocalPolyDensity.lean:880-901); biasScalar and varianceScalar are defined directly from kernel moment/bias/covariance integrals (LocalPolyDensity.lean:833-876).",
+        "No dead core hypotheses: hp (1 ≤ p) is used for unitVec p 1, lipschitz_f, and baseCovariance_pos; all DGP fields (compactness, C^{p+1} smoothness, derivWithin, positivity) are used; all Kernel fields including h_symm (used in integral_zero_one for boundary positive-definiteness, LocalPolyDensity.lean:934-966, 1052-1096) are used; all four bandwidth hypotheses (hh_pos, hh_zero, hnh2, hbias_order) are genuinely invoked (LocalPolyDensity.lean:3350-3400, Bias.lean:724-1181, Quadratic.lean:1323-1401, ScratchFinal.lean:1046-2115)."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Matrix representation and exact four-term stochastic decomposition of rhsSample - gramSample *ᵥ betaVec into bsVec + (1 - n⁻¹) • linVec + liVec + uStatResidual, plus algebraic error decomposition on IsUnit G (LocalPolyDensity.lean:1275-1657, ScratchFinal.lean:42-687).",
+        "P2: Positive definiteness and invertibility of kernelMomentMatrix and Amat across all three regimes via polynomial root finiteness, sharpened O(h) bias + O((nh)⁻¹) variance L² convergence of gramSample to Amat, and Neumann-series matrix inversion perturbation with vanishing singular-event probability (LocalPolyDensity.lean:1052-1273, 2600-3560).",
+        "P3: Order-(p+1) Lagrange Taylor expansion (taylor_remainder_exists) for smoothing bias bsVec giving leading bias (h n)^p * biasScalar + o_P((n h)^(-1/2)) under n h^(2p+1) ≤ Cb, and O_P(n⁻¹) / O((n h²)^(-1)) L² control of leave-in bias liVec (LocalPolyDensity.lean:3631-3770, Bias.lean:361-1181).",
+        "P4: Unified exact asymptotic variance expansion for the projected linear influence function across interior, lower, and upper regimes, rigorous proof of strict positivity varianceScalar > 0 via integration by parts, and complete axiom-free triangular-array CLT proved from scratch via characteristic functions, Prokhorov tightness, and Lévy uniqueness (LocalPolyDensity.lean:3940-4759, ProofScratch.lean:947-1638, CLT.lean:64-818, Lemma3.lean:198-477).",
+        "P5: Symmetrized degenerate second-order U-statistic orthogonality and O((n² h)⁻¹) second-moment bound over upperPairs n giving sqrt(n/h) * uStatResidual →_P 0 under n h² → ∞, rigorous Cauchy-Schwarz closure of the Gram-matrix substitution cross-term sqrt(n/h) ‖G - A‖ |linVec_k| →_P 0, and Slutsky assembly via tendstoInDistribution_of_tendstoInMeasure_sub (UStat.lean:14-185, Quadratic.lean:247-1401, Theorem1.lean:380-544, ScratchFinal.lean:213-335, 1120-2116)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves a scalar triangular-array CLT directly for the projected density influence function using a uniform L^∞ bound, 3rd-order characteristic-function Taylor expansion, Prokhorov tightness, and Lévy uniqueness instead of the paper's 4th-moment Lyapunov + Cramér-Wold argument.",
+          "evidence": "CLT.lean:64-818, Lemma3.lean:58-477"
+        },
+        {
+          "summary": "Proves strict positivity varianceScalar > 0 uniformly across all three regimes via integration by parts (min_kernel_integral_eq and integral_tail_sq_pos) and computes the linear-term variance uniformly using ∫ g = 0 cancellation.",
+          "evidence": "LocalPolyDensity.lean:3940-4759, ProofScratch.lean:947-1638"
+        },
+        {
+          "summary": "Proves a clean O((n² h)⁻¹) upper bound for the degenerate U-statistic variance over upperPairs n using boundedness of the four uKernel terms rather than deriving the exact asymptotic leading constant f(x)F(x)(1-F(x)) T_{p,x}.",
+          "evidence": "Quadratic.lean:247-1401"
+        },
+        {
+          "summary": "Uses an explicit Neumann-series matrix inversion perturbation bound instead of invoking the Continuous Mapping Theorem for matrix inversion.",
+          "evidence": "LocalPolyDensity.lean:2607-2690"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Substantial gap in SA Section 7.5 when substituting S_hat_{p,x}^{-1} for [f(x) S_{p,x}]^{-1} in L_hat (requiring O(h) Gram bias instead of Lemma 1's o(1))",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Exact algebraic slip in SA Section 2.2 numerator decomposition omitting -(1/n) L_hat (exact prefactor (n-1)/n)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Factor-of-2 error in the leading variance constant of SA Lemma 4 and omitted cross-term bounds",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Missing proofs of invertibility of S_{p,x} (A(x)) and strict positivity V_cal(x) > 0, minor Assumption 2 omissions, and singular-Gram convention",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Inconsistent p = 0 claim in SA Theorem 1",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Imprecise Lyapunov fourth-moment derivation in SA Section 7.3 Proof of Lemma 3",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "SA Section 1.2/7.1/7.3 notational typos (missing transpose in Gamma_{p,x}, U_x typo, integration domain R in boundary variance expansions, c ∈ [0, 1])",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_D is a complete, zero-sorry, zero-custom-axiom Lean 4 formalization of Cattaneo, Jansson, and Ma (2020) Theorem 1 that genuinely proves all five macro proof pillars (including a from-scratch triangular-array CLT, degenerate U-statistic variance orthogonality, Gram positive definiteness, strict asymptotic variance positivity, and full closure of the SA Section 7.5 and Section 2.2 proof gaps) across interior, exact boundary, and drifting near-boundary regimes. Its sole localized statement-faithfulness limitation (Score 4) is that DGP mirrors SA Assumption 1 verbatim by restricting to bounded compact supports [xL, xU] with global C^{p+1} smoothness and global f > 0, omitting unbounded supports (e.g., R or [xL, inf)) and local-only regularity covered by Main Paper Section 2 / Assumption 1 and paper_spec.json. Macro proof-route fidelity is complete (Score 5)."
+  }
+}

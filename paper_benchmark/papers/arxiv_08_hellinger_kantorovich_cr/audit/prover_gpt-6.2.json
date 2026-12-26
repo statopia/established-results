@@ -1,0 +1,145 @@
+{
+  "paper_id": "arxiv08",
+  "paper_label": "arXiv 08",
+  "target_theorem": "Theorem 3.13",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 2,
+    "lines_per_min": 63.9
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 8854,
+    "custom_axiom_count": 2,
+    "custom_axioms_transitive_closure": [
+      "ext_proposition_2_6_4e38c0b2",
+      "ext_mollifier_convergence_at_lebesgue_points_leo17_db4d645b (child Subtask_ref)"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Adam Quinn Jaffe, Congwei Yang, Nicolás García Trillos, and Bodhisattva Sen (2026), Theorem 3.13 (Hellinger–Kantorovich Cramér–Rao lower bound)",
+    "candidate_id": "cand_A",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Standing paper assumptions hp : 1 ≤ p, hcenter (at lam = 0 from Remark 3.2), and the uniqueness / coordinate local-integrability clauses of HKRegularScore (Definition 3.1) are faithfully carried in the signature even though the proof does not need to invoke them (Type-B benign).",
+          "evidence": "Main.lean:10-20; Base.lean:67-82"
+        },
+        {
+          "summary": "Observation dimension d : ℕ omits the restriction 1 ≤ d, making the statement strictly more general while handling d = 0 cleanly throughout.",
+          "evidence": "Main.lean:10; Subtask_1/ProvedNodes/Node_1460871722_cf0134a2_934fb1c3.lean:231-249; Subtask_2/ProvedNodes/Node_2654249548_117a349e_45faea37.lean:26-28"
+        },
+        {
+          "summary": "Explicit integrability hypotheses (hmoments and the integrability clauses in HKEstimatorClass) faithfully encode the paper's finiteness of expectations in Lean/Mathlib without Bochner zero-default ambiguity.",
+          "evidence": "Base.lean:151-161, 177-179; Main.lean:19-21"
+        },
+        {
+          "summary": "The two axiom declarations in Interfaces/Result_r1_b04fd81a8702430fb600617d702dabce.lean (Theorem 2.8) and Interfaces/Result_r1_c86f66d60bef4ad9ba0c7b2ac6772712.lean (Proposition 2.4) are multi-file subtask interface stubs discharged byte-for-byte with zero sorry in Subtask_1/Main.lean and Subtask_2/Main.lean.",
+          "evidence": "Interfaces/Result_r1_b04fd81a8702430fb600617d702dabce.lean:109; Subtask_1/Main.lean:10; Interfaces/Result_r1_c86f66d60bef4ad9ba0c7b2ac6772712.lean:79; Subtask_2/Main.lean:10"
+        },
+        {
+          "summary": "Subtask_1/ExternalNodes/Node_4e38c0b212aeaf238af1.lean declares a sound classical mollification axiom (ext_convergence_of_mollifications_at_lebesgue_points_4e38c0b2) that is imported in Subtask_1/ProvedNodes/Node_1460871722_cf0134a2_934fb1c3.lean but never invoked in the proof term (excluded from Theorem_3_13's transitive axiom closure).",
+          "evidence": "Subtask_1/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:24; Subtask_1/ProvedNodes/Node_1460871722_cf0134a2_934fb1c3.lean:5"
+        },
+        {
+          "summary": "hk_iid_product_curve_89a5f57a attaches an AC2 witness via ext_proposition_2_6_4e38c0b2 that hk_segment_scalar_bound_d6fb0ceb discards in favor of the directly proved hk_ac2_of_finite_action_solution_46f0bbdf; both are mathematically sound.",
+          "evidence": "ProvedNodes/Node_38336818_89a5f57a_879d0999.lean:193, 456; ProvedNodes/Node_194810808_d6fb0ceb_da5e51d6.lean:67, 79"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All core statistical model objects and domain restrictions (hn : 0 < n, 0 ≤ lam ≤ 1, IsOpen Theta, HKModelLaw including probability/AC/second-moment conditions, HKRegularScore, score moment integrability/continuity, HKEstimatorClass including unbiasedness and continuity of variance and sensitivity, and pointwise invertibility hinv) are genuinely used in Main.lean:51-314 and its imported proved modules.",
+        "No definition hardcodes the target inequality or any derived identity: HKWeakEquation, HKRegularScore, hkInformation, hkV, hkS, hkVariance, hkSensitivity, and HKLoewnerLE in Base.lean:46-165 faithfully encode Definitions 2.3, 3.1, 3.11, and 3.12.",
+        "The theorem is non-vacuous and sharp (e.g., satisfied with equality by Gaussian location N(theta, 1) with score phi(x) = x - theta and sample mean estimator T_n).",
+        "Only benign Type-B standing assumptions are uninvoked in the proof body: hp : 1 ≤ p (p = 0 is trivial), hcenter at lam = 0 (Remark 3.2; inactive since lam = 0 zeros out the source term), and Definition 3.1(ii) uniqueness (not used in the paper's proof of Theorem 3.13 either) at Main.lean:10-20."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ext_proposition_2_6_4e38c0b2",
+        "location": "ExternalNodes/Node_4e38c0b212aeaf238af1.lean:37",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithfully formalizes Proposition 2.6 of the paper (citing [LMS18, Theorems 8.16-8.17], [Fle23, Prop 3.1], [AGS08, Sec 8.3-8.4], and [GM17, Sec 2.2]) for all m : ℕ and 0 ≤ lam ≤ 1 on P_{2,ac} curves. HKWeakEquation enforces finite measures and integrability (hence AEStronglyMeasurable) of active fields a.e., preventing Bochner-zero or non-measurable lintegral pathologies; MemLp g 2 dt with g ≥ 0 a.e. ensures well-defined interval integrals; m = 0 and endpoint lam ∈ {0, 1} hold cleanly. Called at ProvedNodes/Node_38336818_89a5f57a_879d0999.lean:193, 456 (only in the finite-action -> AC2 direction) with all hypotheses proved."
+      },
+      {
+        "name": "ext_mollifier_convergence_at_lebesgue_points_leo17_db4d645b",
+        "location": "Subtask_2/ExternalNodes/Node_db4d645b77957b8d955d.lean:19",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Faithfully formalizes [Leo17, Theorem C.16(ii)] (explicitly cited in the paper's Proof of Proposition 2.4, Case 1, Step 1) for m ≥ 1, locally integrable f, and smooth compactly supported probability mollifier eta supported in B(0, 1). All measurability/integrability conditions hold since eta is bounded with compact support and f is integrable on compact sets; standard scaling yields the exact L^1-average bound with positive ball volume for m ≥ 1. Called at Subtask_2/ProvedNodes/Node_719294368_1d6af315_f43a6208.lean:170 with all hypotheses verified."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: A.e. gradient well-definedness (Remark E.2) proved from Rademacher and Lebesgue density/Besicovitch in Subtask_2/ProvedNodes/Node_2654249548_117a349e_45faea37.lean; full Proposition 2.4 (all three cases 0 < lam < 1, lam = 1, and lam = 0 with arctan truncation) proved in Subtask_2/Main.lean; finite-action-solution -> HKAC2 bridge proved directly in ProvedNodes/Node_2160375090_46f0bbdf_127d1d36.lean (alongside the sound external citation ext_proposition_2_6_4e38c0b2).",
+        "P2: Theorem 2.8 proved completely axiom-free in Subtask_1/Main.lean (spacetime Markov-kernel measure in Node_1370070023_0526ea1e_932ce5d3.lean, Step 1 mollification and weak-derivative commutation in Node_1460871722_cf0134a2_934fb1c3.lean and Node_3324547149_1a15bbf9_4c9ffbd3.lean, Step 2 radial cutoffs in Node_3959721997_8d896a12_ab0e723d.lean, and AC/FTC in Node_4044857858_e31afbd8_a8f4e679.lean).",
+        "P3: Full n-sample tensorization of the weak PDE proved in ProvedNodes/Node_2326654982_c143fc4b_f85c432a.lean via uniform C^1 tensor-product approximation (Node_2356397369_28c769bf_310d5f12.lean, Node_3000259040_0a2c4364_b41cb920.lean); jointly measurable score reconstruction proved in Node_3293065900_5c7c233a_e22d6a7b.lean and Node_4253124687_717bb471_57166e25.lean; product curve assembled in Node_38336818_89a5f57a_879d0999.lean; a.e.-t score centering for lam > 0 rigorously proved in both Node_2007864621_6c09a4c3_ca102128.lean and Node_194810808_d6fb0ceb_da5e51d6.lean:160-206.",
+        "P4: Differentiation of unbiasedness along theta + t • h via Theorem 2.8 and shift T_n - theta_t proved in ProvedNodes/Node_194810808_d6fb0ceb_da5e51d6.lean:125-496; weighted Cauchy-Schwarz with i.i.d. independence and centering proved in ProvedNodes/Node_431060879_945edc77_23d7d5bd.lean.",
+        "P5: Limit passage t -> 0+ from the co-null subset of (0, 1) using continuity of Var, Sen, and I_lam, choice b = I_lam(theta)^{-1} a with positive definiteness of invertible PSD I_lam(theta) to derive the Loewner bound (20), and both interior Pareto tradeoffs for 0 < lam < 1 proved in Main.lean:51-314."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Uses closure membership 0 ∈ closure W and tendsto along nhdsWithin 0 W rather than extracting an explicit sequence t_k ↓ 0 from the full-measure subset of (0, 1).",
+          "evidence": "Main.lean:225-248"
+        },
+        {
+          "summary": "Proves weighted Cauchy-Schwarz via nonpositivity of the quadratic discriminant (discrim_le_zero) rather than a product-Hilbert-space Cauchy-Schwarz formulation.",
+          "evidence": "ProvedNodes/Node_431060879_945edc77_23d7d5bd.lean:245-256"
+        },
+        {
+          "summary": "Rescales the directional segment via h = e • b (e = r / (‖b‖ + 1)) to run over [0, 1] rather than [0, eps], dividing out e^2 afterward.",
+          "evidence": "Main.lean:119-139, 251-256"
+        },
+        {
+          "summary": "In Subtask_1 (Theorem 2.8), proves a.e. gradient convergence of mollifications directly from Mathlib's ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable without invoking any external mollifier axiom.",
+          "evidence": "Subtask_1/ProvedNodes/Node_1460871722_cf0134a2_934fb1c3.lean:157-161"
+        },
+        {
+          "summary": "Proves the finite-action-solution -> HKAC2 direction directly via an inverse-integral time-change reparametrization (inverse_integral_time_change_ed91e409) instead of relying on ext_proposition_2_6_4e38c0b2 for Theorem 2.8's HKAC2 precondition.",
+          "evidence": "ProvedNodes/Node_2160375090_46f0bbdf_127d1d36.lean:18; ProvedNodes/Node_4227941651_ed91e409_155667cc.lean:14"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Unproved tensorization step in the proof of Theorem 3.13 (Appendix D.2, p. 59) asserting that P_{theta_t}^{⊗n} satisfies the n-sample weak PDE and lies in AC_lam^2.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Omitted joint measurability requirement for (t, x) ↦ (phi_t(x), ∇phi_t(x)) in Definition 3.1.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Informal centering derivation (eq. (7)) and measure-zero 1D line-segment subtlety in Remark 3.2 (a.e.-theta centering does not imply a.e.-t centering along theta + tb for p ≥ 2).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor definitional imprecisions in Definitions 2.3 and 3.1 (domain supp(mu) vs R^d, [0, 1] vs [0, eps] segment rescaling, and competing class in uniqueness clause (ii)).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Non-sharp continuity and geometric hypotheses at extremal lam ∈ {0, 1} (Theorem 3.13 continuity of both score moments; Theorem 2.8 stating AC_lam^2 while only needing uniform total mass boundedness for probability measures).",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Minor typos in Appendix E.1 (Proof of Theorem 2.8 writing R^d/L^d instead of R^m/L^m and silently dropping C_eta ≤ 1 in Step 1 Claim 1).",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_A delivers an exemplary, completely faithful, and mathematically sound formalization of Theorem 3.13 covering the full regime 0 ≤ λ ≤ 1 and both interior Pareto tradeoffs, with zero substantive defects and only two sound custom axioms (one external literature citation for Proposition 2.6 and one classical mollifier theorem from [Leo17]). All five macro proof pillars—including full proofs of Proposition 2.4 (with Remark E.2) and Theorem 2.8 (axiom-free)—are rigorously verified in Lean, and the submission also closes the paper's major gaps by proving n-sample weak-PDE tensorization, reconstructing a jointly measurable score representative without strengthening Definition 3.1, and deriving a.e.-t score centering directly along the 1D parameter segment."
+  }
+}

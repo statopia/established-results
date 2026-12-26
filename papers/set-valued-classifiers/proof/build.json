@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "key": "papers/set-valued-classifiers",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_5692b23b_eaf9_4e0d_846b_63ea6a54de4d.Base",
+        "ProverJobs.job_5692b23b_eaf9_4e0d_846b_63ea6a54de4d.PaperProofInterfaces.Result_r1_935e49444ba74e898f0764cc0aaef718",
+        "ProverJobs.job_5692b23b_eaf9_4e0d_846b_63ea6a54de4d.ProvedNodes",
+        "ProverJobs.job_5692b23b_eaf9_4e0d_846b_63ea6a54de4d.ProvedNodes.Node_120709139_1abd5062_c2c4ac06",
+        "ProverJobs.job_5692b23b_eaf9_4e0d_846b_63ea6a54de4d.ProvedNodes.Node_1293334825_19924552_7c6019c7",
+        "ProverJobs.job_5692b23b_eaf9_4e0d_846b_63ea6a54de4d.ProvedNodes.Node_1602132292_a03bc144_2295693e",
+        "ProverJobs.job_5692b23b_eaf9_4e0d_846b_63ea6a54de4d.ProvedNodes.Node_2689155821_2b88ebc4_6b42c9c3",
+        "ProverJobs.job_5692b23b_eaf9_4e0d_846b_63ea6a54de4d.ProvedNodes.Node_3074388210_b8890873_0277b155",
+        "ProverJobs.job_5692b23b_eaf9_4e0d_846b_63ea6a54de4d.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_5692b23b_eaf9_4e0d_846b_63ea6a54de4d.PaperProofInterfaces.Result_r1_935e49444ba74e898f0764cc0aaef718",
+          "declaration": "PaperProofTasks.job_5692b23b_eaf9_4e0d_846b_63ea6a54de4d.Statlib.Imported.Theorem_14",
+          "allowedAxioms": []
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "modules": []
+  },
+  "leanVersion": "Lean (version 4.28.0-rc1, x86_64-unknown-linux-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+  "mathlibRevision": "5352afccd6866369be9de43f5b7ec47203555f44"
+}

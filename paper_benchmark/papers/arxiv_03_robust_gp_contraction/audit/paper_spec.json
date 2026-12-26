@@ -1,0 +1,126 @@
+{
+  "paper_id": "arxiv03",
+  "paper_target": "Ismaël Castillo, Paul Egels, Riccardo Lazzarini, and Botond Szabó (2026), Theorem 1",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "Random-design Gaussian nonparametric regression model (Section 2, eq. 1): i.i.d. clean sample D_n = ((x_i, y_i))_{i=1}^n in (R^d x R)^n with y_i = f_0(x_i) + σ ξ_i, where x_i ~ P_X (arbitrary probability distribution on R^d, or general measurable covariate space) is independent of ξ_i ~ N(0, 1), and noise standard deviation σ > 0 is known. For each f ∈ F, P_f is the single-observation law (x ~ P_X, y | x ~ N(f(x), σ^2)), and P_{f_0}^n, E_{f_0} are the joint law and expectation of D_n.",
+      "Function space F (subset of continuous functions in L^2(P_X) in Section 2; measurable evaluation and measurable sup-norm/Rényi balls) containing f_0, endowed with a prior probability measure Π on F (fixed or n-dependent sequence Π_n as applied in Section 3.2).",
+      "Adversarial contamination mechanism (Section 2, eqs. 6-7): an auxiliary random variable U ~ ν on a probability space (U, B(U), ν) independent of D_n, and the class T_m of measurable maps T : (R^d x R)^n x U -> (R^d x R)^n such that T(d, u) differs from d in at most m coordinates (Hamming distance d_h(T(d, u), d) <= m) for all (d, u). The corrupted dataset is D_tilde_n = T(D_n, U), with joint law Q_{f_0} = P_{f_0}^n ⊗ ν, corrupted law P_tilde_{f_0} = T_# Q_{f_0}, expectation E_tilde_{f_0}[Φ(D_tilde_n)] = E_{Q_{f_0}}[Φ(T(D_n, U))], and corrupted index set O = {i ∈ [n] : (x_tilde_i, y_tilde_i) != (x_i, y_i)} satisfying |O| <= m.",
+      "Hard-thresholding output-dependent weight function (Section 3.1, eq. 9): w(y) = λ / (1 ∨ (y / τ_n)^2), with tempering parameter λ ∈ (0, 1) and threshold τ_n > 0.",
+      "Weighted negative log-likelihood and generalized posterior (Section 2, eqs. 3, 4, 8): L_tilde_{[n],w}(f) = (1 / (2 σ^2)) sum_{i=1}^n w(y_tilde_i) (f(x_tilde_i) - y_tilde_i)^2 and dG(f | D_tilde_n) = Z_tilde^{-1} exp(-L_tilde_{[n],w}(f)) dΠ(f), where Z_tilde = integral_F exp(-L_tilde_{[n],w}(g)) dΠ(g).",
+      "Standard λ-Rényi divergence (Appendix E.1, eq. 112): D_λ(P_f, P_{f_0}) = (1 / (λ - 1)) log integral (dP_f / dP_{f_0})^λ dP_{f_0} for λ ∈ (0, 1) (with D_{1+λ}(P_{f_0}, P_f) appearing in the proof).",
+      "Posterior contraction rate sequence: ζ_{n,m}^2 := (m / n) τ_n^2 + ε_n^2."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "Standing uniform boundedness of the true regression function (Section 2, eq. 2): there exists an (unknown) constant F_0 > 0 such that ||f_0||_∞ := sup_x |f_0(x)| <= F_0.",
+      "Known positive noise scale σ > 0 appearing in the regression model, the generalized posterior weight 1/(2σ^2), and the threshold condition.",
+      "Hard-thresholding weight (9) with tempering parameter strictly in (0, 1) (0 < λ < 1) and threshold sequence satisfying τ_n >= 2 σ sqrt(log n) (with τ_n > 0, automatic for n >= 2).",
+      "Contamination proportion bounded strictly away from 1: there exists a fixed constant η ∈ [0, 1) such that the integer contamination count m = m_n satisfies 0 <= m_n <= η n.",
+      "Positive rate sequence (ε_n) satisfying ε_n > 0, ε_n -> 0, and n ε_n^2 -> ∞ as n -> ∞.",
+      "Prior sup-norm small-ball mass condition (Section 3.1, eq. 10): Π({f ∈ F : ||f - f_0||_∞ <= ε_n}) >= exp(-n ε_n^2) (for all sufficiently large n).",
+      "Unrestricted adversarial contamination within T_m: the adversary may observe the entire clean sample D_n and auxiliary randomness U and replace both covariates x_i and responses y_i arbitrarily on up to m coordinates."
+    ],
+    "uniformity_quantifiers": [
+      "Convergence MUST be uniform over the entire adversarial contamination class T_m (across all measurable maps T with Hamming distance <= m and all auxiliary probability spaces (U, B(U), ν) independent of D_n): lim_{n->∞} sup_{T ∈ T_m} E_tilde_{f_0}[G({f ∈ F : D_λ(P_f, P_{f_0}) >= M ζ_{n,m}^2 / (1 - λ)} | D_tilde_n)] = 0 (per Section 2, pp. 6-7, where sup_{T ∈ T_m} is explicitly understood even when omitted in notation).",
+      "Constant M > 0 MUST be chosen before quantifying over sample size n, contamination count m (subject to 0 <= m <= η n), and adversarial map T ∈ T_m (and auxiliary law ν). In the proof, any M > (1 - η)^{-1} max((1 + 2λ)/σ^2, 1 + λ(1 + λ)/σ^2) works, so M depends only on (η, σ, λ) (and can even be chosen depending only on (η, σ), uniformly in λ ∈ (0, 1)), and is completely independent of d, P_X, f_0, F_0, Π, (ε_n), (τ_n), m, n, and T ∈ T_m.",
+      "The asymptotic sample-size threshold N(δ) for making the worst-case expected posterior tail mass below δ > 0 may depend on (F_0, σ, λ, η, M, (ε_n)), but MUST NOT depend on the adversarial map T ∈ T_m or auxiliary law ν, nor on m beyond 0 <= m <= η n, nor on τ_n beyond τ_n >= 2 σ sqrt(log n).",
+      "Contamination count m = m_n may vary arbitrarily with n subject to 0 <= m_n <= η n (including m_n = 0 and growing m_n), and the proof's bound holds uniformly over all 0 <= m <= η n simultaneously because n ζ_{n,m}^2 >= n ε_n^2.",
+      "No restriction is placed on the covariate dimension d or design distribution P_X (arbitrary probability measure on R^d or measurable space), unlike later theorems that require uniform or bounded-below densities on [0, 1]^d.",
+      "While Theorem 1 writes Π without an n subscript, the proof only uses condition (10) pointwise at each n, so it holds both for a fixed prior Π and for a sequence of n-dependent priors Π_n (as used in Section 3.2, Propositions 1-3)."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "Core contraction guarantee: for a large enough constant M > 0 (independent of n, m <= η n, and T ∈ T_m), sup_{T ∈ T_m} E_tilde_{f_0}[G({f ∈ F : D_λ(P_f, P_{f_0}) >= M ζ_{n,m}^2 / (1 - λ)} | D_tilde_n)] -> 0 as n -> ∞, with ζ_{n,m}^2 = (m / n) τ_n^2 + ε_n^2 (which also implies the Section 2 formulation with any diverging sequence M_n -> ∞).",
+      "Preservation of the exact (1 - λ)^{-1} factor in the Rényi divergence radius (equivalently (1 - λ) D_λ(P_f, P_{f_0}) >= M ζ_{n,m}^2) and exact two-term rate ζ_{n,m}^2 = (m / n) τ_n^2 + ε_n^2.",
+      "Simultaneous coverage of both contamination regimes discussed after Theorem 1: the low-contamination regime m τ_n^2 <= O(n ε_n^2) (including the clean case m = 0, explicitly accommodated in Lemma 3) yielding rate ε_n^2, and the high-contamination regime m τ_n^2 >= Ω(n ε_n^2) up to linear contamination m <= η n yielding rate (m / n) τ_n^2.",
+      "Full adversarial contamination model T_m allowing data-dependent choice of corrupted indices and arbitrary replacement of both covariates and responses."
+    ],
+    "optional_supplement_extensions": [
+      "Appendix E.3 (Lemmas 22 and 23, Remark 10): Measure-theoretic equivalence between the randomized map formulation sup_{T ∈ T_m} E_{Q_{f_0}}[Φ(T(D_n, U))], the Hamming-constrained Markov kernel formulation sup_{A ∈ M_m} E_tilde_{f_0,A}[Φ(D_tilde_n)], the inside-expectation pointwise supremum E_{f_0}[sup_{d_tilde ∈ B_m^h(D_n)} Φ(d_tilde)] under the completion of P_{f_0}^n (via analytic sets and Jankov-von Neumann measurable selection), and the dominating measurable function formulation (128).",
+      "Remark 2, Appendix E.1 (second inequality of Lemma 20), and Appendix B.1 (Theorem 10): Converting Rényi divergence contraction into L^2(P_X) contraction under a uniform sup-norm bound on posterior draws or truncation-by-rejection G^{[s_n]}.",
+      "Section 3.2 (Propositions 1, 2, 3): Verifying the prior small-ball condition (10) for rescaled Matérn GP priors, hierarchical Matérn GP priors, and deep ReLU neural network priors.",
+      "Remark 1: Sharper known-F_0 threshold choice τ_n >= F_0 + σ sqrt(c log n) with c >= 2 in place of τ_n >= 2 σ sqrt(log n).",
+      "Subsequent theorems in Sections 3.3, 4, and 5: general output-dependent weights and unbounded GP L^2(P_X) contraction (Theorems 2-3, Proposition 4), debiased generalized likelihoods with constant τ (Theorem 4), recentered weights (Theorems 5-6, Proposition 5), and minimax lower bounds, trimmed projection posteriors, and adaptation impossibility (Theorems 7-9, Proposition 6)."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "Adversarial contamination isolation via clean-subset extrema",
+      "paper_location": "Supplement Appendix C.1, Lemma 2",
+      "description": "Couples clean data D_n and corrupted data D_tilde_n = T(D_n, U) on the product space Q_{f_0} = P_{f_0}^n ⊗ ν with corrupted index set O ∈ J_{n,m} := {J ⊆ [n] : |J| <= m}. Using weight bounds (23) (0 <= w(y) <= λ and y^2 w(y) <= λ τ_n^2, verified for hard-thresholding weight (9)) and (y - f(x))^2 <= 2 y^2 + 2 f(x)^2, brackets L_tilde_{[n],w}(f) between L_{O^c,w}(f) and L_{O^c,w}(f) + (λ / σ^2) sum_{i ∈ O} (τ_n^2 + f(x_tilde_i)^2). Restricting the posterior denominator to F_n = {f : ||f - f_0||_∞ <= ε_n} (where ||f||_∞^2 <= 2 F_0^2 + 2 ε_n^2 <= 4 F_0^2 for large n), rescaling numerator and denominator by exp(L_{O^c,w}(f_0)), and taking max/min over J ∈ J_{n,m} yields an upper bound completely independent of T ∈ T_m: E_tilde_{f_0}[G(S | D_tilde_n)] <= exp(m (λ / σ^2) (τ_n^2 + 4 F_0^2)) E_{f_0}[(max_{J ∈ J_{n,m}} I_{J^c}^w(S) / min_{J ∈ J_{n,m}} I_{J^c}^w(F_n)) 1_A] + P_{f_0}^n(A^c) for any clean-data event A.",
+      "replaceable_local_techniques": [
+        "Using alternative constants in Young's inequality (y - f(x))^2 <= c_1 y^2 + c_2 f(x)^2 or retaining (F_0 + ε_n)^2 directly instead of 4 F_0^2.",
+        "Bounding G(S | d_tilde) pointwise over all d_tilde in the Hamming ball B_m^h(D_n) directly without introducing the auxiliary space (U, ν) explicitly in the intermediate step."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "Clean-data noise concentration and reduction from hard-thresholded to λ-tempered likelihood",
+      "paper_location": "Supplement Appendix C.2.1 (eq. 49) and Appendix C.6, Lemma 15",
+      "description": "Defines the clean-data event B_n := {max_{1<=i<=n} |ξ_i| <= sqrt(3 log n)} and applies the Gaussian maximum tail bound (Lemma 15: Mill's ratio plus union bound) to show P_{f_0}^n(B_n^c) = o(1 / sqrt(n)) -> 0. On B_n, ||f_0||_∞ <= F_0 and τ_n >= 2 σ sqrt(log n) imply |y_i| <= F_0 + σ sqrt(3 log n) <= τ_n for all i ∈ [n] once n is sufficiently large (since sqrt(3) < 2). Hence on B_n, w(y_i) = λ identically for every clean observation, so I_{J^c}^w(B) = I_{J^c}^λ(B) for every J ∈ J_{n,m} and every measurable B ⊆ F.",
+      "replaceable_local_techniques": [
+        "Using any Gaussian / sub-Gaussian tail bound (such as Chernoff/MGF bound P(|ξ_1| > t) <= 2 exp(-t^2 / 2)) instead of Mill's ratio sqrt(2/π) t^{-1} exp(-t^2 / 2).",
+        "Replacing the threshold constant sqrt(3) in B_n with any constant c ∈ (sqrt(2), 2) (or even sqrt(2) since P(max |ξ_i| > sqrt(2 log n)) <= 1 / sqrt(2 log n) -> 0)."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Uniform lower bound on clean-subset tempered evidence (denominator)",
+      "paper_location": "Supplement Appendix C.2.1, Lemma 3 and Appendix E.1, Lemma 20",
+      "description": "Defines the clean-data event C_{n,m} := {min_{J ∈ J_{n,m}} I_{J^c}^λ(F_n) > exp(-γ_{n,m})} with γ_{n,m} := 2 m log n + (1 + λ(1 + λ)/σ^2) n ε_n^2 and proves P_{f_0}^n(C_{n,m}^c) <= exp(-(λ(1 + λ)/(2σ^2)) n ε_n^2) -> 0. For each fixed J ∈ J_{n,m}, restricts to F_n using Π(F_n) >= exp(-n ε_n^2), normalizes Π_bar = Π(· | F_n), applies Jensen's inequality (x -> x^{-1}) and Markov's inequality, interchanges E_{f_0} and ∫ dΠ_bar via Fubini-Tonelli, identifies E_{f_0}[(dP_{f_0}^{n-|J|} / dP_f^{n-|J|})^λ] = exp(λ D_{1+λ}(P_{f_0}^{n-|J|}, P_f^{n-|J|})), and invokes Rényi tensorization plus the Gaussian bound D_{1+λ}(P_{f_0}, P_f) <= ((1 + λ)/(2σ^2)) ||f - f_0||_∞^2 (Lemma 20). Concludes by a union bound over J ∈ J_{n,m} using |J_{n,m}| = sum_{k=0}^m C(n, k) <= exp(2 m log n) (including the m = 0 convention).",
+      "replaceable_local_techniques": [
+        "Computing E_{f_0}[exp(L_{J^c,λ}(f) - L_{J^c,λ}(f_0))] directly via the Gaussian MGF without passing through the D_{1+λ} Rényi divergence notation.",
+        "Using an alternative combinatorial upper bound on |J_{n,m}| such as (n + 1)^m or (e n / m)^m, or a different concentration bound on the clean log-likelihood ratio over F_n."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Uniform upper bound on tempered numerator via Rényi divergence and exponential rate assembly",
+      "paper_location": "Supplement Appendix C.2.1 and Appendix E.1",
+      "description": "Sets A := B_n ∩ C_{n,m} (so P_{f_0}^n(A^c) -> 0) and considers S := {f ∈ F : (1 - η)(1 - λ) D_λ(P_f, P_{f_0}) >= M_tilde ζ_{n,m}^2} (matching Theorem 1's event with M = M_tilde / (1 - η)). For each J ∈ J_{n,m}, uses 1_A <= 1, Fubini-Tonelli, the definition and tensorization of D_λ, and n - |J| >= (1 - η) n to bound E_{f_0}[I_{J^c}^λ(S) 1_A] <= integral_S exp(-(1 - λ)(n - |J|) D_λ(P_f, P_{f_0})) dΠ(f) <= exp(-M_tilde n ζ_{n,m}^2). Bounds max_{J ∈ J_{n,m}} I_{J^c}^λ(S) <= sum_{J ∈ J_{n,m}} I_{J^c}^λ(S) <= |J_{n,m}| exp(-M_tilde n ζ_{n,m}^2) <= exp(2 m log n - M_tilde n ζ_{n,m}^2). Combines P1, P3, and this numerator bound using 4 log n <= τ_n^2 / σ^2 (from τ_n >= 2 σ sqrt(log n)) and 4 F_0^2 <= τ_n^2 (for large n) to obtain exp(((1 + 2λ)/σ^2 - M_tilde) m τ_n^2 + (1 + λ(1 + λ)/σ^2 - M_tilde) n ε_n^2) + P_{f_0}^n(A^c), which tends to 0 uniformly in T ∈ T_m whenever M_tilde > (1 + 2λ)/σ^2 ∨ (1 + λ(1 + λ)/σ^2) since n ε_n^2 -> ∞.",
+      "replaceable_local_techniques": [
+        "Using sharper combinatorial bounds on |J_{n,m}| or choosing a slightly larger explicit constant M (e.g., bounding λ < 1 to make M depend only on η and σ)."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "Egels and Castillo (2025) [23], Lemma 21 (cited in Appendix E.1 before Lemma 20)",
+      "role_in_proof": "Cited for the Gaussian regression Rényi divergence upper bound D_{1+λ}(P_{f_0}, P_f) <= ((1 + λ)/(2σ^2)) ||f - f_0||_∞^2 used in Lemma 3 (and for the bounded L^2 lower bound mentioned in optional Remark 2); mathematically an elementary Gaussian MGF calculation.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Standard Gaussian Mill's ratio tail bound 1 - Φ(t) <= φ(t) / t for t > 0 (used in Appendix C.6, Lemma 15)",
+      "role_in_proof": "Used to prove P_{f_0}^n(max_{1<=i<=n} |ξ_i| > sqrt(3 log n)) = o(1 / sqrt(n)) in Pillar P2.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Tensorization property of Rényi divergence for product measures D_α(P^k, Q^k) = k D_α(P, Q) (recalled in Appendix E.1)",
+      "role_in_proof": "Used in Lemma 3 (for α = 1 + λ) and in Section C.2.1 (for α = λ) to reduce (n - |J|)-fold product Rényi divergences on J^c to single-observation divergences.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Classical measure-theoretic and probabilistic inequalities: Fubini-Tonelli theorem, Jensen's inequality (for convex x -> x^{-1}), and Markov's inequality",
+      "role_in_proof": "Used in Lemma 3 and Section C.2.1 to lower-bound the evidence integral I_{J^c}^λ(F_n) and upper-bound the expectation of the numerator integral I_{J^c}^λ(S).",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Kallenberg (2021) [32], Lemma 3.2(vii) (Randomization / noise-outsourcing lemma for Markov kernels)",
+      "role_in_proof": "ONLY cited in optional Appendix E.3 (Lemma 22) to prove equivalence between measurable contamination maps T ∈ T_m and Hamming-constrained Markov kernels A ∈ M_m; NOT used in the proof of Theorem 1 itself.",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Kechris (1995) [33], Exercise 14.3, Theorem 18.1 (Jankov-von Neumann measurable selection theorem), and Theorem 21.10 (universal measurability of analytic sets); Chugg, Lardy, Ramdas, and Grünwald (2026) [18], Lemma B.2",
+      "role_in_proof": "ONLY cited in optional Appendix E.3 (Lemma 23) to prove equivalence between sup_{T ∈ T_m} E_{Q_{f_0}}[Φ(T(D_n, U))] and the inside-expectation pointwise supremum E_{f_0}[sup_{d_tilde ∈ B_m^h(D_n)} Φ(d_tilde)] under the completed measure; NOT used in the proof of Theorem 1 itself.",
+      "depth": "deep_external_literature"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "Unrenamed constant M vs. M/(1 - η) in Proof of Theorem 1 (Supplement Section C.2.1): the proof defines S := {f : (1 - η)(1 - λ) D_λ(P_f, P_{f_0}) >= M ζ_{n,m}^2} and takes M > (1 + 2λ)/σ^2 ∨ (1 + λ(1 + λ)/σ^2), then concludes Theorem 1 without dividing M by (1 - η) to match Theorem 1's set {f : D_λ(P_f, P_{f_0}) >= M ζ_{n,m}^2 / (1 - λ)}. Thus Theorem 1's constant M must satisfy M > (1 - η)^{-1} [(1 + 2λ)/σ^2 ∨ (1 + λ(1 + λ)/σ^2)].",
+    "Theorem 1's local statement omits two global standing conventions from Section 2: the uniform boundedness hypothesis ||f_0||_∞ <= F_0 (eq. 2, strictly required in Lemma 2 and eq. 49) and the supremum sup_{T ∈ T_m} in front of E_tilde_{f_0} (suppressed by notation convention on p. 7).",
+    "Minor mismatch between Section 2's contraction definition (stated for arbitrary diverging sequences M_n -> ∞) and Theorem 1's conclusion (stated and proved for a fixed large enough constant M > 0); Theorem 1's fixed-M result is strictly stronger and implies the Section 2 definition.",
+    "Missing σ^2 factor in the second inequality of Lemma 20 (Appendix E.1, p. 81): while the first inequality (the only one used in Theorem 1 / Lemma 3) includes 2σ^2 correctly, the second inequality (referenced in optional Remark 2) writes D_λ(P_f, P_{f_0}) >= (λ / 2) exp(-2 F^2 λ(1 - λ)) ||f - f_0||_{2,P_X}^2, omitting σ^2 (it should be (λ / (2σ^2)) exp(-2 F^2 λ(1 - λ) / σ^2) ||f - f_0||_{2,P_X}^2, apparently carried over from [23] Lemma 21 with σ = 1).",
+    "Finite-sample edge cases at n = 1 and m = 0: at n = 1, τ_1 >= 2 σ sqrt(log 1) = 0 would permit τ_1 = 0 (making y / τ_1 in eq. 9 undefined), and the combinatorial bound |J_{n,m}| = sum_{k=0}^m C(n, k) <= exp(2 m log n) used in Lemma 3 and Section C.2.1 fails at n = 1, m = 1 (2 > 1); both hold for all n >= 2 (harmless asymptotically). Additionally, Section 2 writes m ∈ {1, ..., n} when defining [m], whereas Lemma 3 explicitly adds the convention for m = 0.",
+    "Measurability of evaluation (f, x) -> f(x), measurability of the sets F_n and S, and strict positivity of the generalized posterior normalizing constant Z_tilde ∈ (0, 1] (which follows immediately from Π(F_n) >= exp(-n ε_n^2) > 0 and boundedness of L_tilde_{[n],w} on F_n) are assumed implicitly without explicit proof in Section 2 and Appendix C.1-C.2."
+  ]
+}

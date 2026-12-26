@@ -1,0 +1,110 @@
+{
+  "paper_id": "jasa10",
+  "paper_target": "Mauricio Sadinle, Jing Lei, and Larry Wasserman (2019), Theorem 14",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "Feature space X (typically a subset of R^d), finite label space Y = {1, ..., K} with K >= 2, and unknown joint distribution P of (X, Y) on X x Y with class priors pi_y = P(Y = y) > 0 (sum_{y=1}^K pi_y = 1), class-conditional feature distributions P_y(.) = P(X in . | Y = y), and true conditional class probabilities p(y | x) = P(Y = y | X = x).",
+      "Training sample (X_1, Y_1), ..., (X_n, Y_n) consisting of n i.i.d. draws from P, with class sample counts n_y = sum_{i=1}^n I(Y_i = y) and empirical class proportions pi_hat_y = n_y / n.",
+      "True score CDFs G_y(u) = P_y(p(y | X) <= u) for each y in {1, ..., K}, and total-coverage mixture CDF G(u) = sum_{y=1}^K pi_y G_y(u) = P(p(Y | X) <= u) under (X, Y) ~ P.",
+      "Set-valued classifier representation H : X -> 2^Y, equivalently represented as class regions C_y = {x in X : y in H(x)} or as a subset H = {(x, y) in X x Y : y in H(x)}.",
+      "Oracle LABEL classifiers: for class-specific error levels {alpha_y}_{y=1}^K, ideal thresholds t_y = G_y^{-1}(alpha_y) and oracle regions C_y^* = {x in X : p(y | x) >= t_y} (Theorem 6); for total error level alpha, ideal common threshold t^* = t_alpha = G^{-1}(alpha) and oracle classifier H^* = {(x, y) : p(y | x) >= t^*} with y-sections C_y^* = {x : p(y | x) >= t^*} (Theorem 1).",
+      "Generic plug-in conditional probability estimator p_hat_n(y | x) constructed from the training sample (X_i, Y_i)_{i=1}^n.",
+      "Empirical coverage functions Cov_hat_y(u) = (sum_{i=1}^n I{p_hat_n(y | X_i) >= u} I(Y_i = y)) / (sum_{i=1}^n I(Y_i = y)) for class y and Cov_hat(u) = (1/n) sum_{i=1}^n I{p_hat_n(Y_i | X_i) >= u} for total coverage.",
+      "Plug-in thresholds and classifiers: class-specific t_hat_y = sup{u : Cov_hat_y(u) >= 1 - alpha_y} with C_hat_y = {x in X : p_hat_n(y | x) >= t_hat_y}, and total-coverage t_hat = sup{u : Cov_hat(u) >= 1 - alpha} with H_hat = {(x, y) in X x Y : p_hat_n(y | x) >= t_hat}.",
+      "Population symmetric-difference risks P_y(C_hat_y Δ C_y^*) and P(H_hat Δ H^*) = sum_{y=1}^K pi_y P_y(C_hat_y Δ C_y^*), where A Δ B = (A \\ B) union (B \\ A) and P_y, P integrate over an independent test draw while holding the training sample (hence C_hat_y, H_hat) fixed."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "I.i.d. data: (X_1, Y_1), ..., (X_n, Y_n) are independent and identically distributed draws from P, and test risks P_y(.), P(.) are evaluated conditionally on the training sample (i.e., for an independent test point).",
+      "Positive class priors: pi_y = P(Y = y) > 0 for all y in {1, ..., K}. For Part 1 (class-specific), a positive lower bound pi_min = min_{1 <= y <= K} pi_y > 0 is mathematically necessary to control class sample sizes n_y and empirical CDFs G_hat_y at rate sqrt(log n / n).",
+      "Sup-norm estimation accuracy (Equation (4)): there exist sequences epsilon_n >= 0 and delta_n in [0, 1] such that P(sup_{x in X} |p_hat_n(y | x) - p(y | x)| >= epsilon_n) <= delta_n for all 1 <= y <= K. The estimator p_hat_n must remain an arbitrary sample-dependent plug-in estimator (not specialized to a single estimator and not assumed independent of the threshold-estimation sample).",
+      "Class-specific local two-sided density/margin condition (Equation (5), for Part 1): there exist constants gamma > 0, c_1 > 0, c_2 > 0, s_0 > 0 such that c_1 |s|^gamma <= |G_y(t_y + s) - G_y(t_y)| <= c_2 |s|^gamma for all s in [-s_0, s_0] and all 1 <= y <= K, where t_y = G_y^{-1}(alpha_y). (This automatically implies G_y is continuous and strictly increasing near t_y, G_y(t_y) = alpha_y, and alpha_y in [c_1 s_0^gamma, 1 - c_1 s_0^gamma] subset (0, 1).)",
+      "Total-coverage local two-sided density/margin condition (Equation (6), for Part 2): there exist constants gamma > 0, c_1 > 0, c_2 > 0, s_0 > 0 such that c_1 |s|^gamma <= |G_y(t^* + s) - G_y(t^*)| <= c_2 |s|^gamma for all s in [-s_0, s_0] and all 1 <= y <= K, where t^* = G^{-1}(alpha) is the common threshold across all classes. (This automatically implies G_y(t^*) in [c_1 s_0^gamma, 1 - c_1 s_0^gamma] for all y, hence G(t^*) = alpha in (0, 1) and c_1 |s|^gamma <= |G(t^* + s) - G(t^*)| <= c_2 |s|^gamma for all s in [-s_0, s_0].)",
+      "Genuine plug-in threshold construction: t_hat_y and t_hat must be defined via the empirical coverage functions Cov_hat_y and Cov_hat from Section 4.1 on the training sample (not replaced by oracle thresholds or assumed to satisfy a threshold error bound by hypothesis).",
+      "Measurability of x |-> p(y | x), x |-> p_hat_n(y | x), and the supremum sup_{x in X} |p_hat_n(y | x) - p(y | x)|."
+    ],
+    "uniformity_quantifiers": [
+      "Part 1 (Class-specific coverage): The constant c > 0 may depend ONLY on the margin parameters (c_1, c_2, gamma, s_0) and the minimum class prior pi_min = min_{1 <= y <= K} pi_y (which automatically implies K <= 1 / pi_min). It must be chosen before quantifying over sample size n (all n >= 1, nontrivial for n >= 2), the error parameters (epsilon_n, delta_n), the plug-in estimator p_hat_n, the error levels {alpha_y} (within the feasible range forced by (5)), and the distribution P (within the class satisfying (5) and min_y pi_y >= pi_min). Note: c CANNOT be uniform over growing K = K_n -> infinity in Part 1 because min_y pi_y <= 1 / K_n -> 0.",
+      "Part 2 (Total coverage): The constant c > 0 may depend ONLY on the margin parameters (c_1, c_2, gamma, s_0). It must be chosen uniformly before quantifying over sample size n (all n >= 1, nontrivial for n >= 2), the number of classes K >= 1 (including K = K_n growing with n, as used in Remark 15), the class priors {pi_y}, the error level alpha, the sequences (epsilon_n, delta_n), the estimator p_hat_n, and the distribution P (satisfying (6)).",
+      "High-probability event uniformity: In Part 1, the event of probability at least 1 - K delta_n - n^{-1} holds simultaneously for all classes y in {1, ..., K} (not merely pointwise for a single class). In Part 2, the event has probability at least 1 - K delta_n - n^{-1}.",
+      "No hidden asymptotic large-n cutoff is required in the statement itself: for n = 1, 1 - K delta_n - n^{-1} <= 0 is vacuous, and for small n or large epsilon_n where the putative threshold deviation exceeds s_0, the trivial bound P(.) <= 1 can be absorbed into the constant c (depending on s_0, c_1, c_2, gamma, and pi_min for Part 1)."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "Clause 1 (Class-specific plug-in risk bound): Assuming (4) and (5), there exists a constant c > 0 such that with probability at least 1 - K delta_n - n^{-1}, the plug-in class-specific classifier {C_hat_y}_{y=1}^K satisfies P_y(C_hat_y Δ C_y^*) <= c (epsilon_n^gamma + sqrt(log n / n)) simultaneously for all y in {1, ..., K}.",
+      "Clause 2 (Total-coverage plug-in risk bound): Assuming (4) and (6), there exists a constant c > 0 such that with probability at least 1 - K delta_n - n^{-1}, the plug-in total-coverage classifier H_hat satisfies P(H_hat Δ H^*) <= c (epsilon_n^gamma + K sqrt(log n / n)).",
+      "Both clauses must hold for general multiclass problems (K >= 2) and arbitrary plug-in estimators p_hat_n satisfying (4), without sample splitting and without assuming p_hat_n is independent of the calibration data."
+    ],
+    "optional_supplement_extensions": [
+      "Remark 15 asymptotic regime: explicitly deducing P(H_hat Δ H^*) -> 0 (in probability / with probability 1 - K_n delta_n - n^{-1}) when K = K_n = o(sqrt(n / log n)), epsilon_n -> 0, and K_n delta_n -> 0.",
+      "Tighter K-free total-coverage bound P(H_hat Δ H^*) <= c (epsilon_n^gamma + sqrt(log n / n)) for Part 2 (strictly stronger than the stated Part 2 bound for all K >= 1, obtained via direct DKW concentration of the joint empirical CDF G_hat).",
+      "Prior-explicit class-specific bound P_y(C_hat_y Δ C_y^*) <= c (epsilon_n^gamma + sqrt(log(K n) / (n pi_y))) generalizing Part 1 to growing K_n.",
+      "Theorem 16 (Section 4.3): extending Theorem 14's symmetric-difference convergence rates to split-conformal LABEL classifiers together with their distribution-free finite-sample coverage guarantees.",
+      "Supplement p. 39 tie-breaking perturbation remark: adding independent random noise xi ~ Unif(-n^{-2}, n^{-2}) to p_hat_n(y | X) to enforce distinct values at sample points.",
+      "Section 4.2 examples (a)-(c): verifying sup-norm condition (4) with explicit (epsilon_n, delta_n) rates for kNN, local polynomial, and l_1-penalized logistic regression estimators.",
+      "Section 6 open problem: adapting Theorem 14 consistency results to classifiers modified by accretive completion (Algorithm 1)."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "High-Probability Uniform Concentration Event",
+      "paper_location": "Supplement Section A, Proof of Theorem 14 (p. 38); Main text Section 4.2 eq. (4)",
+      "description": "Construct a high-probability good event E with P(E) >= 1 - K delta_n - n^{-1} intersecting: (i) the uniform sup-norm accuracy event sup_{1 <= y <= K} sup_{x in X} |p_hat_n(y | x) - p(y | x)| <= epsilon_n (by union bound of eq. (4) over y = 1, ..., K, giving failure probability <= K delta_n); and (ii) uniform empirical CDF and empirical frequency concentration with total failure probability <= n^{-1} (in the paper's Part 2 proof: sup_{y,t} |G_hat_y(t) - G_y(t)| <= c sqrt(log n / n) and sup_y |pi_hat_y - pi_y| <= c sqrt(log n / n); in Part 1: simultaneous class-count lower bounds n_y >= (1/2) n pi_y and conditional DKW bounds on G_hat_y over all y = 1, ..., K).",
+      "replaceable_local_techniques": [
+        "For Part 2, replacing the per-class empirical process bounds on G_hat_y and pi_hat_y with a single direct DKW inequality on the joint empirical CDF G_hat(t) = (1/n) sum_{i=1}^n I{p(Y_i | X_i) <= t} around G(t) = sum_y pi_y G_y(t) (which eliminates both the min_y pi_y gap and the factor of K).",
+        "Using Hoeffding, Bernstein, or multiplicative Chernoff bounds to control pi_hat_y and n_y.",
+        "Using Massart's tight DKW constant (2 exp(-2 n u^2)) vs. VC-dimension / Glivenko-Cantelli exponential concentration bounds for half-lines."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "Sandwiching Plug-in Sublevel Sets Between True Sublevel Sets",
+      "paper_location": "Supplement Section A, Proof of Theorem 14 (pp. 38-39)",
+      "description": "On the uniform sup-norm accuracy event sup_{y,x} |p_hat_n(y | x) - p(y | x)| <= epsilon_n, establish set inclusions L_y(t - epsilon_n) subseteq L_hat_y(t) subseteq L_y(t + epsilon_n) where L_y(t) = {x : p(y | x) <= t} and L_hat_y(t) = {x : p_hat_n(y | x) <= t} (and the analogous inclusions for strict/non-strict upper level sets {p_hat_n >= t}). Deduce empirical sandwich inequalities G_hat_y(t - epsilon_n) <= P_hat_y(L_hat_y(t)) <= G_hat_y(t + epsilon_n) for Part 1, and G_hat(t - epsilon_n) <= (1/n) sum_{i=1}^n I{p_hat_n(Y_i | X_i) <= t} <= G_hat(t + epsilon_n) (or its pi_hat_y-weighted sum) for Part 2.",
+      "replaceable_local_techniques": [
+        "Formulating the sandwich bounds directly in terms of empirical upper-tail coverage Cov_hat_y(t) / Cov_hat(t) and survival functions 1 - G_y(t) / 1 - G(t) instead of sublevel sets L_y(t) and CDFs G_y(t).",
+        "Handling strict (< t) vs. non-strict (<= t) inequalities directly at deterministic test thresholds t_0, t_1 rather than assuming distinctness of p_hat_n(Y_i | X_i) or adding uniform tie-breaking perturbations."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Threshold Error Bound via Margin Lower-Bound Inversion",
+      "paper_location": "Supplement Section A, Proof of Theorem 14, eqs. (10)-(11) (pp. 38-39); Main text Section 4.2 eqs. (5)-(6)",
+      "description": "Combine the empirical concentration bounds (P1), the sublevel-set sandwiching (P2), the quantile definitions of t_hat_y and t_hat, and the lower bound c_1 |s|^gamma <= |G_y(t + s) - G_y(t)| (from (5) or (6) for |s| <= s_0) to invert CDF deviations into two-sided threshold estimation bounds: |t_hat_y - t_y| <= epsilon_n + O((sqrt(log n / n))^{1/gamma}) for all y (Part 1), and |t_hat - t^*| <= epsilon_n + ((K + 1) c c_1^{-1} sqrt(log n / n))^{1/gamma} (or epsilon_n + O((sqrt(log n / n))^{1/gamma}) via direct G_hat) for Part 2.",
+      "replaceable_local_techniques": [
+        "Proving t_0 <= t_hat <= t_1 by contradiction at the deterministic endpoints t_0 = t^* - epsilon_n - r_n and t_1 = t^* + epsilon_n + r_n (avoiding any tie-breaking assumption) rather than evaluating the empirical sublevel probability at t_hat itself.",
+        "Handling the large-error regime (when the threshold radius exceeds s_0 or s_0 / 2) via case splitting and the trivial probability bound <= 1 absorbed into c, rather than implicitly assuming n is large enough that the radius lies in [-s_0, s_0].",
+        "Inverting the mixture CDF G(t^* +- r) directly using c_1 r^gamma <= |G(t^* +- r) - G(t^*)| instead of summing pi_hat_y G_y(t^* +- r) class-by-class."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Symmetric Difference Control via Margin Upper Bound",
+      "paper_location": "Supplement Section A, Proof of Theorem 14 (pp. 39-40); Main text Section 4.2 eqs. (5)-(6)",
+      "description": "On the good event E, combine |p_hat_n - p| <= epsilon_n with the threshold error bound from P3 to show that every point in C_hat_y Δ C_y^* (resp. H_hat Δ H^*) lies in a narrow band around the oracle threshold: |p(y | x) - t_y| <= epsilon_n + |t_hat_y - t_y| (resp. |p(y | x) - t^*| <= epsilon_n + |t_hat - t^*|). Apply the upper bound |G_y(t + s) - G_y(t)| <= c_2 |s|^gamma (from (5) or (6)) and the elementary power inequality (a + b)^gamma <= C_gamma (a^gamma + b^gamma) to obtain P_y(C_hat_y Δ C_y^*) <= c (epsilon_n^gamma + sqrt(log n / n)) for all y (Part 1), and P(H_hat Δ H^*) = sum_{y=1}^K pi_y P_y(C_hat_y Δ C_y^*) <= c (epsilon_n^gamma + K sqrt(log n / n)) (Part 2).",
+      "replaceable_local_techniques": [
+        "Bounding P(H_hat Δ H^*) directly via G(t^* + Delta) - G(t^* - Delta) rather than bounding P_y(C_hat_y Δ C_y^*) for each y and taking the pi_y-weighted sum.",
+        "Choice of elementary power bound for (a + b)^gamma (e.g., max(1, 2^{gamma - 1})(a^gamma + b^gamma) vs. 2^gamma(a^gamma + b^gamma)).",
+        "Splitting Delta <= s_0 / 2 vs. Delta > s_0 / 2 to ensure the margin upper bound is strictly applied inside (-s_0, s_0) (also avoiding any potential boundary jump at t^* - s_0)."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "Dvoretzky-Kiefer-Wolfowitz (DKW) inequality (Dvoretzky, Kiefer, and Wolfowitz, 1956; Massart, 1990), cited as 'standard empirical process theory' in Supplement A (p. 38)",
+      "role_in_proof": "Provides the exponential uniform concentration bound P(sup_t |F_hat_m(t) - F(t)| > u) <= 2 exp(-2 m u^2) for the empirical CDF of m i.i.d. real-valued random variables (applied to G_hat_y given n_y in Part 1, and to G_hat_y or directly to G_hat in Part 2).",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Hoeffding's inequality / multiplicative Chernoff bound for binomial empirical frequencies, cited as 'standard empirical process theory' in Supplement A (p. 38)",
+      "role_in_proof": "Provides exponential concentration of empirical class proportions pi_hat_y around pi_y (P(|pi_hat_y - pi_y| > u) <= 2 exp(-2 n u^2)) and high-probability lower bounds on class sample counts n_y >= (1/2) n pi_y for Part 1.",
+      "depth": "standard_classical_tool"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "Omitted Part 1 proof and unstated dependence on min_y pi_y (incompatibility of Part 1 with growing K_n): Supplement A delegates Part 1 to Lei (2014) without writing the multiclass simultaneous proof. Because G_hat_y uses only n_y ~ Binomial(n, pi_y) samples, its uniform error scales as sqrt(log(K n) / (n pi_y)), not sqrt(log n / n) uniformly in K or pi_y. Thus Part 1 requires pi_min = min_y pi_y > 0 with c depending on pi_min, and CANNOT hold with c independent of K_n when K_n -> infinity (even for the exact oracle p_hat_n = p, epsilon_n = 0, a class with pi_y <= 1 / K_n has quantile risk Omega_P(sqrt(K_n / n)) >> sqrt(log n / n) whenever K_n >> log n, e.g. K_n = n^{1/4} = o(sqrt(n / log n))). This contradicts Section 1's broad remark that 'all of our analyses carry through' for K_n = o(sqrt(n / log n}) (whereas Remark 15 itself only claims this for Part 2's P(H_hat Δ H^*)). Note also that Lei (2014) only proves the binary K = 2 case and should not be used as an opaque axiom bypassing Part 1.",
+    "Flawed G_hat_y step in Supplement's Part 2 proof for growing K (repairable via direct G_hat): Supplement A (p. 38) bounds sup_{y,t} |G_hat_y(t) - G_y(t)| <= c sqrt(log n / n) and claims P(E) >= 1 - K delta_n - n^{-1} 'if c is chosen large enough and K grows slowly with n'. Because n_y ≈ n pi_y <= n / K for the smallest class, G_hat_y cannot concentrate at rate c sqrt(log n / n) with c independent of K when K -> infinity. However, Theorem 14 Part 2 itself is valid (in fact uniformly over all K >= 1 and without the factor K in K sqrt(log n / n)) if one applies DKW directly to the joint empirical CDF G_hat(t) = (1/n) sum_{i=1}^n I{p(Y_i | X_i) <= t} around G(t) = sum_y pi_y G_y(t).",
+    "Unverified neighborhood condition |s| <= s_0 and unstated positivity of margin parameters: Equations (5) and (6) only hold for s in [-s_0, s_0] and omit explicitly stating gamma, c_1, c_2, s_0 > 0 and alpha, alpha_y in (0, 1). The Supplement applies (6) to s = +-((K + 1) c c_1^{-1} sqrt(log n / n))^{1/gamma} and s = +-(2 epsilon_n + ((K + 1) c c_1^{-1} sqrt(log n / n))^{1/gamma}) without checking |s| <= s_0 or stating a large-n/small-epsilon_n threshold. This is easily closed unconditionally by splitting cases at Delta <= s_0 / 2 vs. Delta > s_0 / 2 and absorbing the trivial bound P(.) <= 1 into c (depending on s_0, c_1, c_2, gamma).",
+    "Missing 'at least' in probability phrasing, implicit universal quantifier over y in Part 1, and degenerate n_y = 0 edge case: Main text Theorem 14 writes 'with probability 1 - K delta_n - n^{-1}' instead of 'with probability at least 1 - K delta_n - n^{-1}' (Supplement p. 38 writes 'at least'), omits an explicit 'for all y in {1, ..., K}' in Part 1's display, and does not specify Cov_hat_y when n_y = 0 (which is avoided on the high-probability event n_y >= (1/2) n pi_y > 0 for large n, and handled trivially by P_y(.) <= 1 for small n).",
+    "Unnecessary tie-breaking caveat and minor typos in Supplement A: Supplement p. 39 claims a rigorous proof of (10)-(11) requires distinct values of p_hat(y | X_i) at the sample points (suggesting Unif(-n^{-2}, n^{-2}) perturbations), whereas evaluating empirical coverage at the deterministic endpoints t_0 and t_1 yields t_0 <= t_hat <= t_1 rigorously with no tie-breaking assumption. Minor typos: Supplement p. 38 writes P_hat_y{L(t + epsilon_n)} omitting the subscript y on L_y; Supplement pp. 39-40 states c' depends on 'c, c_1, gamma', omitting c_2 (and s_0 for unconditional validity); main text uses t and t_alpha while Supplement uses t^*."
+  ]
+}

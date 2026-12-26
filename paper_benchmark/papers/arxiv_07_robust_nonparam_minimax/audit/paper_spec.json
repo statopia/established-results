@@ -1,0 +1,118 @@
+{
+  "paper_id": "arxiv07",
+  "paper_target": "Yikun Li and Matey Neykov (2026), Theorem 3.11",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "Measurable covariate domain X ⊆ R^p with a fixed design probability distribution P_X, and an uncontaminated i.i.d. sample D̃_n = ((X̃_1, Ỹ_1), ..., (X̃_n, Ỹ_n)) satisfying Ỹ_i = f*(X̃_i) + ξ̃_i for i = 1, ..., n, where f* ∈ F and the pairs (ξ̃_i, X̃_i) are i.i.d. with joint law P_{ξ,X} ∈ P_ξ^b (abbreviated P_ξ) having X̃-marginal P_X.",
+      "A star-shaped function class F ⊆ L_2(P_X) (Definition 1.1: there exists a star center f_c ∈ F such that (1 - t)f_c + t f ∈ F for all f ∈ F and t ∈ [0, 1]) equipped with the L_2(P_X) pseudometric ‖f - g‖_{L_2(P_X)} = (∫_X (f(x) - g(x))^2 dP_X(x))^{1/2} and finite L_2(P_X)-diameter d := diam(F) = sup_{f,g ∈ F} ‖f - g‖_{L_2(P_X)}.",
+      "The strong adversarial contamination family C_{n,ε}: measurable, possibly randomized maps C that may inspect the full uncontaminated sample D̃_n, P_X, P_ξ, and f* and output an observed sample (X, Y) = C(X̃, Ỹ) satisfying ∑_{i=1}^n 1{(X_i, Y_i) ≠ (X̃_i, Ỹ_i)} ≤ ⌊εn⌋ almost surely.",
+      "The local packing number M_F^{loc}(η, c) := sup_{f ∈ F} M(η/c, B_2(f, η) ∩ F) in L_2(P_X) (Definitions 1.2–1.3) for a sufficiently large universal constant c > 0, with associated constant C := c/2 - 1 ≥ 3 (so c ≥ 8).",
+      "The multiscale resolution sequences δ_j := d / (2^{j-2} c) = d / (2^{j-1}(C + 1)) and η_j := sqrt(a / (L + σ^2)) δ_j for j ≥ 1 (eq. (3.11)), where a > 0 is a universal constant (stated as a ≤ 1/192 in Corollary 3.8).",
+      "The deterministic stopping depth J*: the maximal integer j ≥ 2 satisfying n η_j^2 > 4 log M_F^{loc}(d / 2^{j-2}, 2c) ∨ log 2 (eq. (3.12)), with convention J* = 1 if no such j ≥ 2 exists.",
+      "The pruned multiscale packing tree (layered DAG) G = (V, E) constructed through depth J* by Algorithm 1, the normalized squared-loss difference Z_{f,g} := ([Y - f(X)]^2 - [Y - g(X)]^2) / ‖f - g‖_{L_2(P_X)} (eq. (3.7)), the sample-splitting modified trimmed mean Tm_{Z_{f,g}}(X, Y) (Lemma 3.6) and pairwise dominance test ψ_{f,g}(X, Y) := 1{Tm_{Z_{f,g}}(X, Y) > 0} (eq. (3.8)), the tournament discrepancy H(δ, f, S) (eq. (3.10)), and the sequential tree-traversal estimator f*_{J*} ∈ F returned after J* - 1 iterations of Algorithm 2."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "Star-shapedness of F ⊆ L_2(P_X) (required for Lemma 1.4 monotonicity of M_F^{loc}(η, c), which is used both to guarantee finiteness of the truncated tree through depth J* and to bound multi-level union sums in eq. (B.2)).",
+      "Finite L_2(P_X)-diameter d = diam(F) < ∞ (automatically bounded by d^2 ≤ L under Condition (3.1) via Jensen's inequality at q = 2).",
+      "Bernstein-type increment moment condition (3.1) with known constant L > 0: for every integer q ≥ 2 and all f, g ∈ F, ‖f - g‖_{L_{2q}(P_X)}^{2q} ≤ (q!/2) L^{q-1} ‖f - g‖_{L_2(P_X)}^2. (Note: the written proof of Theorem 3.11 directly uses only the q = 2 case ‖f - g‖_{L_4(P_X)}^4 ≤ L ‖f - g‖_{L_2(P_X)}^2 and its consequence d^2 ≤ L.)",
+      "Heavy-tailed conditionally centered finite-variance noise class P_ξ^b with known constant σ > 0 (eq. (3.2)): E[ξ̃ | X̃] = 0 and E[ξ̃^2 | X̃] ≤ σ^2 almost surely. No independence of ξ̃ and X̃ and no higher-order moments or sub-Gaussian tails are assumed; conditional (rather than marginal) second-moment control is essential (as demonstrated by Example 3.13).",
+      "Known contamination proportion upper bound ε ∈ [0, 1/64] (as explicitly required in Theorem 3.11 via Corollary 3.8).",
+      "Known design geometry P_X (access to ‖f - g‖_{L_2(P_X)} for constructing the packing tree G and evaluating Z_{f,g} and H).",
+      "Universal packing and testing constants c, a > 0 chosen appropriately (C = c/2 - 1 ≥ 3, with c sufficiently large or a sufficiently small relative to (C - 2)^2 so that the clean signal dominates the trimmed-mean deviation in Corollary 3.8).",
+      "Even sample size n is implicitly inherited from Lemma 3.6 (sample-splitting trimmed mean), though omitted from the explicit statement of Theorem 3.11."
+    ],
+    "uniformity_quantifiers": [
+      "The universal constants c (and C = c/2 - 1), a, and b must be fixed independently of n, p, X, P_X, F, d, ε, L, σ, f*, P_ξ, and C ∈ C_{n,ε}.",
+      "The implicit multiplicative constant K = K(L, σ, c) in eq. (3.13) must be chosen depending ONLY on L, σ, and c — BEFORE quantifying over sample size n, covariate dimension p, design space/distribution (X, P_X), admissible star-shaped class F (including its actual diameter d ≤ sqrt(L)), contamination level ε ∈ [0, 1/64], target function f* ∈ F, noise law P_ξ ∈ P_ξ^b, and adversary C ∈ C_{n,ε}.",
+      "For a given instance (F, P_X, n, ε, L, σ), the estimator f*_{J*} (including the pruned tree G, stopping depth J*, and level-specific trimming parameters) must be fixed BEFORE taking the triple supremum sup_{f* ∈ F} sup_{P_ξ ∈ P_ξ^b} sup_{C ∈ C_{n,ε}} E[‖f*_{J*}(C(X̃, Ỹ)) - f*‖_{L_2(P_X)}^2]; in particular, f*_{J*} and J* cannot depend on the unknown f*, P_ξ, or C.",
+      "The expectation in (3.13) is over both the uncontaminated sample (X̃, Ỹ) and any randomization used by the adversary C (and estimator, if any)."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "Main risk bound (eq. (3.13)): the sequential tree-traversal estimator f*_{J*} (Algorithm 1 + Algorithm 2, valued in F) satisfies sup_{f* ∈ F} sup_{P_ξ ∈ P_ξ^b} sup_{C ∈ C_{n,ε}} E[‖f*_{J*}(C(X̃, Ỹ)) - f*‖_{L_2(P_X)}^2] ≤ K(L, σ, c) ((η_{J*}^2 ∨ ε) ∧ d^2).",
+      "Degenerate / root-stopping regime (d = 0, or Condition (3.12) never holds for j ≥ 2 so J* = 1): Algorithm 2 performs 0 iterations and outputs the root f_1^1 ∈ F, trivially achieving risk ≤ d^2 ≲_{L,σ,c} (η_1^2 ∨ ε) ∧ d^2 (and 0 when d = 0).",
+      "Small-contamination regime (J* ≥ 2 and ε ≤ b δ_{J*}^2 / (L + σ^2), i.e. J_ε = J*, including ε = 0): pairwise trimmed-mean guarantees hold through level J*, yielding squared risk ≲_{L,σ,c} η_{J*}^2 ∧ d^2 via tail integration (eq. (B.4)).",
+      "Contamination-dominated regime (J* ≥ 2 and ε > b δ_{J*}^2 / (L + σ^2), i.e. 1 ≤ J_ε < J* where J_ε := max({1} ∪ {2 ≤ j ≤ J* : ε ≤ b δ_j^2 / (L + σ^2)})): even though Algorithm 2 continues traversing to J* past J_ε, the pruned tree's Cauchy path property (Lemma 3.5) keeps f*_{J*} within O(η_{J_ε}) of f*_{J_ε}, yielding squared risk ≲_{L,σ,c} ε ∧ d^2 (covering both 2 ≤ J_ε < J* and J_ε = 1).",
+      "Diameter cap (∧ d^2): because f*_{J*} ∈ F and f* ∈ F, the squared L_2(P_X) error is always bounded by d^2.",
+      "Finiteness of the truncated tree through depth J* without assuming total boundedness of F (Remark after Theorem 3.11): when J* ≥ 2, Condition (3.12) at J* together with Lemma 1.4 guarantees finite local packing numbers at all levels 1, ..., J*."
+    ],
+    "optional_supplement_extensions": [
+      "Corollary 3.12 (Appendix B.7): comparing η_{J*}^2 ∧ d^2 to the critical radius (η*)^2 ∧ d^2 via H_{2c}(r) ≤ 2 H_c(r/c) and combining Theorem 3.11 with lower bounds (Lemma 2.3 and Lemma 3.1) to characterize the exact minimax rate R_{n,ε}(F; P_ξ^b) ≍_{L,σ} ((η*)^2 ∨ ε) ∧ d^2.",
+      "Equivalent-norm oracle generalization (Remark in Section 1.1): replacing exact L_2(P_X)-norm evaluation with an oracle for a norm equivalent to ‖·‖_{L_2(P_X)} up to universal constants independent of n, F, ε.",
+      "Minimax lower bounds and sharpness examples outside Theorem 3.11: generalized Fano bound (Theorem 2.1, Lemmas 2.2–2.3, Appendix A), heavy-tailed contamination lower bound (Lemma 3.1, Appendix B.1), Gaussian-noise ε-optimality example (Example 3.2), and counterexample showing insufficiency of marginal second-moment noise control (Example 3.13).",
+      "Sub-Gaussian regime (Section 4, Lemmas 4.2–4.4, Corollary 4.5, Theorem 4.6, Appendix C): sharper contamination upper bound ε^2 log^2(e/ε) and lower bound ε^2 under relative sub-Gaussian increment/noise conditions (4.1), marginal variance bound (4.2), and uniform diameter cap d ≤ M.",
+      "Concrete model instantiations (Section 5): sparse linear regression (Section 5.1), low-rank trace regression (Section 5.2), and Hölder smooth regression (Section 5.3)."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "Pruned Multiscale Packing Tree and Local Geometric Properties",
+      "paper_location": "Section 1.5 (Definition 1.3, Lemma 1.4) and Section 3.2 (Algorithm 1, Lemmas 3.3–3.5, Remark on finiteness after Theorem 3.11)",
+      "description": "Construct the pruned layered DAG G = (V, E) up to depth J* via recursive maximal d/(2^{k-1}c)-packings of localized balls B_2(u, d/2^{k-2}) ∩ F with greedy merging of nodes within distance d/(2^{k-1}c). Establish monotonicity of M_F^{loc}(η, c) in η for star-shaped F (Lemma 1.4), ensuring finiteness of levels 1, ..., J* under (3.12); covering/packing and offspring-cardinality bounds |O(u_{J-1})| ≤ M_F^{loc}(d/2^{J-2}, 2c) (Lemma 3.3); localized parent-set cardinality bound |L(J-1) ∩ B_2(f, d/2^{J-2})| ≤ M_F^{loc}(d/2^{J-2}, 2c) (Lemma 3.4); and the Cauchy path bound ‖f_{J'} - f_J‖_{L_2(P_X)} ≤ d(2 + 4c)/(c 2^{J'}) for any path in G and 1 ≤ J' ≤ J (Lemma 3.5).",
+      "replaceable_local_techniques": [
+        "Proving Lemmas 1.4 and 3.3–3.5 directly from first principles vs. citing Prasadan and Neykov (2026).",
+        "Specific vertex ordering / tie-breaking rule in the greedy pruning loop of Algorithm 1.",
+        "Exact geometric-series constant in Lemma 3.5 (any O(d / 2^{J'}) path-tail bound suffices)."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "Pairwise Trimmed-Mean Comparison Test and Moment/Signal Control",
+      "paper_location": "Section 3.2 (Lemma 3.6, eqs. (3.7)–(3.8), Lemma 3.7, Corollary 3.8) and Appendices B.2–B.3",
+      "description": "Apply the sample-splitting modified trimmed mean Tm (Lemma 3.6) to the normalized squared-loss difference Z_{f,g} to define the pairwise test ψ_{f,g}(X, Y) = 1{Tm_{Z_{f,g}}(X, Y) > 0}, and verify asymmetry (Tm(Z_{g,f}) ≤ -Tm(Z_{f,g}), preventing both f ≺ g and g ≺ f). Using the q = 2 case of (3.1) (‖h_1 - h_2‖_{L_4}^4 ≤ L ‖h_1 - h_2‖_{L_2}^2 and d^2 ≤ L), the conditional noise constraints (3.2), Cauchy–Schwarz, and triangle inequality, bound Var(Z_{f,g}) ≤ 2L(1 + 2/C) + 4σ^2 (Lemma 3.7) and lower-bound the clean expectation E[Z_{f,g}] ≥ (C - 2)δ when ‖g - f*‖ ≤ δ and ‖f - g‖ ≥ Cδ. Instantiate Lemma 3.6(2) with ρ = 4 exp(-a n δ^2 / (L + σ^2)) to obtain P(ψ_{f,g}(X, Y) = 0) ≤ 4 exp(-a n δ^2 / (L + σ^2)) for ε ≤ 1/64 and δ^2 ≳_{L,σ} ε (Corollary 3.8).",
+      "replaceable_local_techniques": [
+        "Algebraic rearrangement in bounding E[Z_{f,g}^2] and E[Z_{f,g}].",
+        "Exact numerical choice of universal constants a, b, C (provided signal strictly beats trimmed-mean deviation).",
+        "Handling odd n (e.g., discarding one observation) and atoms in Z_{f,g} (continuous perturbation or quantile tie-handling).",
+        "Replacing the modified trimmed mean with another antisymmetric robust univariate mean estimator enjoying the same O(sigma_X (sqrt(ε) + sqrt(log(1/ρ)/n))) strong-contamination deviation bound under finite variance."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Discrepancy Tournament Selection and One-Step Tree-Traversal Error Bound",
+      "paper_location": "Section 3.2 (eq. (3.10), Lemma 3.9, Algorithm 2, Corollary 3.10) and Appendices B.4–B.5",
+      "description": "Define the discrepancy H(δ, f, S) = max{‖f - g‖_{L_2(P_X)} : g ∈ S, g ≻ f, ‖f - g‖ ≥ Cδ} (0 if empty) and select f_S ∈ argmin_{f ∈ S} H(δ, f, S). Combining Corollary 3.8, a union bound over competitors at distance ≥ Cδ from the best approximant f_{i*} ∈ S, and asymmetry of ≻ (ensuring H(δ, f_{i*}, S) = 0 while H(δ, f_i, S) > 0 for ‖f_i - f*‖ ≥ (C + 1)δ) yields P(‖f_S - f*‖ ≥ (C + 1)δ) ≤ 4 |S| exp(-a n δ^2 / (L + σ^2)) (Lemma 3.9). Along Algorithm 2 at scales δ_j = d/(2^{j-2}c) and failure events A_k = {‖f*_k - f*‖ > d/2^{k-1}}, avoid data-dependent conditioning on f*_{j-1} by decomposing A_{j-1}^c ∩ A_j over all fixed nodes f ∈ L(j - 1) ∩ B_2(f*, d/2^{j-2}) and applying Lemma 3.9 to each fixed offspring set O(f); combining Lemmas 3.3(3)–(4) and 3.4 gives P(A_{j-1}^c ∩ A_j) ≤ 4 [M_F^{loc}(d/2^{j-2}, 2c)]^2 exp(-n η_j^2) whenever ε ≤ b δ_j^2 / (L + σ^2) (Corollary 3.10).",
+      "replaceable_local_techniques": [
+        "Specific tie-breaking order in argmin H(δ, f, S) or equivalent pairwise-elimination tournament rule (e.g., counting dominating competitors or minimizing worst-case loss radius).",
+        "Handling base levels j = 1, 2 explicitly vs. uniformly within the induction."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Telescoping Multi-Level Error, Cauchy Path Control, and Tail Integration Across Contamination Regimes",
+      "paper_location": "Section 3.2 (Theorem 3.11) and Appendix B.6",
+      "description": "Dispose of d = 0 and J* = 1 directly via the diameter bound. For J* ≥ 2, define the effective contamination-safe depth J_ε = max({1} ∪ {2 ≤ j ≤ J* : ε ≤ b δ_j^2 / (L + σ^2)}). For every 2 ≤ J ≤ J_ε, telescope P(A_J) ≤ ∑_{j=2}^J P(A_{j-1}^c ∩ A_j) (eq. (B.1)) and apply Corollary 3.10, monotonicity of M_F^{loc} (Lemma 1.4), the super-geometric decay η_j^2 = 4^{J-j} η_J^2, and Condition (3.12) to deduce P(A_J) ≤ 8 exp(-n η_J^2 / 2) (eq. (B.2)). Combine this with Lemma 3.5 (Cauchy path bound from f*_J to f*_{J*}) and the trivial zero-probability extension to J ≤ 1 (since κ η_J > d) to obtain the tail bound P(‖f*_{J*} - f*‖ ≥ κ x) ≤ 8 exp(-n x^2 / 8) for all x ≥ η_{J_ε} (eq. (B.3)). Integrate the squared-error tail split at η_{J_ε} to obtain E[‖f*_{J*} - f*‖^2] ≲_{L,σ,c} η_{J_ε}^2 (eq. (B.4)), which yields ≲_{L,σ,c} η_{J*}^2 if J_ε = J* and ≲_{L,σ,c} ε if J_ε < J* (since η_{J_ε}^2 < (4a/b) ε). Cap by d^2 and take the supremum over f*, P_ξ, C to conclude (3.13).",
+      "replaceable_local_techniques": [
+        "Set-telescoping identity (first-failure-time decomposition vs. pairwise A_{i-1}^c ∩ A_i union bound).",
+        "Layer-cake tail integration (eq. (B.4)) vs. direct dyadic shell summation over J ≤ J_ε.",
+        "Handling the J_ε = 1 < J* sub-case via the trivial diameter bound d^2 < c^2(L + σ^2) ε / b vs. unifying it with the J_ε ≥ 2 tail integral."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "G. Lugosi and S. Mendelson (2021), 'Robust multivariate mean estimation: The optimality of trimmed mean', The Annals of Statistics 49(1):393–410 (Theorem 1; cited as Lemma 3.6)",
+      "role_in_proof": "Provides the finite-sample deviation guarantee (eq. (3.6)) for the sample-splitting modified trimmed mean estimator under finite variance and strong adversarial contamination of up to ⌊εn⌋ observations, used in Lemma 3.7 and Corollary 3.8.",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "A. Prasadan and M. Neykov (2026), 'Information theoretic limits of robust sub-Gaussian mean estimation under star-shaped constraints', The Annals of Statistics 54(1):490–515 (Lemma 1.4 and Lemmas 3.1–3.3; cited as Lemmas 1.4, 3.3, 3.4, and 3.5)",
+      "role_in_proof": "Provides monotonicity of local packing numbers for star-shaped sets (Lemma 1.4) and the covering, packing, offspring-cardinality, localized-parent-cardinality, and Cauchy-path distance properties of the pruned tree produced by Algorithm 1 (Lemmas 3.3–3.5), explicitly cited without proof.",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Classical probability and real-analysis inequalities (Cauchy–Schwarz, Jensen's inequality, tower property of conditional expectation, union bound, triangle inequality, layer-cake/tail-integral expectation formula)",
+      "role_in_proof": "Used throughout Section 3 and Appendices B.2–B.6 to derive d^2 ≤ L, bound Var(Z_{f,g}) and E[Z_{f,g}], control tournament and multi-level union probabilities, and integrate tail probabilities into squared L_2(P_X) risk.",
+      "depth": "standard_classical_tool"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "Even sample size n omission: Lemma 3.6 (Lugosi and Mendelson 2021) explicitly requires n to be even to split the sample into two equal halves, whereas Theorem 3.11 omits this restriction and does not specify the trivial fix for odd n (e.g., discarding one observation when n ≥ 2).",
+    "Quantitative constant gap in Corollary 3.8 and missing square root typo in Appendix B.3: Lemma 3.7 allows any C = c/2 - 1 ≥ 3 and Corollary 3.8 states only a ≤ 1/192, but at C = 3 and a = 1/192 the confidence term in Lemma 3.6(2) is 10 sqrt(2L(1 + 2/C) + 4σ^2) sqrt(24a / (L + σ^2)) δ ≥ 6.45 δ, which exceeds the signal lower bound E[Z_{f,g}] ≥ (C - 2)δ = δ. Appendix B.3 (p. 42) also miswrites (C - 2)δ ≳ sqrt(a) δ as '(C - 2)δ ≳ aδ'. Resolving this requires either choosing a sufficiently small relative to (C - 2)^2 (e.g., a < (C - 2)^2 / 38400) or choosing the universal constant c sufficiently large (e.g., c ≥ 26).",
+    "Omitted constant factor 4a/b in eq. (B.5) and unseparated J_ε = 1 sub-case in Appendix B.6: When J_ε < J*, violation of the contamination condition at J_ε + 1 gives η_{J_ε}^2 < (4a/b) ε, not η_{J_ε}^2 ≤ ε; eq. (B.5) omits the universal factor 4a/b (which does not affect the asymptotic ≲_{L,σ,c} ε conclusion). The sub-case J_ε = 1 < J* is also not treated explicitly, though it holds via κ η_1 > d (or directly d^2 < c^2(L + σ^2) ε / b).",
+    "Implicit scale-dependence of the trimming parameter ζ in Algorithm 2: Corollary 3.8 sets ρ = 4 exp(-a n δ^2 / (L + σ^2)), making the trimmed-mean quantile ζ = 8ε + 24 a δ^2 / (L + σ^2) depend on the scale δ (and L, σ, ε, a), but eq. (3.8) and Algorithm 2 suppress the scale index on ψ_{f,g} and ≻.",
+    "Atoms in Z_{f,g} for Lemma 3.6: As noted in the Remark after Lemma 3.6 (p. 16), handling discrete atoms in Z_{f,g} requires an infinitesimally small continuous perturbation (or tie-adjusted quantile truncation), which is not reflected in the notation of Tm_{Z_{f,g}} in eq. (3.8) and Algorithm 2.",
+    "Full Bernstein condition (3.1) stated for all q ≥ 2 while only q = 2 is invoked in Theorem 3.11's proof: Appendices B.2–B.6 only use the fourth-moment condition ‖f - g‖_{L_4(P_X)}^4 ≤ L ‖f - g‖_{L_2(P_X)}^2 and its consequence d^2 ≤ L, never higher moments q ≥ 3.",
+    "Minor notational/indexing typos: (i) A_k in (3.11) uses strict inequality '>' while Appendix B.6 (p. 45) bounds P(‖f*_J - f*‖ ≥ d/2^{J-1}) by P(A_J) (harmless since Lemma 3.9 already gives the non-strict '≥' bound); (ii) Appendix B.5 (p. 43) writes 'i = 2' and 'i = 1' instead of 'j = 2' and 'j = 1', and skips explicitly substituting the fixed-parent tournament output f_{O(f)} for f*_j on {f*_{j-1} = f} before dropping the conditioning event; (iii) Section 1.1 (p. 3) writes replacement values in X × R × R instead of X × R; (iv) eq. (3.12) does not explicitly state j ≥ 2 as the domain of maximization for J*."
+  ]
+}

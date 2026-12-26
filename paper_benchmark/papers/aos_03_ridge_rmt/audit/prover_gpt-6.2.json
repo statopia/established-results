@@ -1,0 +1,37 @@
+{
+  "paper_id": "aos03",
+  "paper_label": "AoS 03",
+  "target_theorem": "Theorem 2.1",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 73.4
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 5541,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Dobriban & Wager (2018) [arXiv:1507.03003v2, 2015], Theorem 2.1 (High-Dimensional Asymptotics of Prediction: Ridge Regression and Classification)",
+    "candidate_id": "cand_F",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": []
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_omissions_or_bypasses": []
+    },
+    "concise_verdict": "Exceptional, completely faithful zero-sorry and zero-custom-axiom formalization of Dobriban & Wager (2018) Theorem 2.1 (plus Section 1.4 Marchenko-Pastur properties). Proves Marchenko-Pastur/Silverstein and Ledoit-Peche completely from first principles with genuine condExp predictive risk and zero custom axioms."
+  }
+}

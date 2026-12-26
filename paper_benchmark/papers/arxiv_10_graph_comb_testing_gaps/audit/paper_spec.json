@@ -1,0 +1,256 @@
+{
+  "paper_id": "recent10",
+  "paper_target": {
+    "theorem": "Theorem 1",
+    "paper_title": "On Statistical-Computational Gaps in Graph Combinatorial Testing Problems",
+    "authors": [
+      "Ikjun Choi",
+      "Pratik Patil",
+      "Alessandro Rinaldo"
+    ],
+    "arxiv_id": "2610.41995v1",
+    "main_location": "main.pdf Section 3.1, p. 13",
+    "proof_location": "supp.pdf Appendix B.5 (p. 43), directly invoking main.pdf Sections 2.1-2.2 & 3.1 (Definitions 1-3, Conjecture 1, Propositions 1-2, Lemmas 1-4), supp.pdf Appendix A (Lemmas 5-6, pp. 37-38), and supp.pdf Appendices B.1-B.4 (pp. 39-42). Note: supp.pdf pp. 43-47 also contains Appendix B.6 (Proof of Corollary 1, random-size clique extension)."
+  },
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": {
+      "ambient_graph_and_dimension": "Complete graph K_m on vertex set [m] = {1, ..., m}; edge index set [m]_2 = {(i, j) in [m]^2 : i < j} of cardinality n = C(m, 2) = m(m-1)/2. Observation vector Y = (Y_{ij} : (i, j) in [m]_2) in R^n.",
+      "combinatorial_class_and_prior": "Fixed-size k-vertex clique class C_dot subseteq 2^{[m]_2}, where each s in C_dot is the edge set of a complete subgraph on k vertices, so |s| = K = C(k, 2) and |C_dot| = C(m, k) (for k >= 2). Constructed via Equation (8) using a uniformly random permutation A_dot = (A_dot_1, ..., A_dot_m) of [m]: S = {(i, j) in [m]_2 : 1(A_dot_i <= k) 1(A_dot_j <= k) = 1}, inducing the uniform prior nu_dot on C_dot.",
+      "gaussian_testing_model": "Equation (5) with signal strength mu > 0: under H_0, Y ~ Q_n = N(0, 1)^{otimes n} (i.i.d. standard normal edges); under H_1, conditional on S = s ~ nu_dot, Y ~ P_s has independent coordinates with Y_{ij} ~ N(mu, 1) for (i, j) in s and Y_{ij} ~ N(0, 1) for (i, j) not in s. The alternative law is the mixture P_{nu_dot}(A) = E_{S ~ nu_dot}[P_S(A)].",
+      "overlap_random_variables": "For independent S, S' ~ nu_dot with vertex sets V_dot, V_dot', vertex overlap H = |V_dot intersect V_dot'| ~ Hypergeometric(m, k, k) and edge overlap |S intersect S'| = C(H, 2) = H(H-1)/2.",
+      "likelihood_ratio_and_low_degree_projection": "Full likelihood ratio L_{nu_dot}(y) = (dP_{nu_dot}/dQ_n)(y) in L^2(Q_n). For integer degree D >= 0, V_n^{<=D} subseteq L^2(Q_n) is the linear subspace of polynomials in Y of total degree at most D, Proj_n^{<=D} is orthogonal projection in L^2(Q_n) onto V_n^{<=D}, and L_{nu_dot}^{<=D} = Proj_n^{<=D} L_{nu_dot} is the degree-D likelihood ratio.",
+      "tests_risk_and_distinguishability": "A test is a measurable function Delta_n : R^n -> {0, 1} with average-case risk R_{nu_dot}(Delta_n) = Q_n{Delta_n(Y) = 1} + P_{nu_dot}{Delta_n(Y) = 0} (Equation (4)). By Definition 1, Delta_n achieves strong detection iff R_{nu_dot}(Delta_n) -> 0; the sequence is statistically distinguishable if some sequence Delta_n achieves strong detection, and computationally distinguishable if some sequence Delta_n evaluable in time polynomial in n (equivalently polynomial in m) achieves strong detection.",
+      "strong_separation_and_conjecture_1": "By Definition 2, f_n : R^n -> R strongly separates P_{nu_dot} and Q_n iff |E_{P_{nu_dot}}[f_n(Y)] - E_{Q_n}[f_n(Y)]| / sqrt(max(Var_{P_{nu_dot}}[f_n(Y)], Var_{Q_n}[f_n(Y)])) -> infinity. Lemma 2 shows E_{Q_n}[(L_{nu_dot}^{<=D})^2] = O(1) rules out strong separation by degree-D polynomials. Conjecture 1 (working low-degree hypothesis) posits that if there exist epsilon > 0 and degrees D_n >= (log n)^{1+epsilon} with E_{Q_n}[(L_{nu_dot}^{<=D_n})^2] = O(1), then no polynomial-time test achieves strong detection.",
+      "thresholds_definition_3": "Positive sequences mu_stat^* and mu_comp^* are statistical and computational thresholds (at polynomial order) if: (i) for every mu >> mu_stat^*, some test sequence achieves strong detection, and for every mu << mu_stat^*, no test sequence achieves strong detection; (ii) for every mu >> mu_comp^*, some polynomial-time test sequence achieves strong detection, and for every mu << mu_comp^*, under Conjecture 1, no polynomial-time test sequence achieves strong detection.",
+      "benchmark_tests": "Equation (7) & Proposition 2: outlier test T_out(y) = max_{(i,j) in [m]_2} y_{ij} with Delta_out = 1{T_out > t_out} (O(m^2) time); average test T_avg(y) = sum_{(i,j) in [m]_2} y_{ij} with Delta_avg = 1{T_avg > t_avg} (O(m^2) time); exhaustive scan test T_scan(y) = max_{s in C_dot} sum_{(i,j) in s} y_{ij} with Delta_scan = 1{T_scan > t_scan} (superpolynomial time when k grows polynomially and k <= (1-c)m)."
+    },
+    "essential_assumptions_and_restrictions": [
+      "Asymptotic regime m -> infinity with edge count n = C(m, 2) -> infinity.",
+      "Fixed-size k-vertex planted clique prior nu_dot induced by Equation (8) (uniformly random permutation A_dot).",
+      "Integer clique size sequence k = k_m satisfying 1 <= k_m <= m (implicitly integer and <= m) and having positive polynomial order in m (meaning k_m >= c m^{beta_0} eventually for some constants c, beta_0 > 0; in particular k_m >= 2, K = C(k_m, 2) >= 1, and k_m = omega(log m) eventually).",
+      "Positive signal strength sequence mu = mu_m > 0 (Section 2 Eq. (5); symmetric for mu < 0 by reversing test signs).",
+      "Polynomially separated clique-size regimes: k << m^{2/3} or k >> m^{2/3} for mu_stat^*, and k << m^{1/2} or k >> m^{1/2} for mu_comp^* (critical boundary sequences not polynomially separated from m^{2/3} or m^{1/2} are excluded from Theorem 1's piecewise formula).",
+      "Isotropic unit-variance Gaussian noise independent across all n edges conditional on S, with model parameters (m, k_m, mu_m) known to the test sequence.",
+      "Computational lower bounds against arbitrary polynomial-time tests are explicitly conditional on Conjecture 1 (whereas the low-degree strong-separation impossibility from Lemma 2 is unconditional)."
+    ],
+    "uniformity_quantifiers": {
+      "asymptotic_index": "All limits and asymptotic relations are taken as m -> infinity (equivalently n = C(m, 2) -> infinity).",
+      "polynomial_separation_notation": "For positive sequences {a_n}, {b_n}: a_n <=~ b_n iff exists C > 0 independent of n such that a_n <= C b_n eventually; a_n << b_n iff exists c > 0 such that a_n <=~ n^{-c} b_n (equivalently a_m <=~ m^{-c'} b_m since n = Theta(m^2)); a_n >> b_n iff b_n << a_n.",
+      "signal_sequence_quantification": "In Definition 3, for a fixed clique-size sequence k = k_m in a given regime, the threshold statements hold universally over EVERY positive sequence mu = mu_m satisfying mu >> mu^* (achievability) or mu << mu^* (impossibility). The achieving test sequence Delta_m and the finite constants in the O(1) second-moment bounds may depend on the chosen sequences (k_m, mu_m).",
+      "upper_bound_uniformity": "In Proposition 2, for any fixed target risk delta in (0, 1), the Type II error bounds hold uniformly over every deterministic clique s in C_dot before averaging over nu_dot; t_out = sqrt(2 log(2n/delta)) depends only on (m, delta), while t_avg = mu K / 2 and t_scan = (mu K + sqrt(2 K log |C_dot|))/2 depend on known (m, k, mu). In Appendix B.5, delta_m = 1/log m is used; in the scan bound with k <= (1-c)m, C > 0 depends only on c.",
+      "statistical_lower_bound_uniformity": "In Lemma 3, for fixed delta in (0, 0.1): in regime (i) (k^3 m^{-2} <= m^{-delta}, mu <= sqrt(delta k^{-1} log m)), E[L_{nu_dot}^2] <= e^{1/2} with universal constant e^{1/2}; in regime (ii) (k^3 m^{-2} >= c_0, mu <= C_0 m k^{-2}), E[L_{nu_dot}^2] <= exp((C_0^2/2) exp(C_0^2/c_0)) depends only on (c_0, C_0). For Theorem 1, delta in (0, 0.1) is chosen from the polynomial separation exponent of k << m^{2/3}.",
+      "computational_lower_bound_uniformity": "In Lemma 4, for fixed delta in (0, 0.1) and epsilon in (0, delta) with D_m = floor((log m)^{1+epsilon}): in Case 1 (k^2 m^{-1} <= m^{-delta}), the signal constant C depends on delta (0 < C <= delta/(2e)), giving E[(L_{nu_dot}^{<=D_m})^2] <= 1 + 1/(e^2 D_m) = 1 + o(1); in Case 2 (k^2 m^{-1} >= (log m)^{1+delta}), the inequality 0 < d m / k^2 <= (log m)^{epsilon - delta} -> 0 holds uniformly over all d in {1, ..., D_m}, yielding E[(L_{nu_dot}^{<=D_m})^2] <= exp(2 mu^2 k^4 / m^2) = O(1) whenever mu = O(m k^{-2}).",
+      "polynomial_time_and_conjecture_1_quantifiers": "Polynomial-time achievability requires a sequence Delta_n computable in O(n^r) time for a constant r independent of n (here Delta_out and Delta_avg run in O(m^2) = O(n) time uniformly in k, mu). Conjecture 1 existentially quantifies epsilon > 0 and D_n >= (log n)^{1+epsilon} to conclude impossibility universally over all polynomial-time test sequences."
+    },
+    "mandatory_core_clauses_and_regimes": [
+      {
+        "clause_id": "C1_stat_small_k",
+        "regime": "k is of positive polynomial order in m and k << m^{2/3}",
+        "threshold": "mu_stat^* = k^{-1/2}",
+        "upper_bound": "For every mu >> k^{-1/2}, there exists a sequence of measurable tests (specifically the scan test Delta_scan) achieving strong detection: R_{nu_dot}(Delta_scan) -> 0.",
+        "lower_bound": "For every mu << k^{-1/2}, E_{Q_n}[L_{nu_dot}(Y)^2] = O(1) (Lemma 3(i)), hence by Lemma 1 no sequence of measurable tests achieves strong detection (statistically indistinguishable)."
+      },
+      {
+        "clause_id": "C2_stat_large_k",
+        "regime": "k is of positive polynomial order in m and k >> m^{2/3} (with k <= m)",
+        "threshold": "mu_stat^* = m / k^2",
+        "upper_bound": "For every mu >> m / k^2, there exists a sequence of measurable tests (specifically the average test Delta_avg, which also runs in polynomial time O(m^2)) achieving strong detection: R_{nu_dot}(Delta_avg) -> 0.",
+        "lower_bound": "For every mu << m / k^2, E_{Q_n}[L_{nu_dot}(Y)^2] = O(1) (Lemma 3(ii)), hence by Lemma 1 no sequence of measurable tests achieves strong detection (statistically indistinguishable)."
+      },
+      {
+        "clause_id": "C3_comp_small_k",
+        "regime": "k is of positive polynomial order in m and k << m^{1/2}",
+        "threshold": "mu_comp^* = 1",
+        "upper_bound": "For every mu >> 1, there exists a sequence of polynomial-time tests (specifically the outlier test Delta_out, computable in O(m^2) = O(n) time) achieving strong detection: R_{nu_dot}(Delta_out) -> 0.",
+        "lower_bound": "For every mu << 1, there exist delta in (0, 0.1), epsilon in (0, delta), and D_m = floor((log m)^{1+epsilon}) (exceeding (log n)^{1+epsilon'} eventually for any 0 < epsilon' < epsilon) such that E_{Q_n}[L_{nu_dot}^{<=D_m}(Y)^2] = O(1) (Lemma 4(i)). Unconditionally, no sequence of degree-D_m polynomials strongly separates P_{nu_dot} and Q_n (Lemma 2); conditionally under Conjecture 1, no sequence of polynomial-time tests achieves strong detection."
+      },
+      {
+        "clause_id": "C4_comp_large_k",
+        "regime": "k is of positive polynomial order in m and k >> m^{1/2} (with k <= m)",
+        "threshold": "mu_comp^* = m / k^2",
+        "upper_bound": "For every mu >> m / k^2, there exists a sequence of polynomial-time tests (specifically the average test Delta_avg, computable in O(m^2) = O(n) time) achieving strong detection: R_{nu_dot}(Delta_avg) -> 0.",
+        "lower_bound": "For every mu << m / k^2, for any 0 < epsilon < delta < 0.1 and D_m = floor((log m)^{1+epsilon}), E_{Q_n}[L_{nu_dot}^{<=D_m}(Y)^2] = O(1) (Lemma 4(ii)). Unconditionally, no sequence of degree-D_m polynomials strongly separates P_{nu_dot} and Q_n (Lemma 2); conditionally under Conjecture 1, no sequence of polynomial-time tests achieves strong detection."
+      },
+      {
+        "clause_id": "C5_stat_comp_gap_corollary",
+        "regime": "1 << k << m^{1/2} or m^{1/2} << k << m^{2/3}",
+        "threshold": "mu_stat^* = k^{-1/2} << 1 ^ (m / k^2) = mu_comp^*",
+        "upper_bound": "For mu_stat^* << mu << mu_comp^*, exhaustive scan achieves strong detection.",
+        "lower_bound": "Under Conjecture 1, no polynomial-time test achieves strong detection in this intermediate regime, establishing a polynomial statistical-computational gap."
+      }
+    ],
+    "optional_supplement_extensions": [
+      {
+        "extension_id": "E1_random_size_clique_corollary_1",
+        "location": "main.pdf Section 3.1 (Corollary 1, p. 14) and supp.pdf Appendix B.6 (pp. 43-47)",
+        "description": "Extends the exact thresholds of Theorem 1 to the random-size planted clique prior nu_tilde (independent vertex membership via A_tilde ~ Unif([0, m])^m)."
+      },
+      {
+        "extension_id": "E2_sharp_logarithmic_rates",
+        "location": "main.pdf Sections 2.2 & 3.1 (Proposition 2, Lemmas 3-4, pp. 10-13) and supp.pdf Appendices B.2-B.5 (pp. 39-43)",
+        "description": "Non-asymptotic and logarithmic-factor sharp rates retained in intermediate results, suppressed to polynomial order in Theorem 1."
+      },
+      {
+        "extension_id": "E3_critical_boundary_regimes",
+        "location": "main.pdf Section 1.1 (p. 3), Table 1 (p. 4), and Section 5 (p. 31)",
+        "description": "Compact summary including boundary scales k ~ m^{2/3} and k ~ m^{1/2}."
+      },
+      {
+        "extension_id": "E4_degree_test",
+        "location": "main.pdf Remark 3 (p. 11) and supp.pdf Appendix B.2 (p. 40)",
+        "description": "Analysis of the O(m^2)-time maximum weighted degree test Delta_deg; explicitly unused for Theorem 1."
+      },
+      {
+        "extension_id": "E5_broader_structures_and_nef_transfer",
+        "location": "main.pdf Sections 3.2-3.3 & 4 (Theorems 2-5, Corollaries 2-3, Section 4.3.1) and supp.pdf Appendices B.7-B.15, C",
+        "description": "Generalizations to multiple planted cliques, hypercliques, thick cycles/paths, and NEF models."
+      }
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1_second_moment_and_overlap_reductions",
+      "name": "Full and Low-Degree Likelihood-Ratio Second Moment Reductions to Clique Overlap",
+      "paper_location": "main.pdf Sections 2.1-2.2 (Lemmas 1-2, Conjecture 1, Proposition 1, pp. 8-10) and supp.pdf Appendix B.1 (Proof of Lemma 1, p. 39)",
+      "description": "Establishes the two lower-bound bridges and reduces both likelihood-ratio second moments to overlap moments: (1) Lemma 1 proves that E_{Q_n}[L_{nu_n}^2] <= C (C > 1) implies R_{nu_n}(Delta_n) >= 1 - sqrt(1 - C^{-1}) > 0 for every test via TV variational characterization, Bretagnolle-Huber, and Jensen; (2) Lemma 2 and Conjecture 1 connect E_{Q_n}[(L_{nu_n}^{<=D_n})^2] = O(1) (for D_n >= (log n)^{1+epsilon}) to impossibility of strong separation by degree-D_n polynomials and (conditionally) polynomial-time strong detection; (3) Proposition 1 expresses both Gaussian second moments in terms of |S intersect S'| as E[exp(mu^2 |S intersect S'|)] and E[sum_{d=0}^D (mu^{2d}/d!) |S intersect S'|^d], where for fixed-size k-cliques |S intersect S'| = C(H, 2) with H ~ Hypergeometric(m, k, k).",
+      "replaceable_local_techniques": [
+        "In Lemma 1, Bretagnolle-Huber + Jensen can be replaced by Le Cam contiguity or direct Cauchy-Schwarz risk bound.",
+        "Proposition 1's Gaussian identities can be derived internally via Fubini + Gaussian MGFs and normalized Hermite polynomial Parseval expansion."
+      ]
+    },
+    {
+      "pillar_id": "P2_testing_upper_bounds",
+      "name": "Finite-Sample Risk and Runtime Guarantees for Outlier, Average, and Scan Tests",
+      "paper_location": "main.pdf Section 2.2 (Equation (7), Proposition 2, pp. 10-11), supp.pdf Appendix B.2 (Proof of Proposition 2, pp. 39-40), and supp.pdf Appendix B.5 (Upper bounds paragraph, p. 43)",
+      "description": "Proves risk bounds R_{nu_dot}(Delta) <= delta for fixed-size support |s| = K = C(k, 2) >= 1 via normal tail bounds and union bounds for outlier test Delta_out (O(m^2) time, mu >= C sqrt(log m)), average test Delta_avg (O(m^2) time, mu = omega(m/k^2)), and scan test Delta_scan (mu >= C sqrt(k^{-1} log(m/k)) for k <= (1-c)m).",
+      "replaceable_local_techniques": [
+        "Choice of vanishing risk schedule delta_m = 1/log m.",
+        "Exact split of Type I/II error into delta/2 and choice of Gaussian tail bound Phi(-t) <= exp(-t^2/2).",
+        "Entropy bound log C(m, k) <= k log(em/k) (C(m, k) <= m^k suffices for polynomial order)."
+      ]
+    },
+    {
+      "pillar_id": "P3_statistical_lower_bound_finner",
+      "name": "Statistical Lower Bound via Hypergeometric-Binomial Convex Ordering and Finner's Inequality",
+      "paper_location": "main.pdf Section 3.1 (Lemma 3, pp. 12-13) and supp.pdf Appendix A (Lemma 6, p. 38) + Appendix B.3 (Proof of Lemma 3, p. 41)",
+      "description": "Controls E_H[exp(mu^2 C(H, 2))] for H ~ Hypergeometric(m, k, k) via Hoeffding (1963) convex ordering to B ~ Binomial(k, k/m) and Finner's generalized Holder inequality (Lemma 6), verifying O(1) boundedness in both regimes (i) k^3 m^{-2} <= m^{-delta}, mu <= sqrt(delta k^{-1} log m) and (ii) k^3 m^{-2} = Omega(1), mu = O(m k^{-2}).",
+      "replaceable_local_techniques": [
+        "Finner's inequality can be replaced by direct Binomial/Hypergeometric tail summation or Hubbard-Stratonovich Gaussian linearization.",
+        "Hoeffding's convex ordering can be replaced by direct hypergeometric pmf upper bounds or negative association."
+      ]
+    },
+    {
+      "pillar_id": "P4_low_degree_lower_bound_ahle",
+      "name": "Low-Degree Computational Lower Bound via Sub-Poissonian Raw Moment Bounds",
+      "paper_location": "main.pdf Section 3.1 (Lemma 4, p. 13) and supp.pdf Appendix A (Lemma 5, p. 37) + Appendix B.4 (Proof of Lemma 4, p. 42)",
+      "description": "Controls E_{Q_n}[(L_{nu_dot}^{<=D})^2] = sum_{d=0}^D (mu^{2d}/d!) E_H[C(H, 2)^d] at D = floor((log m)^{1+epsilon}) via C(H, 2) <= H^2/2, Hoeffding (1963) convex ordering, and Ahle (2022) sub-Poissonian moment inequality (Lemma 5), bounding the series in Case 1 (k^2/m <= m^{-delta}, mu <= C (log m)^{(1-epsilon)/2}) and Case 2 (k^2/m >= (log m)^{1+delta}, mu = O(m k^{-2})).",
+      "replaceable_local_techniques": [
+        "Ahle's (2022) bound can be replaced by Stirling-number/Latala/Berend-Tassa bounds or direct falling-factorial evaluation of E_H[C(H, 2)^d].",
+        "Ratio test in Case 1 can be replaced by Stirling's inequality.",
+        "log(1+2x) >= x on [0, 1] can be replaced by any linear lower bound for small x > 0."
+      ]
+    },
+    {
+      "pillar_id": "P5_polynomial_regime_assembly",
+      "name": "Asymptotic Assembly of Statistical and Computational Thresholds Across Polynomial Regimes",
+      "paper_location": "supp.pdf Appendix B.5 (Proof of Theorem 1, p. 43) and main.pdf Sections 2.2 & 3.1 (Definition 3, p. 11; Theorem 1, p. 13)",
+      "description": "Combines Pillars P1-P4 under positive polynomial order of k in m, verifying Definition 3 in all four branches (C1-C4) and absorbing polylogarithmic factors into polynomial separation (<<, >>).",
+      "replaceable_local_techniques": [
+        "Verifying Definition 3 via mu_UB / mu_LB = m^{o(1)} rather than explicitly extracting delta, epsilon per branch.",
+        "Explicitly adjusting epsilon' in (0, epsilon) when passing from D_m = floor((log m)^{1+epsilon}) to Conjecture 1's D_n >= (log n)^{1+epsilon'}."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "Tsybakov (2009), Section 2.4.1 (Bretagnolle-Huber inequality); Le Cam (1960); Montanari et al. (2017) Lemma 2",
+      "role_in_proof": "Used in Appendix B.1 (proof of Lemma 1) to lower bound testing risk from boundedness of E_{Q_n}[L_{nu_n}^2].",
+      "depth": "standard_textbook"
+    },
+    {
+      "citation": "Bandeira, El Alaoui, Hopkins, Schramm, Wein, and Zadik (2022), Definition 1.8 and Proposition 6.2",
+      "role_in_proof": "Cited directly in Section 2.1.2 for Definition 2 and Lemma 2 (low-degree variational characterization & strong-separation obstruction); not proved internally.",
+      "depth": "standard_literature_lemma"
+    },
+    {
+      "citation": "Hopkins (2018); Kunisky, Wein, and Bandeira (2019); Wein (2025)",
+      "role_in_proof": "Source of Conjecture 1 (working low-degree hypothesis) and Gaussian low-degree overlap second-moment identity in Proposition 1 (not proved internally).",
+      "depth": "foundational_framework_and_conjecture"
+    },
+    {
+      "citation": "Arias-Castro, Candes, Helgason, and Zeitouni (2008); Banks, Moore, Vershynin, Verzelen, and Xu (2017)",
+      "role_in_proof": "Cited in Section 2.2 for the full Gaussian likelihood-ratio second-moment identity in Proposition 1 (not proved separately in Section 2/Appendices B.1-B.5).",
+      "depth": "standard_literature_identity"
+    },
+    {
+      "citation": "Hoeffding (1963), JASA 58(301):13-30, Theorem 4",
+      "role_in_proof": "Invoked in Appendices B.3 and B.4 to dominate Hypergeometric(m, k, k) by Binomial(k, k/m) in convex order.",
+      "depth": "nontrivial_external_theorem"
+    },
+    {
+      "citation": "Finner (1992), Ann. Probab. 20(4):1893-1901, Theorem 2.1 (Appendix A Lemma 6)",
+      "role_in_proof": "Crucially applied in Appendix B.3 (proof of Lemma 3) to decouple E[exp(mu^2 sum_{i<j} B_i B_j)].",
+      "depth": "nontrivial_external_theorem"
+    },
+    {
+      "citation": "Ahle (2022), Stat. Probab. Lett. 182:109306, Corollary 1 (Appendix A Lemma 5)",
+      "role_in_proof": "Crucially applied in Appendix B.4 (proof of Lemma 4) to bound E[B^{2d}] for B ~ Binomial(k, k/m).",
+      "depth": "nontrivial_external_theorem"
+    },
+    {
+      "citation": "Addario-Berry, Broutin, Devroye, and Lugosi (2010), Ann. Statist. 38(5):3063-3092",
+      "role_in_proof": "Background source for Gaussian combinatorial testing model and tests (Proposition 2 proved internally in Appendix B.2).",
+      "depth": "contextual_background_reproved_internally"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    {
+      "id": "G1_degree_log_n_vs_log_m_and_missing_floor",
+      "severity": "minor_fixable_gap",
+      "location": "main.pdf Conjecture 1 (p. 9), Lemma 4 (p. 13), supp.pdf Appendices B.4-B.5 (pp. 42-43)",
+      "description": "Conjecture 1 requires D_n >= (log n)^{1+epsilon} where n = C(m, 2) ~ m^2/2. Passing from D_m = floor((log m)^{1+epsilon}) requires a slightly smaller exponent epsilon' in (0, epsilon); left implicit."
+    },
+    {
+      "id": "G2_implicit_definition_and_range_of_k",
+      "severity": "minor_implicit_assumption",
+      "location": "main.pdf Section 1.3 (p. 7) & Theorem 1 (p. 13), supp.pdf Appendix B.5 (p. 43)",
+      "description": "'k is of positive polynomial order in m' is informal; integer k_m with 2 <= k_m <= m eventually is implicit."
+    },
+    {
+      "id": "G3_critical_boundary_regimes_omitted",
+      "severity": "scope_boundary_gap",
+      "location": "main.pdf Section 1.1 (p. 3), Table 1 (p. 4), Lemmas 3-4 & Theorem 1 (pp. 12-13)",
+      "description": "Piecewise << and >> regimes exclude critical boundaries k ~ m^{2/3} and k ~ m^{1/2}."
+    },
+    {
+      "id": "G4_sign_convention_on_mu",
+      "severity": "minor_notational_inconsistency",
+      "location": "main.pdf Section 1.1 (p. 3) vs. Section 2 Eq. (5) (p. 7) & Proposition 2 (pp. 10-11)",
+      "description": "Section 1.1 uses nonzero mu / |mu| while Section 2 Eq. (5) and Proposition 2 restrict to mu > 0."
+    },
+    {
+      "id": "G5_unproved_foundational_statements_in_main_text",
+      "severity": "structural_dependency_note",
+      "location": "main.pdf Lemma 2 (p. 9) & Proposition 1 (p. 10)",
+      "description": "Proposition 1 and Lemma 2 are imported by external citation without standalone proofs in Appendix B."
+    },
+    {
+      "id": "G6_informal_polytime_model_and_conjecture_status",
+      "severity": "formalization_caveat",
+      "location": "main.pdf Definition 1 (p. 3), Conjecture 1 (p. 9), Definition 3 (p. 11)",
+      "description": "Polynomial-time computability on R^n is left informal; computational lower bounds rely on Conjecture 1."
+    },
+    {
+      "id": "G7_small_m_and_delta_dependence_in_lemma_4",
+      "severity": "minor_technical_note",
+      "location": "main.pdf Lemma 4 (p. 13) and supp.pdf Appendix B.4 Case 1 (p. 42)",
+      "description": "Dividing by sqrt(D) implicitly requires m >= 3 so D >= 1; constant C in Lemma 4(i) depends on delta."
+    },
+    {
+      "id": "G8_meta_page_span_includes_corollary_1",
+      "severity": "scope_clarification",
+      "location": "supp.pdf Appendix B.5 (p. 43) vs. Appendix B.6 (pp. 43-47)",
+      "description": "Appendix B.5 (p. 43) proves Theorem 1; pp. 43-47 is Appendix B.6 (Corollary 1, optional extension)."
+    }
+  ]
+}

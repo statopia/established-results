@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "key": "papers/robust-gp-contraction",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_41e75e20_c8fe_40a3_b9e6_6f85e4c8c44f.Base",
+        "ProverJobs.job_41e75e20_c8fe_40a3_b9e6_6f85e4c8c44f.ExternalNodes.Node_4e38c0b212aeaf238af1",
+        "ProverJobs.job_41e75e20_c8fe_40a3_b9e6_6f85e4c8c44f.Main",
+        "ProverJobs.job_41e75e20_c8fe_40a3_b9e6_6f85e4c8c44f.ProvedNodes",
+        "ProverJobs.job_41e75e20_c8fe_40a3_b9e6_6f85e4c8c44f.ProvedNodes.Node_2153170053_0c7f4d52_17adac5c",
+        "ProverJobs.job_41e75e20_c8fe_40a3_b9e6_6f85e4c8c44f.ProvedNodes.Node_2616965510_c50f9602_01356e8f",
+        "ProverJobs.job_41e75e20_c8fe_40a3_b9e6_6f85e4c8c44f.ProvedNodes.Node_269266270_2a2bdc90_d88b18c7",
+        "ProverJobs.job_41e75e20_c8fe_40a3_b9e6_6f85e4c8c44f.ProvedNodes.Node_3486412668_48f48e74_7c4eda77",
+        "ProverJobs.job_41e75e20_c8fe_40a3_b9e6_6f85e4c8c44f.ProvedNodes.Node_54287114_8d62f9ee_bc188254",
+        "ProverJobs.job_41e75e20_c8fe_40a3_b9e6_6f85e4c8c44f.ProvedNodes.Node_843195003_1e3e227f_3ade6b6e",
+        "ProverJobs.job_41e75e20_c8fe_40a3_b9e6_6f85e4c8c44f.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_41e75e20_c8fe_40a3_b9e6_6f85e4c8c44f.Main",
+          "declaration": "Statlib.Imported.Theorem_1",
+          "allowedAxioms": []
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "modules": []
+  },
+  "leanVersion": "Lean (version 4.28.0-rc1, x86_64-unknown-linux-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+  "mathlibRevision": "5352afccd6866369be9de43f5b7ec47203555f44"
+}

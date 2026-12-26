@@ -1,0 +1,119 @@
+{
+  "paper_id": "arxiv10",
+  "paper_target": "Jiaxin Shi, Ziyuan Chen, Jian Huang, and Hansheng Wang (2026), Theorem 4.1 (thm:lnn-holder-approx)",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "Input domain [0,1]^d for integer dimension d >= 1, equipped with the supremum norm ||g||_infty = sup_{x in [0,1]^d} |g(x)| and Euclidean norm ||.||_2.",
+      "The s-Holder function class H^s([0,1]^d, B_0) for real s > 0 (with u = ceil(s) - 1 in N_0, r = s - u in (0, 1]) and radius B_0 >= 0: functions f : [0,1]^d -> R whose mixed partial derivatives partial^w f exist (continuously up to the boundary of [0,1]^d) for all multi-indices w in N_0^d with ||w||_1 <= u, satisfying max_{||w||_1 <= u} ||partial^w f||_infty <= B_0 and max_{||w||_1 = u} sup_{x != y in [0,1]^d} |partial^w f(x) - partial^w f(y)| / ||x - y||_2^r <= B_0.",
+      "Standard ReLU feedforward neural network class F_FNN(D_hid, W) (Section 2.2): scalar-valued functions f_Theta = phi_{D_hid+1} o (sigma odot phi_{D_hid}) o ... o (sigma odot phi_1) on R^d (restricted to [0,1]^d), where sigma(t) = max{t, 0} acts componentwise, phi_l(x) = W^(l) x + b^(l) with W^(l) in R^{p_l x p_{l-1}}, b^(l) in R^{p_l} for 1 <= l <= D_hid + 1, p_0 = d, p_{D_hid+1} = 1, hidden depth D_hid >= 1, parameter tuple Theta = {(W^(l), b^(l))}_{l=1}^{D_hid+1}, and width max{p_0, ..., p_{D_hid+1}} <= W.",
+      "Admissible active-coordinate families for a network representation Theta: for (W, b) in R^{m x p} x R^m, I(W, b) = { I subseteq {1,...,m} : (W_i, b_i) != -(W_j, b_j) for all i != j in I }, where W_i is the i-th row of W; with I_0 = {{1,...,d}}, I_l = I(W^(l), b^(l)) for 1 <= l <= D_hid, and I_{D_hid+1} = {{1}}.",
+      "Layerwise split spectral norm factor ||W^(l)||_{ssnp, Theta} = max_{I in I_l, J in I_{l-1}} ||W^(l)_{I,J}||_op (induced l_2 spectral norm of the row-I, column-J submatrix; empty submatrix has norm 0) and the representation-dependent Split Spectral Norm Product (SSNP) rho(f_Theta) = prod_{l=1}^{D_hid+1} ||W^(l)||_{ssnp, Theta}. This exact computable norm-product functional (not merely the Lipschitz constant Lip(f_Theta)) defines the theorem's mathematical identity.",
+      "The SSNP-constrained ReLU network class F_SSNN(D_hid, W, G) = { f_Theta in F_FNN(D_hid, W) : rho(f_Theta) <= G } for G > 0, i.e. functions admitting a ReLU FNN representation Theta with D_hid hidden layers, width at most W, and SSNP rho(f_Theta) <= G."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "Input dimension d in N^+ (d >= 1).",
+      "Strict smoothness threshold s > d/2 + 1 (e.g., s > 3/2 when d = 1; s > 2 when d >= 2), essential for the summability of multiscale mixed centered-difference energies in Propositions 4.2 and 4.3.",
+      "Holder radius B_0 >= 0 (arbitrary nonnegative real, including B_0 = 0 and 0 < B_0 < 1).",
+      "Target function f in H^s([0,1]^d, B_0) on [0,1]^d with no additional smoothness, boundary-vanishing, or periodicity assumptions.",
+      "Approximation/depth parameter D in N^+ (all positive integers D >= 1).",
+      "Standard feedforward ReLU architecture only (no alternative activations such as GroupSort and no uncounted skip connections; identity pass-through channels must be realized via ReLU units within the counted width and SSNP).",
+      "The SSNP constraint rho(Phi_D) <= max{1, B_0} G_{d,s}^{app} must hold for the actual matrix-submatrix split spectral norm product of the explicit representation Theta realizing Phi_D, not merely for Lip(Phi_D)."
+    ],
+    "uniformity_quantifiers": [
+      "Full intended quantifier order (confirmed by the (d,s)-subscripts, Section 4.1 prose, Appendix A.1 proof, and Section 5 application): for all d in N^+ and all real s > d/2 + 1, there exist constants C_{d,s} >= 1, W_{d,s}^{app} in N^+, and G_{d,s}^{app} >= 1 such that for all B_0 >= 0, all f in H^s([0,1]^d, B_0), and all D in N^+, there exists Phi_D in F_SSNN(L_D, W_{d,s}^{app}, max{1, B_0} G_{d,s}^{app}) with L_D = ceil(C_{d,s} D log_2(2D)) and ||f - Phi_D||_infty <= C_{d,s} B_0 D^{-s/d}.",
+      "The constants C_{d,s} >= 1, W_{d,s}^{app} in N^+, and G_{d,s}^{app} >= 1 MUST be chosen depending only on (d, s), strictly BEFORE quantifying over B_0, f, and D.",
+      "Network width W_{d,s}^{app} must remain strictly fixed (independent of D, f, and B_0).",
+      "The SSNP upper bound max{1, B_0} G_{d,s}^{app} must remain strictly bounded uniformly in D and f (no growth with D or hidden depth L_D, and at most linear scaling in max{1, B_0}).",
+      "The approximation bound and depth specification must hold non-asymptotically for every D in N^+ (including small D such as 1 <= D < 2^d), with the same constant C_{d,s} >= 1.",
+      "The approximating network representation Phi_D (i.e., Theta) is allowed to depend on (d, s, B_0, f, D)."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "All input dimensions d >= 1: both the univariate regime d = 1 (s > 3/2) and the multivariate regime d >= 2 (s > d/2 + 1).",
+      "All smoothness levels s > d/2 + 1: both non-integer and integer s, and both the regime u = ceil(s) - 1 <= d (where the high-order multi-index set A_H = {alpha : d + 1 <= ||alpha||_1 <= u} is empty) and the regime u >= d + 1 (where A_H is nonempty).",
+      "All Holder radii B_0 >= 0, including B_0 = 0 (zero function), 0 < B_0 < 1, and B_0 >= 1.",
+      "All positive integers D in N^+ (including 1 <= D < 2^d).",
+      "SSNN membership clause: existence of a ReLU network representation Phi_D in F_SSNN(L_D, W_{d,s}^{app}, max{1, B_0} G_{d,s}^{app}) with hidden depth L_D = ceil(C_{d,s} D log_2(2D)) (exact depth L_D via depth-padding Lemma 1(iv), equivalently depth <= L_D before padding), width at most W_{d,s}^{app}, and SSNP rho(Phi_D) <= max{1, B_0} G_{d,s}^{app}.",
+      "Uniform approximation error clause: sup_{x in [0,1]^d} |f(x) - Phi_D(x)| <= C_{d,s} B_0 D^{-s/d}."
+    ],
+    "optional_supplement_extensions": [
+      "Explicit closed-form expressions for intermediate widths, SSNP bounds, and arbitrary-depth (L >= A_d K^d) exponential rates in Propositions 4.1-4.4 (e.g., Proposition 4.1 monomial approximation prop:xalpha, W_{0,d} = 12 d 2^d in Proposition 4.2, explicit W_d = 20 d 4^d + 8d + 2 and G_{d,s} in Proposition 4.3, and W_{d,s} = 10(d+u)2^d + d + 1 and Gamma_{d,s} in Proposition 4.4), which go beyond Theorem 4.1's existential (d,s)-constants.",
+      "Auxiliary Appendix C lemmas not directly invoked in Theorem 4.1's final proof chain: Lemma 3 (lem:xy2, binary multiplication on arbitrary [a,b]^2) and the dedicated bivariate (d = 2) cross-detail construction Lemma 9 (lem:two-token-cross-detail) together with its 1D reset/masking precursors Lemma 7 (lem:one-sided-reset) and Lemma 8 (lem:masked-tent-insertion).",
+      "The general Lipschitz inequality Lip(f_Theta) <= rho(f_Theta) and uniform covering-number entropy bound for centered SSNNs F_SSNN^0(D_hid, W, G) in Appendix C Lemma 14 (lem:covering_entropy).",
+      "Downstream nonparametric regression and application results in Section 5 and Appendix B/C: offset multiplier inequality (Lemma 15 / lem:offset_multiplier_bound), fixed-radius empirical-to-population comparison (Lemma 16 / lem:fixed_radius_norm_comparison), penalized least squares estimation error and expected SSNP bound (Theorem 5.1 / thm:lnn-estimation), two-stage learning with estimated covariates (Corollary 5.1 / coro:two-stage-regression), and adversarial robustness under l_2 test perturbations (Corollary 5.2 / coro:adversarial-robustness)."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "SSNP Structural Calculus and Fixed-Budget Product Networks",
+      "paper_location": "main.tex Sections 2.2, 3.1 (Lemma 3.1 / lem:x2), 4.3 (Proposition 4.1 / prop:xalpha); supp.tex Appendix A.2 and Appendix C Lemma 1 (lem:split-operations), Proof of Lemma 3.1, Lemma 2 (lem:xy), Lemma 4 (lem:xk)",
+      "description": "Establishes the fundamental closure rules for SSNP representations in Lemma 1 (lem:split-operations): layerwise balancing (i), composition via affine merging (ii), block-diagonal parallel stacking (iii), and constant-shifted depth padding (iv). Constructs a fixed-width, fixed-SSNP ReLU approximation to x^2 on [0,1] via normalized sawtooth functions Z_i = 2^{-i} T_i (achieving depth D, width 3, SSNP < sqrt(2e), and error 2^{-2(D+1)} <= 2^{-2D}), upgrades it via polarization to binary multiplication on [0,1]^2 with range [0,1] and exact zero preservation (Lemma 2 / lem:xy), and iterates via a binary tree to k-fold products on [0,1]^k with depth mB, width <= 10k, SSNP <= (3 sqrt(2e))^m, range [0,1], zero preservation, and error <= 6(2^m - 1) 2^{-2B} (Lemma 4 / lem:xk).",
+      "replaceable_local_techniques": [
+        "Specific matrix realization of the normalized sawtooth recurrence Z_{i+1} = 2^{-i} Z_1(2^i Z_i) or the polarization identity 2 f_D((x+y)/2) - 2 f_D(x/2) - 2 f_D(y/2), as long as fixed-width, fixed-SSNP, [0,1]-valued, zero-preserving k-fold product networks with exponentially decaying error in depth are obtained.",
+        "Proposition 4.1 (prop:xalpha) monomial specialization, which is bypassed in supp.tex in favor of direct calls to Lemma 4 (lem:xk)."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "Continuous Partition-of-Unity Taylor Quasi-Interpolation and Three-Regime Decomposition",
+      "paper_location": "main.tex Sections 3.2 and 4.1 (Proof sketch Step 1); supp.tex Appendix A.1 (Proof of Theorem 4.1, Steps 1 and 3)",
+      "description": "Chooses dyadic grid resolution K = 2^J with J = max{1, floor((log_2 D)/d)} (ensuring D^{1/d}/2 <= K <= 2 D^{1/d}), forms the continuous hat partition of unity Psi_{tau, K}(x) = prod_{i=1}^d psi(K x_i - tau_i) on I_bar_K = {0,...,K}^d, defines the degree-u Taylor quasi-interpolant T_K f(x) = sum_{tau in I_bar_K} Psi_{tau, K}(x) T_{tau, K} f(x) with u = ceil(s) - 1, bounds ||f - T_K f||_infty <= C_{d,s} K^{-s} via the integral Taylor remainder on each cell Q_{k,K} and sum_tau Psi_{tau,K} = 1, and decomposes T_K f = T_{K,0} f + sum_{r=1}^{min{u,d}} T_{K,r} f + sum_{r=d+1}^u T_{K,r} f into zero-order, low/intermediate-order, and high-order groups based on whether the intrinsic Taylor scaling h_K^r absorbs the K^{d+1} localization and aggregation cost.",
+      "replaceable_local_techniques": [
+        "Exact dyadic formula for J (any K = 2^J comparable to D^{1/d} up to d-dependent constants works).",
+        "Using Petersen & Voigtlaender (2018) Lemma A.8 vs. proving the integral Taylor remainder bound directly from multivariable calculus on convex cubes."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Multiscale Difference Refinement and Lexicographic Parity-Scanner for Zeroth-Order Interpolation (r = 0)",
+      "paper_location": "main.tex Sections 3.3 and 4.3 (Proposition 4.2 / prop:zero); supp.tex Appendix A.3 and Appendix C Lemmas 5, 6, 10, 11, 12, 13 (lem:max-min, lem:tent-insertion, lem:multivariate-one-sided-reset, lem:multivariate-masked-tent-insertion, lem:mixed-centered-difference, lem:d-token-cross-detail)",
+      "description": "Approximates T_{K,0} f = I_J f with depth O(K^d) (for L >= A_d K^d), fixed width W_{0,d}, and K-independent SSNP G_{0,d,s}. For d = 1, represents I_J f = I_0 f + sum_{j=0}^{J-1} Delta_j f exactly using a two-layer-per-interval sequential scanner with levelwise scaling delta_j = (j+1) h_j^kappa and depth 2K - 2. For d >= 2, expands I_J f into tensor-product mixed detail components U_lambda indexed by nonempty active subsets A subseteq [d] and dyadic level vectors l_A, separates boundary traces in inactive coordinates A^c, applies the mixed centered-difference bound (Lemma 12 / lem:mixed-centered-difference, crucially using s > d/2 + 1) to guarantee both summable outer scales c_lambda = 2^{-kappa ||l_A||_1} and uniformly bounded rescaled l_2 energies sum_a |d_tilde|^2 / h_q^2, constructs each rescaled component U_lambda / c_lambda via synchronized parity-separated lexicographic scanners (built from exact SSNP-controlled max/min, tent-insertion, multivariate one-sided reset, and multivariate masked tent-insertion blocks as in Lemma 13 / lem:d-token-cross-detail) followed by parallel d-fold product networks, and accumulates all components serially via balanced accumulator blocks B_{lambda, M} of SSNP <= 1 + G_bar c_lambda whose product converges independently of J.",
+      "replaceable_local_techniques": [
+        "Specific proof of Lemma 12 (extreme-point representation of the polytope P_rho = {gamma in [0,2]^d : ||gamma||_1 <= rho}) vs. alternative anisotropic Holder mixed-difference bounds.",
+        "Exact matrix parameterizations of the max/min, tent-insertion, reset, and masked-insertion gadgets, exact exponent margin choices (zeta, kappa), and ordering of Lambda_j during serial accumulation.",
+        "Handling d = 1 separately via an exact width-10 scanner vs. unifying d = 1 with the general scheme."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Support-Adapted Active-Parity Factorization and Inactive-Coordinate Multiscale Decomposition for Intermediate Orders (1 <= r <= min{u, d})",
+      "paper_location": "main.tex Section 4.3 (Proposition 4.3 / prop:fixed-intermediate); supp.tex Appendix A.4",
+      "description": "Approximates T_{K,r} f = sum_{||alpha||_1 = r} T_{K,alpha} f for 1 <= r <= min{d, ceil(s) - 1} with depth L >= A_d K^d, fixed width W_d, and fixed SSNP G_{d,s}. For d = 1 (r = 1), factors T_{K,1} f = (P - N) R exactly using a slope-difference tent scanner for P, N and a nodal-hat parity scanner for R = max{H^0, H^1}, followed by binary product networks. For d >= 2, partitions coordinates into active A = {i : alpha_i > 0} (size q) and inactive Z = A^c (size m = d - q): pairs opposite active endpoints into parity-corrected derivative combinations a_{eta, k}(z) multiplied by active cell tents and global nodal-hat geometric factors Theta_eta(x_A), then expands the level-J inactive interpolation I_J^Z into multiscale centered-difference details U_lambda indexed by (S, l_S, epsilon). Proves the smoothness-budget bound h^{r - 1 - q/2} d_lambda^* <= 2^d prod_{j in S} H_j^{1/2 + zeta} (via cyclic-permutation centered differences for r >= 2 and integral representation of first differences of partial_1 f for r = 1, using s > d/2 + 1), rescales by c_lambda = prod_{j in S} H_j^kappa, realizes each U_lambda / c_lambda using the coefficient-array scanner of Lemma 13 plus active nodal-hat scans and parallel 2d-fold product modules, and serially accumulates over all (alpha, eta, lambda) with SSNP <= exp(G_d R_{d,s}).",
+      "replaceable_local_techniques": [
+        "Cyclic-permutation proof of the Step 3.1 centered-difference bound vs. invoking Lemma 12 directly.",
+        "Specific algebraic expansion of Theta_eta(x_A) into 2^chi signed 2d-fold products, exact choice of kappa = min{1/8, (s - d/2 - 1)/(4d)}, and depth offset D - M."
+      ]
+    },
+    {
+      "pillar_id": "P5",
+      "name": "Direct Localized Patching for High Orders (d + 1 <= r <= u) and Global Assembly, Depth Calibration, and Rescaling",
+      "paper_location": "main.tex Sections 3.2, 4.1 (Proof sketch Step 2), 4.3 (Proposition 4.4 / prop:fixed-high); supp.tex Appendix A.5 and Appendix A.1 (Steps 2 and 4)",
+      "description": "First, for each high-order multi-index alpha in A_H (d + 1 <= r = ||alpha||_1 <= u), Proposition 4.4 decomposes T_{K,alpha} f = sum_{tau in I_bar_K} t_tau and factors each localized Taylor term t_tau = a_tau Psi_{tau,K}(x) (x - x_{tau,K})^alpha using two exact ReLU layers (computing hats H_{i, tau_i} and disjoint clipped positive/negative ramps V_{i, tau_i}^0, V_{i, tau_i}^1) followed by 2^{|A|} parallel zero-preserving (d+u)-fold product modules. Because r >= d + 1, each local branch has SSNP <= C_* |a_tau| h^{r-1}, so serial accumulation across all (K+1)^d grid nodes yields total SSNP <= exp(C_* (K+1)^d h^{r-1}) <= exp(C_* (3/2)^d) = Gamma_{d,s} uniformly in K, with depth O(K^d (M+1)) and error <= 2^d K^{-r} 2^{-2M}. Second, Theorem 4.1 Steps 2 and 4 calibrate the component depths L_{0,J} = L_{r,J} = ceil(B_{d,s} K^d) and L_{alpha,J} = ceil(B_{d,s} K^d (J+1)) so all M_{d,s} = 1 + min{u,d} + |A_H| component errors sum to at most K^{-s}/2, pad components to common depth L_J via Lemma 1(iv), balance and combine them in parallel via Lemma 1(i) to get SSNP <= M_{d,s} gamma_{d,s} = G_{d,s}^{app} and depth L_D = ceil(C_{d,s} D log_2(2D)), and finally rescale the output affine layer by B_0 (using a padded zero network when B_0 = 0).",
+      "replaceable_local_techniques": [
+        "Exact two-layer ramp-hat matrix weights in Proposition 4.4 Step 3 and enumeration order of I_bar_K in serial accumulation.",
+        "Combining the M_{d,s} top-level components in parallel (with uniform balancing gamma_{d,s} vs. individual balancing sqrt(rho(phi_j))) versus serially via balanced accumulator blocks.",
+        "Splitting C_{d,s} into separate depth and error prefactors internally before taking their maximum."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "Petersen and Voigtlaender (2018), Lemma A.8",
+      "role_in_proof": "Explicitly cited in main.tex Section 4.1 (Proof sketch Step 1) and supp.tex Appendix A.1 (Proof of Theorem 4.1, Step 3) to bound the local degree-u Taylor remainder |f(x) - T_{k+nu, K} f(x)| <= C_{d,s} ||x - x_{k+nu, K}||_infty^s <= C_{d,s} h_K^s for f in H^s([0,1]^d, 1).",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Yarotsky (2017) and Lu, Shen, Yang, and Zhang (2021)",
+      "role_in_proof": "Cited in main.tex Section 3.1 and supp.tex Appendix C (Proof of Lemma 3.1 / lem:x2) for the classical dyadic piecewise-linear interpolant identity f_s(x) = x - sum_{i=1}^s 2^{-2i} T_i(x) and its uniform squaring error sup_{x in [0,1]} |x^2 - f_s(x)| <= 2^{-2(s+1)} (note: the normalized sawtooth SSNP ReLU realization of f_D in Lemma 3.1 is an internal construction of this paper, not an external result; similarly, Lu et al. 2021 Proposition 4.1 is cited in Appendix A.2 only as methodological inspiration for Proposition 4.1).",
+      "depth": "standard_classical_tool"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "Exponent typo in Lemma 3.1 (lem:x2) in main.tex: main.tex states the squaring approximation error as sup_{x in [0,1]} |phi(x) - x^2| <= 2^{-D}, whereas the proof in supp.tex Appendix C (and its commented-out restatement) establishes the sharper bound 2^{-2(D+1)} <= 2^{-2D}, which is actually what Lemma 2 (lem:xy) and all downstream product networks rely on (via direct reference to f_D from Lemma 3.1's proof).",
+    "Quantifier-order phrasing ambiguity in Theorem 4.1 (thm:lnn-holder-approx): the theorem text begins 'Let f in H^s([0,1]^d, B_0) with s > d/2 + 1 and B_0 >= 0. There exist constants C_{d,s} >= 1, W_{d,s}^{app} in N^+, and G_{d,s}^{app} >= 1...', which syntactically places f and B_0 before the existential constants, whereas the subscripts, surrounding text, Appendix A.1 proof, and Section 5 application make clear that C_{d,s}, W_{d,s}^{app}, and G_{d,s}^{app} depend only on (d, s) and are uniform over B_0 >= 0, f, and D. Also, d in N^+ is implicit from Section 2.1 rather than explicitly stated in the theorem header.",
+    "Minor disconnect between the proof sketch in main.tex and the full proof in supp.tex: main.tex presents Proposition 4.1 (prop:xalpha, monomial approximation) as Task 1 feeding into Theorem 4.1, whereas the actual proofs of Propositions 4.2-4.4 in supp.tex bypass Proposition 4.1 and directly invoke Lemma 4 (lem:xk) to exploit its [0,1]-range, zero-preservation, and arbitrary internal-depth B properties. Also, the proof sketch writes rho(Phi) <= sum_{j=1}^m rho(phi_j) <= G_{d,s}^{app} for the parallel sum, while Appendix A.1 Step 4 balances components to a common upper bound gamma_{d,s} and obtains rho(Phi_J) <= M_{d,s} gamma_{d,s} (both bounds are valid).",
+    "Minor notation inconsistency for non-negative integer vectors: Section 2.1 defines N_0 = {0,1,...} and N^+ = {1,2,...} and then writes 'Here N^d is the set of d-dimensional vectors, whose components are all non-negative integers'; Proposition 4.1 in main.tex writes alpha in N^d while its proof in Appendix A.2 writes alpha in N_0^d.",
+    "Boundary-continuity regularity in the definition of H^s([0,1]^d, B_0): Section 2.1 defines partial derivatives on [0,1]^d without explicitly stating continuity up to the boundary of [0,1]^d or one-sided boundary differentiability, while Appendix A.1 Step 3 explicitly invokes 'continuity of the derivatives through order u' to apply the integral Taylor formula at boundary grid vertices.",
+    "Minor compressed details in supp.tex that are easily filled in: (a) in Proposition 4.2 Case 2 Step 5, the shifted coarse initialization Z_{0,0}(x) = (b_{d,s} + Phi_M^c(x), x^T)^T is only briefly stated to contribute a (d,s)-dependent norm factor without writing out the explicit parallel identity channels for x; (b) in Proposition 4.2 Case 2 Step 3 (r = 1), the parallel synchronization of 2^{d-1} copies of the Case 1 tent scanner is invoked without repeating its exact width/depth count; (c) in Proposition 4.3 Case 1 Step 3, the max block is stated to use 2 hidden layers and width 8 (Lemma 5 gives 1 hidden layer and width 6, padded via Lemma 1(iv)); (d) main.tex uses the title 'Optimal Deep Nonparametric Regression with Lipschitz Control' whereas paper_meta.json records 'Optimal Deep Nonparametric Regression with Uniformly Bounded Lipschitz Constants'."
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "paper_id": "jasa11",
+  "paper_label": "JASA 11",
+  "target_theorem": "Theorem 1",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 35.6
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 1381,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Qiang Sun, Wen-Xin Zhou, and Jianqing Fan (2020), Theorem 1 (Adaptive Huber Regression: Nonasymptotic ℓ2-Error Upper Bound under Fixed Design)",
+    "candidate_id": "cand_A",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Carries Condition 1's upper eigenvalue constant cu (huberGramCondition) without using it in the proof, matching the paper where c_u is stated in Condition 1 and unused in Theorem 1 (Type-B benign).",
+          "evidence": "Base.lean:34-38; Main.lean:16-17"
+        },
+        {
+          "summary": "Carries standard estimator measurability (hHat : Measurable betaHat) in the signature, while the proof avoids invoking it by using outer-measure monotonicity (hIncl.measure_le); similarly hL : 0 ≤ L is stated at the outer quantifier before rows are introduced while 0 < L is derived internally from hDesign and hGram.1 (Type-B benign).",
+          "evidence": "Main.lean:10,29,45,50-59,186-187"
+        },
+        {
+          "summary": "Expresses the fixed-design zero-mean condition E(ε_i | x_i) = 0 as condExp (MeasurableSpace.comap (fun _ => rows i) inferInstance) mu (eps i) =ᵐ[mu] 0; because rows i is deterministic and eps i is integrable (from hmoment with δ > 0), this is logically equivalent to ∫ eps i ∂mu = 0.",
+          "evidence": "Main.lean:22-24; ProvedNodes/Node_308470196_32a8ce61_db041f27.lean:42-61"
+        },
+        {
+          "summary": "Uses extended nonnegative Lebesgue integrals (ℝ≥0∞) for huberMeanMoment and huberNu, faithfully representing v_1 = +∞ when 0 < δ < 1 and second moments do not exist without suffering from Bochner-integral 0-default issues.",
+          "evidence": "Base.lean:49-57"
+        },
+        {
+          "summary": "Adds the explicit positivity hypothesis 0 < huberTau n delta t tau0 (equivalently τ_0 > 0) required by Definition 1 (τ > 0) to rule out the degenerate noiseless edge case ν_δ = τ_0 = τ = 0, and universally quantifies over any measurable global minimizer betaHat matching paper_spec.json.",
+          "evidence": "Main.lean:28-31"
+        },
+        {
+          "summary": "Base.lean contains a private Theorem_1 interface stub with sorry that is unused by Main.lean, which provides the complete sorry-free, 0-custom-axiom proof.",
+          "evidence": "Base.lean:65-92; Main.lean:10-194"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or vacuity: all definitions in Base.lean:15-60 faithfully encode inner product, ℓ_q/ℓ_∞ norms, L, S_n, Condition 1 (nonsingularity plus symmetric quadratic-form eigenvalue bounds), Huber loss, empirical loss, ℝ≥0∞ moment averages, ν_δ, and τ.",
+        "Every core statistical model object and domain restriction is genuinely used in the proof: hDesign -> hRows (Main.lean:46-49) and hScoreNorm/hRowNorm (ProvedNodes/Node_3022313215_d9c30c88_24f776df.lean:91-95,156-176); hGram.1 -> 0 < L (Main.lean:50-59) and (hGram.2 v).1 -> hGramRows local curvature (ProvedNodes/Node_3022313215_d9c30c88_24f776df.lean:96-112,240-248); hindep + hreg -> iIndepFun eps mu (ProvedNodes/Node_308470196_32a8ce61_db041f27.lean:32-40), used in both score and count MGF factorizations; hmoment + hcenter -> Integrable (eps i) and ∫ eps i = 0 (ProvedNodes/Node_308470196_32a8ce61_db041f27.lean:42-61), killing the linear term in the score MGF (ProvedNodes/Node_299427528_fce7a32a_8d736c66.lean:87); hnu -> ∑ ∫ |eps i / tau|^p ≤ t (ProvedNodes/Node_3145555018_b4eb8ee6_cc40e559.lean:58-118); hsize -> hSmall for both curvature and localization radius (ProvedNodes/Node_3022313215_d9c30c88_24f776df.lean:48-58,197-205,312-319); hMin -> KKT stationarity hStation (ProvedNodes/Node_3022313215_d9c30c88_24f776df.lean:131-135).",
+        "Only benign Type-B unused hypotheses exist: cu / upper Gram bound (unused in Theorem 1 of the paper itself), hL : 0 ≤ L (implied by hDesign and hGram.1), and hHat : Measurable betaHat (bypassed because outer-measure monotonicity in Main.lean:186-187 suffices)."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Convex localization reduction without parameter constraints verified via C^1 differentiability and convexity of L_τ (ProvedNodes/Node_2306366995_dcf75175_2603ac99.lean:14-170), exact Lemma 2 symmetric Bregman monotonicity D_L^s(β_η, β*) ≤ η D_L^s(β, β*) (ProvedNodes/Node_4215313671_3926b152_03b2e125.lean:16-66), KKT stationarity ∇L_τ(β̂) = 0, intermediate point β* + η(β̂ - β*), and strict interior-ball contraction R < r forcing η = 1 (ProvedNodes/Node_3022313215_d9c30c88_24f776df.lean:131-135,253-334).",
+        "P2: High-probability local strong convexity of L_τ on B(β*, r) verified by bounding the empirical indicator tail (1/n) ∑ 1(|ε_i| > τ/2) ≤ 9t/n with probability ≥ 1 - e^{-t} (ProvedNodes/Node_1084751505_4afabb4d_003eb1ba.lean:14-166) and combining it with Condition 1 on B(β*, τ/(2M)) to derive ⟨∇L_τ(β* + v) - ∇L_τ(β*), v⟩ ≥ (c_l/2) ‖v‖_2^2 (ProvedNodes/Node_3022313215_d9c30c88_24f776df.lean:191-248).",
+        "P3: Exponential concentration of the score vector ∇L_τ(β*) under (1+δ)-th moments verified via the pointwise clipped exponential envelope exp(a ψ_1(u)) ≤ 1 + au + |u|^p for p ∈ (1, 2], |a| ≤ 1 (ProvedNodes/Node_820069103_e17070b3_7e226893.lean:14-76), independent MGF factorization + zero-mean cancellation + Markov/Chernoff + 2d union bound giving P(‖ξ*‖_∞ > 2Lτt/n) ≤ 2d e^{-t} (ProvedNodes/Node_299427528_fce7a32a_8d736c66.lean:15-164), and ℓ_∞-to-ℓ_2 conversion ‖∇L_τ(β*)‖_2 ≤ 2L d^{1/2} τ t/n (ProvedNodes/Node_3022313215_d9c30c88_24f776df.lean:156-176).",
+        "P4: Union bound, parameter calibration, and unified phase-transition assembly across both 0 < δ ≤ 1 and δ > 1 verified via Lyapunov/Hölder reduction on the mixture measure Fin n × Omega giving ∑ ∫ |ε_i/τ|^p ≤ t for p = min(1+δ, 2) (ProvedNodes/Node_3145555018_b4eb8ee6_cc40e559.lean:14-119), error-law extraction (ProvedNodes/Node_308470196_32a8ce61_db041f27.lean:14-62), exact exponent/scaling identities, and 1 - (2d + 1)e^{-t} union bound (Main.lean:39-194)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Replaces Hoeffding's inequality in Lemma 3 with a multiplicative Chernoff/MGF bound on the independent {0,1}-valued indicators 1(|ε_i| > τ/2), yielding an O(t/n) tail threshold (9t/n) instead of O(√(t/n)) and a sharper scaling constant C(L, c_l) = 1 + 32 L^2 / c_l (explicitly permitted replaceable local technique in P2/P4).",
+          "evidence": "ProvedNodes/Node_1084751505_4afabb4d_003eb1ba.lean:82-165; Main.lean:39"
+        },
+        {
+          "summary": "Proves the local strong convexity quadratic lower bound ⟨∇L_τ(β* + v) - ∇L_τ(β*), v⟩ ≥ (c_l/2) ‖v‖_2^2 directly on B(β*, τ/(2M)) via pairwise monotonicity of ψ_τ and exact linearity when |ε_i| ≤ τ/2, avoiding both the non-existent classical Hessian ∇^2 L_τ at Huber kinks and the (2Mr/τ)^2 c_l loss (explicitly permitted replaceable local technique in P2).",
+          "evidence": "ProvedNodes/Node_3022313215_d9c30c88_24f776df.lean:191-248"
+        },
+        {
+          "summary": "Proves the pointwise exponential envelope exp(a ψ_1(u)) ≤ 1 + au + |u|^p directly via Real.exp_bound (e^x ≤ 1 + x + x^2 for |x| ≤ 1) and case splitting on u, rather than passing through the intermediate log inequality (50) and Bernoulli's inequality (explicitly permitted replaceable local technique in P3).",
+          "evidence": "ProvedNodes/Node_820069103_e17070b3_7e226893.lean:14-76"
+        },
+        {
+          "summary": "Handles all t > 0 uniformly without short-circuiting the t < 1 case via (2d + 1)e^{-t} ≥ 1 (explicitly permitted replaceable local technique in P4).",
+          "evidence": "Main.lean:25,188-193"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Omitted explicit reduction for δ > 1 in Appendix C.3 (Lemma 3 and eq. (50) only apply to 0 < δ ≤ 1)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Algebraic typo in Appendix C.3 (p. 44) MGF derivation ('+' instead of '×' for indicator exponentials, and 0 < v ≤ 1 instead of 0 ≤ v ≤ 1 in Bernoulli's inequality)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Degenerate noiseless edge case v_δ = 0, τ_0 = 0 violating τ > 0 and division by v_δ in z = 2t/(v_δ n)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Non-existence of classical Hessian ∇^2 L_τ at Huber kinks |y_i - ⟨x_i, β⟩| = τ when applying the vector MVT",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing explicit existence verification for global minimizer β̂_τ ∈ argmin L_τ(β) (universally quantified over any measurable minimizer matching paper_spec.json rather than proving existence)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Model/assumption presentation slippage (fixed design vs i.i.d. eq. (2), quantifier order for C(L, c_l) before t > 0, explicit c_l > 0)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor editorial typos (Lemma 2 D_L^s(β_η - β*), Lemma 3 strict '>' vs '≥', WLOG t ≥ 1 remark)",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_A delivers a complete, sorry-free, zero-axiom Lean 4 formalization of Sun, Zhou, and Fan (2020) Theorem 1 that faithfully captures the fixed-design heteroscedastic regression model, uniform scaling constant C(L, c_l), ℝ≥0∞ moment formulation for infinite-variance heavy-tailed errors, and full phase transition across all δ > 0. Every macro proof pillar (P1–P4) is rigorously verified without shortcuts, and the formalization cleanly resolves the paper's technical gaps (δ > 1 Lyapunov reduction, Huber kink non-C^2 curvature, and noiseless τ > 0 / non-division by v_δ) while making only benign, tighter local refinements."
+  }
+}

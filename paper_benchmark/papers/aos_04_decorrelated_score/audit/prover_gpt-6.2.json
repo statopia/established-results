@@ -1,0 +1,105 @@
+{
+  "paper_id": "aos04",
+  "paper_label": "AoS 04",
+  "target_theorem": "Theorem 3.14",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 29.2
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 1831,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Yang Ning and Han Liu (2017), Theorem 3.14",
+    "candidate_id": "cand_B",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Standing paper model, sparsity, estimation, and measurability/integrability hypotheses not algebraically invoked in Appendix A.2 (hSparse, i.i.d. components of CorrectSampling, hPenalizedFit, hInfoIntegrable, hFitMeas, hInfoMeas, hFittedHessMeas, hTrueGradMeas, hNoiseGradMeas, hEta1/3/4) are faithfully retained in Theorem_3_14 as benign Type-B standing assumptions; hInfoIntegrable also ensures the Bochner integral Model.info is genuine and finite.",
+          "evidence": "Main.lean:16-54"
+        },
+        {
+          "summary": "Interface stub sorrys in Base.lean:288 and Subtask_1/Base.lean:272 and the subtask interface declaration axiom paper_eef61787c81343ce92fb8969f884c7f4 in Interfaces/Result_r3_9737f000bb5d4f64b56472e01dc1741e.lean:275 are completely discharged with zero sorry and zero custom axioms in the transitive closure by Main.lean:12 and Subtask_1/Main.lean:11 (confirmed by machine_facts.json).",
+          "evidence": "Interfaces/Result_r3_9737f000bb5d4f64b56472e01dc1741e.lean:275; Subtask_1/Main.lean:11; Main.lean:12"
+        },
+        {
+          "summary": "Implicit smoothness and symmetry conditions required by the paper's proof are made explicit via HasLikelihoodNuisanceHessianAt inside F4, hDerivatives (HasLikelihoodGradientAt, HasLikelihoodBlockDerivativesAt, HasLikelihoodHessianAt/MixedBlocksTransposeAt), hInfoGG (det != 0), and hInfoCompatibility (wStarRow = wStar and Schur complement equivalence); UniformLittleO uses epsilon-forall quantification rather than real sSup to avoid Lean's unbounded-csSup default-zero artifact.",
+          "evidence": "Base.lean:112-151, 193-195, 245-249, 268-271"
+        },
+        {
+          "summary": "Optional extensions (Remark 2.3 constrained null estimator, Remark 3.15 honest test size, Sections 3.3-6) are omitted as permitted by paper_spec.json.",
+          "evidence": "Base.lean:288-348"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "Zero definition hardcoding or bypass: Model.loss, grad, lossPartial, nuisanceGrad, hess, info, infoGG, wStar, partialInfo, vStar, score, scoreHat, infoHat, oracle, normalizedScore, uHat, and F1..F5 are all defined explicitly from the parametric likelihood and derivatives (Base.lean:48-253), and every intermediate algebraic and analytic identity (v*^T I* v* = I*_{theta|gamma}, v*^T nabla ell = S, MVT score expansion, partial-information error bound, Gaussian CDF Lipschitz bound, and Slutsky sandwich bounds) is proved from first principles.",
+        "Non-vacuous: Theorem_3_14 is satisfiable (e.g., by an independent 2D Gaussian location model with identity Fisher information, sample mean betaHat, wHat = 0, and polynomial rates), and hNull guarantees eventual nonemptiness of Model.Null so iSup/iInf never collapse to empty-type defaults (Main.lean:17, 361-363, 424-432).",
+        "All core hypotheses of Theorem 3.14 are actively used: hSampling (probability measure, Main.lean:77-79), hF1..hF4 (Subtask_1/Main.lean:59-85, 192-225), hF2 & hF5 (Main.lean:155-209), hDerivatives & hInfoGG & hInfoCompatibility (Main.lean:87-89, 206-285; Subtask_1/Main.lean:87-158), hCprime & hPartialInfo & hCLT (Main.lean:123-125, 294-311; Subtask_1/Main.lean:275-378), hRateW & hRateInfo & hEta2 & hEta5 (ProvedNodes/Node_133776373_3eba11d0_b367c123.lean:53-145), hRateProducts (Main.lean:129, 291; Subtask_1/Main.lean:275), and hNullScoreMeas & hStatMeas (Main.lean:80-82, 108-110, 295; ProvedNodes/Node_1634047386_f6f3e7a8_aee686dd.lean:191). Unused standing hypotheses (hSparse, i.i.d. part of CorrectSampling, hPenalizedFit, hInfoIntegrable, hFitMeas, hEta1/3/4) are benign Type-B assumptions that likewise do not enter Appendix A.2 in the paper."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Mean-Value Score Expansion and Uniform Score Approximation (Lemma A.1, eq. A.1) — genuinely proved via 1D Mean Value Theorem (exists_deriv_eq_slope) along the nuisance segment and l1-linfty Holder bounds in Subtask_1/ProvedNodes/Node_4034710495_6d94b3fa_fcdc4042.lean:17-143 (score_error_on_rate_event_6d94b3fa), combined with a uniform union bound over F1..F4 in Subtask_1/Main.lean:59-85, 192-274.",
+        "P2: Uniform Weak Convergence of Oracle-Standardized Score Statistic U_n (Lemma A.1, eq. A.2) — genuinely proved via the exact Gaussian CDF Lipschitz bound (2*pi)^(-1/2) and two-sided event sandwich in Subtask_1/ProvedNodes/Node_307534774_fc934b40_da7b646f.lean:17-107 (gaussian_cdf_shift_on_event_fc934b40), combined with the algebraic oracle equivalence hOracle and Uniform CLT (hCLT) in Subtask_1/Main.lean:87-158, 275-378, and invoked in Main.lean:93-138.",
+        "P3: Uniform Consistency and Positive Lower Bound of Partial Information Estimator I_hat_{theta|gamma} (Appendix A.2, eq. A.3 & denominator bound) — genuinely proved via the telescoping decomposition and Holder/triangle bounds on F2 cap F5 cap MixedBlocksTransposeAt producing a deterministic uniform o(1) envelope r_n in ProvedNodes/Node_133776373_3eba11d0_b367c123.lean:17-189 (partial_information_envelope_3eba11d0), followed by the lower bound I_hat_{theta|gamma} >= C'/2 > 0 and rationalized square-root ratio bound |sqrt(I*)/sqrt(I_hat) - 1| <= 2 r_n / C' in ProvedNodes/Node_1634047386_f6f3e7a8_aee686dd.lean:69-105.",
+        "P4: Uniform Multiplicative Perturbation / Uniform Slutsky Passage from U_n to U_hat_n (Appendix A.2, eq. A.4 & final upper/lower bounds) — genuinely proved via strictly positive delta_n -> 0 with 2 r_n / C' < delta_n^2 and uniform tail control of P(|U_hat_n - U_n| >= delta_n) in ProvedNodes/Node_1634047386_f6f3e7a8_aee686dd.lean:48-210 (studentization_perturbation_f6f3e7a8), assembled with the two-sided I_1 + I_2 + I_3 sandwich, Lemma A.1 (hCLTU), and Gaussian CDF Lipschitz bound (hΦ) in Main.lean:294-434."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "In P4, bounds the tail probability P(|U_hat_n - U_n| >= delta_n) by uniform tightness using fixed Gaussian quantiles L, R (via tendsto_cdf_atBot and tendsto_cdf_atTop) applied to the oracle statistic Z_n bridged to U_n via |U_n - Z_n| <= Q_n on G_n, instead of applying Mill's ratio directly to P(|U_n| >= delta_n^(-1)).",
+          "evidence": "ProvedNodes/Node_1634047386_f6f3e7a8_aee686dd.lean:131-208; Main.lean:211-311"
+        },
+        {
+          "summary": "Locally re-proves the Gaussian CDF Lipschitz bound hΦ and the oracle algebraic identities hQuad/hScore inside Main.lean rather than exporting them from Subtask_1.",
+          "evidence": "Main.lean:211-285, 314-350"
+        },
+        {
+          "summary": "Proves null-measurability of scoreErrorEvent in Lemma A.1 eq. (A.1) by writing scoreHat - scoreStar in terms of (normalizedScore - oracle) * sqrt(partialInfo) / sqrt(n) using hStatMeas and hPartialInfo, while the probability bound itself uses only F1..F4.",
+          "evidence": "Subtask_1/Main.lean:227-247"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Appendix A.2 p. 36 drops eta_5(n) and eta_2(n)*eta_5(n) from psi_n, allowing psi_n = 0 and delta_n = 0 when w* = 0 and I*_{theta,gamma} = 0.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Appendix A.2 eq. (A.4) & p. 37 writes U_hat_n - U_n = U_n(I_hat^(-1/2) I*^(1/2) - 1) unconditionally without restricting to F^{beta*} and claims P(|1 - I_hat^(-1/2) I*^(1/2)| >= delta_n^2) = 0 rather than bounding it by P(F_bar^{beta*}) -> 0.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Appendix A.2 p. 37 erroneously takes sup_{delta_n in R} inside lim sup when bounding P(|U_n| >= delta_n^(-1)) via Mill's ratio.",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Section 3.2 Assumptions 3.9-3.13 leave uniform lower bound inf I*_{theta|gamma} >= C', uniform constants C_1..C_5, segment differentiability for MVT, and Hessian/information symmetry implicit.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor cross-reference typos (3.12 vs. 3.4 on p. 13; 'corollary' vs. 'theorem' on p. 36; Assumptions 3.9-3.12 vs. 3.9-3.11 in Appendix G.1 p. 57).",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "Candidate B delivers a complete, zero-sorry, zero-custom-axiom Lean 4 formalization of Yang Ning and Han Liu (2017) Theorem 3.14 that faithfully captures the high-dimensional parametric likelihood model, all uniformity quantifiers (uniform constants, uniform C' > 0, uniform o(1) rate conditions, and doubly uniform Kolmogorov convergence), and every core assumption without hardcoding or vacuity. All four macro proof pillars (Lemma A.1 score expansion and oracle-standardized weak convergence, partial-information uniform consistency and lower bound, and uniform multiplicative Slutsky passage) are genuinely verified in Lean while catching and fixing every substantive technical gap in Appendix A.2 and Section 3.2."
+  }
+}

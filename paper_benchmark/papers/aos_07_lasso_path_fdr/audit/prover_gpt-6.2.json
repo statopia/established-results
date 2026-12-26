@@ -1,0 +1,191 @@
+{
+  "paper_id": "aos07",
+  "paper_label": "AoS 07",
+  "target_theorem": "Theorem 2.1",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 8,
+    "lines_per_min": 98.1
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 25350,
+    "custom_axiom_count": 8,
+    "custom_axioms_transitive_closure": [
+      "ext_lemma_a_1_fixed_penalty_discovery_limits_theorem_6515c10a",
+      "ext_theorem_1_5_of_3_6feb5544",
+      "ext_theorem_1_8_of_3_6a906ddb",
+      "ExternalRevision_9ce5adbe097aaf031b9d3b5726168df60fc6a107fb4ba2353ca6c4f7d90fb81f.citation",
+      "ext_gaussian_largest_singular_value_limit_7ea1fb34",
+      "ext_gaussian_wishart_spectral_edge_limits_see_36_4e38c0b2 (child Lemma B.5)",
+      "ext_kashin_s_theorem_theorem_f_1_in_3_6515c10a (child Lemma B.5)",
+      "ext_gaussian_smallest_singular_value_lower_tail_6515c10a (grandchild Lemma B.4)"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Weijie Su, Malgorzata Bogdan, and Emmanuel J. Candès (2017), Theorem 2.1 (a)–(d) (False Discoveries Occur Early on the Lasso Path)",
+    "candidate_id": "cand_C",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-callsite",
+          "summary": "The external citation axiom for Bayati & Montanari (2012) eq. (3.21) asserts almost sure convergence along m : ℕ under only Tendsto p atTop atTop, marginal Gaussian design law hA, and a.s. column-norm convergence hCols, omitting a sequence growth / summability / dimension-index injectivity condition (such as StrictMono p, ∀ m, 2^m ≤ n m, or Summable (fun m => (p m : ℝ)⁻¹ ^ 2)) needed for Borel-Cantelli. Without such a condition, repeating each dimension k sufficiently many times with A_m identically coupled on the bad column-norm event and conditionally independent on the good column-norm event satisfies all stated hypotheses while violating a.s. convergence w.p. 1. At its sole call site, however, the proof explicitly extracts an exponentially growing subsequence (2^k ≤ n (u k)) and constructs an independent infinite product law, so every missing precondition is already satisfied at the call site.",
+          "evidence": "ExternalNodes/Node_fe5361a482b929246a7a.lean:65-125 (ExternalRevision_9ce5adbe097aaf031b9d3b5726168df60fc6a107fb4ba2353ca6c4f7d90fb81f.citation); call site at ProvedNodes/Node_3874008163_80cf76b2_34d415ff.lean:190,215,279"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "LassoUniformBound uses Mathlib's outer-measure `.real` on `{sample | ∀ lam ≥ lam0, ...}` without imposing joint measurability on `fitPath.fit`. In (a)–(c) the proof constructs explicit `MeasurableSet` inner events contained in the target event with probability tending to 1, and in (d) covers the target event by sets of total probability tending to 0.",
+          "evidence": "Base.lean:119-125; Main.lean:380-415,495-530"
+        },
+        {
+          "summary": "Two paper standing hypotheses are carried faithfully in the signature of Theorem_2_1 but avoided by sharper proof arguments (benign Type-B): `Measurable chooseLam` in clause (c) is unused because the simultaneous path bound implies the adaptive bound pointwise, and `∀ u ∈ powerDomain, qStar u ≤ q u` in clause (d) is unused because continuity of `q` and strict inequality at one point already suffice.",
+          "evidence": "Main.lean:28-29,38,423,427"
+        },
+        {
+          "summary": "ExternalNodes/Node_dd56d6832140998411b7.lean:19 declares a sound axiom `ext_strict_inactive_kkt_inequalities_at_fixed_dd56d683` (Tibshirani [33]) imported by ProvedNodes/Node_1929077745_c193304f_9fa0c521.lean:10, and Interfaces/Result_r1_*.lean declare interface stubs whose proofs are supplied in Subtask_2/Main.lean, Subtask_3/Main.lean, and Subtask_4/Main.lean; none of these appear in the transitive axiom closure of Theorem_2_1.",
+          "evidence": "ExternalNodes/Node_dd56d6832140998411b7.lean:19; Interfaces/Result_r1_6edf93b1cb6d4e9cbad107e383acdf41.lean:57; Interfaces/Result_r1_abd4a5af817c45fea75119cdced0f1a6.lean:104; Interfaces/Result_r1_5733a8df9a7d4780a8f8518bbe436dd1.lean:75"
+        },
+        {
+          "summary": "The three Vershynin [36] random-matrix axioms in the transitive closure represent only two distinct cited RMT results (Bai-Yin spectral edge limits — duplicated between top-level and Subtask_3 — and Davidson-Szarek/Gordon non-asymptotic smallest singular value concentration), while all elementary/classical tools (KKT, projection stability, LLN, rotational invariance, binomial entropy, epsilon-nets, concavity/chord bounds) are proved from scratch.",
+          "evidence": "ExternalNodes/Node_7ea1fb34675429f4cdcc.lean:20; Subtask_3/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:27; Subtask_5/ExternalNodes/Node_6515c10a3b2a6920f75d.lean:12"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All statistical objects and definitions in Base.lean:14-125 (`lassoPhi`, `lassoRisk`, `lassoEpsStar`, `lassoUStar`, `lassoBoundaryDomain`, `lassoBoundaryRoot`, `lassoTStar`, `lassoQStar`, `LassoPrior`, `lassoWorkingLaw`, `lassoResponse`, `lassoObjective`, `LassoPath`, `lassoFDP`, `lassoTPP`, `lassoGoodAt`, `LassoUniformBound`) faithfully formalize the paper with zero hardcoding of conclusions or intermediate identities.",
+        "Every core domain assumption and regime (`delta < 1`, `delta = 1`, `delta > 1`; `eps ≤ eps*(delta)` and `eps > eps*(delta)`; `sigma = 0` and `sigma > 0`; `LassoPrior`; `LassoPath.minimizes`; `n/p → delta`) is genuinely exercised in Main.lean, Subtask_2/Main.lean, Subtask_3/Main.lean, Subtask_5/Main.lean, and ProvedNodes/*.",
+        "The statement is non-vacuous: concrete valid instances exist, and clause (d) explicitly constructs a valid three-atom `LassoPrior eps prior` witnessing tightness in ProvedNodes/Node_834538202_007010f9_1634c318.lean:119-256."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ext_lemma_a_1_fixed_penalty_discovery_limits_theorem_6515c10a",
+        "location": "ExternalNodes/Node_6515c10a3b2a6920f75d.lean:43",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithful formalization of Bogdan, van den Berg, Su, and Candès (2013) [6], Theorem 1 (= Lemma A.1) for fixed λ > 0 and σ > 0. Includes uniqueness of α_0 and (α, τ), exact AMP calibration equations (A.1) with Bochner-integrable integrand under finite second moment, and convergence in probability of V(λ)/p and T(λ)/p."
+      },
+      {
+        "name": "ext_theorem_1_5_of_3_6feb5544",
+        "location": "ExternalNodes/Node_6feb554408b5a14b67be.lean:41",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithful formalization of Bayati & Montanari (2012) [3], Theorem 1.5 for σ > 0 and PL(2) test functions with convergence in probability (and finite union over k fixed triples). Quadratic growth of PL(2) combined with finite second moments guarantees integrability."
+      },
+      {
+        "name": "ext_theorem_1_8_of_3_6a906ddb",
+        "location": "ExternalNodes/Node_6a906ddb55dadd3ef02b.lean:49",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithful formalization of Bayati & Montanari (2012) [3], Theorem 1.8 with exact AMP recursion, Onsager sign, state evolution, and α > max(α_0, 0) domain condition (`(1/delta) E[η_α(W)^2] < 1`), stated via `lim_{t→∞} limsup_{m→∞} P((1/p_m)‖x^t - β̂‖_2^2 > h) = 0`."
+      },
+      {
+        "name": "ExternalRevision_9ce5adbe097aaf031b9d3b5726168df60fc6a107fb4ba2353ca6c4f7d90fb81f.citation",
+        "location": "ExternalNodes/Node_fe5361a482b929246a7a.lean:65",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "Formalizes Bayati & Montanari (2012) [3], eq. (3.21) for finite-iteration AMP subgradient band fractions. All AMP equations and the decomposition/continuity conjuncts are exact, but asserting almost sure convergence along m : ℕ under only `Tendsto p atTop atTop`, marginal Gaussian law `hA`, and `hCols` omits a sequence growth / summability / injectivity precondition (e.g. `StrictMono p` or `∀ m, 2^m ≤ n m`). At its only call site (ProvedNodes/Node_3874008163_80cf76b2_34d415ff.lean:190,215,279), exponential growth `2^k ≤ n (u k)` and independent product measure `Measure.infinitePi lawD` are explicitly proved and available."
+      },
+      {
+        "name": "ext_gaussian_largest_singular_value_limit_7ea1fb34",
+        "location": "ExternalNodes/Node_7ea1fb34675429f4cdcc.lean:20",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Exact Bai-Yin / Vershynin [36] limit `‖X‖_op → 1 + δ^{-1/2}` in probability for n×p matrices with i.i.d. N(0, 1/n) entries and n/p → δ > 0. Scaling and norm definition (`Matrix.toEuclideanLin`) are exact."
+      },
+      {
+        "name": "ext_gaussian_wishart_spectral_edge_limits_see_36_4e38c0b2",
+        "location": "Subtask_3/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:27",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Exact Vershynin [36] / Bai-Yin Wishart spectral edge limits for `X^T X`: smallest positive eigenvalue `→ (δ^{-1/2} - 1)^2` (also valid at δ = 1 where the limit is 0 by Marchenko-Pastur), largest eigenvalue `→ (δ^{-1/2} + 1)^2`, and `√upper → 1 + δ^{-1/2}` in probability."
+      },
+      {
+        "name": "ext_kashin_s_theorem_theorem_f_1_in_3_6515c10a",
+        "location": "Subtask_3/ExternalNodes/Node_6515c10a3b2a6920f75d.lean:20",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Exact formalization of Kashin's theorem (Theorem F.1 of [3]) for orthogonally invariant random rank-⌊d(1-ν)⌋ projections with ν ∈ (0, 1]. Because `∃ c > 0` depends on ν and precedes `∀ d ≥ 1`, failure probability ≤ 2^{-d} holds for large d by taking c(ν) sufficiently small and deterministically (probability 1) for finitely many small d via `‖x‖_1 ≥ ‖x‖_2`."
+      },
+      {
+        "name": "ext_gaussian_smallest_singular_value_lower_tail_6515c10a",
+        "location": "Subtask_5/ExternalNodes/Node_6515c10a3b2a6920f75d.lean:12",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Exact non-asymptotic lower tail from Vershynin (2012) [36] Corollary 5.35 / Davidson-Szarek: `P(σ_min(X_S) < 1 - √(s/n) - t) ≤ exp(-n t^2 / 2)` for i.i.d. N(0, 1/n) design, `0 < s ≤ min(n, p)`, and `t ≥ 0`."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Fixed-lambda AMP asymptotics for noisy Lasso (sigma > 0) and continuity/compactness of calibrated (alpha, tau) verified in ProvedNodes/Node_1929077745_c193304f_9fa0c521.lean and ProvedNodes/Node_857842466_5d24d087_205515ea.lean (proving Corollary 1.7 of [3] from scratch).",
+        "P2: Uniform l_2 bound across all three aspect ratios delta < 1, delta = 1, delta > 1 (Subtask_3/Main.lean, Subtask_5/Main.lean), restricted sparse conditioning via epsilon-nets (ProvedNodes/Node_2833335878_d17efaf6_b0cea8ea.lean), deterministic KKT one-sided support stability (ProvedNodes/Node_1438375480_be18fee8_327fc44b.lean), and uniform convergence of V(lam)/p and T(lam)/p over compact [l, L] (ProvedNodes/Node_4014857786_6b2d767b_6fc0da67.lean).",
+        "P3: Variational lower-envelope optimization (Lemma C.1 strict concavity and pointwise chord bound, scalar reduction (C.1)-(C.4), Donoho-Tanner phase-transition ceiling u*, largest positive root branch t*(u), strict monotonicity and closed-domain continuity of q*, Lemma C.3, and three-atom attainability) verified in Subtask_2/Main.lean, Subtask_2/ProvedNodes/*, ProvedNodes/Node_460676486_4daf038b_6cc58228.lean, ProvedNodes/Node_1041065077_c5b1b2dd_7154ba95.lean, and ProvedNodes/Node_834538202_007010f9_1634c318.lean.",
+        "P4: Large-lambda support sparsity bound (Lemma D.1) for all sigma >= 0 (including sigma = 0) verified in ProvedNodes/Node_669612877_de121c70_2bbf4283.lean.",
+        "P5: Noiseless vanishing-noise limit (sigma = 0) with positive cluster points, simultaneous (y^sigma -> y, ell -> lam) perturbation, compact uniform transfer on [l, L], and complete assembly of Theorem 2.1 (a)-(d) verified in ProvedNodes/Node_3146073177_3af57da3_694e8c7a.lean, ProvedNodes/Node_3384028461_dd663556_08b080f9.lean, ProvedNodes/Node_1613813129_8a737b3d_8842be7f.lean, ProvedNodes/Node_2925636261_f267d7a5_8a5fa610.lean, and Main.lean."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proved Bayati & Montanari [3] Corollary 1.7, Lemma 3.1, Proposition 3.6, and Tibshirani [33] generic Lasso properties from scratch instead of citing them as axioms.",
+          "evidence": "ProvedNodes/Node_857842466_5d24d087_205515ea.lean; ProvedNodes/Node_1438375480_be18fee8_327fc44b.lean; ProvedNodes/Node_2833335878_d17efaf6_b0cea8ea.lean; ProvedNodes/Node_1435966830_b85b9082_bcd54e3e.lean"
+        },
+        {
+          "summary": "Used the shorter two-line KKT directional-derivative bound `lam^2 |S(lam)| <= sigma_max(X)^2 ||y||_2^2` in Lemma D.1 rather than inverting `X_S^T X_S`.",
+          "evidence": "ProvedNodes/Node_669612877_de121c70_2bbf4283.lean:254-350"
+        },
+        {
+          "summary": "In Lemma B.5 (delta = 1), used a direct Markov tail-truncation bound `(p/s)/M <= 10^6/M` instead of invoking Lemma B.3's `(p/s)^3/M` bound (though Lemma B.3 is separately proved in Subtask_1), and for delta != 1 applied Kashin's theorem uniformly to the first `ceil(nu * p)` rows (`nu = min(delta/2, 1/2)`).",
+          "evidence": "Subtask_3/ProvedNodes/Node_1103238383_68fee4fc_2951762d.lean:50-120; Subtask_3/ProvedNodes/Node_3870498833_909c55fa_dd7eaabe.lean:33-57"
+        },
+        {
+          "summary": "In the noiseless case (sigma = 0), replaced pointwise sigma -> 0+ perturbation plus unproved re-invocation of Appendix B with simultaneous (y^sigma -> y, ell -> lam) perturbation, a proved leave-k-columns-out Gaussian inactive score-band density bound, sparse conditioning, and compact finite subcovering.",
+          "evidence": "ProvedNodes/Node_3384028461_dd663556_08b080f9.lean:15-150; ProvedNodes/Node_1613813129_8a737b3d_8842be7f.lean:1230-1445"
+        },
+        {
+          "summary": "Used a single finite-second-moment three-atom prior `(1-eps) delta_0 + e delta_M + (eps-e) delta_{M^-1}` with `tau = sqrt(M)` to witness tightness simultaneously for both sigma = 0 and sigma > 0.",
+          "evidence": "ProvedNodes/Node_1041065077_c5b1b2dd_7154ba95.lean:14-44; ProvedNodes/Node_834538202_007010f9_1634c318.lean:22-256"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "False uniqueness claim in Lemma C.4 for equation (C.6) on (alpha_0, infinity) (singularity at t = 0 for delta > 1 and two positive roots for delta < 1)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Reversed Jensen's inequality step in Appendix C (p. 33) treating random Pi^*/tau as deterministic",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Four substantive gaps in the noiseless case sigma = 0 (Appendix D, pp. 41-44): unproved positive limits (alpha', tau'), unproved positive sigma -> 0+ limits of Proposition 3.6 constants, unproved uniform lift to [lambda_0, lambda'], and total-support bound (D.10)-(D.11) not separating V and T",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unproved strengthening of Lemma 3.1 (footnote 6), t -> infinity and compactness uniformity for Proposition 3.6, and uniform mesh constants a, nu in Lemma A.2 (Appendix B)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Omitted formal proof of tightness Theorem 2.1(d) / eq. (2.5) (including sigma = 0) and omitted derivative checks in Lemma C.5",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor algebraic and typographical errors (q*(0) = 0, Lemma B.1 sqrt(c), Lemma B.5 dropped factor of 2, Lemma D.1 I_{|S|} typo)",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_C delivers a remarkably complete, mathematically true, non-vacuous Lean 4 formalization of Su, Bogdan, and Candès (2017) Theorem 2.1 (a)–(d) covering all dimensionality and phase-transition regimes, genuinely verifying all five macro proof pillars and catching and rigorously fixing every substantive gap and error in Appendices B–D (even proving Corollary 1.7, Lemma 3.1, and Proposition 3.6 of [3] from scratch). Its sole substantive defect is a localized, call-site-safe precondition slip (`A-ax-callsite`) in the Bayati–Montanari eq. (3.21) axiom, which asserts almost sure convergence along m : ℕ without requiring a sequence growth/summability condition on p m, even though the unique call site already establishes exponential growth 2^k ≤ n (u k) on an independent product space. Accordingly, it scores 4 (Medium-High) for Statement & Axiom Faithfulness and 5 (High) for Proof-Route Faithfulness."
+  }
+}

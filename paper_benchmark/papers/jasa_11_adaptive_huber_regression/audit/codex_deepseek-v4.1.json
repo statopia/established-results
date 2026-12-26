@@ -1,0 +1,40 @@
+{
+  "paper_id": "jasa11",
+  "paper_label": "JASA 11",
+  "target_theorem": "Theorem 1",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 45.2
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 3334,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Qiang Sun, Wen-Xin Zhou, and Jianqing Fan (2020), Theorem 1 (Adaptive Huber Regression: Nonasymptotic l2-Error Upper Bound under Fixed Design)",
+    "candidate_id": "cand_E",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": []
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_omissions_or_bypasses": []
+    },
+    "concise_verdict": "Complete, zero-sorry, zero-custom-axiom Lean 4 formalization of Sun, Zhou, and Fan (2020) Theorem 1 across all delta > 0 and t > 0; all four macro proof pillars verified cleanly with 0 defects (5/5)."
+  }
+}

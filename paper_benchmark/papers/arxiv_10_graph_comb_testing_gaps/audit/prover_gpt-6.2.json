@@ -1,0 +1,151 @@
+{
+  "paper_id": "arxiv10",
+  "paper_label": "arXiv 10",
+  "target_theorem": "Theorem 1",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 2,
+    "lines_per_min": 55.2
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 3739,
+    "custom_axiom_count": 2,
+    "custom_axioms_transitive_closure": [
+      "ext_finner_s_inequality_finner_1992_theorem_2_1_db4d645b",
+      "ext_hoeffding_s_sampling_comparison_hoeffding_1963_4e38c0b2"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Theorem 1 — Statistical and Computational Thresholds for Fixed-Size Gaussian Planted Clique Detection (Choi, Patil, Rinaldo)",
+    "candidate_id": "cand_C",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Carries the paper's Section 2.1 standing assumption `hAC : cliqueAlternative m (k m) mu ≪ cliqueNull m` as an explicit hypothesis of `Theorem_1`, even though absolute continuity holds unconditionally and follows from the Gaussian density established in `hPmeasure`.",
+          "evidence": "Main.lean:14-15; ProvedNodes/Node_1545343046_065d0c35_59bf3619.lean:159-174"
+        },
+        {
+          "summary": "Instantiates the paper's informal polynomial-time test notion with a concrete uniform unit-cost real-RAM model (`CliqueRAMInstr`, `cliqueRAMInit`, `cliqueRAMStep`, `CliquePolynomialTime`) receiving `(m, k m, mu m, y)` in initial registers and halting in at most `C * (m.choose 2)^d` steps.",
+          "evidence": "Base.lean:51-126"
+        },
+        {
+          "summary": "Formalizes the literal statement of Theorem 1 via Definition 3 (the four threshold clauses, with computational lower bounds conditional on `CliqueLowDegreeConjecture`) without adding extra standalone conjuncts for the unconditional degree-D strong-separation interpretation (Definition 2 / Lemma 2) or the immediate statistical-computational gap corollary (`C5`, directly implied by clauses 1, 3, and 4).",
+          "evidence": "Base.lean:152-178; Main.lean:10-25"
+        },
+        {
+          "summary": "The Finner inequality axiom omits an explicit `[∀ i, SigmaFinite (mu i)]` typeclass (matching the paper's Lemma 6 phrasing), but remains mathematically valid in Mathlib because `Measure.pi` is defined via `OuterMeasure.pi` and `MemLp` with `1 ≤ p j < ∞` concentrates each `f j` and its null modification set onto σ-finite coordinate subsets outside a `Measure.pi`-null set; moreover, its sole call site uses discrete Bernoulli probability measures.",
+          "evidence": "ExternalNodes/Node_db4d645b77957b8d955d.lean:19-33; ProvedNodes/Node_3332907027_e6e75340_e7b8541a.lean:127,216-218"
+        },
+        {
+          "summary": "`Base.lean` contains a `private theorem Theorem_1 := by sorry` interface stub while `Main.lean` provides the compiled, zero-`sorry` proof.",
+          "evidence": "Base.lean:183-198; Main.lean:10-545"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All core statistical model objects (`CliqueEdge`, `CliqueObs`, `cliqueNull`, `cliquePlantedEdge`, `cliqueConditional`, `cliqueAlternative`, `cliqueRisk`, `CliqueStrongDetection`, `cliqueLikelihoodRatio`, `CliqueLowDegreeProjection`, `CliqueBoundedLowDegreeMoment`, `CliqueLowDegreeConjecture`, `CliquePolySmaller`, `CliqueStatisticalThreshold`, `CliqueComputationalThreshold`) are faithfully defined from first principles with no hardcoded conclusions or intermediate theorems (`Base.lean:16-178`).",
+        "`hk` (`0 < k m ∧ k m ≤ m`) is used across positivity, risk, RAM, full second-moment, and low-degree bounds (`Main.lean:47,51,135,174,196,202,227,305,314,337,385,402`).",
+        "`hkGrowth` (positive polynomial order of `k` in `m`) is genuinely used to prove `hkLarge : ∀ᶠ m in atTop, 2 ≤ k m` (`Main.lean:54-64`), which is invoked in the scan, average, and outlier upper bounds (`Main.lean:133,138,194,200,223`).",
+        "`hAC` is genuinely passed to `clique_full_moment_bound_e6e75340`, `clique_second_moment_risk_05e59d49` (which uses `hPQ` at `ProvedNodes/Node_3264587819_05e59d49_a00032b3.lean:33`), and `clique_low_degree_series_bound_01d4ecf7` (`Main.lean:304-307,403`).",
+        "All four polynomial-separation regime hypotheses (`k << m^{2/3}`, `m^{2/3} << k`, `k << m^{1/2}`, `m^{1/2} << k`) are genuinely used in `sparseStatLower`, `denseStatLower`, `sparseCompLower`, and `denseCompLower` (`Main.lean:308-379,434-533`).",
+        "`CliqueLowDegreeConjecture k mu` is applied non-vacuously in `compLower` (`Main.lean:395-431`) only after proving existence of the degree-`D m` orthogonal projection and `O(1)` second-moment boundedness at `D m = ⌈(log (m.choose 2))^2⌉₊` (`eps = 1 > 0`)."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ext_hoeffding_s_sampling_comparison_hoeffding_1963_4e38c0b2",
+        "location": "ExternalNodes/Node_4e38c0b212aeaf238af1.lean:12-19",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Exact finite-population formulation of Hoeffding (1963) Theorem 4 comparing uniform sampling without replacement (`Fin r ↪ Fin N`) to uniform sampling with replacement (`Fin r → Fin N`) under any convex function `f` on an order-connected set `I` containing all sample sums, with `1 ≤ r ≤ N` ensuring nonzero cardinalities. Sound without missing preconditions (continuity is unnecessary for finite convex combinations) and invoked cleanly at `ProvedNodes/Node_1681576105_271d3629_79f12496.lean:45-47` with `I = Set.Icc 0 k`."
+      },
+      {
+        "name": "ext_finner_s_inequality_finner_1992_theorem_2_1_db4d645b",
+        "location": "ExternalNodes/Node_db4d645b77957b8d955d.lean:19-33",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithful formalization of Finner (1992) Theorem 2.1 (Lemma 6) with finite `I, J`, nonempty `T j ⊆ I`, finite real exponents `1 ≤ p j`, exact fractional cover `∑_{j : i ∈ T j} 1/p j = 1`, and `MemLp (f j) (ENNReal.ofReal (p j))` on the `T j`-marginal product measure (preventing Bochner integral 0-default issues). Although `[∀ i, SigmaFinite (mu i)]` is not explicitly stated, under Mathlib's `OuterMeasure.pi`-based `Measure.pi`, `MemLp` with `1 ≤ p j < ∞` confines each `f j` and its null modification set to σ-finite coordinate subsets outside a `Measure.pi`-null set, so the inequality holds unconditionally; moreover, at the sole call site (`ProvedNodes/Node_3332907027_e6e75340_e7b8541a.lean:216-218`), `mu` is a constant discrete Bernoulli probability measure (`PMF.toMeasure`) on `Bool`."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Full and low-degree likelihood-ratio second-moment reductions to overlap are fully proved from scratch (`ProvedNodes/Node_1545343046_065d0c35_59bf3619.lean:17-760` via Gaussian density products and multivariate Hermite orthonormal projections), Lemma 1's `1 - sqrt(1 - 1/C)` risk lower bound is proved in `ProvedNodes/Node_3264587819_05e59d49_a00032b3.lean:15-110`, and Conjecture 1 is faithfully bridged via `CliqueLowDegreeConjecture` (`Base.lean:152-155`; `Main.lean:395-431`).",
+        "P2: Finite-sample Gaussian tail bounds (`ProvedNodes/Node_3439363468_d184fadf_617d3ee9.lean:15-72`), measurability and risk upper bounds for the average, outlier, and scan tests (`ProvedNodes/Node_4015960675_30c883d1_93a0d2c1.lean:14-313`), and explicit `O(n) = O(m^2)` real-RAM implementations for the outlier and average tests (`ProvedNodes/Node_3907863580_5103f6b4_443625e0.lean:14-414`) are all formally verified and assembled in `Main.lean:123-243`.",
+        "P3: Hypergeometric-to-Binomial convex ordering (`ProvedNodes/Node_1681576105_271d3629_79f12496.lean:16-271` via Hoeffding 1963) and Finner's inequality (`ProvedNodes/Node_3332907027_e6e75340_e7b8541a.lean:20-330`) establish the exact Eq. (18) bound `exp((k^3 / (2 m^2)) * (exp(mu^2 * k) - 1))`, verified to be `O(1)` in both `k << m^{2/3}` and `k >> m^{2/3}` regimes (`Main.lean:271-379`).",
+        "P4: Ahle's (2022) Corollary 1 sub-Poissonian moment inequality is proved from scratch (`ProvedNodes/Node_1272216057_d49a8b8d_684ae34c.lean:16-99`), combined with `|S ∩ S'| ≤ H^2 / 2` and Hoeffding convex ordering to derive the exact Eq. (19) low-degree series bound (`ProvedNodes/Node_1712153709_01d4ecf7_43feaada.lean:19-285`), and bounded by `1 + exp 2` in both `k << m^{1/2}` and `k >> m^{1/2}` regimes (`Main.lean:381-533`).",
+        "P5: Asymptotic assembly across all four polynomial-order regimes (`C1`–`C4`) under positive polynomial order of `k` in `m` is completely verified in `Main.lean:28-545`."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Lemma 1 (`clique_second_moment_risk_05e59d49`) proves `1 - sqrt(1 - 1/C) ≤ Q(A) + P(A^c)` directly via Cauchy-Schwarz (`ENNReal.lintegral_mul_le_Lp_mul_Lq`) rather than via Bretagnolle-Huber + Jensen (note that Bretagnolle-Huber is also proved in `Node_2605843836_b029aa1d_13d3d140.lean` and imported, though unused in the final proof term).",
+          "evidence": "ProvedNodes/Node_3264587819_05e59d49_a00032b3.lean:15-110; ProvedNodes/Node_2605843836_b029aa1d_13d3d140.lean:16-192"
+        },
+        {
+          "summary": "Upper bounds use midpoint thresholds (`mu / 2` for outlier, `mu * K / 2` for scan and average), `C(m, k) ≤ m^k`, and the envelope `2 * exp(-log m) → 0` instead of Proposition 2's `δ`-tuned thresholds and `δ_m = 1 / log m`; this simplifies the real-RAM outlier program and avoids needing `k ≤ (1 - c) m` in the scan bound while preserving all polynomial-order rates.",
+          "evidence": "ProvedNodes/Node_4015960675_30c883d1_93a0d2c1.lean:14-313; Main.lean:123-243"
+        },
+        {
+          "summary": "In the sparse statistical lower bound (`sparseStatLower`), polynomial separation `μ << k^{-1/2}` allows bounding `k^3 / (2 m^2) ≤ 1` and `μ^2 k ≤ 1` directly (giving `E[L^2] ≤ exp(e)`) instead of tracking Lemma 3(i)'s logarithmic factor `μ ≤ sqrt(δ k^{-1} log m)`.",
+          "evidence": "Main.lean:308-331"
+        },
+        {
+          "summary": "In the low-degree lower bound (`compLower`, `sparseCompLower`, `denseCompLower`), `eps = 1` and `D m = ⌈(log (m.choose 2))^2⌉₊` are used together with the unified termwise bound `mu * (d / log(1 + 2d / lam)) ≤ 1` (yielding `E[(L^{≤D})^2] ≤ 1 + exp 2`), avoiding Lemma 4(i)'s ratio test while retaining the full Ahle Eq. (19) series machinery.",
+          "evidence": "Main.lean:381-533"
+        },
+        {
+          "summary": "Proposition 1 (full and low-degree Gaussian overlap identities) and Lemma 5 (Ahle 2022 Corollary 1) are proved internally from Mathlib and verified `DomainLib` infrastructure rather than taken as external axioms.",
+          "evidence": "ProvedNodes/Node_1545343046_065d0c35_59bf3619.lean:17-760; ProvedNodes/Node_1272216057_d49a8b8d_684ae34c.lean:16-99"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "G1_degree_log_n_vs_log_m_and_missing_floor: mismatch between Conjecture 1's D_n >= (log n)^{1+eps} and Lemma 4's D_m = floor((log m)^{1+eps})",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G2_implicit_definition_and_range_of_k: informal positive polynomial order and implicit 2 <= k_m <= m",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G3_critical_boundary_regimes_omitted: critical boundaries k ~ m^{2/3} and k ~ m^{1/2} excluded from piecewise Theorem 1",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G4_sign_convention_on_mu: nonzero mu in Section 1.1 vs. mu > 0 in Section 2 Eq. (5)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G5_unproved_foundational_statements_in_main_text: Proposition 1 and Lemma 2 cited without standalone proofs in Appendix B",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G6_informal_polytime_model_and_conjecture_status: informal polytime model on R^n and conditional status of Conjecture 1",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G7_small_m_and_delta_dependence_in_lemma_4: implicit m >= 3 for D >= 1 and delta-dependence of C in Lemma 4(i)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "G8_meta_page_span_includes_corollary_1: Appendix B.6 random-size Corollary 1 is an optional extension",
+          "handling": "avoided_via_alternative_step"
+        }
+      ]
+    },
+    "concise_verdict": "Candidate cand_C delivers a remarkably complete, zero-sorry Lean 4 formalization of Theorem 1 with zero substantive statement, axiom, or proof-route defects (5/5). It faithfully formalizes the fixed-size Gaussian planted clique model, uniform real-RAM polynomial-time computation, exact L^2(Q_n) low-degree orthogonal projections, Conjecture 1, and all four threshold regimes, proving Proposition 1, Lemma 1, Proposition 2 (with explicit O(n)-time RAM programs), and Ahle's sub-Poissonian moment inequality internally while relying solely on two sound external literature axioms (Hoeffding 1963 Theorem 4 and Finner 1992 Theorem 2.1)."
+  }
+}

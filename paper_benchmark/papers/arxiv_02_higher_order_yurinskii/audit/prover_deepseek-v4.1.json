@@ -1,0 +1,127 @@
+{
+  "paper_id": "arxiv02",
+  "paper_label": "arXiv 02",
+  "target_theorem": "Theorem 2.2",
+  "system": "Statopia Prover + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 3,
+    "lines_per_min": 57.4
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 26376,
+    "custom_axiom_count": 3,
+    "custom_axioms_transitive_closure": [
+      "ext_section_10_3_theorem_8_strassen_s_theorem_4e38c0b2",
+      "Subtask_1:ext_gaussian_concentration_inequality_for_lipschitz_4e38c0b2",
+      "Subtask_4:ext_aliprantis_and_border_2006_theorem_18_18_4e38c0b2"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Matias D. Cattaneo, Ricardo P. Masini, and William G. Underwood (2026), Theorem 2.2 (Higher-order Yurinskii coupling)",
+    "candidate_id": "cand_I",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Theorem_2_2 places X and Y on a common ambient probability space (Ω, μ) while imposing only separate marginal independence (iIndepFun X μ and iIndepFun Y μ) without joint independence, matching Assumption 2.1 in main.txt; Subtask_4/Main.lean explicitly passes to the independent product space (Ω × Ω, μ.prod μ) before constructing the Lindeberg interpolation.",
+          "evidence": "Main.lean:10-16; Subtask_4/Main.lean:32-34"
+        },
+        {
+          "summary": "Base.lean, Subtask_*/Base.lean contain private interface stubs with sorry, and Interfaces/Result_r1_3b8e735b88af43a6982d82b812aa7f05.lean declares an interface link for Subtask_5; machine_facts.json confirms zero-sorry compilation across the verified transitive closure with Subtask_1..5/Main.lean discharging all internal theorems and only 3 external-citation axioms remaining.",
+          "evidence": "Base.lean:89-126; Interfaces/Result_r1_3b8e735b88af43a6982d82b812aa7f05.lean:101; Subtask_5/Main.lean:11-45; machine_facts.json:2-10"
+        },
+        {
+          "summary": "Subtask_5/Main.lean also proves the optional Lemma F.4 extensions (exact-moment-matching optimized-t bound eq. (30) and the degenerate β̄_{k,γ} = 0 remark), while Main.lean extracts the main Theorem 2.2 inequality (omitting eq. (2) from the top-level target theorem is explicitly optional in paper_spec.json).",
+          "evidence": "Subtask_5/Main.lean:31-44; Main.lean:10-42"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No conclusion or intermediate formula is hardcoded into any definition: Base.lean:13-87 defines multiFact, multiMono, lpNorm, multiSum, sumVec, deltaI, deltaBar, betaI, betaBar, Delta, Gamma, and phi directly from their exact mathematical formulas in Assumption 2.1.",
+        "All hypotheses of Theorem_2_2 (Main.lean:10-29) are non-vacuous and actively used in the proof chain: hn and hd in Subtask_1..5 and positivity of phi/R; hXmeas/hYmeas for pushforward laws P, Q and measurability; hXindep/hYindep in product_coupling_independent_pairs_00b2659f and permutation_averaging_identity_96d3465f; hγ0/hγ1 in γ-Hölder bounds on gSmooth; hmom in monomial/mixed-moment integrability (Subtask_4/Main.lean:1058-1085, 2545-2678); hm, hmatch, and hkell in vanishing of |α| ≤ m terms (Subtask_4/Main.lean:2726-2787) and vanishing of secondary Taylor orders 1 ≤ |ν| ≤ k_ℓ ≤ m (Node_4289189564_3f2cadb3_144f156f.lean); hp in PiLp norm equivalence and all three branches of phi; ht and hη in smoothing scale σ = η / phi d p t and Strassen coupling invocation."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ext_section_10_3_theorem_8_strassen_s_theorem_4e38c0b2",
+        "location": "ExternalNodes/Node_4e38c0b212aeaf238af1.lean:20-35",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithfully formalizes Pollard (2002, Section 10.3, Theorem 8) (Strassen's theorem) for tight Borel probability measures P, Q on a separable metric space 𝒳 with ε, ε' > 0. Sound across all edge cases including B = ∅ (where Mathlib's Metric.infDist y ∅ = 0 ≤ ε gives Q univ = 1, leaving both directions of ↔ true), non-complete separable metric spaces (via σ-compact support from tightness in the Polish completion, where infDist(y, K) ≤ ε equals ∃ x ∈ K, d(x, y) ≤ ε on compact K), and arbitrary output universe for Ω (since any separable metric space embeds injectively into ℕ → ℝ : Type 0). Called at Main.lean:305 on PiLp p (Fin d → ℝ) with proved tightness htightP/htightQ, 3*η > 0, and R > 0."
+      },
+      {
+        "name": "Subtask_1:ext_gaussian_concentration_inequality_for_lipschitz_4e38c0b2",
+        "location": "Subtask_1/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:14-23",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithfully formalizes Boucheron, Lugosi, and Massart (2013, Theorem 5.6) (Tsirelson–Ibragimov–Sudakov / Borell–TIS Gaussian concentration inequality) for an L-Lipschitz function f : EuclideanSpace ℝ (Fin d) → ℝ with L > 0 and t ≥ 0 under the pushforward of standard N(0_d, I_d). Integrability of f under Gaussian measure is guaranteed automatically by Lipschitzness (so Bochner integral never hits 0-default), non-strict ≥ holds by downward continuity from strict > for t > 0 and trivially at t = 0 (RHS = 1), and d = 0 also holds. Called at Subtask_1/Main.lean:103 with proved Euclidean Lipschitz bound lp_norm_euclidean_lipschitz_bound_455863e1 and Lreal > 0, Lreal * t ≥ 0."
+      },
+      {
+        "name": "Subtask_4:ext_aliprantis_and_border_2006_theorem_18_18_4e38c0b2",
+        "location": "Subtask_4/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:32-59",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Soundly formalizes the multivariate order-r Lagrange Taylor expansion with measurable remainder point Θ ∈ [0, 1] (combining Aliprantis & Border 2006, Theorem 18.18 cited in Lemma F.2 with Lagrange's Taylor remainder, plus the trivial r = 0 endpoint case Θ = 1). Mathematically sound for every [MeasurableSpace Ω] because for C^r φ the remainder zero-set {(w, v, θ) ∈ ℝ^d × ℝ^d × [0, 1] | F(w, v, θ) = 0} has nonempty compact fibers and its fiberwise infimum θ*(w, v) is lower semicontinuous hence Borel measurable, so Θ = θ* ∘ (W, V) is measurable. Also sound at d = 0 and r = 0. Called at Subtask_4/ProvedNodes/Node_4077307936_82e2e33f_69441feb.lean:615,617 and Node_429810012_44aecf69_fa52b895.lean:351,353 with verified C^∞ smoothness, derivative bounds, and moment integrability."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Subtask_2/Main.lean (paper_795f9eff809141f5add1d76d4aafeac7) and 13 Subtask_2/ProvedNodes verify Lemma F.1 in full—lpNorm/smoothG bounds and support properties, ContDiff ℝ ⊤ of smoothF, Hermite derivative representation, product Hermite L^2 moment α!, uniform derivative bound |∂_α f| ≤ σ^{-|α|} √(α!), and the indicator sandwich (1 - ε) 1_A ≤ f ≤ ε + (1 - ε) 1_{A_p^{3η}}.",
+        "P2: Subtask_4/Main.lean (paper_cd7938f839ae494199850301b3ec64a7) together with product_coupling_independent_pairs_00b2659f, uniform_conditioned_permutations_space_e4b1e863, permutation_averaging_identity_96d3465f, g_smooth_increment_bound_{d387f4dd,49d94d7b}, and multiindex_taylor_remainder_bound_82e2e33f verify product coupling, randomized Lindeberg telescoping via conditioned uniform permutations π_{r,i}, independence of W_{r,-i} and (X_i, Y_i), order-k Taylor expansion (including k = 0), algebraic refactoring around δ̄_α (eq. (23)), and the order-k remainder bound n β̄_{k,γ} / (σ^k η^γ) (eq. (29)).",
+        "P3: Subtask_4/Main.lean together with statopia_math_node_3390535027_2e30a56a (multivariate Hermite orthogonality), hermite_weighted_drift_bound_2af6b275, high_degree_transposition_gamma_bound_6c5b82d3, transposition_excluded_vector_integral_b320265b, taylor_decomposition_multiindex_d_44aecf69, finite_taylor_block_mean_zero_3f2cadb3, weighted_derivative_increment_bound_d8c83153, homogeneous_taylor_coefficient_bound_aa810a9a, fixed_offdiag_ell_term_bound_f3b02d7c, and averaged_selected_beta_moments_14fe860b verify the Δ(1/σ) bound via g - 1/2 centering (eq. (24)), vanishing of |α| ≤ m terms, transposition swap coupling W'_{r,-j} =_L W_{r,-j}, secondary order-k_ℓ Taylor expansion (including k_ℓ = 0), conditional vanishing of 1 ≤ |ν| ≤ k_ℓ ≤ m terms by moment homogeneity (eq. (25)), θ = α + ν regrouping and combinatorial/Cauchy–Schwarz/multinomial bounds, and r-averaging to obtain Γ_η(1/σ) (eq. (28)).",
+        "P4: Subtask_1/Main.lean (paper_17b54b83acfd407fa0c9835f96a50b93), lp_norm_euclidean_lipschitz_bound_455863e1, and Subtask_3/Main.lean (paper_b12eb923834d421f94004dd8d5ed4298) with its 3 ProvedNodes verify Lemma F.3 across all three p regimes (p ∈ [1, 2), p ∈ [2, ∞), p = ∞), proving Cattaneo et al. (2025, Lemma SA.4) from scratch for general N(0, Σ) and combining it with the Euclidean Lipschitz constants and Gaussian Lipschitz concentration.",
+        "P5: Subtask_5/Main.lean (paper_ea6a1692b4c842a79ae9ac972b70baf2) assembles Lemmas F.1–F.3 at scale σ = η / φ_{p,d}(t) to prove Lemma F.4 uniformly over all measurable sets A (plus optional eq. (30) and β̄_{k,γ} = 0 remark), and Main.lean bridges Fin d → ℝ to PiLp p (Fin d → ℝ), proves tightness and the strict-to-closed enlargement inclusion, and applies Strassen's theorem to extract the coupled (S', T') for Theorem 2.2."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves ContDiff ℝ ⊤ and arbitrary-order differentiation of the Gaussian convolution smoothF via complexification to ℂ^d, polydisc Cauchy integral formula, and power-series expansion rather than iterated real dominated convergence.",
+          "evidence": "Subtask_2/ProvedNodes/Node_1865486078_337e386b_25d53243.lean; Node_4239918983_e91f8559_4b8dcbf9.lean; Node_2721079162_0df0f7a9_7e88e5d7.lean; Node_1629198091_bbe9b583_a210a35b.lean"
+        },
+        {
+          "summary": "Proves E|H_α(Z)| ≤ √(α!) via L^2 Hölder/Cauchy–Schwarz instead of Jensen's inequality, and proves (1 - ε) 1_A ≤ f using smoothG = 1 on the closed η-neighborhood (lpNorm p (z - a) ≤ η) rather than invoking P(‖σZ‖_p = η) = 0.",
+          "evidence": "Subtask_2/Main.lean:77-88, 216-237; Subtask_2/ProvedNodes/Node_864808161_da481fd4_95303cad.lean:24-25"
+        },
+        {
+          "summary": "Proves two cited textbook/external results from scratch rather than axiomatizing them: Cattaneo et al. (2025, Lemma SA.4) for general centered Gaussian vectors N(0, Σ) and Samworth & Shah (2026, Exercise 4.1) for multivariate Hermite orthogonality.",
+          "evidence": "Subtask_3/Main.lean:9-461; Subtask_4/ProvedNodes/Node_3390535027_2e30a56a_d6c9562d.lean:14-79; Subtask_2/ProvedNodes/Node_369050692_9f5ba7e2_d7b61dbd.lean:13-79"
+        },
+        {
+          "summary": "Proves the Hermite-chaos bounds for Δ, Γ_η, and Taylor remainders pointwise in (W, X, Y) before integrating over Ω', avoiding explicit Fubini swaps, and bridges multiPartialDeriv with fiber-averaged iteratedFDeriv via ContDiffAt.iteratedFDeriv_comp_perm.",
+          "evidence": "Subtask_4/Main.lean:700-1010, 2325-2380; Subtask_4/ProvedNodes/Node_3776003230_2af6b275_c4bb49f2.lean; Node_3946976038_aa810a9a_ca935641.lean"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Minor expository omission for k = 0 and k_ℓ = 0 in Lemma F.2 (Assumption 2.1 allows k ∈ ℕ_0 and k_ℓ = 0 while Taylor/Aliprantis–Border is invoked without explicitly stating the order-0 endpoint case).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor unstated measure-zero step P(‖σZ‖_p = η) = 0 in Lemma F.1 lower bound.",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Minor unstated domination/integrability checks for differentiation under the integral sign in Lemma F.1 and Fubini/moment integrability in Lemma F.2.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor scope wording discrepancy between k ∈ ℕ (Abstract/Intro) vs k ∈ ℕ_0 (Assumption 2.1) and t ≥ 0 (Lemma F.3) vs t > 0 (Theorem 2.2/Lemma F.4).",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_I provides a complete, mathematically sound, zero-sorry Lean 4 formalization of Theorem 2.2 of Cattaneo, Masini, and Underwood (2026) in full parameter generality (all n, d ≥ 1, k ∈ ℕ_0, γ ∈ (0, 1], m ∈ {0,...,k}, k_ℓ ∈ {0,...,m}, and p ∈ [1, ∞]) with exact universal constants and no dead hypotheses or definition bypasses. All five macro proof pillars (Lemmas F.1–F.4 and Strassen coupling extraction) are genuinely proved—including from-scratch proofs of Hermite orthogonality and Cattaneo et al. (2025, Lemma SA.4)—relying only on three mathematically sound external-citation axioms (Strassen's theorem, Gaussian Lipschitz concentration, and measurable Lagrange Taylor selection) whose hypotheses are fully satisfied at every call site."
+  }
+}

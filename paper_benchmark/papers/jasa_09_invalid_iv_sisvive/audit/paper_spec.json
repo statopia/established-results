@@ -1,0 +1,115 @@
+{
+  "paper_id": "jasa09",
+  "paper_target": "Hyunseung Kang, Anru Zhang, T. Tony Cai, and Dylan S. Small (2016), Theorem 2 (Estimation performance of sisVIVE)",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "Observed data vectors Y in R^n (outcomes), D in R^n (scalar endogenous exposure), and instrument matrix Z in R^{n x L} (L candidate instruments), satisfying the additive linear constant-effects IV model with possibly invalid instruments (eq. (3)): Y = Z α* + D β* + ε, where α* in R^L encodes instrument invalidity (direct effects plus confounding), β* in R is the scalar causal effect, and ε in R^n is the error vector (with E(ε_i | Z_{i.}) = 0 in the generative model, though Theorem 2 is proved as a deterministic finite-sample inequality on any realization satisfying Y = Z α* + D β* + ε and the tuning-parameter bound).",
+      "Instrument validity and sparsity (Definition 1): instrument j in {1, ..., L} is valid iff α*_j = 0 and invalid iff α*_j != 0; s = ||α*||_0 = |supp(α*)| is the number of invalid instruments (so α* is s-sparse).",
+      "Orthogonal projection operators: P_Z onto col(Z) (written P_Z = Z (Z^T Z)^{-1} Z^T in Section 2.1 assuming Z^T Z invertible unless otherwise noted), first-stage predicted exposure D_hat = P_Z D in R^n, projection P_{D_hat} = D_hat D_hat^T / ||D_hat||_2^2 onto span(D_hat), and residual projection P_{D_hat^⊥} = I_n - P_{D_hat}.",
+      "The sisVIVE estimator (eq. (10)): (α_hat_λ, β_hat_λ) in argmin_{α in R^L, β in R} { (1/2) ||P_Z (Y - Z α - D β)||_2^2 + λ ||α||_1 } for tuning parameter λ > 0. The estimator must be formulated as a minimizer of this joint l_1-penalized IV objective (10) (without assuming uniqueness and without hardcoding the two-step formula as the definition).",
+      "Upper and lower restricted isometry property (RIP) constants δ_k^+(M) and δ_k^-(M) of order k (Definition 2, eq. (11)): the smallest δ_k^+(M) and largest δ_k^-(M) such that δ_k^-(M) ||α||_2^2 <= ||M α||_2^2 <= δ_k^+(M) ||α||_2^2 holds for all k-sparse vectors α in R^L, specifically evaluated at order k = 2s for matrices Z and P_{D_hat} Z."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "Linear observed-data model (eq. (3)): Y = Z α* + D β* + ε with s-sparse α* (s = ||α*||_0). For Definition 2 of δ_{2s}^+(M) and δ_{2s}^-(M) to be non-degenerate (finite infimum/supremum over nonzero 2s-sparse vectors) and to avoid division by s = 0 in the proof, s >= 1 (with s <= L) is implicitly required; for s = 0 the formal RIP constants δ_0^± are degenerate.",
+      "Non-zero projected exposure: D_hat = P_Z D != 0 (i.e., ||D_hat||_2 > 0), implicitly required to define P_{D_hat} and divide by ||D_hat||_2 and ||D_hat||_2^2 in eq. (13) and Theorem 3. Section 2.1 writes P_Z = Z (Z^T Z)^{-1} Z^T assuming Z^T Z invertible, though the proof of Theorem 2 only uses orthogonal projection properties of P_Z onto col(Z).",
+      "RIP separation condition (eq. (12)): 2 δ_{2s}^-(Z) > δ_{2s}^+(Z) + 2 δ_{2s}^+(P_{D_hat} Z). Together with D_hat in col(Z) \\ {0}, this automatically ensures a strictly positive denominator and implies 2s < L (since otherwise D_hat = Z x for a 2s-sparse x gives δ_{2s}^+(P_{D_hat} Z) >= δ_{2s}^-(Z), violating (12)).",
+      "Tuning parameter condition: λ > 0 (from eq. (10)) and λ >= 3 ||Z^T P_{D_hat^⊥} ε||_∞. Strict positivity λ > 0 is mathematically essential: if λ = 0 and Z^T P_{D_hat^⊥} ε = 0, then β is unpenalized and arbitrary values of β can minimize (10), falsifying (13).",
+      "Essential non-restrictions: Theorem 2 is a deterministic finite-sample bound and must NOT require distributional/moment assumptions on ε (such as Gaussianity or independence), asymptotic limits (n -> ∞), unit column scaling ||Z_{.j}||_2 = 1 (which is only assumed for Corollary 2, not Theorem 2), or uniqueness of the sisVIVE minimizer (α_hat_λ, β_hat_λ)."
+    ],
+    "uniformity_quantifiers": [
+      "All numerical constants — 3 in λ >= 3 ||Z^T P_{D_hat^⊥} ε||_∞, 2 in 2 δ_{2s}^-(Z) > δ_{2s}^+(Z) + 2 δ_{2s}^+(P_{D_hat} Z), and (4 sqrt(5) / 3) in eq. (13) — are absolute, explicit constants independent of sample size n, number of instruments L, sparsity s, design matrix Z, exposure D, noise ε, and parameters (α*, β*).",
+      "Universal over ALL minimizers (α_hat_λ, β_hat_λ) of the joint optimization problem (10): the paper explicitly highlights potential non-uniqueness of minimizers and states that Theorem 2 characterizes every minimizer β_hat_λ of (10).",
+      "Deterministic finite-sample validity: holds for all finite n >= 1 and L >= 1 with no asymptotic threshold n >= N_0 and no probabilistic failure event."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "For every minimizer (α_hat_λ, β_hat_λ) of the joint sisVIVE problem (10) under model (3), Definition 2, condition (12), and λ > 0 with λ >= 3 ||Z^T P_{D_hat^⊥} ε||_∞ (and D_hat != 0, s >= 1), the causal effect estimator satisfies the exact finite-sample error bound (eq. (13)): |β_hat_λ - β*| <= |D_hat^T ε| / ||D_hat||_2^2 + (1 / ||D_hat||_2) * [ ((4 sqrt(5) / 3) * λ * sqrt(s * δ_{2s}^+(P_{D_hat} Z))) / (2 δ_{2s}^-(Z) - δ_{2s}^+(Z) - 2 δ_{2s}^+(P_{D_hat} Z)) ].",
+      "The theorem must apply directly to the original joint sisVIVE optimization problem (10) (requiring the two-step equivalence of Theorem 3 / Appendix E.5 rather than assuming Step 1 and Step 2 as a definition) and must preserve the exact constant 4 sqrt(5) / 3 and exact RIP denominator 2 δ_{2s}^-(Z) - δ_{2s}^+(Z) - 2 δ_{2s}^+(P_{D_hat} Z)."
+    ],
+    "optional_supplement_extensions": [
+      "Corollary 2 (Main text Section 3.4, eqs. (14)-(16); Appendix E.4): Mutual Incoherence Property (MIP) specialization assuming unit-norm columns ||Z_{.j}||_2 = 1, μ = max_{i != j} |Z_{.i}^T Z_{.j}|, ρ = max_j |D_hat^T Z_{.j}| / ||D_hat||_2, and s < min(1/(12 μ), 1/(10 ρ^2)), yielding |β_hat_λ - β*| <= |D_hat^T ε| / ||D_hat||_2^2 + (1 / ||D_hat||_2) * [(4 sqrt(105) / 9) λ s ρ / (1 - s (5 ρ^2 + 6 μ))].",
+      "Multiple endogenous exposures (Appendix E.3 closing remark, p. 69): generalizing Theorem 2 from a vector D in R^n to a matrix of multiple endogenous variables D in R^{n x q} (explicitly left unexplored by the authors).",
+      "General parameter r > 1 in Lemma 2 (Appendix E.3, eqs. (21)-(22)): Theorem 2 only instantiates r = 3, so generalizing to arbitrary r > 1 is optional.",
+      "Random Gaussian design RIP-vs-MIP comparison (Appendix C, p. 58): demonstrating via Baraniuk et al. (2008) Theorem 5.2 and Cai et al. (2013) Theorem 8 that for i.i.d. N(0,1) entries of Z, RIP holds w.h.p. for n >= C s log(L/s) while MIP requires n >= C s^2 log L.",
+      "Exogenous covariates X (projected out via I - P_X) and heterogeneous treatment effects β_i* (Section 2.2, pp. 8-9).",
+      "Separate handling of the degenerate s = 0 case (all instruments valid): when α* = 0, λ > 0, and λ >= 3 ||Z^T P_{D_hat^⊥} ε||_∞, one gets α_hat_λ = 0 and |β_hat_λ - β*| <= |D_hat^T ε| / ||D_hat||_2^2 directly without requiring RIP constants δ_0^±."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "Two-Step Orthogonal Decomposition of sisVIVE (Theorem 3 Equivalence)",
+      "paper_location": "Section 3.5 (Theorem 3) and Appendix E.5 (Proof of Theorem 3)",
+      "description": "Splits the joint sisVIVE objective (10) via P_Z = (P_{D_hat} + P_{D_hat^⊥}) P_Z and orthogonality of P_{D_hat} and P_{D_hat^⊥} (using P_{D_hat} P_Z = P_{D_hat}, P_{D_hat} P_Z D = D_hat, P_{D_hat^⊥} P_Z Z = P_{D_hat^⊥} Z, and P_{D_hat^⊥} P_Z D = 0) into (1/2) ||P_{D_hat}(Y - Z α) - D_hat β||_2^2 + (1/2) ||P_{D_hat^⊥} P_Z Y - P_{D_hat^⊥} Z α||_2^2 + λ ||α||_1. Shows that for D_hat != 0, (α_hat_λ, β_hat_λ) minimizes (10) iff (Step 1) α_hat_λ minimizes the Lasso objective (1/2) ||P_{D_hat^⊥} P_Z Y - P_{D_hat^⊥} Z α||_2^2 + λ ||α||_1 and (Step 2) β_hat_λ = D_hat^T (Y - Z α_hat_λ) / ||D_hat||_2^2.",
+      "replaceable_local_techniques": [
+        "Minimizing the quadratic in β directly via first-order stationarity / completing the square for fixed α instead of projecting onto span(D_hat).",
+        "Using general orthogonal projection onto col(Z) (e.g., via Moore-Penrose pseudoinverse or Hilbert-space projection) without inverting Z^T Z."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "Restricted Orthogonality Constant (ROC) Upper Bound via RIP (Lemma 1)",
+      "paper_location": "Appendix E.3 (Definition 3 and Lemma 1)",
+      "description": "Defines the restricted orthogonality constant θ_{k_1, k_2}(M) and proves θ_{s_1, s_2}(M) <= (1/2) (δ_{s_1+s_2}^+(M) - δ_{s_1+s_2}^-(M)) for disjointly supported s_1-sparse and s_2-sparse vectors via polarization |<M x, M y>| = (1/4) | ||M(x+y)||_2^2 - ||M(x-y)||_2^2 | on unit-norm disjointly supported x, y.",
+      "replaceable_local_techniques": [
+        "Inlining the polarization inequality directly where needed in the Lasso error bound without introducing a standalone ROC constant θ_{s,s}(M)."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Lasso Cone Condition and Top-s l_2 Error Bound under RIP (Lemma 2)",
+      "paper_location": "Appendix E.3 (Lemma 2, eqs. (20)-(23))",
+      "description": "For a standard Lasso minimizer α_hat_λ in argmin_α (1/2) ||Y - Z α||_2^2 + λ ||α||_1 under Y = Z α* + ε with s-sparse α*, h = α_hat_λ - α*, λ > 0, and r ||Z^T ε||_∞ <= λ (r > 1): (a) derives the cone condition ||h_{-max(s)}||_1 <= ((r+1)/(r-1)) ||h_{max(s)}||_1 from optimality at α_hat_λ vs. α* and s-sparsity of α*; (b) combines KKT optimality ||Z^T (Y - Z α_hat_λ)||_∞ <= λ (yielding ||Z^T Z h||_∞ <= λ + ||Z^T ε||_∞), Cai & Zhang (2013) Lemma 5.1 to bound |<Z h_{max(s)}, Z h_{-max(s)}>| <= θ_{s,s}(Z) ((r+1)/(r-1)) ||h_{max(s)}||_2^2, and Lemma 1 to prove ||h_{max(s)}||_2 <= [2 λ sqrt(s) (r-1)(r+1) / r] / [(3r-1) δ_{2s}^-(Z) - (r+1) δ_{2s}^+(Z)] when (r+1) δ_{2s}^+(Z) < (3r-1) δ_{2s}^-(Z).",
+      "replaceable_local_techniques": [
+        "Specializing directly to r = 3 instead of proving Lemma 2 for general r > 1.",
+        "Proving ||Z^T (Y - Z α_hat_λ)||_∞ <= λ directly via 1D coordinate perturbations α_hat_λ +/- t e_j as t -> 0+ rather than invoking general convex KKT/subgradient theory.",
+        "Proving |<Z h_{max(s)}, Z h_{-max(s)}>| <= θ_{s,s}(Z) sqrt(s) τ ||h_{max(s)}||_2 directly by a greedy/extreme-point argument maximizing the linear functional <Z^T Z h_{max(s)}, v> over {v : supp(v) ⊆ supp(h_{-max(s)}), ||v||_∞ <= τ, ||v||_1 <= s τ}, or proving Cai & Zhang's sparse polytope representation lemma from scratch."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Step 1 Model Reduction and RIP Transfer from Z to P_{D_hat^⊥} Z",
+      "paper_location": "Appendix E.3 (Proof of Theorem 2, First and Second parts, eqs. (24)-(29))",
+      "description": "Applies P_{D_hat^⊥} P_Z to model (3) to obtain the Step 1 linear model P_{D_hat^⊥} P_Z Y = P_{D_hat^⊥} Z α* + P_{D_hat^⊥} P_Z ε, verifies the dual noise condition 3 ||(P_{D_hat^⊥} Z)^T (P_{D_hat^⊥} P_Z ε)||_∞ = 3 ||Z^T P_{D_hat^⊥} ε||_∞ <= λ, and uses Pythagoras ||P_{D_hat^⊥} Z x||_2^2 = ||Z x||_2^2 - ||P_{D_hat} Z x||_2^2 to transfer RIP bounds: δ_{2s}^+(P_{D_hat^⊥} Z) <= δ_{2s}^+(Z) and δ_{2s}^-(P_{D_hat^⊥} Z) >= δ_{2s}^-(Z) - δ_{2s}^+(P_{D_hat} Z). Instantiates Lemma 2 at r = 3 under (12) to deduce ||h_{-max(s)}||_1 <= 2 ||h_{max(s)}||_1 and ||h_{max(s)}||_2 <= [(4/3) λ sqrt(s)] / [2 δ_{2s}^-(Z) - δ_{2s}^+(Z) - 2 δ_{2s}^+(P_{D_hat} Z)].",
+      "replaceable_local_techniques": [
+        "Using the transferred upper/lower quadratic inequalities for ||P_{D_hat^⊥} Z x||_2^2 directly without introducing separate intermediate inf/sup RIP constants δ_{2s}^±(P_{D_hat^⊥} Z)."
+      ]
+    },
+    {
+      "pillar_id": "P5",
+      "name": "Step 2 Causal-Effect Error Decomposition and Sparse Polytope Bound on ||P_{D_hat} Z h||_2",
+      "paper_location": "Appendix E.3 (Proof of Theorem 2, Third part, eq. (30) and closing derivation)",
+      "description": "Substitutes model (3) into Step 2 (β_hat_λ = D_hat^T (Y - Z α_hat_λ) / ||D_hat||_2^2) and uses D_hat^T D = ||D_hat||_2^2 to obtain |β_hat_λ - β*| <= ||P_{D_hat} Z h||_2 / ||D_hat||_2 + |D_hat^T ε| / ||D_hat||_2^2. Applies Cai & Zhang (2014) Lemma 1.1 to express h_{-max(s)} = sum_{i=1}^N λ_i v_i as a convex combination of s-sparse vectors v_i supported in supp(h_{-max(s)}) with ||v_i||_∞ <= 2 ||h_{max(s)}||_1 / s and ||v_i||_1 = ||h_{-max(s)}||_1 <= 2 ||h_{max(s)}||_1, yielding ||h_{max(s)} + v_i||_2^2 <= 5 ||h_{max(s)}||_2^2. Combines triangle inequality, the 2s-sparse RIP bound for P_{D_hat} Z, and eq. (29) to establish eq. (13).",
+      "replaceable_local_techniques": [
+        "Proving Cai & Zhang (2014) Lemma 1.1 directly from scratch instead of citing it.",
+        "Bounding ||v_i||_2^2 <= s ||v_i||_∞^2 <= 4 ||h_{max(s)}||_2^2 instead of ||v_i||_1 ||v_i||_∞ <= 4 ||h_{max(s)}||_2^2.",
+        "Using the fact that P_{D_hat} is rank-1 (so ||P_{D_hat} Z h||_2 = |u^T h| with u = Z^T D_hat / ||D_hat||_2 and δ_{2s}^+(P_{D_hat} Z) = ||u_{max(2s)}||_2^2) to prove |u^T h| <= sqrt(5) ||u_{max(2s)}||_2 ||h_{max(s)}||_2 directly via greedy water-filling and Cauchy-Schwarz without the general polytope representation."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "Cai, T. T., and Zhang, A. (2013), Lemma 5.1 ('Compressed Sensing and Affine Rank Minimization Under Restricted Isometry,' IEEE Transactions on Signal Processing, 61, 3279-3290)",
+      "role_in_proof": "Explicitly cited in Appendix E.3 (Proof of Lemma 2) to bound the cross term |<Z h_{max(s)}, Z h_{-max(s)}>| <= θ_{s,s}(Z) ||h_{max(s)}||_2 sqrt(s) max(||h_{-max(s)}||_∞, ||h_{-max(s)}||_1 / s).",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Cai, T. T., and Zhang, A. (2014), Lemma 1.1 ('Sparse Representation of a Polytope and Recovery of Sparse Signals and Low-rank Matrices,' IEEE Transactions on Information Theory, 60, 122-132)",
+      "role_in_proof": "Explicitly cited in Appendix E.3 (Proof of Theorem 2) to represent h_{-max(s)} as a convex combination sum_{i=1}^N λ_i v_i of s-sparse vectors v_i with supp(v_i) ⊆ supp(h_{-max(s)}), ||v_i||_∞ <= max(||h_{-max(s)}||_∞, ||h_{-max(s)}||_1 / s), and ||v_i||_1 = ||h_{-max(s)}||_1.",
+      "depth": "deep_external_literature"
+    },
+    {
+      "citation": "Karush-Kuhn-Tucker (KKT) first-order optimality conditions for convex l_1-penalized least squares (Lasso)",
+      "role_in_proof": "Explicitly invoked by name in Appendix E.3 (Proof of Lemma 2) to obtain ||Z^T (Y - Z α_hat_λ)||_∞ <= λ for any minimizer α_hat_λ of eq. (20).",
+      "depth": "standard_classical_tool"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "Missing explicit λ > 0 hypothesis in Lemma 2 (and only inherited implicitly from eq. (10) in Theorem 2): dividing by λ to obtain the cone inequality (21) from (23) requires λ > 0. At λ = 0 (which satisfies λ >= 3 ||Z^T P_{D_hat^⊥} ε||_∞ whenever Z^T P_{D_hat^⊥} ε = 0), both Lemma 2 and Theorem 2 fail (e.g., if ε = 0 and Z^T Z is invertible, any β in R minimizes (10) via α = α* + (Z^T Z)^{-1} Z^T D (β* - β)).",
+    "Missing explicit non-degeneracy hypothesis D_hat = P_Z D != 0 (i.e., ||D_hat||_2 > 0) in Theorem 2 and Theorem 3, despite defining P_{D_hat} and dividing by ||D_hat||_2 and ||D_hat||_2^2 in Step 2 and eq. (13).",
+    "Degeneracy at s = 0: the main text permits s = ||α*||_0 in {0, 1, ..., L}, but for s = 0 Definition 2 of δ_{2s}^+(M) and δ_{2s}^-(M) is vacuous/degenerate (the only 0-sparse vector is 0, so no finite largest δ_0^- or smallest δ_0^+ exists), and Appendix E.3 silently restricts to s in {1, ..., p} and divides by s.",
+    "Section 2.1 defines P_Z = Z (Z^T Z)^{-1} Z^T assuming Z^T Z is invertible, whereas Appendix C discusses Theorem 2 in high-dimensional Gaussian designs where n >= C s log(L/s) can have n < L (singular Z^T Z); the proof of Theorem 2 and Theorem 3 actually only requires P_Z to be the orthogonal projection onto col(Z).",
+    "Typographical slips in Appendix E.3: switches dimension symbol from L to p at the start of E.3; Lemma 2 states δ_s^+(Z), δ_s^-(Z) instead of δ_{2s}^+(Z), δ_{2s}^-(Z) and writes '=' instead of 'in' in eq. (20); Proof of Lemma 2 uses lowercase y instead of Y, reuses λ for the polytope parameter in Cai & Zhang (2013) Lemma 5.1, misattributes the middle inequality's use of (21) to the last inequality (which uses Cauchy-Schwarz), writes '=' instead of '>=' when lower-bounding ||Z h_{max(s)}||_2^2 by δ_{2s}^-(Z) ||h_{max(s)}||_2^2, and divides by ||h_{max(s)}||_2 without mentioning the trivial case ||h_{max(s)}||_2 = 0 (also dropping subscript 2); Proof of Theorem 2 drops the ∞ subscript in 3 ||Z^T P_{D_hat^⊥} ε|| <= λ, writes 3 ||(P_{D_hat^⊥} Z)^T P_Z ε||_∞ instead of 3 ||(P_{D_hat^⊥} Z)^T (P_{D_hat^⊥} P_Z ε)||_∞ (equal since P_{D_hat^⊥}^2 = P_{D_hat^⊥}), forward-references eq. (27) before defining it, and writes 2 δ_{2s}^-(P_{D_hat^⊥} Z) > δ_{2s}^-(P_{D_hat^⊥} Z) instead of 2 δ_{2s}^-(P_{D_hat^⊥} Z) > δ_{2s}^+(P_{D_hat^⊥} Z).",
+    "Imprecise uniqueness phrasing in Appendix E.5 (Proof of Theorem 3): says 'the minimizer for this Lasso problem is also the minimizer for the original method' despite non-uniqueness; what is actually proved is set equivalence between minimizers (α_hat_λ, β_hat_λ) of (10) and pairs (α_hat_λ, D_hat^T (Y - Z α_hat_λ) / ||D_hat||_2^2) where α_hat_λ minimizes the Step 1 Lasso objective.",
+    "Typos in Appendix C (p. 58, Additional Discussion about Theorem 2): reverses the implication by stating 'the RIP condition implies the MIP condition, but not vice versa' (contradicting Section 3.4 p. 20 and Corollary 2, where MIP implies RIP), and writes δ_{3s}^+(Z) instead of δ_{2s}^+(Z) in Theorem 2's RIP condition."
+  ]
+}

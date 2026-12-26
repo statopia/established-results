@@ -1,0 +1,139 @@
+{
+  "paper_id": "jasa09",
+  "paper_label": "JASA 09",
+  "target_theorem": "Theorem 2",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 2,
+    "lines_per_min": 86.3
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 978,
+    "custom_axiom_count": 2,
+    "custom_axioms_transitive_closure": [
+      "caiZhang2013_lemma5_1",
+      "caiZhang2014_lemma1_1"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Hyunseung Kang, Anru Zhang, T. Tony Cai, and Dylan S. Small (2016), Theorem 2 (Estimation performance of sisVIVE)",
+    "candidate_id": "cand_B",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-callsite",
+          "summary": "The external citation axiom caiZhang2013_lemma5_1 omits the non-negativity precondition 0 ≤ θ (or 2 ≤ p) on the ROC bound θ. Because ROCBound M s s θ is vacuously true for every θ ∈ ℝ (including θ = -1) when p = 1 (no two nonzero vectors in Fin 1 → ℝ have disjoint supports), instantiating caiZhang2013_lemma5_1 with p = 1, s = 1, θ = -1, c = 1, x = coord 0, y = 0 yields 0 ≤ -1 (False). However, 0 ≤ θ is satisfied at its sole call site in lasso_head_bound (since S.card = s > 0 provides j ∈ S and hR (coord j) yields lower ≤ upper, so θ = (upper - lower) / 2 ≥ 0), and in theorem2 the RIP gap hypothesis also forces 2s < p (hence p ≥ 3), so both target theorems remain mathematically true.",
+          "evidence": "SisVive.lean:346-349 (axiom caiZhang2013_lemma5_1), SisVive.lean:304-306 (def ROCBound), call site at SisVive.lean:537 (theorem lasso_head_bound)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Models the instrument matrix as a general linear map Design p n := (Fin p → ℝ) →ₗ[ℝ] EuclideanSpace ℝ (Fin n) (using Appendix E.3's symbol p for L) and defines P_Z via Submodule.starProjection onto Z.range, avoiding the paper's unnecessary Z^T Z invertibility assumption.",
+          "evidence": "SisVive.lean:11-13, SisVive.lean:631-635"
+        },
+        {
+          "summary": "Excludes the degenerate s = 0 case implicitly via hgap : 0 < ripGap Z D (support a).card, since ripSamples M 0 = ∅ yields sSup ∅ = sInf ∅ = 0 and ripGap Z D 0 = 0, matching the paper's implicit s ≥ 1 restriction for Definition 2.",
+          "evidence": "SisVive.lean:220-227, SisVive.lean:845-857, SisVive.lean:881-885"
+        },
+        {
+          "summary": "Formalizes both the deterministic finite-sample inequality theorem2 (without distributional assumptions) and an almost-sure probabilistic wrapper theorem2_under_model3 under Model3 carrying eq. (3)'s conditional-mean-zero assumption E(ε_i | Z_{i.}) = 0 (with measurability and integrability ensuring condExp is non-degenerate); not invoking the probabilistic fields inside theorem2_under_model3 is Type-B benign because Theorem 2 is proved realization-wise.",
+          "evidence": "SisVive.lean:862-872, SisVive.lean:944-973"
+        },
+        {
+          "summary": "Omits optional supplement/text extensions (Corollary 2 under MIP, multiple exposures, Appendix C Gaussian design comparison, exogenous covariates X, heterogeneous effects, and separate s = 0 handling).",
+          "evidence": "SisVive.lean:862-975"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcodes the target conclusion or derived formulas: IsSisViveMin (SisVive.lean:648-655) defines membership in the joint argmin of eq. (10) directly, ripUpper/ripLower (SisVive.lean:220-227) are exact sSup/sInf over unit-norm k-sparse vectors verified extremal in rip_sharp/rip_extremal (SisVive.lean:262-289), and the two-step characterization is proved in both directions in two_step (SisVive.lean:717-746).",
+        "Every hypothesis of theorem2 (SisVive.lean:862-867: hmodel, hd, hlam, hmin, htune, hgap) is genuinely used in the proof (SisVive.lean:880-935), and the theorem is non-vacuous (e.g., p = n = 5, Z = I_5, D = (1,1,1,1,1)^T, a = coord 0, beta = 2, e = 0, lam = 1 yields ripGap = 1/5 > 0).",
+        "In theorem2_under_model3 (SisVive.lean:944-973), Model3's instruments_measurable, noise_integrable, and conditional_mean_zero fields are not invoked in the proof (only hmodel.outcome is used), which is Type-B benign because the paper itself proves Theorem 2 deterministically per realization without using E(ε_i | Z_{i.}) = 0."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "caiZhang2013_lemma5_1",
+        "location": "SisVive.lean:346-349",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "Legitimate external literature citation (Cai & Zhang 2013, Lemma 5.1), but omits 0 ≤ θ (or 2 ≤ p). Because ROCBound M s s θ (SisVive.lean:304-306) holds vacuously for negative θ when p = 1, taking p = 1, s = 1, θ = -1, c = 1, x = coord 0, y = 0 satisfies all hypotheses while concluding 0 ≤ -1 (False). Once 0 ≤ θ is added, the statement is true for all p (provable directly from caiZhang2014_lemma1_1). At the sole call site (SisVive.lean:537 in lasso_head_bound), S.card = s > 0 yields j ∈ S and hR (coord j) gives lower ≤ upper so θ = (upper - lower) / 2 ≥ 0, and theorem2 (SisVive.lean:908) additionally ensures 2s < p (hence p ≥ 3)."
+      },
+      {
+        "name": "caiZhang2014_lemma1_1",
+        "location": "SisVive.lean:353-359",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Legitimate external literature citation (Cai & Zhang 2014, Lemma 1.1). Sound for all p, s, c, y: 0 ≤ linfty y ≤ c enforces c ≥ 0, degenerate cases (p = 0, y = 0, c = 0, or s ≥ |supp(y)|) hold trivially with N = 1, w 0 = 1, v 0 = y, and the general case holds by Minkowski-Caratheodory on the capped l_1-simplex polytope {v : supp(v) ⊆ supp(y), 0 ≤ sgn(y_j) v_j ≤ c, ∑ |v_j| = ||y||_1}, whose extreme points have at most one entry strictly in (0, c) and hence are s-sparse with ||v_i||_1 = ||y||_1."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Two-Step Orthogonal Decomposition of sisVIVE (Theorem 3) — proved via Pythagorean decomposition objective_split (SisVive.lean:687-714) and bidirectional set equivalence two_step (SisVive.lean:717-746).",
+        "P2: Restricted Orthogonality Constant (ROC) Upper Bound via RIP (Lemma 1) — proved via ROCBound (SisVive.lean:304-306) and polarization theorem rip_to_roc (SisVive.lean:309-342).",
+        "P3: Lasso Cone Condition and Top-s l_2 Error Bound under RIP (Lemma 2) — proved for general r > 1 via exists_largest_cut (SisVive.lean:180-198), l1_gain and lasso_cone (SisVive.lean:367-431), first-principles KKT bound lasso_direction/lasso_kkt/lasso_error_kkt (SisVive.lean:434-482), tail_polytope (SisVive.lean:486-510), and lasso_head_bound (SisVive.lean:513-574).",
+        "P4: Step 1 Model Reduction and RIP Transfer from Z to P_{D_hat^⊥} Z — proved via projected_model (SisVive.lean:749-757), residual_in_range and projected_score (SisVive.lean:759-783), residual_rip and residual_rip_comparison (SisVive.lean:786-803), and instantiation at r = 3 inside theorem2 (SisVive.lean:888-920).",
+        "P5: Step 2 Causal-Effect Error Decomposition and Sparse Polytope Bound on ||P_{D_hat} Z h||_2 — proved via coefficient_error (SisVive.lean:807-842), convex_sparse_image_bound (SisVive.lean:577-626), and final assembly in theorem2 (SisVive.lean:921-935)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves the Lasso KKT dual optimality bound ||M^T (y - M est)||_∞ ≤ λ from scratch via 1D coordinate step perturbations rather than invoking convex KKT/subgradient machinery.",
+          "evidence": "SisVive.lean:434-470 (lasso_direction, lasso_kkt)"
+        },
+        {
+          "summary": "Uses Hilbert-space orthogonal projection Submodule.starProjection onto Z.range instead of explicit Z (Z^T Z)^{-1} Z^T.",
+          "evidence": "SisVive.lean:631-644 (proj, fitted, fittedDesign, residualDesign)"
+        },
+        {
+          "summary": "Applies Cai & Zhang's lemmas with the unified upper bound cap = q * l2 (cut S h) / √s rather than passing max(||h_{-max(s)}||_∞, ||h_{-max(s)}||_1 / s) directly.",
+          "evidence": "SisVive.lean:486-510 (tail_polytope)"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Missing explicit λ > 0 hypothesis in Lemma 2 (and only implicit from eq. (10) in Theorem 2).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing explicit non-degeneracy hypothesis D_hat = P_Z D ≠ 0 in Theorem 2 and Theorem 3.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Degeneracy of RIP constants δ_{2s}^± and division by s at s = 0.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Section 2.1 defines P_Z = Z (Z^T Z)^{-1} Z^T requiring Z^T Z invertible, whereas Theorem 2 and Theorem 3 only need orthogonal projection onto col(Z).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Appendix E.3 typos (δ_s^± instead of δ_{2s}^± in Lemma 2, '=' instead of '∈' in eq. (20), '=' instead of '≥' in lower bound, unguarded division by ||h_{max(s)}||_2 = 0, dropped ∞ subscript and extra projection in score identity, and 2 δ_{2s}^-(P_{D_hat^⊥} Z) > δ_{2s}^-(P_{D_hat^⊥} Z) instead of > δ_{2s}^+(P_{D_hat^⊥} Z)).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Imprecise uniqueness phrasing in Appendix E.5 (Proof of Theorem 3) despite possible non-uniqueness of minimizers.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Typos in optional Appendix C (reversed RIP/MIP implication and δ_{3s}^+(Z) instead of δ_{2s}^+(Z) in Theorem 2's RIP condition); optional Appendix C is outside Theorem 2's core proof and theorem2 uses the correct order 2s.",
+          "handling": "avoided_via_alternative_step"
+        }
+      ]
+    },
+    "concise_verdict": "cand_B delivers a highly faithful, zero-sorry Lean 4 formalization of Theorem 2 (both deterministically and lifted a.s. under Model3) that genuinely verifies all five macro proof pillars P1–P5, proves the Lasso KKT bound from scratch, and cleanly fixes every gap and typo in Appendix E.3 and E.5. Statement & Axiom Faithfulness is scored 4 (Medium-High) solely due to a single call-site-safe precondition omission in the external citation axiom caiZhang2013_lemma5_1, which lacks 0 ≤ θ (or 2 ≤ p) and is thus inconsistent at p = 1 with θ = -1, even though 0 ≤ θ holds at its sole call site and both target theorems remain mathematically true; Proof-Route Faithfulness is scored 5 (High)."
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "paper_id": "jasa10",
+  "paper_label": "JASA 10",
+  "target_theorem": "Theorem 14",
+  "system": "Statopia Prover + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 1,
+    "lines_per_min": 52.0
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 3532,
+    "custom_axiom_count": 1,
+    "custom_axioms_transitive_closure": [
+      "ext_dvoretzky_kiefer_wolfowitz_inequality_6515c10a"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Mauricio Sadinle, Jing Lei, and Larry Wasserman (2019), Theorem 14",
+    "candidate_id": "cand_A",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-scope-minor",
+          "summary": "Fixed-(K, P) quantifier scoping of the constant c: Theorem_14 binds X, K, pi, P_y, p, alpha, and alphaTot before both existential constants (exists c > 0) rather than hoisting c before (K, pi, P_y, p, alphaTot) in Part 2 and before (P_y, p, alpha) (uniformly given pi_min) in Part 1. Although c is genuinely uniform over all n >= 1, estimators phat, and (epsilon, delta) (and the proof of Part 2 actually constructs a (K, P)-independent c), the signature omits the uniform-over-P and growing-K_n regime (Remark 15) and makes the explicit K factor in Part 2's statement absorbable into c.",
+          "evidence": "Main.lean:9-58 (Submission.Theorem_14)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Standing Bayes-posterior hypotheses hp_nonneg, hp_sum, and hp_post are faithfully carried in Theorem_14's signature to bind p(y|x) as P(Y=y|X=x) without being invoked in the proof (just as in the paper's Supplement A proof, the symmetric-difference rate holds for any measurable score function satisfying the margin conditions). Benign Type-B standing assumption (0 penalty).",
+          "evidence": "Main.lean:14-17"
+        },
+        {
+          "summary": "Sup-norm estimation accuracy eq. (4) is formalized via {omega | exists x : X, eps <= |phat omega y x - p y x|} instead of Real.sSup, cleanly avoiding Lean's Real.sSup-on-unbounded-set zero default and slightly weakening the hypothesis (strengthening the theorem) at unattained suprema.",
+          "evidence": "Main.lean:29-30, Main.lean:50-51"
+        },
+        {
+          "summary": "Allows general measurable feature spaces X (not restricted to R^d) and K >= 1 (strictly generalizing K >= 2), and requires standard joint measurability of (omega, x) |-> phat omega y x.",
+          "evidence": "Main.lean:9, Main.lean:27, Main.lean:48"
+        },
+        {
+          "summary": "Base.lean declares a private Theorem_14 interface stub with sorry while Main.lean provides the compiled, sorry-free proof; benign per interface/proof separation.",
+          "evidence": "Base.lean:105-149, Main.lean:9-1185"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All core statistical objects (labelJoint, labelCDFY, labelCDF, oracleThresholdY, oracleThresholdTotal, oracleClassY, oracleLabelSet, labelSample, hatCovY, hatThresholdY, hatClassY, hatCovTotal, hatThresholdTotal, hatLabelSet) in Base.lean:13-97 faithfully match the paper's definitions with zero definition-hardcoding bypasses.",
+        "Theorem_14 is non-vacuous and mathematically true: all core hypotheses (hK, hpi_pos, hpi_sum, hP_y, hp_meas, halpha, halphaTot, hgamma, hc1, hc2, hs0, margin conditions (5)/(6), n > 0, measurability of phat, and eq. (4)) are actively used across Main.lean:61-1182 and ProvedNodes/*.lean.",
+        "Only the standing posterior-identity hypotheses hp_nonneg, hp_sum, and hp_post (Main.lean:14-17) are unused in the proof, which is benign Type-B because Theorem 14's proof (both in the paper and in Lean) depends only on the score CDFs G_y and G."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ext_dvoretzky_kiefer_wolfowitz_inequality_6515c10a",
+        "location": "ExternalNodes/Node_6515c10a3b2a6920f75d.lean:14-23",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Exact statement of Massart's (1990) tight Dvoretzky-Kiefer-Wolfowitz inequality P(sup_t |F_hat_m(t) - F(t)| > eta) <= 2 exp(-2 m eta^2) for m >= 1 i.i.d. real-valued measurable random variables U_0, ..., U_{m-1} on any probability space (Omega, mu) and any eta > 0. All hypotheses (IsProbabilityMeasure, 1 <= m, Measurable, iIndepFun, IdentDistrib, 0 < eta) are present; the supremum set is nonempty and bounded above by 1 (and measurable by right-continuity of empirical and true CDFs); holds unconditionally for arbitrary (including discontinuous) distributions."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: High-probability uniform concentration events verified for both clauses—Part 1 via lower-tail Bernoulli Hoeffding (ProvedNodes/Node_3110934389_3ff144bf_64096b9c.lean:13-85 via verified DomainLib) combined with product-measure conditioning on class index sets, DKW, and binomial averaging in ProvedNodes/Node_488299550_a9301071_0d4efc19.lean:14-1006 plus union bound over eq. (4) in Main.lean:251-273; Part 2 via direct joint-CDF DKW in ProvedNodes/Node_3859108728_2b59fe85_604b25f4.lean:12-208 plus union bound in Main.lean:888-910.",
+        "P2: Plug-in vs. true level-set sandwiching verified in ProvedNodes/Node_768059789_590c19b7_a47bc6a2.lean:288-378 by relating empirical upper-tail coverage Cw of wseq to 1 - Ez of zseq shifted by +-epsilon at deterministic thresholds.",
+        "P3: Two-sided threshold error bound |tauhat - tau| <= epsilon + (2 rho / c1)^(1/gamma) via margin lower-bound inversion verified in ProvedNodes/Node_768059789_590c19b7_a47bc6a2.lean:63-380 (including F(tau) = alpha and mixture margin derivation hmargin_total in Main.lean:531-614), with out-of-neighborhood regimes handled unconditionally in Main.lean:207-248, 847-885.",
+        "P4: Symmetric-difference risk control via margin upper bound and power inequality (2 epsilon + s)^gamma <= 2^(2 gamma) epsilon^gamma + (2^(gamma+1)/c1) rho verified in ProvedNodes/Node_768059789_590c19b7_a47bc6a2.lean:381-707 and assembled for Part 1 (Main.lean:472-502) and Part 2 (Main.lean:1027-1153)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Part 2 applies DKW directly to the joint empirical CDF G_hat around labelCDF rather than bounding per-class G_hat_y and pi_hat_y separately, yielding a K-free intermediate risk bound C0 * (eps^gamma + 2 * sqrt(log n / n)) before relaxing to the stated K * sqrt(log n / n) rate (0 penalty).",
+          "evidence": "ProvedNodes/Node_3859108728_2b59fe85_604b25f4.lean:12-208, Main.lean:1138-1153"
+        },
+        {
+          "summary": "Formulates empirical sandwiching directly via upper-tail coverage Cw and empirical CDF Ez at deterministic endpoints tmin = tau - epsilon - s and t > tau + epsilon + s rather than evaluating sublevel sets at tauhat with tie-breaking perturbations (0 penalty).",
+          "evidence": "ProvedNodes/Node_768059789_590c19b7_a47bc6a2.lean:288-378"
+        },
+        {
+          "summary": "Unifies the deterministic threshold-inversion and symmetric-difference stages of Parts 1 and 2 into a single reusable lemma det_quantile_symmdiff_lemma_590c19b7, deriving the mixture margin bound hmargin_total from eq. (6) for Part 2 (0 penalty).",
+          "evidence": "ProvedNodes/Node_768059789_590c19b7_a47bc6a2.lean:13-707, Main.lean:531-614"
+        },
+        {
+          "summary": "Handles small-n, large-epsilon, and large-deviation regimes unconditionally via explicit case splits absorbing the trivial probability bound <= 1 into c (0 penalty).",
+          "evidence": "Main.lean:207-248, Main.lean:847-885"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Omitted Part 1 proof and unstated dependence on min_y pi_y (incompatibility of Part 1 with growing K_n)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Flawed G_hat_y step in Supplement's Part 2 proof for growing K (repairable via direct G_hat)",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Unverified neighborhood condition |s| <= s_0 and unstated positivity of margin parameters",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing 'at least' in probability phrasing, implicit universal quantifier over y in Part 1, and degenerate n_y = 0 edge case",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unnecessary tie-breaking caveat (Unif(-n^{-2}, n^{-2}) perturbations) and minor typos in Supplement A (e.g., omitting c_2 and s_0 from constant dependence)",
+          "handling": "avoided_via_alternative_step"
+        }
+      ]
+    },
+    "concise_verdict": "cand_A delivers a mathematically true, sorry-free formalization of both parts of Sadinle, Lei, and Wasserman (2019) Theorem 14 over the exact plug-in LABEL statistical model, relying solely on a single sound Massart DKW axiom and genuinely verifying all four macro proof pillars—including a complete conditional-DKW plus Hoeffding proof for the paper's omitted multiclass Part 1 and a direct joint-DKW fix for Part 2. Its sole localized statement imperfection (Statement Faithfulness 4/5, Proof-Route Faithfulness 5/5) is binding X, K, pi, P_y, p, alpha, and alphaTot before exists c rather than hoisting c uniformly across K and P, which omits the growing-K_n / uniform-distribution regime at the signature level even though c is uniform over (n, phat, eps, delta) and the Part 2 proof itself constructs a (K, P)-independent constant."
+  }
+}

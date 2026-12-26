@@ -1,0 +1,165 @@
+{
+  "paper_id": "arxiv10",
+  "paper_label": "arXiv 10",
+  "target_theorem": "Theorem 1",
+  "system": "Statopia Prover + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 3,
+    "lines_per_min": 127.1
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 10414,
+    "custom_axiom_count": 3,
+    "custom_axioms_transitive_closure": [
+      "ext_convex_ordering_of_the_hypergeometric_f9016d08",
+      "ext_finner_s_inequality_finner_1992_see_lemma_6_103826e3",
+      "ext_moment_bound_of_ahle_2022_d7613c49"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "recent10: Theorem 1 — Statistical and Computational Thresholds for Fixed-Size Gaussian Planted Clique",
+    "candidate_id": "cand_E",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-callsite",
+          "summary": "Custom external-citation axiom ext_finner_s_inequality_finner_1992_see_lemma_6_103826e3 integrates |f j|^(p j) on the RHS over the full product measure Measure.pi μ rather than the marginal measure μ_{T_j}, while omitting [∀ i, IsProbabilityMeasure (μ i)]. Without probability factor measures, the stated inequality is false (e.g., I = J = Fin 2, T_j = {j}, p_j = 1, μ_i = (1/2) * δ, f_j ≡ 1 gives 1/4 > 1/16). However, at its sole call site (ProvedNodes/Node_595241445_8698d682_6816331c.lean:1085), every factor measure is μB = Bernoulli(k/m) with IsProbabilityMeasure μB explicitly proved at line 906, so the omitted precondition is fully satisfied.",
+          "evidence": "ExternalNodes/Node_103826e30030eda123b2.lean:29-53 (ext_finner_s_inequality_finner_1992_see_lemma_6_103826e3); call site ProvedNodes/Node_595241445_8698d682_6816331c.lean:906,1085"
+        },
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-callsite",
+          "summary": "Custom external-citation axiom ext_moment_bound_of_ahle_2022_d7613c49 omits the integrability precondition (∀ t > 0, Integrable (fun ω => Real.exp (t * X ω)) P) in hmgf. Because Mathlib's Bochner integral defaults to 0 on non-integrable functions, hmgf holds trivially for heavy-tailed distributions with infinite MGF for all t > 0 (e.g., LogNormal(0, 4) with r = 2 violates the conclusion: e^4 > exp(2/e^2)). However, at its sole call site (ProvedNodes/Node_2805302891_2fe5ea77_d3e29684.lean:228), P is the Binomial(k, k/m) law on the finite type Fin (k + 1) and Integrable.of_finite holds for every real-valued function (used at line 52), so the omitted precondition is trivially satisfied.",
+          "evidence": "ExternalNodes/Node_d7613c4983579c33b2c2.lean:18-31 (ext_moment_bound_of_ahle_2022_d7613c49); call site ProvedNodes/Node_2805302891_2fe5ea77_d3e29684.lean:38-54,228"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Theorem_1 states the thresholds compactly as muStat k m = min (sqrt (1 / k m)) (m / (k m)^2) and muComp k m = min 1 (m / (k m)^2) uniformly over all positive-polynomial-order sequences k with k m ≤ m eventually, which strictly implies all piecewise regimes C1-C4 (and C5) of Theorem 1 and additionally covers critical boundary scales k ~ m^{2/3} and k ~ m^{1/2}.",
+          "evidence": "Base.lean:182-188,246-251; Main.lean:10-16"
+        },
+        {
+          "summary": "Interfaces/Result_r1_7a54ebf42d1e4060b2e74890cdb2b0ce.lean:82 declares paper_f6989976e9764dd89cc226ddc5c3c69c (Proposition 2) as an interface stub, which is verified word-for-word without sorry or custom axioms in Subtask_1/Main.lean:9-782.",
+          "evidence": "Interfaces/Result_r1_7a54ebf42d1e4060b2e74890cdb2b0ce.lean:82; Subtask_1/Main.lean:9-782"
+        },
+        {
+          "summary": "Lemma 2 (unconditional impossibility of strong separation by degree-D_m polynomials) is not separately exposed in Theorem_1, matching Definition 3 and Theorem 1 of the paper which phrase the computational threshold via Conjecture 1; the underlying low-degree second-moment bound LowDegreeSecondMomentBounded k μ is proved unconditionally in ProvedNodes/Node_2618129517_3cfd61fc_61e6f9af.lean:19.",
+          "evidence": "Base.lean:217-241; Main.lean:56-59; ProvedNodes/Node_2618129517_3cfd61fc_61e6f9af.lean:19"
+        },
+        {
+          "summary": "Optional extensions from paper_spec.json (Corollary 1 random-size cliques, sharp logarithmic rates in intermediate statements, degree test Remark 3, broader combinatorial/NEF models) are omitted, which is strictly benign.",
+          "evidence": "Base.lean:246-251"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or bypass detected: Edge, cliqueVertices, cliqueEdges, nullMeasure, conditionalMeasure, mixtureMeasure, risk, StrongDetection, real-RAM PolyTimeSequence, likelihoodRatio (via Measure.rnDeriv), IsOrthogonalPolynomialProjection, LowDegreeSecondMomentBounded, and ConjectureOne are all genuinely defined from first principles (Base.lean:15-241).",
+        "All hypotheses of Theorem_1 are actively used: hk_poly (PositivePolynomialOrder k) is used to prove positivity of muStat/muComp (Main.lean:18-39) and eventual k m ≥ 2 in all four branches (Node_732217831_7bc77356_46b3b50f.lean:33-42, Node_3765126008_56cd6b27_d9381268.lean:37-50, Node_938162702_e72b78d3_fde76215.lean:295-303, Node_2618129517_3cfd61fc_61e6f9af.lean:148-156); hk_le (∀ᶠ m, k m ≤ m) is used in clique cardinality, hypergeometric overlap, and Hermite projection steps.",
+        "ConjectureOne is never exploited vacuously: Main.lean:56-59 applies ConjectureOne solely to the unconditionally verified LowDegreeSecondMomentBounded k μ produced by low_degree_ahle_bound_3cfd61fc."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ext_convex_ordering_of_the_hypergeometric_f9016d08",
+        "location": "ExternalNodes/Node_f9016d0889b0c03e9436.lean:14",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Faithfully formalizes Hoeffding (1963) Theorem 4 comparing Hypergeometric(N, M, r) and Binomial(r, M/N) in convex order for any globally convex φ : ℝ → ℝ under 1 ≤ N, M ≤ N, r ≤ N. Both sums are finite, denominators Nat.choose N r ≥ 1 and N ≥ 1 are positive, and all boundary cases (M = 0, M = N, r = 0, r = N) hold. Invoked soundly at ProvedNodes/Node_595241445_8698d682_6816331c.lean:660 and ProvedNodes/Node_3029629315_cef11da1_67a37ebf.lean:33."
+      },
+      {
+        "name": "ext_finner_s_inequality_finner_1992_see_lemma_6_103826e3",
+        "location": "ExternalNodes/Node_103826e30030eda123b2.lean:29",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "Formalizes Finner (1992) Theorem 2.1 (Appendix A Lemma 6), but integrates over the full product measure Measure.pi μ on the RHS instead of the marginal μ_{T_j} without requiring [∀ i, IsProbabilityMeasure (μ i)]. This makes the unguarded statement false for non-probability finite measures (e.g., total mass 1/2 per factor with f_j ≡ 1), yet true once factor measures are probability measures. At its sole call site (ProvedNodes/Node_595241445_8698d682_6816331c.lean:1085), every factor is μB = Bernoulli(k/m) with IsProbabilityMeasure μB explicitly proved at line 906."
+      },
+      {
+        "name": "ext_moment_bound_of_ahle_2022_d7613c49",
+        "location": "ExternalNodes/Node_d7613c4983579c33b2c2.lean:18",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "Formalizes Ahle (2022) Corollary 1 (Appendix A Lemma 5) for sub-Poissonian nonnegative random variables and r > 0. The three inequalities are mathematically valid for all r > 0 once exp(t * X) is integrable for t > 0, but hmgf omits Integrable (fun ω => Real.exp (t * X ω)) P, permitting Bochner-integral 0-default counterexamples such as LogNormal(0, 4) at r = 2. At its sole call site (ProvedNodes/Node_2805302891_2fe5ea77_d3e29684.lean:228), Ω = Fin (k + 1) is finite with Binomial probability measure P, so Integrable.of_finite holds trivially for all t."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Full and low-degree likelihood-ratio second moment reductions genuinely proved from scratch — Lemma 1 via Cauchy-Schwarz L2 risk bound in ProvedNodes/Node_4203768402_988f2f43_8f63a8d8.lean:19-338; Proposition 1 full Gaussian overlap identity via Radon-Nikodym derivatives and MGFs in ProvedNodes/Node_3305535903_4c48f2f9_ad6f6779.lean:13, Node_2103747221_41ff78d5_3fa6df85.lean:14, Node_791034694_146f2b35_f0d14e85.lean:14; Proposition 1 low-degree Hermite projection norm identity via orthogonal projection existence, Hermite expansion, Stein's identity, and multinomial counting in ProvedNodes/Node_4129945489_01d5b028_c6506b2c.lean:14, Node_854192481_6e006167_1a949eff.lean:14, Node_4066291229_ffa5d3d5_9fbd30ae.lean:16; exact Hypergeometric(m, k, k) overlap distribution in ProvedNodes/Node_4190273297_4b44147c_33bd9d9b.lean:13 and Node_595241445_8698d682_6816331c.lean:18-625; Conjecture 1 formalized in Base.lean:217-231.",
+        "P2: Finite-sample risk guarantees for outlier, average, and scan tests (Proposition 2) completely proved without axioms in Subtask_1/Main.lean:9-782 (using Gaussian Chernoff tails in Subtask_1/ProvedNodes/Node_4011798629_bb49a8e2_d5c58a87.lean:13 and Gaussian sum laws in Subtask_1/ProvedNodes/Node_2092879073_10bfd904_6aed6510.lean:13), bridged to the permutation clique prior in ProvedNodes/Node_3611078214_330b5575_a52d0e56.lean:14, assembled asymptotically in ProvedNodes/Node_732217831_7bc77356_46b3b50f.lean:14, Node_3070270189_02ecf187_25e0a8f3.lean:16, and Node_938162702_e72b78d3_fde76215.lean:15, with explicit real-RAM O(n) polynomial-time programs verified in ProvedNodes/Node_3801745194_c3fe33ea_a61e2458.lean:14.",
+        "P3: Statistical lower bound via Hoeffding hypergeometric-binomial convex ordering and Finner's inequality proved in ProvedNodes/Node_595241445_8698d682_6816331c.lean:18-1223 and ProvedNodes/Node_3765126008_56cd6b27_d9381268.lean:19-259, establishing E[L^2] ≤ exp(k^4 μ^2 / m^2) → 1 for μ ≪ muStat k.",
+        "P4: Low-degree computational lower bound via globally convex extension of C(j, 2)^d, Hoeffding convex ordering, C(B, 2)^d ≤ 2^{-d} B^{2d}, and Ahle's sub-Poissonian moment bound proved in ProvedNodes/Node_1187949033_bb5a0d22_5772f729.lean:13, Node_2805302891_2fe5ea77_d3e29684.lean:14, Node_3029629315_cef11da1_67a37ebf.lean:19, and Node_2618129517_3cfd61fc_61e6f9af.lean:19-337.",
+        "P5: Full asymptotic assembly of statistical and computational thresholds across all polynomial regimes (and critical boundaries) verified in Main.lean:10-60."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Lemma 1 replaces Bretagnolle-Huber + Jensen with the direct Cauchy-Schwarz L2 risk bound R(Δ) ≥ 1 - sqrt(E[L^2] - 1) together with E[L^2] → 1, yielding liminf R(Δ) ≥ 1.",
+          "evidence": "ProvedNodes/Node_4203768402_988f2f43_8f63a8d8.lean:101-337"
+        },
+        {
+          "summary": "Upper-bound risk schedules use δ_m = 1/m (statistical) and δ_m = 1/(m+1) (computational) and C(m, k) ≤ m^k instead of δ_m = 1/log m and log C(m, k) ≤ k log(em/k).",
+          "evidence": "ProvedNodes/Node_3070270189_02ecf187_25e0a8f3.lean:123; ProvedNodes/Node_732217831_7bc77356_46b3b50f.lean:139; ProvedNodes/Node_938162702_e72b78d3_fde76215.lean:28"
+        },
+        {
+          "summary": "In P3, the two-regime split of Lemma 3 is unified under μ ≪ min(k^{-1/2}, m/k^2) using μ^2 k ≤ 1 and exp(u) ≤ 1 + 2u on [0, 1] after Finner's inequality to obtain E[L^2] ≤ exp(k^4 μ^2 / m^2) → 1 uniformly (including at k ~ m^{2/3}).",
+          "evidence": "ProvedNodes/Node_595241445_8698d682_6816331c.lean:1141-1220; ProvedNodes/Node_3765126008_56cd6b27_d9381268.lean:72-123"
+        },
+        {
+          "summary": "In P4, Cases 1 and 2 of Lemma 4 are unified via Real.le_log_one_add_of_nonneg (log(1 + x) ≥ 2x/(x + 2)), giving d / log(1 + 2dq) ≤ d/2 + 1/(2q) and bounding the degree-D_m series by sum_{d=0}^{D_m} 2^d / d! ≤ exp(2) uniformly for μ ≪ min(1, m/k^2) (including at k ~ m^{1/2}).",
+          "evidence": "ProvedNodes/Node_2618129517_3cfd61fc_61e6f9af.lean:178-334"
+        },
+        {
+          "summary": "Proposition 1 (both full and low-degree Gaussian overlap identities) is proved internally from scratch rather than invoked as an external citation, while Lemma 2 (strong separation by degree-D polynomials) is omitted as unnecessary for Definition 3 / Theorem 1.",
+          "evidence": "ProvedNodes/Node_791034694_146f2b35_f0d14e85.lean:14; ProvedNodes/Node_854192481_6e006167_1a949eff.lean:14; Base.lean:217-241"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "G1_degree_log_n_vs_log_m_and_missing_floor",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G2_implicit_definition_and_range_of_k",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G3_critical_boundary_regimes_omitted",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G4_sign_convention_on_mu",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G5_unproved_foundational_statements_in_main_text",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G6_informal_polytime_model_and_conjecture_status",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "G7_small_m_and_delta_dependence_in_lemma_4",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "G8_meta_page_span_includes_corollary_1",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_E compiles zero-sorry and delivers an unusually thorough, faithful formalization of Theorem 1 (and even strengthens it across the critical boundaries k ~ m^{2/3} and k ~ m^{1/2}), proving Proposition 1 (full and Hermite low-degree overlap identities), Proposition 2 (via verified Subtask_1), Lemma 1, exact hypergeometric overlap, and an explicit real-RAM polynomial-time model from scratch while preserving all five macro proof pillars (Proof-Route 5/5). Statement & Axiom Faithfulness is rated 4/5 (Medium-High) solely because two of its three genuine external-citation axioms omit technical Lean preconditions—[∀ i, IsProbabilityMeasure (μ i)] in Finner's inequality and exponential integrability in Ahle's moment bound—though both missing preconditions are explicitly satisfied and already available at their sole call sites."
+  }
+}

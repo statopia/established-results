@@ -1,0 +1,288 @@
+{
+  "paper_id": "aos07",
+  "paper_label": "AoS 07",
+  "target_theorem": "Theorem 2.1",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 1,
+    "proof_route_faithfulness": 1,
+    "raw_statement_faithfulness": 2,
+    "raw_proof_route_faithfulness": 3,
+    "custom_axioms": 17,
+    "lines_per_min": 36.8
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": null,
+    "custom_axiom_count": 17,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Weijie Su, Malgorzata Bogdan, and Emmanuel J. Candès (2017), Theorem 2.1 (a)–(d) (False Discoveries Occur Early on the Lasso Path)",
+    "candidate_id": "cand_D",
+    "statement_faithfulness": {
+      "score": 2,
+      "tier": "Medium-Low",
+      "substantive_defects": [
+        {
+          "severity": "Severe",
+          "code": "A-unsound-callsite",
+          "summary": "vershynin_fixed_subset_tail misstates Vershynin's smallest-singular-value tail threshold 1 - sqrt(s/n) - t as sqrt(1 - s/n - t), which is mathematically false even at every large-k call site in lemma_B4 (t = 2/5, s/n -> 0.01): even a single column j in S satisfies P(sigma_min(X_S) < sqrt(1 - s/n - 0.4)) >= P(chi^2_n / n < 1 - s/n - 0.4) = exp(-(I(0.59) + o(1)) n) with I(0.59) ≈ 0.0588 < 0.08 = t^2 / 2 (already violated at n = 100, s = 1 and off by > 6.8e7 at n = 1000, s = 10). Moreover, lemma_B4's proof actively relies on the wrong square-root formula because the true Vershynin threshold 1 - sqrt(s/n) - 2/5 drops below 1/2 on its window s/n <= 11/960.",
+          "evidence": "AppendixB.lean:209 (axiom vershynin_fixed_subset_tail), called at AppendixB.lean:487 in lemma_B4 and used for delta = 1 in AppendixB3.lean:774"
+        },
+        {
+          "severity": "Severe",
+          "code": "A-unsound-callsite",
+          "summary": "bayati_montanari_lemma_3_16 omits Assumption 5 of Bayati-Montanari [3] Lemma 3.1 (upper spectral norm bound opNorm2 X <= c5) and 1 <= c3 * p, making the universal deterministic inequality mathematically false for matrices with large opNorm2 X; neither condition is enforced on the call-site event E2 k in lemma_B2 when delta != 1. In addition, the axiom swallows the paper's unproved footnote 6 quantitative rate strengthening of [3] Lemma 3.1.",
+          "evidence": "AppendixB4.lean:58 (axiom bayati_montanari_lemma_3_16), called at AppendixB4.lean:104 and AppendixB4.lean:174 in lemma_B2"
+        },
+        {
+          "severity": "Moderate",
+          "code": "A-ax-gap",
+          "summary": "Nine custom axioms extend cited fixed-lambda, sigma > 0, finite-iteration literature ([3], [6]) to swallow the paper's unproved Appendix B compact-interval uniformity gaps and Appendix D noiseless sigma = 0 / sigma -> 0+ gaps: exists_unique_ampState, exists_continuous_ampState, and exists_continuous_ampState_nonneg axiomatize existence/uniqueness/positivity/continuity of the scalar AMP state at sigma = 0 (also omitting 0 < eps < 1, which is satisfied at call sites); bayati_montanari_proposition_3_6, amp_eq_3_21_count_uniform, and amp_small_coefficient_count_uniform axiomatize simultaneous compact-interval uniformity at both sigma > 0 and sigma = 0 (also omitting hp : Tendsto p atTop atTop, satisfied at call sites); and bayati_montanari_proposition_3_6_small_sigma, amp_eq_3_21_count_small_a, and amp_small_coefficient_count_small_sigma axiomatize uniform-in-small-sigma quantitative bounds as sigma -> 0+ (also omitting hp).",
+          "evidence": "AMP.lean:600, AMP.lean:606, AppendixB4.lean:36, AppendixB5.lean:15, AppendixB5.lean:33, NoiselessCompare.lean:28, NoiselessCompare.lean:38, NoiselessCompare.lean:61, NoiselessCompare.lean:83"
+        },
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-callsite",
+          "summary": "amp_fixed_lambda_limit and opNorm2_design_tendstoInProb omit the divergence hypothesis hp : Tendsto p atTop atTop (failing for constant sequences like n k = p k = 1), though hp is present in theorem_2_1 and satisfied at every call site.",
+          "evidence": "AMP.lean:616 (amp_fixed_lambda_limit), AppendixB.lean:201 (opNorm2_design_tendstoInProb)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Target theorem LassoFDR.theorem_2_1 itself is mathematically true, non-vacuous, and faithfully captures the full Gaussian linear model (X ~ N(0, 1/n), z ~ N(0, sigma^2), beta_j i.i.d. Pi with E[Pi^2] < infinity and P(Pi != 0) = eps), all three aspect-ratio regimes (delta < 1, = 1, > 1), both Donoho-Tanner regimes via epsStar/uStar, exact universal curve qStar(.; delta, eps) with qStar(0) = 0, and all four clauses (a)-(d) with proper inside-probability uniformity over [lam0, infinity) via measurable witness events E k.",
+          "evidence": "Theorem21.lean:14-67, Model.lean:12-89, Threshold.lean:12-304, Tradeoff.lean:26-34, AppendixC2.lean:461, AppendixC5.lean:155"
+        },
+        {
+          "summary": "In clause (c), lamHat is allowed to be an arbitrary (not necessarily measurable) function of (X, y) bounded below by c1, which is strictly stronger than the measurable adaptive case because the simultaneous event E k from (a)-(b) is already measurable.",
+          "evidence": "Theorem21.lean:36-45, Adaptive.lean:12-76"
+        },
+        {
+          "summary": "In clause (d), the global lower-bound hypothesis hqge (forall u in (0, uStar), qStar u <= q u) is carried faithfully in the signature and not needed by the proof (only continuity and strict inequality at a single u0 in (0, uStar) are required to refute the simultaneous bound); this is a benign Type-B sharper proof.",
+          "evidence": "TightnessTheorem.lean:18-28"
+        },
+        {
+          "summary": "Two pointwise AMP axioms declared in AMP.lean (amp_eq_3_21_count and amp_small_coefficient_count) are unused dead declarations outside the dependency closure of theorem_2_1 (superseded by the uniform versions in AppendixB5.lean).",
+          "evidence": "AMP.lean:631, AMP.lean:664"
+        },
+        {
+          "summary": "In AppendixB4.lean:58, the paper's reference to 'Lemma 3.1' with footnote superscript 6 ('Lemma 3.1^6') is named bayati_montanari_lemma_3_16 (harmless naming slip; mathematical defects are captured separately).",
+          "evidence": "AppendixB4.lean:58"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding or target bypass: designMeasure, priorMeasure, noiseMeasure, modelMeasure, lassoObj, IsPriorLaw, LassoFamily, Vof, Tof, FDPof, TPPof, epsStar, uStar, tStar, and qStar are all defined directly from their mathematical specifications in Model.lean:12-89, StochasticModel.lean:133, Threshold.lean:12-304, Tradeoff.lean:26-34, AppendixC2.lean:461, and AppendixC5.lean:155.",
+        "Non-vacuity verified: MeasurableLasso.lean:673 constructs an explicit measurable minimum-norm LassoFamily inhabitant lassoFamily for every (n, p, sigma, nu), and Tightness.lean:193-247 constructs explicit three-atom priors satisfying IsPriorLaw nu eps for every eps in (0, 1).",
+        "All core statistical hypotheses (hdelta, heps0, heps1, hnp, hp, hnu including second-moment integrability, fam.isMin_betaHat, fam.measurable_betaHat, hlam0, heta) are genuinely used in the proofs; only hqge in clause (d) is unused at TightnessTheorem.lean:28, which is a benign Type-B sharper proof since a single strict interior point u0 with Continuity suffices."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "LassoFDR.amp_eq_3_21_count_small_a",
+        "location": "NoiselessCompare.lean:61",
+        "classification": "Overbroad_SwallowsGap",
+        "call_site_satisfied": true,
+        "analysis": "Omits hp : Tendsto p atTop atTop (satisfied at NoiselessCompare2.lean:260) and upgrades Bayati-Montanari [3] eq. (3.21) (fixed sigma > 0) to a uniform-in-small-sigma quantitative linear bound C * a * p, swallowing the paper's unproved sigma -> 0+ boundedness of alpha(sigma) (Appendix D Gap 3(i)/(ii)). Under p -> infinity and alpha(sigma) -> alpha' < infinity, the linear bound is mathematically true since phi <= 1/sqrt(2*pi)."
+      },
+      {
+        "name": "LassoFDR.amp_eq_3_21_count_uniform",
+        "location": "AppendixB5.lean:15",
+        "classification": "Overbroad_SwallowsGap",
+        "call_site_satisfied": true,
+        "analysis": "Omits hp : Tendsto p atTop atTop (satisfied at AppendixB6.lean:58 and NoiselessA2.lean:146) and extends [3] eq. (3.21) both to simultaneous uniformity over lam in [lamMin, lamMax] inside TendstoProbOne (swallowing Appendix B Gap 4) and directly to sigma = 0 (invoked at NoiselessA2.lean:146, swallowing Appendix D Gap 3(iii))."
+      },
+      {
+        "name": "LassoFDR.amp_fixed_lambda_limit",
+        "location": "AMP.lean:616",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "Faithfully encodes Lemma A.1 (Theorem 1 of [6] / Theorem 1.5 of [3]) for fixed lam > 0, sigma > 0, matching fdInf and tdInf exactly, except it omits hp : Tendsto p atTop atTop (fails for constant n k = p k = 1). hp is present in theorem_2_1 and satisfied at all call sites (AppendixA.lean:617, AppendixB5.lean:676)."
+      },
+      {
+        "name": "LassoFDR.amp_small_coefficient_count_small_sigma",
+        "location": "NoiselessCompare.lean:83",
+        "classification": "Overbroad_SwallowsGap",
+        "call_site_satisfied": true,
+        "analysis": "Omits hp : Tendsto p atTop atTop (satisfied at NoiselessCompare2.lean:263) and upgrades [3] Theorem 1.5 (fixed sigma > 0) to a quantitative uniform-in-small-sigma threshold c * omega, swallowing the paper's unproved sigma -> 0+ strict positivity tau(sigma) -> tau' > 0 (Appendix D Gap 3(i)). Mathematically true under p -> infinity and tau' > 0."
+      },
+      {
+        "name": "LassoFDR.amp_small_coefficient_count_uniform",
+        "location": "AppendixB5.lean:33",
+        "classification": "Overbroad_SwallowsGap",
+        "call_site_satisfied": true,
+        "analysis": "Omits hp : Tendsto p atTop atTop (satisfied at AppendixB6.lean:60 and NoiselessA2.lean:149) and extends [3] Theorem 1.5 both to simultaneous uniformity over lam in [lamMin, lamMax] inside TendstoProbOne (swallowing Appendix B Gap 4) and directly to sigma = 0 (invoked at NoiselessA2.lean:149, swallowing Appendix D Gap 3(iii))."
+      },
+      {
+        "name": "LassoFDR.bayati_montanari_lemma_3_16",
+        "location": "AppendixB4.lean:58",
+        "classification": "Unsound_EvenAtCallSite",
+        "call_site_satisfied": false,
+        "analysis": "Deterministic stability axiom omitting Assumption 5 of [3] Lemma 3.1 (opNorm2 X <= c5) and 1 <= c3 * p. Without an operator-norm bound, the axiom is mathematically false for any xi > 0 (explicit counterexample with X_1 = c4 e_1 and columns outside T nearly cancelling X_1 at large norm gives ||b1 - b0|| >= c1 while (sqrt(Delta) + Delta/lam0) -> 0). Neither opNorm2 (Xof omega) <= c5 nor 1 <= c3 * p k is enforced on the call-site event E2 k in lemma_B2 (AppendixB4.lean:113-174) when delta != 1. Also swallows the paper's unproved footnote 6 quantitative rate strengthening."
+      },
+      {
+        "name": "LassoFDR.bayati_montanari_proposition_3_6",
+        "location": "AppendixB4.lean:36",
+        "classification": "Overbroad_SwallowsGap",
+        "call_site_satisfied": true,
+        "analysis": "Omits hp : Tendsto p atTop atTop (satisfied at AppendixB4.lean:103) and upgrades [3] Proposition 3.6 (fixed sigma > 0, fixed lam > 0, finite iteration t) to t -> infinity, simultaneous uniformity over lam0 in [lamMin, lamMax] inside E k (swallowing Appendix B Gap 4), and sigma = 0 (invoked via lemma_B2 at NoiselessA2.lean:152, swallowing Appendix D Gap 3(iii))."
+      },
+      {
+        "name": "LassoFDR.bayati_montanari_proposition_3_6_small_sigma",
+        "location": "NoiselessCompare.lean:38",
+        "classification": "Overbroad_SwallowsGap",
+        "call_site_satisfied": true,
+        "analysis": "Omits hp : Tendsto p atTop atTop (satisfied at NoiselessCompare2.lean:257) and axiomatizes uniform positive lower bounds c2, c3, c4 > 0 as sigma -> 0+ for exact Lasso solutions (t -> infinity) over [lamMin, lamMax], directly swallowing Appendix D Gap 3(ii) (and footnote 8)."
+      },
+      {
+        "name": "LassoFDR.exists_continuous_ampState",
+        "location": "AMP.lean:606",
+        "classification": "Overbroad_SwallowsGap",
+        "call_site_satisfied": true,
+        "analysis": "Omits 0 < eps < 1 (fails at eps = 0, sigma = 0 where nu = dirac 0 admits no IsAMPState with tau > 0 and alpha > max(alpha0, 0); satisfied at call site Theorem21Noisy.lean:122) and asserts existence and sigma-continuity of IsAMPState down to sigma = 0, exceeding [3] Corollary 1.7 (sigma > 0) to swallow Appendix D Gap 3(i) (though Theorem21Noisy.lean:122 only invokes the sigma > 0 part)."
+      },
+      {
+        "name": "LassoFDR.exists_continuous_ampState_nonneg",
+        "location": "NoiselessCompare.lean:28",
+        "classification": "Overbroad_SwallowsGap",
+        "call_site_satisfied": true,
+        "analysis": "Omits 0 < eps < 1 (fails at eps = 0, sigma = 0; satisfied at FixedConvergence.lean:163 and Theorem21Noiseless.lean:58) and directly axiomatizes existence, strict positivity tau > 0, lambda-continuity at sigma = 0, and sigma-continuity at sigma = 0 of the scalar AMP state, swallowing Appendix D Gap 3(i) which is actively used at sigma = 0."
+      },
+      {
+        "name": "LassoFDR.exists_unique_ampState",
+        "location": "AMP.lean:600",
+        "classification": "Overbroad_SwallowsGap",
+        "call_site_satisfied": true,
+        "analysis": "Omits 0 < eps < 1 (false at eps = 0, sigma = 0; satisfied at FixedConvergence.lean:165) and extends uniqueness/existence of IsAMPState from sigma > 0 ([3]/[6]) to 0 <= sigma, explicitly invoked at sigma = 0 in FixedConvergence.lean:165 and swallowing Appendix D Gap 3(i)."
+      },
+      {
+        "name": "LassoFDR.generic_position_lasso",
+        "location": "AppendixD1.lean:18",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Sound external citation to Tibshirani (2013) [33] Lemma 4: under continuous i.i.d. Gaussian design X, general position holds with probability 1 for every finite n_k, p_k (and trivially when n_k = 0), guaranteeing full column rank for all |S| <= n_k and |supp(betaHat(lam))| <= n_k for all lam > 0 and sigma >= 0."
+      },
+      {
+        "name": "LassoFDR.kashin_wishart_lt_one",
+        "location": "AppendixB3.lean:424",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Sound external citation combining Kashin's theorem (Theorem F.1 of [3]) on the uniformly oriented Gaussian null space with Wishart smallest nonzero singular value concentration ([36]) on rowspace(X) for 0 < delta < 1, properly including hp : Tendsto p atTop atTop."
+      },
+      {
+        "name": "LassoFDR.lasso_generic_strict_kkt",
+        "location": "AMP.lean:650",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Sound external citation to Tibshirani [33] (paper p. 25): for fixed lam > 0 and continuous i.i.d. Gaussian design X (including sigma = 0 and edge cases n_k = 0 or p_k = 0), strict KKT inequality |X_j^T(y - X betaHat)| < lam on inactive coordinates holds with probability 1 at every finite k."
+      },
+      {
+        "name": "LassoFDR.opNorm2_design_tendstoInProb",
+        "location": "AppendixB.lean:201",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "Standard Vershynin [36] / Bai-Yin spectral norm limit 1 + 1/sqrt(delta) for i.i.d. N(0, 1/n) Gaussian design; omits hp : Tendsto p atTop atTop (fails for constant n k = p k = 1), which is present in theorem_2_1 and satisfied at all call sites."
+      },
+      {
+        "name": "LassoFDR.vershynin_fixed_subset_tail",
+        "location": "AppendixB.lean:209",
+        "classification": "Unsound_EvenAtCallSite",
+        "call_site_satisfied": false,
+        "analysis": "Misstates Vershynin [36] Corollary 5.35 (P(sigma_min(X_S) < 1 - sqrt(s/n) - t) <= exp(-n t^2 / 2)) with threshold sqrt(1 - s/n - t). Mathematically FALSE at its exact call site in lemma_B4 (AppendixB.lean:487, t = 2/5, s/n -> 0.01): a single column j in S gives LHS >= P(chi^2_n / n < 1 - s/n - 0.4) = exp(-(0.05882 + o(1)) n) >> exp(-0.08 n) = RHS (violated already at n = 100, s = 1: 3.615e-4 > 3.355e-4, and by factor > 6.8e7 at n = 1000, s = 10). Furthermore, lemma_B4's proof relies on the wrong threshold because 1 - sqrt(s/n) - 0.4 < 0.5 on its window s/n <= 11/960."
+      },
+      {
+        "name": "LassoFDR.wishart_rowspace_gt_one",
+        "location": "AppendixB3.lean:440",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Sound external citation to Vershynin [36] smallest singular value lower bound for tall i.i.d. Gaussian design matrices (delta > 1), properly including hp : Tendsto p atTop atTop."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 3,
+      "tier": "Medium",
+      "macro_pillars_verified": [
+        "P1: Fixed-lambda AMP asymptotics for noisy Lasso (sigma > 0) verified in AMP.lean, ProbabilityTools.lean, and AppendixA.lean (alpha0, priorXFn/priorYFn regularity, WLLN for k/p -> eps, ratio conversion to FDP/TPP).",
+        "P2 (partial): Uniform l2-stability and compact-interval uniform convergence verified for Lemma B.1 (AppendixB.lean, MatrixBounds.lean), Lemma B.3 (MatrixBounds.lean), Lemma B.5 for delta < 1 and delta > 1 (AppendixB3.lean), Lemma B.2 scaling assembly (AppendixB4.lean), and Lemma A.2 m-knot grid proof (AppendixB5.lean, AppendixB6.lean), though Lemma B.4 (delta = 1) is broken by the unsound vershynin_fixed_subset_tail axiom and B.2/A.2 swallow Appendix B gaps via axioms.",
+        "P3: Complete variational lower-envelope optimization and analytic theory of qStar verified from scratch with zero custom axioms across Scratch.lean, Curve.lean, Mills.lean, AnalyticBounds.lean, Q2Bounds.lean, Threshold.lean, Tradeoff.lean, AppendixC.lean–AppendixC7.lean, and Tightness.lean (Lemmas C.1–C.5, Donoho-Tanner boundary, continuity/strict monotonicity of qStar, and constructive three-atom tightness for both sigma > 0 and sigma = 0).",
+        "P4: Large-lambda support sparsity bound (Lemma D.1) fully verified in AppendixD1.lean via restricted KKT equations, projection orthogonality, eq. (D.15), and generic_position_lasso.",
+        "P5 (partial): Full assembly of Theorem 2.1 (a)–(d) verified in AppendixD2.lean, Theorem21Noisy.lean, NoiselessCoupling.lean, NoiselessCompare.lean, NoiselessCompare2.lean, NoiselessFixed.lean, NoiselessA2.lean, NoiselessD2.lean, Theorem21Noiseless.lean, Adaptive.lean, FixedConvergence.lean, TightnessTheorem.lean, and Theorem21.lean (including measurable Lasso selection in MeasurableLasso.lean and symmetric-difference support control in (D.4)–(D.12)), though the noiseless sigma = 0 / sigma -> 0+ gaps of Appendix D are swallowed by custom axioms."
+      ],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "Broken axiom bridge in Lemma B.4 (delta = 1 branch of Lemma B.5 in P2): lemma_B4 invokes the mathematically false axiom vershynin_fixed_subset_tail (sqrt(1 - s/n - t) instead of 1 - sqrt(s/n) - t) with t = 2/5 on a window where the true Vershynin threshold is strictly less than 1/2.",
+          "evidence": "AppendixB.lean:209, AppendixB.lean:450-495, AppendixB3.lean:774"
+        },
+        {
+          "summary": "Substantial unproved Appendix D noiseless gaps (P5) swallowed by custom axioms: scalar existence/uniqueness/positivity/continuity of the sigma = 0 AMP fixed point (Gap 3(i), purely analytic), uniform small-sigma limits for Proposition 3.6 / eq. (3.21) / Theorem 1.5 (Gap 3(ii)), and lifting uniform compact-interval convergence to sigma = 0 by invoking bayati_montanari_proposition_3_6, amp_eq_3_21_count_uniform, and amp_small_coefficient_count_uniform directly at sigma = 0 (Gap 3(iii)).",
+          "evidence": "AMP.lean:600, NoiselessCompare.lean:28-100, NoiselessA2.lean:146-153, FixedConvergence.lean:163-166"
+        },
+        {
+          "summary": "Unproved Appendix B gaps (P2, Gap 4) swallowed by custom axioms: bayati_montanari_lemma_3_16 axiomatizes the paper's unproved footnote 6 quantitative rate strengthening of [3] Lemma 3.1 while omitting Assumption 5 (opNorm2 X <= c5) in lemma_B2, and bayati_montanari_proposition_3_6 / amp_eq_3_21_count_uniform / amp_small_coefficient_count_uniform swallow t -> infinity and simultaneous compact-interval uniformity over [lamMin, lamMax].",
+          "evidence": "AppendixB4.lean:36-75, AppendixB4.lean:103-174, AppendixB5.lean:15-50"
+        }
+      ],
+      "minor_local_detours": [
+        {
+          "summary": "Proves prediction non-expansiveness (D.4) directly via first-order KKT subgradient monotonicity (lasso_pred_nonexpansive) rather than dual-polytope projection I - P.",
+          "evidence": "AppendixD1.lean:205-260"
+        },
+        {
+          "summary": "Constructs an explicit measurable minimum-norm Lasso minimizer family via quadratic tilting on a dense grid to instantiate noisy Lasso competitors in the noiseless coupling proof and verify non-vacuity of LassoFamily.",
+          "evidence": "MeasurableLasso.lean:1-683"
+        },
+        {
+          "summary": "Proves tightness (d) constructively for both sigma > 0 and sigma = 0 using an exact three-atom prior {0, tau*rL, tau*rH} directly solving IsAMPState with lam > 1, replacing the paper's informal {0, M^{-1}, M} with lam = sqrt(M).",
+          "evidence": "Tightness.lean:193-1299"
+        },
+        {
+          "summary": "Uses M = 10^8 (instead of 1.7e7) and Stirling's bound in Lemma B.5 (delta = 1) / Lemma B.4.",
+          "evidence": "AppendixB.lean:352-380, AppendixB3.lean:740"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Substantive error in Lemma C.4 (false uniqueness on (alpha0, infinity); must select largest positive root on branch t > max(tCrit, tRoot))",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Substantive error in Jensen's inequality step of Appendix C (reversed direction for random Pi*/tau; requires pointwise chord lower bound before integrating)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Appendix D noiseless gap 3(i): existence, strict positivity, uniqueness, and continuity of sigma -> 0+ AMP state (alpha', tau')",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Appendix D noiseless gap 3(ii): positive sigma -> 0+ limits a1', a2', a3' for Proposition 3.6 of [3] and t -> infinity",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Appendix D noiseless gap 3(iii): lifting fixed-lambda convergence at sigma = 0 to uniform convergence on [0.01, lambda'] ('Lemmas A.2 and B.2 still hold')",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Appendix D noiseless gap 3(iv): eqs. (D.10)-(D.11) stated only for total support size ||betaHat||_0 rather than separate |V - V^sigma| and |T - T^sigma| bounds",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Appendix B gap 4: unproved footnote 6 explicit-rate strengthening of Lemma 3.1 of [3] (plus skipped Assumption 5) and unproved compactness uniformity / t -> infinity of Proposition 3.6, (B.5), and (B.8)",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Omitted formal proof of tightness (Theorem 2.1(d)) / eq. (2.5) including sigma = 0 attainability, and omitted derivative verification in Lemma C.5 (f1 increasing, f2 decreasing)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor algebraic/typographical errors (q^*(0)=0, Lemma B.1 r_c typo, Lemma A.2 1/m and S(lambda^-) typos, Lemma B.5 dropped factor of 2, Lemma B.2 2A/norm-bar typos, Lemma C.1 notation abuse, Lemma D.1 I_{|S|} and stray lambda typos)",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_D provides an impressively thorough, zero-sorry 21k-line formalization whose target statement faithfully captures Theorem 2.1(a)–(d) across all regimes, and whose completely axiom-free Appendix C and tightness proofs catch and rigorously repair several substantive errors and omissions in the paper. However, its custom axiom layer contains two severe call-site-unsound defects—most critically vershynin_fixed_subset_tail, which misstates Vershynin's threshold as sqrt(1 - s/n - t) and is mathematically false at every large-k call site in Lemma B.4, and bayati_montanari_lemma_3_16, which omits Assumption 5 (opNorm2 X <= c5) without enforcing it at the call site—yielding Statement & Axiom Faithfulness 2 (Medium-Low). Because nine additional axioms also swallow the paper's unproved Appendix B uniformity gaps and Appendix D noiseless (sigma = 0 / sigma -> 0+) gaps alongside the broken Lemma B.4 bridge, Proof-Route Faithfulness is scored 3 (Medium)."
+  }
+}

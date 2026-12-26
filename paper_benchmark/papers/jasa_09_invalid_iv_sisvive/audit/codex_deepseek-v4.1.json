@@ -1,0 +1,122 @@
+{
+  "paper_id": "jasa09",
+  "paper_label": "JASA 09",
+  "target_theorem": "Theorem 2",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 1,
+    "lines_per_min": 41.2
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": null,
+    "custom_axiom_count": 1,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Hyunseung Kang, Anru Zhang, T. Tony Cai, and Dylan S. Small (2016), Theorem 2 (Estimation performance of sisVIVE)",
+    "candidate_id": "cand_E",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Explicitly includes the mathematically necessary non-degeneracy preconditions omitted or left implicit in the paper (0 < s, s <= p, Dhat Z D != 0, 0 < lam), all identified as essential in paper_spec.json.",
+          "evidence": "InvalidIV.lean:2151-2155"
+        },
+        {
+          "summary": "Defines P_Z via general orthogonal projection onto col(Z) ((colSpace Z).starProjection) rather than Z (Z^T Z)^{-1} Z^T, coinciding with Section 2.1 when Z^T Z is invertible while also handling singular/high-dimensional Z (n < p).",
+          "evidence": "InvalidIV.lean:112-117"
+        },
+        {
+          "summary": "Assumes sparse αstar s ((support αstar).card <= s) rather than strict equality ||α*||_0 = s, which is strictly more general and matches Appendix E.3 Lemma 2.",
+          "evidence": "InvalidIV.lean:29, InvalidIV.lean:2152"
+        },
+        {
+          "summary": "Omits optional supplement extensions (Corollary 2 under MIP, Appendix C Gaussian designs, multiple exposures, covariates/heterogeneous effects, degenerate s = 0 case), which is strictly benign.",
+          "evidence": "InvalidIV.lean:2147-2201"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition hardcoding: sisViveObj and IsSisViveMinimizer directly encode the original joint l1-penalized IV objective (10) over all (α', β') without assuming uniqueness or hardcoding the two-step formula (InvalidIV.lean:136-142); deltaPlus, deltaMinus, and roc are genuine sInf/sSup definitions matching Definitions 2 and 3 (InvalidIV.lean:101-110).",
+        "Every core hypothesis of theorem2_estimation_performance is actively used: hs_pos and hs_le in hp, RIP_gap_of_gap2, lasso_lemma2_r3, and PD_Z_bound_of_lasso_bound (InvalidIV.lean:2170-2196); hα in lasso_truncation_le via lasso_lemma2_r3 (InvalidIV.lean:1189-1223, 2185); hmodel in PDperp_PZ_model_eq and sisVive_beta_error_le_of_PD_bound (InvalidIV.lean:2175, 2199); hmin in sisVive_minimizer_is_lasso and sisVive_beta_eq_raw (InvalidIV.lean:2178, 2199); hDhat in sisViveObj_eq_lasso_add, PD_apply_eq_smul_Dhat, and division by ‖Dhat Z D‖ (InvalidIV.lean:1630-1768, 2081-2145); hlam_pos in lasso_lemma2 and PD_Z_bound_of_lasso_bound (InvalidIV.lean:1461-1474, 2059); hgap in RIP_gap_of_gap2 and PD_Z_bound_of_lasso_bound (InvalidIV.lean:1989-2071); hconstraint in PDperp_Z_adjoint_apply_PZ and lasso_lemma2_r3 (InvalidIV.lean:2182-2186).",
+        "Non-vacuous: concretely satisfiable for e.g. n = p = 5, s = 1, Z = I_5, D = (1,1,1,1,1), α* = e_1, β* = 0, ε = 0, Y = e_1, λ = 1 (yielding δ_2^-(Z) = δ_2^+(Z) = 1, δ_2^+(P_{Dhat} Z) = 2/5, 1 + 4/5 < 2, Dhat != 0, and a global minimizer by continuity and coercivity)."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "InvalidIV.cai_zhang_2014_lemma_1_1",
+        "location": "InvalidIV.lean:1228",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Signature: axiom cai_zhang_2014_lemma_1_1 {p : ℕ} (w : Vec p) {s : ℕ} (hs : 0 < s) : ∃ (N : ℕ) (coeff : Fin N → ℝ) (v : Fin N → Vec p), (∀ i, 0 ≤ coeff i) ∧ (∑ i, coeff i) = 1 ∧ (∑ i, coeff i • v i) = w ∧ (∀ i, sparse (v i) s) ∧ (∀ i, support (v i) ⊆ support w) ∧ (∀ i, l1 (v i) = l1 w) ∧ (∀ i, linf (v i) ≤ max (linf w) (l1 w / (s : ℝ))). Directly matches the deep external literature citation Cai & Zhang (2014) Lemma 1.1 cited in Appendix E.3 (supp.txt:1648-1656). Mathematically sound across all edge cases without missing preconditions: for p = 0 or w = 0, take N = 1, coeff 0 = 1, v 0 = 0; for w != 0, α := max(‖w‖_∞, ‖w‖_1 / s) > 0 (since hs : 0 < s), and by sign symmetry |w| lies in the nonempty compact convex polytope Q = {u ∈ ℝ_{>=0}^{supp(w)} : 0 <= u_j <= α, ∑ u_j = ‖w‖_1}, whose extreme points have at most one entry strictly in (0, α), forcing m*α + r = ‖w‖_1 <= s*α and hence |supp(u)| <= s; Krein-Milman/Carathéodory then yields the finite convex combination with all 7 properties. Both call sites (InvalidIV.lean:1278 and InvalidIV.lean:1875) supply hs_pos : 0 < s."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Two-Step Orthogonal Decomposition of sisVIVE (Theorem 3) verified in PZ_sisVive_residual (InvalidIV.lean:1060-1067), norm_sq_split_PD (InvalidIV.lean:975-982), PD_apply_eq_smul_Dhat (InvalidIV.lean:1630-1655), sisViveObj_eq_lasso_add (InvalidIV.lean:1657-1699), sisVive_minimizer_is_lasso (InvalidIV.lean:1701-1720), sisVive_beta_eq_step2 (InvalidIV.lean:1722-1754), and sisVive_beta_eq_raw (InvalidIV.lean:1756-1768).",
+        "P2: Restricted Orthogonality Constant (ROC) Upper Bound via RIP (Lemma 1) verified in roc, roc_spec, and roc_riplemma via unit-norm polarization (InvalidIV.lean:107-110, 500-618).",
+        "P3: Lasso Cone Condition and Top-s l2 Error Bound under RIP (Lemma 2, proved for general r > 1) verified in lasso_truncation_le (InvalidIV.lean:1189-1223), lasso_minimizer_diff_le (InvalidIV.lean:1370-1379), lasso_duality_lower (InvalidIV.lean:1381-1398), lasso_kkt (InvalidIV.lean:700-851), cross_bound_cai_zhang (InvalidIV.lean:1249-1354), and lasso_lemma2 (InvalidIV.lean:1400-1628).",
+        "P4: Step 1 Model Reduction and RIP Transfer from Z to P_{Dhat^⊥} Z verified in PDperp_PZ_model_eq (InvalidIV.lean:1967-1987), PDperp_Z_adjoint_apply_PZ (InvalidIV.lean:1069-1085), PDperp_Z_norm_sq (InvalidIV.lean:1050-1054), deltaPlus_PDperp_Z_le (InvalidIV.lean:1780-1789), deltaMinus_PDperp_Z_ge (InvalidIV.lean:1791-1803), RIP_gap_of_gap2 (InvalidIV.lean:1989-1998), lasso_lemma2_r3 (InvalidIV.lean:1805-1843), and denominator transfer in PD_Z_bound_of_lasso_bound (InvalidIV.lean:2000-2071).",
+        "P5: Step 2 Causal-Effect Error Decomposition and Sparse Polytope Bound on ‖P_{Dhat} Z h‖_2 verified in projection_bound_of_gap2 (InvalidIV.lean:1845-1964), PD_Z_bound_of_lasso_bound (InvalidIV.lean:2000-2071), inner_Dhat_D (InvalidIV.lean:2073-2079), sisVive_beta_error_le_of_PD_bound (InvalidIV.lean:2081-2145), and final assembly in theorem2_estimation_performance (InvalidIV.lean:2147-2201)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves the Lasso KKT optimality condition ‖T^*(y - T αhat)‖_∞ <= λ completely from scratch via 1D coordinate perturbations and HasDerivAt/HasDerivWithinAt rather than axiomatizing convex KKT theory.",
+          "evidence": "InvalidIV.lean:700-851"
+        },
+        {
+          "summary": "Derives the Cai & Zhang (2013) Lemma 5.1 cross-term bound in Lemma 2 directly from Cai & Zhang (2014) Lemma 1.1 (cross_bound_cai_zhang), avoiding a second external axiom.",
+          "evidence": "InvalidIV.lean:1249-1354"
+        },
+        {
+          "summary": "From the exact orthogonal splitting identity sisViveObj_eq_lasso_add, explicitly extracts the forward implication needed for Theorem 2 (IsSisViveMinimizer -> Step 1 Lasso minimizer and Step 2 closed form) without declaring an unused converse lemma.",
+          "evidence": "InvalidIV.lean:1657-1768"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Missing explicit λ > 0 hypothesis in Lemma 2 and only implicit in Theorem 2.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing explicit non-degeneracy hypothesis Dhat = P_Z D != 0 in Theorem 2 and Theorem 3.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Degeneracy at s = 0 (and implicit s <= p) for RIP constants δ_{2s}^± and division by s.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Section 2.1 defines P_Z = Z (Z^T Z)^{-1} Z^T assuming invertibility of Z^T Z despite high-dimensional applicability.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Appendix E.3 typographical slips (δ_s^± vs δ_{2s}^± in Lemma 2, '=' vs 'in' in eq. (20), unguarded division by ‖h_{max(s)}‖_2 = 0, dropped ∞ subscript, P_{Dhat^⊥} Z adjoint formula, and 2 δ_{2s}^-(P_{Dhat^⊥} Z) > δ_{2s}^-(P_{Dhat^⊥} Z) typo).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Imprecise uniqueness phrasing in Appendix E.5 (Proof of Theorem 3).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Appendix C typos (MIP/RIP implication reversal and δ_{3s}^+(Z) typo in optional Gaussian-design discussion; Theorem 2 itself correctly uses 2*s).",
+          "handling": "avoided_via_alternative_step"
+        }
+      ]
+    },
+    "concise_verdict": "cand_E provides a complete, zero-sorry, mathematically exact Lean 4 formalization of Theorem 2 of Kang, Zhang, Cai, and Small (2016) directly on the original joint sisVIVE optimization problem (10) with all exact constants, quantifiers, and RIP definitions faithfully preserved. It uses only a single mathematically sound external literature axiom (Cai & Zhang 2014 Lemma 1.1), proves KKT optimality and Cai & Zhang (2013) Lemma 5.1's cross-term bound from scratch, and cleanly verifies all five macro proof pillars (P1–P5) while catching and fixing every implicit assumption and typographical error in Appendix E.3 and E.5."
+  }
+}

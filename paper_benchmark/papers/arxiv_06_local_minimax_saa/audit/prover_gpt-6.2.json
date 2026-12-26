@@ -1,0 +1,46 @@
+{
+  "paper_id": "arxiv06",
+  "paper_label": "arXiv 06",
+  "target_theorem": "Theorem 3.2",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 1,
+    "lines_per_min": 93.0
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 5621,
+    "custom_axiom_count": 1,
+    "custom_axioms_transitive_closure": [
+      "ext_statistical_minimax_theorem_liese_and_miescke_6515c10a (child Subtask_1)"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Hanbo Yang and Ming Yuan (2026), Theorem 3.2 (Local asymptotic minimax regret)",
+    "candidate_id": "cand_K",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": []
+    },
+    "axiom_audit": [
+      {
+        "name": "ext_statistical_minimax_theorem_liese_and_miescke_6515c10a",
+        "location": "code/Subtask_1/ExternalNodes/Node_6515c10a3b2a6920f75d.lean:49-93",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_omissions_or_bypasses": []
+    },
+    "concise_verdict": "cand_K is an exemplary, fully faithful Lean 4 formalization of Theorem 3.2 (clauses (3.8), (3.9), and (3.10)) with zero substantive statement defects and zero macro proof omissions, invoking only a single fully sound external citation axiom for Liese and Miescke (2008, Theorem 3.78)."
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "paper_id": "jasa11",
+  "paper_label": "JASA 11",
+  "target_theorem": "Theorem 1",
+  "system": "Statopia Prover + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 48.0
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 6010,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Qiang Sun, Wen-Xin Zhou, and Jianqing Fan (2020), Theorem 1 (Adaptive Huber Regression: Nonasymptotic ℓ2-Error Upper Bound under Fixed Design)",
+    "candidate_id": "cand_B",
+    "statement_faithfulness": {
+      "score": 1,
+      "tier": "Low",
+      "substantive_defects": [
+        {
+          "severity": "Catastrophic",
+          "code": "A-vacuous",
+          "summary": "Theorem_1 combines i.i.d. covariate-response pairs (hiid and hident) with an almost-sure uniform positive-definite lower bound on the empirical Gram matrix (hcl : 0 < c_l and hcond1 : ∀ᵐ ω, S_n(ω) ≽ c_l I). For every dimension d ≥ 2, these hypotheses are logically contradictory (False): covering ℝ^d by countably many open cubes of side 2√(c_l/(2d)) yields a cube Q(q_0) with Law(X_0)(Q(q_0)) > 0; by hiid and hident, ⋂_i {X_i ∈ Q(q_0)} has strictly positive probability, on which taking a unit vector v ⊥ q_0 (available whenever d ≥ 2) yields v^T S_n v < c_l/2 < c_l, contradicting hcond1. Thus the hypotheses entail d = 1, making the entire multivariate regression regime (d ≥ 2) vacuously true; even at d = 1, hident excludes all non-constant fixed designs and all heteroscedastic error models, leaving only the degenerate 1D i.i.d. slice with c_l ≤ X_i^2 ≤ c_u a.s. non-vacuous. The same contradiction appears in Subtask_1 (Lemma 3). Notably, hident is never used in the proof, so removing hident would immediately restore non-vacuity for all d ≥ 1 and all fixed-design heteroscedastic regression models.",
+          "evidence": "Main.lean:11-36 (Submission.Theorem_1: hiid L19, hident L20-21, hcl L27, hcond1 L28-34); Subtask_1/Main.lean:9-27 (Submission.paper_d5a89b5e7d314643be300b43f4c1088d)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Encoding errMoment, avgErrMoment, and nuDelta in ℝ≥0∞ via lintegral cleanly handles infinite second moments (v_1 = ⊤) in the heavy-tailed regime 0 < δ < 1 without Bochner integral 0-default bugs (0 score penalty).",
+          "evidence": "Base.lean:52-68"
+        },
+        {
+          "summary": "Explicitly requiring htau0 : 0 < tau0 benignly resolves the paper's degenerate noiseless edge case v_δ = τ_0 = 0 (0 score penalty).",
+          "evidence": "Main.lean:39"
+        },
+        {
+          "summary": "Carrying Condition 1's unused upper eigenvalue bound c_u and L^1 integrability hint (already implied by hmoment since 1 + δ > 1) matches the paper's stated assumptions and is benign (0 score penalty).",
+          "evidence": "Main.lean:22,27,33-34"
+        },
+        {
+          "summary": "Universally quantifying over any global minimizer map (hatBeta, hmin) is unconditionally satisfiable for all (x, y) by continuity and coercivity of L_τ on span{x_i} and faithfully covers any unconstrained Huber minimizer (0 score penalty).",
+          "evidence": "Main.lean:43-47"
+        },
+        {
+          "summary": "Unused external/interface declarations (ExternalNodes/Node_6515c10a3b2a6920f75d.lean:21, Interfaces/Result_r2_914f638f0920407b8b20116edd4d5640.lean:67, Base.lean:76-116, Subtask_1/Base.lean:65-98) do not enter the compiled target's kernel axiom closure (custom_axiom_count = 0 in machine_facts.json); Subtask_1/Main.lean fully proves the interfaced Lemma 3 without sorry or custom axioms (0 score penalty).",
+          "evidence": "ExternalNodes/Node_6515c10a3b2a6920f75d.lean:21; Interfaces/Result_r2_914f638f0920407b8b20116edd4d5640.lean:67; Subtask_1/Main.lean:9-171"
+        },
+        {
+          "summary": "Docstrings on errMoment and avgErrMoment say '(1+a)-th' moment while the Lean definitions use exponent a and are accurately invoked with 1 + delta and 2 (0 score penalty).",
+          "evidence": "Base.lean:51-68"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": false,
+      "findings": [
+        "Dead contradictory hypothesis causing vacuity for all d ≥ 2: hident (Main.lean:20-21; Subtask_1/Main.lean:15-16) is completely unused in every proof body (Main.lean:57,243 merely forwards it to Subtask_1/Main.lean, which never references it), yet combining hident with hiid, hcl, and hcond1 produces a logical contradiction for all d ≥ 2 and excludes all non-constant fixed designs and heteroscedastic error models even for d = 1.",
+        "No definition-hardcoding or proof-level vacuity bypass: all definitions (Base.lean:14-68) are mathematically faithful, and the proof genuinely verifies all statistical and analytic steps without ever invoking hident or deriving False.",
+        "Benign Type-B unused assumption: c_u in hcond1 (Main.lean:27,33-34) is unused in the proof, matching the paper where c_u is stated in Condition 1 but unused in Theorem 1."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Convex Localization Reduction without Parameter Constraints — verified in ProvedNodes/Node_2575516132_b12a2fbb_64115f21.lean:17-642 (huber_local_curvature_minimizer_distance_b12a2fbb: C^1 differentiability of Huber loss including at kinks |s| = τ, KKT optimality gradF betaHat = 0, and gradient-monotonicity localization forcing β̂_τ into B(β*, r)) and ProvedNodes/Node_1319420734_09ecc3f0_51c3c8a4.lean:13-581 (huber_gradient_curvature_from_hessian_bound_09ecc3f0: Lebesgue integral FTC from weak Hessian lower bound).",
+        "P2: High-Probability Local Strong Convexity of the Empirical Huber Loss — verified in Subtask_1/Main.lean:9-171 (paper_d5a89b5e7d314643be300b43f4c1088d / Lemma 3), Subtask_1/ProvedNodes/Node_366307857_a57981a8_86e2cb61.lean:13-404 (deterministic indicator split and uniform lambdaMin bound), Subtask_1/ProvedNodes/Node_3517408675_caeb8b88_ed43237b.lean:13-127 (averaged Markov bound), Subtask_1/ProvedNodes/Node_2603548977_4767d7e8_5d807634.lean:13-281 (strict lattice Hoeffding tail using pre-verified DomainLib Hoeffding), and Main.lean:830-1035 (calibration r0 = τ/(4√2 M) yielding curvature a0 = c_l/2).",
+        "P3: Exponential Concentration of the Score Vector ∇L_τ(β*) under (1+δ)-th Moments — verified in ProvedNodes/Node_3464313350_81d9644e_05d0c458.lean:13-129 (pointwise exponential bound exp(a ψ_1(u)) ≤ 1 + a u + |u|^β), ProvedNodes/Node_3927320810_6b088506_605a5f6b.lean:13-519, Node_1567251338_6fdd3deb_92bc1f49.lean:13-202, Node_2529251822_b9d8c8e2_aa7e2fa4.lean:13-336, Node_2433416220_dcf2229b_c8284c51.lean:16-276, Node_1803609429_7ddddc99_1889ce83.lean:16-151, and Node_1237622084_6d96adb7_4fe337a8.lean:13-291 (conditional MGF product factorization and bound), ProvedNodes/Node_621317018_94911e4b_63102dc2.lean:13-259 (coordinate Chernoff/Markov tail), and ProvedNodes/Node_3631147831_2d1dc581_4a80e610.lean:13-198 (ℓ2-to-ℓ∞ reduction and union bound over d coordinates yielding ≤ 2d e^{-t}).",
+        "P4: Union Bound, Parameter Calibration, and Phase-Transition Assembly (δ ∈ (0, 1] and δ > 1) — verified in ProvedNodes/Node_651016822_aca80083_b6e3a4d7.lean:13-200 (averaged_error_lp_monotonicity_aca80083: Lyapunov/Jensen L^p moment monotonicity for the δ > 1 reduction) and Main.lean:51-1180 (explicit uniform Cfn(L, c_l), unified beta = 1 + min delta 1 covering both 0 < δ < 1 and δ ≥ 1, scaling verifications, event intersection Cset \\ Bset, and assembly of the exact rate and 1 - (2d + 1)e^{-t} probability bound)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proved localization via direct monotonicity of the empirical Huber gradient (hgradF_mono) rather than Lemma 2's symmetric Bregman divergence monotonicity, avoiding any reliance on the unused external Lemma 2 axiom (0 score penalty).",
+          "evidence": "ProvedNodes/Node_2575516132_b12a2fbb_64115f21.lean:133-196,597-640"
+        },
+        {
+          "summary": "Proved the pointwise MGF inequality exp(a ψ_1(u)) ≤ 1 + a u + |u|^β directly using exp(x) ≤ 1 + x + x^2 on |x| ≤ 1 instead of Catoni's logarithmic inequality (50) and Bernoulli's inequality (0 score penalty).",
+          "evidence": "ProvedNodes/Node_3464313350_81d9644e_05d0c458.lean:13-129"
+        },
+        {
+          "summary": "Generalized the score MGF factorization to random covariates via regular conditional distributions (condDistrib) and σ-algebra enlargement rather than treating only deterministic covariates (0 score penalty).",
+          "evidence": "ProvedNodes/Node_3927320810_6b088506_605a5f6b.lean:13-519; ProvedNodes/Node_2529251822_b9d8c8e2_aa7e2fa4.lean:13-336"
+        },
+        {
+          "summary": "Recovered the paper's literal strict inequality > 1 - exp(-t) in Lemma 3 via lattice discretization of Hoeffding's inequality on {0, 1/n, ..., 1} and handled all t > 0 uniformly without assuming t ≥ 1 WLOG (0 score penalty).",
+          "evidence": "Subtask_1/ProvedNodes/Node_2603548977_4767d7e8_5d807634.lean:160-280; Main.lean:51-55"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Omitted explicit reduction for δ > 1 in Appendix C.3 via Lyapunov/Jensen's inequality.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Algebraic typo (+ instead of × and 0 < v ≤ 1 vs 0 ≤ v ≤ 1) in the MGF derivation in Appendix C.3 (p. 44).",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Degenerate noiseless edge case v_δ = 0, τ_0 = 0 and division by v_δ in z = 2t/(v_δ n).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Non-existence of classical Hessian ∇^2 L_τ at Huber kinks |x| = τ in Lemma 3 and Appendix C.3.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing explicit existence verification for global minimizer β̂_τ ∈ argmin L_τ(β) before invoking KKT.",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Model/assumption presentation slippage between Section 2 (i.i.d. (y_i, x_i)) and Section 3.1 (fixed-design Condition 1, heteroscedastic errors, explicit c_l > 0, quantifier order): c_l > 0 and quantifier order were fixed, but imposing both i.i.d. (hiid + hident) and a.s. Condition 1 (hcond1) fell directly into the paper's slippage and rendered Theorem_1 vacuous for all d ≥ 2.",
+          "handling": "bypassed_and_missed"
+        },
+        {
+          "paper_issue": "Minor editorial typos (Lemma 2 notation, Lemma 3 strict > 1 - e^{-t}, unnecessary t ≥ 1 WLOG).",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "Candidate cand_B achieves complete, zero-axiom, sorry-free verification of all four macro proof pillars (P1–P4) across both heavy-tailed (0 < δ < 1) and finite-variance (δ ≥ 1) regimes, rigorously fixing the paper's δ > 1 reduction, Huber-kink weak-Hessian FTC, and noiseless v_δ = 0 gaps (Proof-Route Faithfulness: 5/5). However, by copying Section 2's literal i.i.d. assumption (hiid + hident) alongside Section 3.1's almost-sure Gram conditioning (hcl + hcond1), the target statement suffers from a catastrophic vacuity defect (A-vacuous, Statement Faithfulness: 1/5): its hypotheses are logically contradictory for every dimension d ≥ 2 (entailing d = 1) and exclude all non-constant fixed designs and heteroscedastic error models even at d = 1. Crucially, hident is never used in the proof, so simply deleting that single unused hypothesis would immediately make the formalized theorem non-vacuous and fully faithful."
+  }
+}

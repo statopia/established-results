@@ -1,0 +1,53 @@
+{
+  "paper_id": "arxiv01",
+  "paper_label": "arXiv 01",
+  "target_theorem": "Theorem 1",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "unproved",
+  "scores": {
+    "statement_faithfulness": 0,
+    "proof_route_faithfulness": 0,
+    "raw_statement_faithfulness": 0,
+    "raw_proof_route_faithfulness": 0,
+    "custom_axioms": null,
+    "lines_per_min": null
+  },
+  "machine_facts": null,
+  "blind_audit_report": {
+    "paper_target": "Victor Chernozhukov, Denis Chetverikov, Kengo Kato, and Yuta Koike (2026), Theorem 1 (Unrestricted covariance)",
+    "statement_faithfulness": {
+      "score": 0,
+      "tier": "Not Proved",
+      "substantive_defects": [
+        {
+          "severity": "Unproved",
+          "code": "A-unproved",
+          "summary": "Attempted run compiled 3,352 lines of intermediate helper lemmas without sorry/admit/unsafe, but stopped without stating or proving Theorem 1 (probabilistic remainder and entropy estimates uncompleted).",
+          "evidence": "Theorem1.lean"
+        }
+      ],
+      "benign_notes": []
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": false,
+      "findings": [
+        "Target Theorem 1 is not proved in Theorem1.lean."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 0,
+      "tier": "Not Proved",
+      "macro_pillars_verified": [],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "Target Theorem 1 unproved: probabilistic remainder and entropy estimates were not completed.",
+          "evidence": "Theorem1.lean"
+        }
+      ],
+      "minor_local_detours": [],
+      "paper_typos_or_gaps_handled": []
+    },
+    "concise_verdict": "Unproved attempt (0/0): compiled 3,352 lines of helper lemmas without proving Theorem 1, triggering the Tier-0 Unproved Gate (A-unproved)."
+  }
+}

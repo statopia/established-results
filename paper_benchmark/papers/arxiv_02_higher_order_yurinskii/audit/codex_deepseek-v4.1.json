@@ -1,0 +1,149 @@
+{
+  "paper_id": "arxiv02",
+  "paper_label": "arXiv 02",
+  "target_theorem": "Theorem 2.2",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 3,
+    "lines_per_min": 40.2
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 11617,
+    "custom_axiom_count": 3,
+    "custom_axioms_transitive_closure": [
+      "HigherOrderYurinskii.gaussian_concentration_ge",
+      "HigherOrderYurinskii.gaussian_pNorm_mean_bound",
+      "HigherOrderYurinskii.strassen_enlargement_coupling"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Matias D. Cattaneo, Ricardo P. Masini, and William G. Underwood (2026), Theorem 2.2 (Higher-order Yurinskii coupling)",
+    "candidate_id": "cand_H",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-callsite",
+          "summary": "Custom external-citation axiom `gaussian_concentration_ge` accepts `hL : 0 ≤ L` while bounding the non-strict tail `{z | ∫ F + L * u ≤ F z}`, making the axiom inconsistent at `L = 0, u > 0` (e.g., `F = 0, L = 0, u = 1` gives `1 ≤ exp(-1/2)`). The missing strict positivity `0 < L` is already guaranteed at its sole call site from `hd : 0 < d` (`pNormLipschitzConst d p > 0`).",
+          "evidence": "HigherOrderYurinskii.lean:11117-11123 (`gaussian_concentration_ge`), called at HigherOrderYurinskii.lean:11278 (`gaussian_pNorm_tail_le`)"
+        },
+        {
+          "severity": "Minor-Localized",
+          "code": "A-ax-callsite",
+          "summary": "Custom external-citation axiom `strassen_enlargement_coupling` writes non-strict `δ ≤ pNorm p (z.2 - z.1)` instead of strict `δ < pNorm p (z.2 - z.1)` in the coupling tail conclusion (inconsistent e.g. for `δ = 0, ε = 0, μ = ν = dirac 0` or `δ = 1, ε = 1/2, μ = dirac 0, ν = dirac 1`). At its sole call site, `theorem_2_2` only requires strict `3 * η < pNorm p (z.2 - z.1)` and immediately discards the equality boundary via subset monotonicity; changing `≤` to `<` restores the exact sound Strassen theorem while shortening the proof, and the unfixed instantiated conclusion even remains true at every call site due to strict Gaussian slack `E[‖Z‖_p] < ψ_{p,d}` and continuity in `η`.",
+          "evidence": "HigherOrderYurinskii.lean:11492-11499 (`strassen_enlargement_coupling`), called at HigherOrderYurinskii.lean:11597-11609 (`theorem_2_2`)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "`Assumption21` defines both sequences `X` and `Y` on a common probability space `(Ω, μ)` with separate mutual independence (`indepX`, `indepY`) rather than two separate probability spaces; joint independence is not assumed and the proof lifts `X` and `Y` to `(Ω × Ω, μ.prod μ)` via `prodFamily`, matching Assumption 2.1's phrasing and WLOG equivalent to separate spaces.",
+          "evidence": "HigherOrderYurinskii.lean:2821-2840, 3865-3933"
+        },
+        {
+          "summary": "`theorem_2_2` expresses the coupling as a joint probability measure `κ` on `Vec d × Vec d` with marginals `κ.map Prod.fst = law(S_n)` and `κ.map Prod.snd = law(T_n)` (so `(Vec d × Vec d, κ)` supports `S_n' := Prod.fst` and `T_n' := Prod.snd`) and evaluates `pNorm p (z.2 - z.1)` (equal to `pNorm p (z.1 - z.2)` by norm symmetry).",
+          "evidence": "HigherOrderYurinskii.lean:11552-11564"
+        },
+        {
+          "summary": "Docstring above `gaussian_pNorm_mean_bound` misattributes Lemma SA.4 to 'Cattaneo, Feng, and Titi (2025)' instead of 'Cattaneo, Masini, and Underwood (2025)'; comment typo only, formula matches exactly.",
+          "evidence": "HigherOrderYurinskii.lean:11108-11114"
+        },
+        {
+          "summary": "Optional supplement extensions (optimized-`t` corollary eq. (2), rate corollaries eqs. (3)-(4), Prokhorov bounds, downstream applications) are omitted; optional Lemma F.5 (`F5_moment_discrepancy_bound`) is proved but unused by `theorem_2_2`.",
+          "evidence": "HigherOrderYurinskii.lean:3037"
+        },
+        {
+          "summary": "In `gaussian_pNorm_tail_le`, `hd : 0 < d` is carried faithfully in the signature (matching Lemma F.3) though unused in the proof body because `gaussian_pNorm_mean_bound` holds even for `d = 0` and `gaussian_concentration_ge` only requested `0 ≤ L`; using `hd` directly provides `0 < L` when repairing `gaussian_concentration_ge`.",
+          "evidence": "HigherOrderYurinskii.lean:11273-11297"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All fields of `Assumption21` (`hn`, `hd`, `hgamma0`, `hgamma1`, `hm`, `prob`, `measX`, `measY`, `indepX`, `indepY`, `finiteMoments`, `matchX`, `matchY`) and all parameters of `theorem_2_2` (`kell`, `hkell`, `ht`, `hη`) are genuinely invoked in the proof chain: `hn` in `powersetCard_telescoping` (4929) and `abs_averaged_part_le`/`abs_remainder_part_le`/`abs_pair_degree_part_le` (9461-9930); `hd` in `phi_pos` (11234, 11362, 11535); `hgamma0`/`hgamma1` in `borelSmoothing_translation_bound` (3631) and `integrable_norm2_pow_mul_pNorm_rpow` (5981); `hm` in `sum_Icc_split` (10885); `indepX`/`indepY` in `iIndepFun_prodFamily` (3880) and `integral_leaveOut_mul_X_le`/`baseSum_indep_inl` (6080, 6227); `finiteMoments` in `integrable_monomial_nat_degree` (3021) and `integrable_remBound_X/Y` (7014, 7030); `matchX`/`matchY` in `pairTerm_zero_of_degree_le_m` (10600) and `integral_linearTaylor_X_eq`/`Y_eq` (7367, 7448).",
+        "No conclusion or intermediate formula is hardcoded into any definition: `stdGaussian` (19), `gaussianConv` (76), `pNorm` (127), `thickening` (166), `borelSmoothing` (302), `multHermite` (608), `moment`/`delta`/`deltaBar`/`beta`/`betaBar`/`Delta`/`Gamma`/`phi` (2770-2819), and `randomSum` (3860) all faithfully implement the paper's definitions.",
+        "The target theorem `theorem_2_2` (11552-11564) is non-vacuous (e.g., satisfied by `n = d = 1`, `X_1 = Y_1 = 0`, `μ = Measure.dirac 0`) and mathematically true with all exact universal constants, all three `ℓ_p` branches of `phi`, and full generality in `k ∈ ℕ_0`, `γ ∈ (0, 1]`, `m ∈ {0,...,k}`, `k_ℓ ∈ {0,...,m}`."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "HigherOrderYurinskii.gaussian_pNorm_mean_bound",
+        "location": "HigherOrderYurinskii.lean:11110-11114",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Signature: `{d : ℕ} (p : ℝ≥0∞) [Fact (1 ≤ p)] : (∫ z : Vec d, pNorm p z ∂(stdGaussian d)) ≤ if p = ⊤ then Real.sqrt (2 * Real.log (2 * (d : ℝ))) else Real.sqrt p.toReal * (d : ℝ) ^ (1 / p.toReal)`. Legitimate external citation (Cattaneo et al. 2025, Lemma SA.4). Mathematically true for all `d : ℕ` (including `d = 0`, where both sides are `0`) and all `p ∈ [1, ∞]`, and `pNorm p` is integrable under `stdGaussian d` (proved at line 11215)."
+      },
+      {
+        "name": "HigherOrderYurinskii.gaussian_concentration_ge",
+        "location": "HigherOrderYurinskii.lean:11117-11123",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "Signature: `{d : ℕ} (F : Vec d → ℝ) (L u : ℝ) (hL : 0 ≤ L) (hF_cont : Continuous F) (hLip : ∀ x y, |F x - F y| ≤ L * norm2 (x - y)) (hF_int : Integrable F (stdGaussian d)) (hu : 0 ≤ u) : (stdGaussian d).real {z : Vec d | (∫ w, F w ∂(stdGaussian d)) + L * u ≤ F z} ≤ Real.exp (-(u ^ 2) / 2)`. Legitimate external citation (Boucheron, Lugosi, and Massart 2013, Theorem 5.6), but fails when `L = 0, u > 0` (`F = 0, L = 0, u = 1` yields `1 ≤ exp(-1/2)`). For `0 < L` and `0 ≤ u` it is completely sound (Gaussian MGF bound + Markov at `λ = u / L` for `u > 0`, trivial at `u = 0`). At its sole call site (`gaussian_pNorm_tail_le`, line 11278), `hd : 0 < d` guarantees `0 < pNormLipschitzConst d p = L`."
+      },
+      {
+        "name": "HigherOrderYurinskii.strassen_enlargement_coupling",
+        "location": "HigherOrderYurinskii.lean:11492-11499",
+        "classification": "CallSiteSafe_PreconditionSlip",
+        "call_site_satisfied": true,
+        "analysis": "Signature: `{d : ℕ} (p : ℝ≥0∞) [Fact (1 ≤ p)] {δ ε : ℝ} (hδ : 0 ≤ δ) (hε : 0 ≤ ε) (μ ν : Measure (Vec d)) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (h : ∀ A : Set (Vec d), MeasurableSet A → μ.real A ≤ ν.real {x : Vec d | ∃ y ∈ A, pNorm p (x - y) ≤ δ} + ε) : ∃ κ : Measure (Vec d × Vec d), IsProbabilityMeasure κ ∧ κ.map Prod.fst = μ ∧ κ.map Prod.snd = ν ∧ κ.real {z : Vec d × Vec d | δ ≤ pNorm p (z.2 - z.1)} ≤ ε`. Legitimate external citation (Pollard 2002, Section 10.3, Theorem 8), but has a boundary inequality typo (`δ ≤` instead of `δ <` in the conclusion, contradicting its own docstring and failing e.g. for `δ = 0, ε = 0, μ = ν = dirac 0` or `δ = 1, ε = 1/2, μ = dirac 0, ν = dirac 1`). At its sole call site (`theorem_2_2`, lines 11597-11609), the false boundary `{pNorm p (z.2 - z.1) = δ}` is unused and immediately discarded via `{3 * η < ...} ⊆ {δ ≤ ...}`; correcting `≤` to `<` makes the axiom the exact sound Strassen theorem with zero loss to `theorem_2_2`, and even the unfixed instantiated conclusion holds at every call site of `theorem_2_2` because strict slack `E[‖Z‖_p] < ψ_{p,d}` (`2 P(‖Z‖_p ≥ φ(t)) < 2 exp(-t^2/2)`) plus continuity of the error terms in `η` allows applying true Strassen at a slightly smaller `η' < η`."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Two-Step Borel Set Smoothing and Hermite Derivative Representation — fully proved via `borelSmoothing` (302-407), `gaussianConv_bounds` (409-594), Hermite orthogonality proved from scratch (`hermiteInner_eq` 1115, `multHermite_orthonormal` 1226), dominated convergence differentiation with explicit super-exponential kernel bounds (`GaussianKernelDeriv` 1253-1649, `GaussianDerivatives` 1651-2763, `seqDeriv_gaussianConv` 2131), `borelSmoothing_translation_bound` (3631), and `abs_mdDeriv_le` (4075).",
+        "P2: Randomized Lindeberg Telescoping and Order-k Taylor Remainder Bound — fully proved via product-space lifting (`prodFamily` 3865, `iIndepFun_prodFamily` 3880), exact subset-average telescoping (`powersetCard_telescoping` 4929, `integral_combSum_telescoping` 10019), multivariate Taylor expansion (`exists_taylor_gaussianConv` 3509, `abs_taylorRem_borelSmoothing_le` 7681 with explicit `k = 0` case), independence factoring and `δ̄_α` centering (`linearPart_deriv_rearrange` 10800, `linearPart_decomp` 10355), and order-`k` remainder bound (`abs_remainder_part_le` 9588).",
+        "P3: Average Moment Discrepancy (Δ) and Swap-Coupling Homogenization (Γ_η) Bounds — fully proved via `g - 1/2` centering and Hermite orthogonality (`abs_sum_mdDeriv_le` 4172, `abs_averaged_part_le` 9461), vanishing of `1 ≤ ℓ ≤ m` (`pairTerm_zero_of_degree_le_m` 10600), transposition swap coupling (`sum_erase_powersetCard_swap` 8327, `sum_leaveOut_swap_decomp` 8435), secondary order-`k_ℓ` Taylor expansion with vanishing polynomial terms and explicit `k_ℓ = 0` case (`ShiftedTaylorCalculus` 5304-5689, `ShiftedTaylorBounds` 5691-5871, `abs_integral_weightedMdDiff_X_le`/`Y_le` 8702, 8725), `θ = α + ν` coefficient grouping with `2^{ℓ+k_ℓ}` combinatorial and factorial bounds (`convCoef_sq_sum_le` 5092), and binomial `r`-averaging (`abs_sum_leaveOut_swap_le` 8955, `abs_pair_degree_part_le` 9749, `pair_high_degree_bound` 10672, `integrationByParts_bound` 10837).",
+        "P4: Gaussian ℓ_p-Norm Tail Concentration — proved for all three `ℓ_p` regimes (`pNorm_le_norm2_of_two_le` 10930, `pNorm_le_dim_mul_norm2_of_lt_two` 11007, `abs_pNorm_sub_le_const_mul_norm2` 11160, `integrable_pNorm_stdGaussian` 11215), assembled with the paper's two external citations (`gaussian_pNorm_mean_bound`, `gaussian_concentration_ge`) in `gaussian_pNorm_tail_le` (11273) and `lemma_F3` (11299).",
+        "P5: Borel Set Approximation Assembly and Strassen Coupling Extraction — fully proved in `lemma_F4` (11343-11481) at scale `σ = η / phi p d t` and `theorem_2_2` (11552-11612) via `strassen_enlargement_coupling`."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves probabilist's Hermite orthogonality `E[H_α(Z) H_β(Z)] = α! 1{α = β}` from scratch via integration by parts and induction rather than axiomatizing Samworth & Shah (2026, Exercise 4.1).",
+          "evidence": "HigherOrderYurinskii.lean:1022-1250"
+        },
+        {
+          "summary": "Formulates randomized Lindeberg telescoping and transposition swap coupling via explicit finite subset averages over `(Finset.univ.erase i).powersetCard (r - 1)` and `Equiv.swap i j` instead of auxiliary random permutations `π` and `π_{r,i}`.",
+          "evidence": "HigherOrderYurinskii.lean:4929-5031, 8327-8701, 10019-10044"
+        },
+        {
+          "summary": "Avoids Aliprantis & Border (2006, Theorem 18.18) measurable selection completely by defining the remainders `taylorRem` and `weightedMdDiff - linearTaylorTerm` directly as measurable differences and applying deterministic Lagrange Taylor pointwise (with direct non-Taylor bounds at `k = 0` and `k_ℓ = 0`).",
+          "evidence": "HigherOrderYurinskii.lean:3509-3621, 5816-5869, 7145-7235, 7582-7760"
+        },
+        {
+          "summary": "Uses Cauchy-Schwarz (`integral_mul_sq_le_sqrt_mul_sqrt`) in place of Jensen's inequality for Hermite `L^2` bounds, and defines `gaussianEps` with closed threshold `η / σ ≤ pNorm p z` to avoid proving `P(‖σZ‖_p = η) = 0`.",
+          "evidence": "HigherOrderYurinskii.lean:413-593, 2605, 3702, 4299, 4448"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Minor expository omission for k = 0 and k_ℓ = 0 in Lemma F.2 (invoking Taylor's theorem and measurable selection without separating order 0).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor unstated measure-zero step P(‖σZ‖_p = η) = 0 in Lemma F.1 lower bound.",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Minor unstated locally uniform dominating functions for dominated convergence differentiation in Lemma F.1 and Fubini/integrability checks in Lemma F.2.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor scope/domain wording discrepancy (k ∈ ℕ vs k ∈ ℕ_0; t ≥ 0 in ϕ/Lemma F.3 vs t > 0 in Theorem 2.2/Lemma F.4).",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_H provides a complete, sorry-free, 11,617-line formalization of Cattaneo, Masini, and Underwood (2026) Theorem 2.2 in full generality (exact universal constants, all three ℓ_p branches, arbitrary k ∈ ℕ_0, γ ∈ (0, 1], m ∈ {0,...,k}, and k_ℓ ∈ {0,...,m}), genuinely proving all five macro proof pillars including Hermite orthogonality from scratch and rigorously resolving every minor paper omission. Its only substantive flaws are two call-site-safe boundary-inequality (`≤` vs `<`) signature slips in legitimate external-citation axioms (`gaussian_concentration_ge` permits `L = 0` where `0 < L` holds at the call site, and `strassen_enlargement_coupling` strengthens the tail conclusion to `δ ≤` where the call site immediately discards the equality boundary to recover strict `δ <`). Accordingly, Statement & Axiom Faithfulness is 4 (Medium-High) and Proof-Route Faithfulness is 5 (High)."
+  }
+}

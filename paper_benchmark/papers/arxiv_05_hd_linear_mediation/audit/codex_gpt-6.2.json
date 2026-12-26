@@ -1,0 +1,165 @@
+{
+  "paper_id": "arxiv05",
+  "paper_label": "arXiv 05",
+  "target_theorem": "Theorem 3.1",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 5,
+    "lines_per_min": 61.0
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 3013,
+    "custom_axiom_count": 5,
+    "custom_axioms_transitive_closure": [
+      "Mediation.elliptical_resolvent_fluctuation",
+      "Mediation.finite_system_limit",
+      "Mediation.finite_system_solution",
+      "Mediation.marchenkoPastur_resolvent",
+      "Mediation.quadratic_moment_bound"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Samriddha Lahiry, Rajarshi Mukherjee, and Pragya Sur (2026), Theorem 3.1 (Asymptotic normality of the sample-split plug-in estimator for the global mediation effect in high-dimensional linear mediation models)",
+    "candidate_id": "cand_I",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Convergence in distribution is formalized via continuous characteristic-function convergence GaussianLimit (MediationBase.lean:38-41), which is mathematically equivalent to weak convergence to N(0, 2*sigma^2) by Levy's continuity theorem; Theorem3_1_charFun (Theorem3_1.lean:67-87) additionally bridges directly to Mathlib's charFun and gaussianReal.",
+          "evidence": "MediationBase.lean:38-41; Theorem3_1.lean:49-87"
+        },
+        {
+          "summary": "partialRidge is defined directly via the residualized expression (M^T P_B^perp M + lambda I)^{-1} M^T P_B^perp Y (the second equal form in eq. (3.1)) without explicitly proving the block-matrix Schur-complement identity from E_2 (X^T X + lambda_1 I_{22})^{-1} X^T Y; the paper itself writes eq. (3.1) without proving that block inversion.",
+          "evidence": "MediationRegression.lean:141-142; MediationPaper.lean:160-172"
+        },
+        {
+          "summary": "Outcome error variance is standardized to sigma_D^2 = 1 and mediator error covariance to V = I_p per Remark 2.2, matching eq. (3.8)/(A.4); the unused independent fold-b outcome error D_b is omitted from rawLaw without affecting the joint law of the plug-in estimator.",
+          "evidence": "MediationPaper.lean:14-15,127-130"
+        },
+        {
+          "summary": "Assumption 1 standing hypotheses rowMean, rowSecond, and uniform spectral bounds (and the upper bound b_0 in Assumption 4) are faithfully carried in PaperModel without being invoked in the proof, matching the paper's own proof of Theorem 3.1 which uses Assumption 1 only via population_limit, sample_precision, and rank_event (Type-B benign).",
+          "evidence": "MediationPaper.lean:35,42-58"
+        },
+        {
+          "summary": "Positivity sigmaSquared_pos (Theorem3_1.lean:29-43) proves f_2 > 0 algebraically (f2_pos) and deduces W_4 >= 0 from pconv_nonneg on W2lim and V >= 0 from the variance nonnegativity conjunct of elliptical_resolvent_fluctuation rather than proving algebraic nonvanishing of denominators in dKernel/h1 (which are mathematically nonzero for all kappa, c > 0).",
+          "evidence": "Theorem3_1.lean:29-43; MediationKernel.lean:85-117"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "Non-vacuous model: PaperModel (MediationPaper.lean:16-64) is satisfied by concrete proportional Gaussian designs (e.g., i.i.d. N(0,1) rows for B with q/N -> c_2 in (0,1), p/(N-q) -> c_1 in (0, infty), and unit-norm beta_A, theta_M).",
+        "No definition hardcoding or bypass: gammaHat (MediationPaper.lean:160-172) constructs Ma, Mb, Ya from the LSEM with unrestricted nuisance parameters thetaB and beta_C, computes olsBeta and bias-corrected partialRidge on the full-rank event good n (Ba, Bb) (and 0 off it), and sigmaSquared (Theorem3_1.lean:14-21) matches eq. (A.4)/(3.8) symbol-for-symbol.",
+        "No dead core restrictions: all core parameters and hypotheses (Ninf, qpos, qlt, ppos, hc1, hc2, tune, htau, hb, ht, aspect, covar_aspect, population_limit, sample_precision, rank_event, beta_norm, theta_norm, overlap) actively enter the proof; only the paper's standing Assumption 1 moment/spectral conditions (rowMean, rowSecond, spectral) and tuning upper bound b_0 are uninvoked because Assumption 1's sample_precision, population_limit, and rank_event suffice for Theorem 3.1 just as in the paper (Type-B benign)."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "Mediation.marchenkoPastur_resolvent",
+        "location": "MediationLimits.lean:70-80",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Gaussian real-negative-resolvent specialization of Couillet & Liao (2022) [21] Theorem 2.4 (paper Theorem A.1) for normalized trace and uniformly norm-bounded deterministic quadratic forms of (sampleGram E + kappa I)^{-1} with p/r -> c > 0, r -> infty, p n > 0, kappa > 0. Mathematically true for all valid inputs (finitely many r n = 0 cannot affect PConv as n -> infty); higher-order G^2 and G S G limits are genuinely proved from it in Lean."
+      },
+      {
+        "name": "Mediation.quadratic_moment_bound",
+        "location": "MediationCore.lean:15-18",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Gaussian k=2 specialization of Bai & Silverstein (2010) [3] Lemma B.26 (paper Lemma D.1): asserts existence of C >= 0 independent of p and A such that (x^T A x - Tr(A))^2 is integrable under N(0, I_p) with expectation <= C Tr(A A^T). Mathematically true for all p : Nat (including p = 0) and all (even non-symmetric) matrices A with C = 2, since Var(x^T A x) = Tr(A A^T) + Tr(A^2) <= 2 Tr(A A^T). Sole classical-tool axiom in the submission."
+      },
+      {
+        "name": "Mediation.finite_system_solution",
+        "location": "MediationFluctuation.lean:22-23",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Existence and uniqueness of the positive solution g > 0 to the Gaussian identity-covariance specialization of Yin & Zhou (2023) [64] Theorem 2.2 / eq. (D.3) (equivalently eq. (G.2)) with radialLaw p equal to the law of chi_p^2 / sqrt(p^2 + 2p). Explicitly requires 0 < r, 0 < p, 0 < kappa; integrand x / (1 + c x) is bounded and measurable on [0, infty) hence Bochner-integrable, and the unique root exists for all r, p > 0, kappa > 0."
+      },
+      {
+        "name": "Mediation.finite_system_limit",
+        "location": "MediationFluctuation.lean:52-57",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Convergence of the finite-n positive solution finiteG2 (r n) (p n) kappa to a positive solution g of the limiting fixed-point equation kappa * g = (1 + c / (kappa * (1 + g)))^{-1} under r -> infty, r n > 0, p n > 0, kappa > 0, c > 0, p/r -> c (which implies p -> infty). Directly matches Yin & Zhou (2023) [64] Theorem 2.2 specialized to H_{1n} = delta_1 and H_{2n} -> delta_1; the subsequent identification (kappa*(1+g))^{-1} = f1 kappa c (eq. (D.6)) is proved in Lean."
+      },
+      {
+        "name": "Mediation.elliptical_resolvent_fluctuation",
+        "location": "MediationFluctuation.lean:82-93",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Gaussian identity-covariance unit-vector specialization of Yin & Zhou (2023) [64] Theorem 2.3 for the scaled matrix (1 + 2/p)^{-1/2} sampleGram E and finite-n centering f1n (r n) (p n) kappa, retaining both diagonal kernels h1 and h2. All preconditions (r -> infty, r n > 0, p n > 0, kappa > 0, c > 0, p/r -> c, unit vectors u, v with inner-product limit rho) are explicitly required; continuous CF convergence in GaussianLimit is equivalent to weak convergence by Levy's continuity theorem, and all denominators in h1(-kappa, c) and dKernel(-kappa, c) are strictly nonzero with variance > 0 for all kappa, c > 0."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Partial-ridge algebraic reduction, projected Wishart representation, and three-term decomposition verified via fullRank_iff_rank, projection_frame, ols_structural, partialRidge_residual, partialRidge_frame, ridge_shrinkage (MediationRegression.lean:38-196), joint-CF Gaussian rotational invariance gaussian_map_matrix / gaussian_project_vec / gaussian_ols_noise (MediationGaussian.lean:12-141), rank-event localization conditional_rank_law / raw_red_cf_bound (Mediation.lean:14-108), and exact decomposition (MediationCore.lean:143-157).",
+        "P2: Deterministic equivalents for resolvent spectral functionals verified via marchenkoPastur_resolvent for G_kappa and genuine Lean proofs of G_kappa^2 -> -deriv f1 and G_kappa S G_kappa -> f2 via resolvent_square_bounds (MediationMatrix.lean:179-192) and difference-quotient squeezing in square_sandwich / resolvent_square_limit / ridgeVar_limit (MediationLimits.lean:113-195), transferred to the projected Gram matrix via Mediation.lean.",
+        "P3: Conditional Gaussianity and variance convergence of Delta_1 verified via conditional1, V1_formula, gaussian_noise_concentration (combining deterministic ridgeVar_bound, gaussian_linear_tail, quadratic_moment_bound, and pconv_conditional_bound), lemma_B1, lemma_B2, lemma_B3, and V1lim (MediationCore.lean:38-114,159-174,199-321).",
+        "P4: Conditional Gaussianity and variance convergence of Delta_2 verified via conditional2, W2_formula, signal_norm_formula, and W2lim (MediationCore.lean:176-197,323-359).",
+        "P5: Bilinear resolvent CLT for Delta_3 verified via f1_fixed_point, finite_limit_center_eq (eq. (D.6)), g2_companion, gaussian_h2_zero (eq. (D.8)) (MediationKernel.lean:10-83), biasN_denom_pos, biasN_convergence, scaled_bilinear_bound, wishart_unit_CLT (eq. (D.2)), g2_factor (eq. (D.12)), bilinear_resolvent_CLT (MediationFluctuation.lean:38-76,223-399), and lemma_B5 (MediationCore.lean:361-391).",
+        "P6: Sequential conditional-Gaussian assembly, sqrt(2) total-sample rescaling, and variance positivity verified via pconv_normalCF_error and conditional_gaussian_add (Lemma D.6, MediationBase.lean:168-258), reduced_Theorem3_1 (MediationCore.lean:395-409), and variance_formula / sigmaSquared_pos / Theorem3_1 / Theorem3_1_charFun (Theorem3_1.lean:23-87)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Replaces Haar-O(p) eigenvector fourth-moment arguments (Lemma D.5) with Theorem A.1 (marchenkoPastur_resolvent) plus positive-linear-functional resolvent difference-quotient squeezing (resolvent_square_limit, ridgeVar_limit) — an explicitly approved alternative in paper_spec.json P2.",
+          "evidence": "MediationMatrix.lean:179-192; MediationLimits.lean:113-195"
+        },
+        {
+          "summary": "Uses deterministic spectral bounds ridgeVar_bound (0 <= G S G <= 1/(4*kappa) I) and scaled_bilinear_bound (|u^T (G(aS) - G(S)) v| <= 2(a^{-1}-1)/kappa) instead of stochastic ||S|| = O_p(1) bounds in Lemma B.1 and Lemma D.2 eq. (D.2) — explicitly approved in paper_spec.json P3 and P5.",
+          "evidence": "MediationMatrix.lean:202-221; MediationFluctuation.lean:223-253"
+        },
+        {
+          "summary": "Proves Lemma D.6 (conditional_gaussian_add) directly via conditional characteristic functions and bounded error control (pconv_normalCF_error) without introducing an auxiliary independent standard normal coupling xi — explicitly approved in paper_spec.json P6.",
+          "evidence": "MediationBase.lean:168-258"
+        },
+        {
+          "summary": "Retains finite-n scaling factors alphaN and cN in intermediate definitions V2 and V3 and passes to their limits in lemma_B3 rather than substituting alpha and c_1^{bias} already in lemma_B1.",
+          "evidence": "MediationCore.lean:231-238,249-310"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Notation collision overloading c_1 and c_{1,n} for aspect ratio vs. bias-correction factor",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unstated rescaling for sigma_D^2 != 1 between Assumption 2 and Theorem 3.1 / eq. (3.8)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unverified denominator nonvanishing and nonnegativity of variance components in Appendix A.2 for sigma^2 > 0",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Missing existence, uniqueness, and convergence proof for f_{1,n}(kappa_1) inside Appendix D (deferred to Appendix G in the paper)",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Lemma D.1 transcription slip, informal conditional application in Lemma B.1, non-circular forward reference to Lemma B.2, and omitted trace O_p(1) check in Lemma B.2",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Informal rank-event omission in eq. (B.1), silent sign drop in Lemma B.5, and implicit transfer of Assumption 1 from B_a to B_b",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing underline distinguishing companion Stieltjes transform m_bar(z) from m(z) in Lemma D.2",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_I is a mathematically faithful, zero-sorry Lean 4 formalization of Theorem 3.1 of Lahiry, Mukherjee, and Sur (2026) that preserves the full non-sparse high-dimensional LSEM, two-fold sample split, exact finite-n bias-corrected partial-ridge and OLS estimators, exact Marcenko-Pastur/resolvent limiting variance sigma^2 > 0, and all six macro proof pillars. Its five custom axioms are all mathematically sound, cleanly scoped specializations of the exact external literature cited in the paper (Couillet & Liao [21] Theorem 2.4, Yin & Zhou [64] Theorems 2.2-2.3, and one classical Gaussian quadratic-form bound from Bai & Silverstein [3] Lemma B.26), while every paper-internal reduction—including spectral projection frames, Gaussian rotational invariance, rank localization, resolvent-square functional calculus, Lemma D.2's scaling/kernel simplifications, and Lemma D.6's conditional-Gaussian assembly—is genuinely proved in Lean."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "key": "papers/sgd-nonlinear-ts",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.Base",
+        "ProverJobs.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.ExternalNodes.Node_103826e30030eda123b2",
+        "ProverJobs.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.ExternalNodes.Node_d7613c4983579c33b2c2",
+        "ProverJobs.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.PaperProofInterfaces.Result_r2_e5622bd1fd1144f0a150a1125194e6cb",
+        "ProverJobs.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.ProvedNodes",
+        "ProverJobs.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.ProvedNodes.Node_1069883983_3dcb641b_cabaf36f",
+        "ProverJobs.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.ProvedNodes.Node_1144689858_8691cd8d_2d2729f4",
+        "ProverJobs.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.ProvedNodes.Node_1690267435_9f3e896a_5b71aa6d",
+        "ProverJobs.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.ProvedNodes.Node_1979794882_b5bdc3c1_7712a2fe",
+        "ProverJobs.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.ProvedNodes.Node_3264083413_7dfc0e4d_e0728c3d",
+        "ProverJobs.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.ProvedNodes.Node_3297964944_fcc5ef77_6c211380",
+        "ProverJobs.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.ProvedNodes.Node_3439176794_a1631088_c174ec62",
+        "ProverJobs.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.ProvedNodes.Node_3541705731_46df6514_99d1b8ba",
+        "ProverJobs.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.ProvedNodes.Node_3868746442_dc17fae5_0c0bbc6b",
+        "ProverJobs.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.ProvedNodes.Node_55205750_b186fbdd_23dd77f0",
+        "ProverJobs.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.PaperProofInterfaces.Result_r2_e5622bd1fd1144f0a150a1125194e6cb",
+          "declaration": "PaperProofTasks.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.Statlib.Imported.Theorem_1",
+          "allowedAxioms": [
+            "PaperProofTasks.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.ext_rio_s_inequality_rio_2009_euclidean_martingale_d7613c49",
+            "PaperProofTasks.job_09f932fb_9a73_48f2_aae9_80079ccef8bc.ext_wu_and_shao_2004_remark_1_stationary_law_103826e3"
+          ]
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "modules": []
+  },
+  "leanVersion": "Lean (version 4.28.0-rc1, x86_64-unknown-linux-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+  "mathlibRevision": "5352afccd6866369be9de43f5b7ec47203555f44"
+}

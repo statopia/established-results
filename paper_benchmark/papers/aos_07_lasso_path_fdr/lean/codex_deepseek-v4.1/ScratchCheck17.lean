@@ -1,0 +1,11 @@
+import AMP
+open MeasureTheory
+#check integrable_add_measure
+#check Integrable.add_measure
+#check Integrable.smul_measure
+#check integrable_smul_measure
+#check integrable_dirac
+#check ContinuousENorm
+#check intermediate_value_Icc'
+#check intermediate_value_Icc
+#check intermediate_value_Ioo

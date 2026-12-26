@@ -1,0 +1,114 @@
+{
+  "paper_id": "aos09",
+  "paper_label": "AoS 09",
+  "target_theorem": "Theorem 1",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 60.0
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 338,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Fan, Xue, Zou (2014 / arXiv:1210.5992v1), Theorem 1",
+    "candidate_id": "cand_A",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Standing penalty regularity and shape fields in FoldedConcavePenalty (increasing, concave, differentiable_pos, differentiable_right_zero, a₁_pos, a₂_lt_a) are carried faithfully in the signature but not directly invoked in the algebraic proof body once slope bounds and a₂_pos are applied (Type-B benign standing assumptions, matching the paper's own proof while ensuring penaltySlope has genuine derivative semantics).",
+          "evidence": "Paper.lean:59-70, 108-140"
+        },
+        {
+          "summary": "Global differentiability hDiff : Differentiable ℝ loss is carried faithfully in theorem_1 to match Section 2, while the proof only invokes pointwise differentiability hDiff oracle (Type-B benign sharpening matching Section 5.1).",
+          "evidence": "Paper.lean:302, 316"
+        },
+        {
+          "summary": "Positivity of λ is not listed as a separate explicit hypothesis because 0 ≤ lam is derived from hInit and a₂_pos in initial_weight_bounds, slope_large_zero guards t ≥ 0, and OneStepEvent's strict norm bound together with a₁_pos implies 0 < lam.",
+          "evidence": "Paper.lean:60, 69, 77-80, 114-116"
+        },
+        {
+          "summary": "Uses the deterministic realization-wise formulation over the unconstrained Euclidean domain univ : Set (Coefficients p), matching Section 2's statement of Theorem 1 verbatim without adding a probability space or the open-convex-domain extension used only in Section 3.3.",
+          "evidence": "Paper.lean:77-80, 94-96, 300-308"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All core hypotheses of theorem_1 are genuinely invoked: hConvex (Paper.lean:194, 316), hDiff at oracle (Paper.lean:177, 198, 316), all three fields of hOracle (feasible at Paper.lean:171, 239, 248, 328; minimizes at Paper.lean:175; unique at Paper.lean:329), hSignal (Paper.lean:128), both conjuncts of hEvent (Paper.lean:115-135, 311-314), and hPenalty's a₂_pos and slope conditions (ii)-(iv) (Paper.lean:114, 130, 139-140).",
+        "No definition hardcoding or anti-bypass violation: oracleDomain and IsOracle encode problem (2) directly (Paper.lean:42-49), llaWeights computes penaltySlope penalty |initial j| directly from the penalty derivative (Paper.lean:56-57, 83-84), IsLLAStep encodes global minimization of the step-1 weighted l₁ objective (Paper.lean:87-96), and eq. (3) is proved rather than hardcoded (Paper.lean:163-177).",
+        "Non-vacuous: all hypotheses are jointly satisfiable by standard penalties (e.g., SCAD or MCP on [0, ∞)) and differentiable convex losses such as quadratic loss, with 0 sorrys and 0 custom axioms (machine_facts.json)."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Initial support separation and LLA adaptive weight reduction proved in initial_weight_bounds (Paper.lean:108-140) and llaObjective_eq_inactive (Paper.lean:143-154), establishing w_j = 0 on active truth, w_j ≥ a₁ * lam on inactive truth, and objective reduction to eq. (9).",
+        "P2: First-order convex supporting hyperplane bound at the oracle proved in partial_eq_zero_on_active (Paper.lean:163-177), loss_tangent_le (Paper.lean:190-206), and oracle_tangent_le_inactive (Paper.lean:209-221), deriving eq. (3) and eq. (10).",
+        "P3: Strict suboptimality outside the true support proved in inactiveObjective_gap_ge (Paper.lean:236-250), score_coefficient_pos (Paper.lean:252-259), and inactiveObjective_separation (Paper.lean:262-297), establishing both nonnegativity of Q₁(β) - Q₁(oracle) and strict positivity whenever β ∉ oracleDomain truth.",
+        "P4: Restriction to the true support and global uniqueness of the step-1 LLA solution proved in theorem_1 (Paper.lean:300-332), forcing any minimizer into oracleDomain truth where the inactive penalty vanishes and invoking hOracle.unique."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves oracle first-order stationarity eq. (3) directly from IsOracle and DifferentiableAt via 1D coordinate-line minimization rather than assuming eq. (3) as an extra hypothesis.",
+          "evidence": "Paper.lean:156-177"
+        },
+        {
+          "summary": "Derives the supporting-hyperplane inequality via 1D restriction along AffineMap.lineMap x β and ConvexOn.le_slope_of_hasDerivAt combined with canonical basis expansion of fderiv.",
+          "evidence": "Paper.lean:179-206"
+        },
+        {
+          "summary": "Expresses unique global minimality as ∀ next, IsLLAStep loss penalty initial next ↔ next = oracle, proving uniqueness via le_antisymm on oracleDomain truth (logically equivalent to strict inequality for all β ≠ oracle).",
+          "evidence": "Paper.lean:308-332"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Sign typo in Section 5.1 after eq. (10) writing - ∇_j ℓ_n(β̂^oracle) * sign(β_j) instead of + ∇_j ℓ_n(β̂^oracle) * sign(β_j)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Typo in Algorithm 1 Step (2.a) writing min_β instead of argmin_β",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit positivity of λ and finiteness of right-derivative P'_λ(0+) in Theorem 1 and Section 2",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Terminology in penalty condition (i) stating 'increasing' instead of non-decreasing on [0, ∞)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unstated domain convention for constrained open convex domains U ⊆ R^p used in Section 3.3 (formalization matches Section 2's unconstrained R^p statement directly; Section 3.3 is an optional extension)",
+          "handling": "bypassed_and_missed"
+        },
+        {
+          "paper_issue": "Undefined empty-set conventions for ||β⋆_A||_min (when A = ∅) and ||∇_{A^c} ℓ_n(β̂^oracle)||_max (when A^c = ∅)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Slack in assumption (A0) stating strict > (a + 1)λ where ≥ (a + 1)λ suffices (formalization retains the paper's strict inequality and applies hLarge.le for property (iv))",
+          "handling": "avoided_via_alternative_step"
+        }
+      ]
+    },
+    "concise_verdict": "cand_A provides a complete, sorry-free, custom-axiom-free formalization of Fan, Xue, and Zou (2014) Theorem 1 that faithfully captures every core object, regularity assumption, and uniformity quantifier in paper_spec.json with zero substantive defects. Its proof tracks all four macro pillars of Section 5.1 step-by-step while deriving oracle stationarity (3) from first principles and catching and fixing the paper's sign typo after eq. (10), Algorithm 1's argmin typo, right-derivative finiteness, monotonicity terminology, and empty-set norm edge cases.",
+    "_source": "pilot_v1_1_verified:8fa65bae-bea2-49c7-b251-20ad2acd0363"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "paper_id": "aos05",
+  "paper_target": "Abbe, Fan, Wang, Zhong (2020), Theorem 2.1 (Entrywise Eigenvector Analysis of Random Matrices with Low Expected Rank)",
+  "target_statement_spec": {
+    "core_statistical_model_and_objects": [
+      "Symmetric random matrix A in R^{n x n} with symmetric expectation A* = E[A] in R^{n x n} and noise matrix E = A - A*.",
+      "Ordered eigenvalues lambda_1 >= ... >= lambda_n of A (with conventions lambda_0 = +inf, lambda_{n+1} = -inf) and associated orthonormal eigenvectors {u_j}_{j=1}^n; analogously lambda*_1 >= ... >= lambda*_n (lambda*_0 = +inf, lambda*_{n+1} = -inf) and orthonormal eigenvectors {u*_j}_{j=1}^n of A*.",
+      "Target spectral block indices r, s (integers with 1 <= r <= n and 0 <= s <= n - r), defining orthonormal-column eigenspace basis matrices U = (u_{s+1}, ..., u_{s+r}) in O_{n x r} and U* = (u*_{s+1}, ..., u*_{s+r}) in O_{n x r}, together with diagonal eigenvalue matrices Lambda = diag(lambda_{s+1}, ..., lambda_{s+r}) and Lambda* = diag(lambda*_{s+1}, ..., lambda*_{s+r}) in R^{r x r} satisfying A U = U Lambda and A* U* = U* Lambda*.",
+      "Eigen-gap Delta* := min(lambda*_s - lambda*_{s+1}, lambda*_{s+r} - lambda*_{s+r+1}, min_{i in [r]} |lambda*_{s+i}|), which separates {lambda*_{s+i}}_{i=1}^r from both 0 and all other eigenvalues of A*, and spectral condition-like ratio kappa := max_{i in [r]} |lambda*_{s+i}| / Delta* = ||Lambda*||_2 / Delta* >= 1.",
+      "Overlap matrix H := U^T U* in R^{r x r} and its explicit orthogonal matrix sign function sgn(H) := U_bar V_bar^T in O_{r x r}, where H = U_bar Sigma_bar V_bar^T is a singular value decomposition of H with U_bar, V_bar in O_{r x r} and diagonal Sigma_bar >= 0.",
+      "Matrix norms: spectral norm ||M||_2 = max_{||x||_2=1} ||M x||_2, Frobenius norm ||M||_F, and 2->inf norm ||M||_{2->inf} = max_{||x||_2=1} ||M x||_inf = max_{i in [n]} ||M_{i.}||_2.",
+      "Concentration parameters gamma >= 0, delta_0 in (0, 1), delta_1 in (0, 1), and row-concentration profile function phi : [0, +inf) -> [0, +inf)."
+    ],
+    "essential_assumptions_and_restrictions": [
+      "Finite-dimensional symmetric matrix setup: n >= 1, 1 <= r <= n, 0 <= s <= n - r, A symmetric random matrix with A* = E[A], and implicitly Delta* > 0 so that kappa = ||Lambda*||_2 / Delta* and (Lambda*)^{-1} are well-defined (together with A1, Delta* > 0 forces ||A*||_{2->inf} > 0 and hence gamma > 0). No low-rank assumption on A* is imposed, and eigenvalues in the target block may be repeated or negative.",
+      "A1 (Incoherence): ||A*||_{2->inf} <= gamma * Delta*.",
+      "A2 (Row- and column-wise independence): For every m in [n], the entries in the m-th row and column {A_{ij} : i = m or j = m} are independent of {A_{ij} : i != m and j != m}. This is strictly weaker than entrywise independence and must not be restricted to i.i.d. or parametric (e.g., Gaussian/Bernoulli) entries.",
+      "A3 (Spectral norm concentration): 32 * kappa * max(gamma, phi(gamma)) <= 1, and P(||A - A*||_2 <= gamma * Delta*) >= 1 - delta_0 for some delta_0 in (0, 1).",
+      "A4 (Row concentration): phi : [0, +inf) -> [0, +inf) is continuous and non-decreasing with phi(0) = 0, phi(x)/x is non-increasing on (0, +inf), and for some delta_1 in (0, 1), every m in [n], and every deterministic matrix W in R^{n x r}, P(||(A - A*)_{m.} W||_2 <= Delta* * ||W||_{2->inf} * phi(||W||_F / (sqrt(n) * ||W||_{2->inf}))) >= 1 - delta_1 / n (interpreted as holding trivially when W = 0)."
+    ],
+    "uniformity_quantifiers": [
+      "Absolute universal constants: There exist absolute numerical constants C_1, C_2 > 0 chosen BEFORE quantifying over n, r, s, the probability space, the distribution of A, A*, Delta*, kappa, gamma, phi, delta_0, and delta_1, such that the first two bounds hold with C_1 and C_2 respectively (must NOT depend on r, n, s, kappa, gamma, phi(1), delta_0, delta_1, or model parameters).",
+      "Exact unit constant in the third inequality: ||U sgn(H) - U*||_{2->inf} <= ||U sgn(H) - A U* (Lambda*)^{-1}||_{2->inf} + phi(1) * ||U*||_{2->inf} holds with exact constant 1 on both right-hand-side terms (no hidden constant).",
+      "Non-asymptotic finite-sample validity: The theorem holds for every finite n >= 1, 1 <= r <= n, 0 <= s <= n - r satisfying A1-A4 (no n -> inf, n >= N_0, or o(1) asymptotic qualification).",
+      "Single joint high-probability event: All three inequalities hold simultaneously on one measurable event E with P(E) >= 1 - delta_0 - 2 * delta_1.",
+      "Uniform row-concentration assumption A4: The same function phi and failure parameter delta_1 govern all rows m in [n] and all deterministic test matrices W in R^{n x r}."
+    ],
+    "mandatory_core_clauses_and_regimes": [
+      "General eigenspace regime: arbitrary block size 1 <= r <= n (not restricted to single eigenvector r = 1) and arbitrary block offset 0 <= s <= n - r (not restricted to leading eigenvectors s = 0), for general symmetric A* (not restricted to low-rank A* = U* Lambda* (U*)^T, allowing negative eigenvalues and repeated eigenvalues).",
+      "Explicit orthogonal alignment matrix sgn(H) = U_bar V_bar^T constructed from the SVD of H = U^T U* (not merely an unspecified existential orthogonal matrix O in O_{r x r}).",
+      "Clause 1 (Delocalization / 2->inf bound on U): ||U||_{2->inf} <= C_1 * ((kappa + phi(1)) * ||U*||_{2->inf} + gamma * ||A*||_{2->inf} / Delta*).",
+      "Clause 2 (First-order linear approximation bound): ||U sgn(H) - A U* (Lambda*)^{-1}||_{2->inf} <= C_2 * (kappa * (kappa + phi(1)) * (gamma + phi(gamma)) * ||U*||_{2->inf} + gamma * ||A*||_{2->inf} / Delta*).",
+      "Clause 3 (Direct 2->inf subspace perturbation bound): ||U sgn(H) - U*||_{2->inf} <= ||U sgn(H) - A U* (Lambda*)^{-1}||_{2->inf} + phi(1) * ||U*||_{2->inf}.",
+      "Joint probability guarantee >= 1 - delta_0 - 2 * delta_1 under abstract assumptions A1-A4 (supporting general non-linear phi and row/column independence A2)."
+    ],
+    "optional_supplement_extensions": [
+      "Corollary 2.1 (Section 2.2): Low-rank specialization A* = U* Lambda* (U*)^T eliminating the gamma * ||A*||_{2->inf} / Delta* term, together with the rank-1 spiked Wigner illustration (eqs. (2.6)-(2.7)) and the simplified asymptotic Theorem 1.1 (Section 1.2).",
+      "Section 3.1 & Appendix C.1 (Theorem 3.1): Application to Gaussian Z_2-synchronization / spiked Wigner model.",
+      "Section 3.2 & Appendix C.2 (Corollary 3.1, Theorem 3.2, Corollary 1.1, Theorem 3.3, Lemmas 6-10): Application to 2-block Stochastic Block Model (exact recovery down to information-theoretic threshold, equivalence with MLE, minimax misclassification rate, and asymptotic lower bound on ||u_2 - u*_2||_inf).",
+      "Section 3.3 & Appendix C.3 (Theorem 3.4, Lemmas 11-18): Application to noisy matrix completion, including the symmetric model SNMC (Appendix C.3.1), the symmetric dilation reduction to rectangular asymmetric matrices (Appendix C.3.2), and max-norm matrix reconstruction bounds (Appendix C.3.3).",
+      "Appendix C.4 (Lemma 19): Extension to 3-block Stochastic Block Model spectral embedding separation."
+    ]
+  },
+  "macro_proof_pillars": [
+    {
+      "pillar_id": "P1",
+      "name": "Canonical Angles, Overlap Matrix H = U^T U*, and sgn(H) Perturbation Bounds",
+      "paper_location": "Appendix B.1, Lemma 2 (eqs. (B.1)-(B.2))",
+      "description": "Proves deterministic perturbation bounds for H = U^T U* and sgn(H) = U_bar V_bar^T: establishes ||H||_2 <= 1, connects singular values of H to cosines of canonical angles between span(U) and span(U*), applies Davis-Kahan's sin(Theta) theorem and Weyl's inequality to bound ||H - sgn(H)||_2^{1/2} <= ||U U^T - U* (U*)^T||_2 <= ||E U*||_2 / ((1 - gamma_bar) * Delta*) <= gamma_bar / (1 - gamma_bar), bounds the commutator ||Lambda H - H Lambda||_2 <= 2 * ||E||_2, and for gamma_bar < 1/2 bounds ||H^{-1}||_2 <= (1 - gamma_bar)^2 / (1 - 2 * gamma_bar) and the row-wise commutator ||U_{m.} (H Lambda - Lambda H)||_2 <= (2 * (1 - gamma_bar)^2 / (1 - 2 * gamma_bar)) * ||E||_2 * ||(U H)_{m.}||_2. Also provides the reduction ||U sgn(H) - U H||_{2->inf} <= C * gamma^2 * ||U H||_{2->inf} used in Theorem 2.1.",
+      "replaceable_local_techniques": [
+        "Bounding ||H^{-1}||_2 via Neumann series on sgn(H)^{-1} H (could instead directly use sigma_min(H) = cos(theta_bar_r) = sqrt(1 - sin^2(theta_bar_r)) to get ||H^{-1}||_2 = 1 / cos(theta_bar_r) and ||H - sgn(H)||_2 = 1 - cos(theta_bar_r) <= sin^2(theta_bar_r)).",
+        "Exact numerical form of the rational functions of gamma_bar in (B.1)-(B.2)."
+      ]
+    },
+    {
+      "pillar_id": "P2",
+      "name": "Deterministic Row-Wise Eigenvector Decomposition Handling Non-Commutativity of H and Lambda",
+      "paper_location": "Appendix A.2, Lemma 1 (eqs. (A.8)-(A.9)); proved in Appendix B.1 (eqs. (B.3)-(B.8))",
+      "description": "Uses A U = U Lambda to expand U H Lambda - A U* = U (H Lambda - Lambda H) + A (U H - U*), explicitly accounting for the non-commutativity of H and Lambda when r > 1. Right-multiplying by Lambda^{-1}, invoking Weyl's eigenvalue lower bound min_{i in [r]} |lambda_{s+i}| >= (1 - gamma_bar) * Delta* and Lemma 2's row-wise commutator bound, and absorbing the ||(U H)_{m.}||_2 term under gamma_bar <= 1/10 yields deterministic row-wise bounds on ||(U H)_{m.}||_2 and ||(U H - A U* (Lambda*)^{-1})_{m.}||_2 in terms of ||A_{m.} U*||_2 and ||A_{m.} (U H - U*)||_2.",
+      "replaceable_local_techniques": [
+        "Specific threshold gamma_bar <= 1/10 and constants (2, 4, 6) in (A.8)-(A.9).",
+        "Working with U sgn(H) directly instead of U H, or bounding ||(Lambda*)^{-1} - Lambda^{-1}||_2 via matrix resolvent identities rather than coordinate-wise scalar differences."
+      ]
+    },
+    {
+      "pillar_id": "P3",
+      "name": "Leave-One-Out Auxiliary Matrices A^(m) and Deterministic Proximity Bounds",
+      "paper_location": "Appendix A.1-A.2 (eqs. (A.3), (A.7), (A.10)) and Appendix B.1, Lemma 3 (eqs. (B.9)-(B.17))",
+      "description": "Constructs n symmetric leave-one-out matrices A^(m) by zeroing the m-th row and column of A, with eigenspace bases U^(m) and overlaps H^(m) = (U^(m))^T U*, so that A^(m) (and hence U^(m) H^(m)) is independent of row m of A by A2. On {||A - A*||_2 <= gamma * Delta*} under A1 and 32 * kappa * gamma <= 1, applies Davis-Kahan between A and A^(m) by exploiting that B = (A - A^(m)) U H is nonzero only in row m (bounded via A_{m.} U H = U_{m.} Lambda H and Lemma 2) and column m (bounded via ||A||_{2->inf} * ||(U H)_{m.}||_2), proving ||U U^T - U^(m) (U^(m))^T||_2 <= 3 * kappa * ||(U H)_{m.}||_2 and ||A_{m.} (U H - U^(m) H^(m))||_2 <= 3 * kappa * ||A||_{2->inf} * ||(U H)_{m.}||_2 <= (Delta* / 4) * ||(U H)_{m.}||_2. Absorbing this into Lemma 1 gives (B.11), and applying Lemma 2 to A^(m) vs. A* gives max_m ||U^(m) H^(m) - U*||_2 <= 6 * gamma and max_m ||U^(m) H^(m) - U*||_{2->inf} <= 4 * kappa * ||U H||_{2->inf} + ||U*||_{2->inf}.",
+      "replaceable_local_techniques": [
+        "Alternative leave-one-out matrix construction replacing row/column m of A with row/column m of A* (rather than zeroing it out), which preserves independence under A2.",
+        "Bounding ||B||_2 via ||B||_F vs. triangle inequality on the row-m and column-m rank-1/thin pieces, and specific intermediate constants (2.3, 1.1, 1.2, 3, 4, 6)."
+      ]
+    },
+    {
+      "pillar_id": "P4",
+      "name": "Probabilistic Row Concentration for Deterministic U* and Decoupled Leave-One-Out Residuals V^(m)",
+      "paper_location": "Appendix B.2, Lemma 4 (eqs. (B.18)-(B.20)) and Lemma 5 (eqs. (B.21)-(B.24))",
+      "description": "Applies Assumption A4 in two union-bounded probabilistic lemmas (each of failure probability at most delta_1): (1) Lemma 4 applies A4 to deterministic W = U* (using ||U*||_F <= sqrt(n) * ||U*||_{2->inf} and monotonicity of phi) to bound ||(A - A*) U*||_{2->inf} <= Delta* * phi(1) * ||U*||_{2->inf} and ||A U*||_{2->inf} <= (||Lambda*||_2 + Delta* * phi(1)) * ||U*||_{2->inf} with probability >= 1 - delta_1. (2) Lemma 5 uses monotonicity of phi and non-increasingness of phi(x)/x to rewrite A4 into the gamma-thresholded bound ||(A - A*)_{m.} W||_2 <= Delta* * phi(gamma) * max(||W||_{2->inf}, ||W||_F / (sqrt(n) * gamma)) (eq. (B.23)). Conditioning on A^(m) via A2 (independence of (A - A*)_{m.} and V^(m) = U^(m) H^(m) - U*) and union bounding over m in [n] yields an event E_1 with P(E_1) >= 1 - delta_1; intersecting with E_0 = {||A - A*||_2 <= gamma * Delta*} and using ||V^(m)||_F <= sqrt(r) * ||V^(m)||_2 <= 6 * gamma * sqrt(r), ||U*||_{2->inf} >= sqrt(r/n), and Lemma 3 yields max_m ||A_{m.} V^(m)||_2 <= 6 * gamma * ||A*||_{2->inf} + Delta* * phi(gamma) * (4 * kappa * ||U H||_{2->inf} + 6 * ||U*||_{2->inf}).",
+      "replaceable_local_techniques": [
+        "Equivalent derivation of (B.23) via sub-homogeneity phi(t) <= phi(gamma) * max(1, t/gamma) without explicit piecewise splitting.",
+        "Measure-theoretic formulation of conditioning on A^(m) (Fubini/product-measure disintegration vs. conditional probability kernel)."
+      ]
+    },
+    {
+      "pillar_id": "P5",
+      "name": "Self-Bounding Absorption for ||U H||_{2->inf} and Final Assembly of Theorem 2.1",
+      "paper_location": "Appendix B.2, Proof of Theorem 2.1 (eqs. (B.25)-(B.33))",
+      "description": "Intersects E_0 (from A3), Lemma 4's event, and Lemma 5's event E_1 into a single event E of probability >= 1 - delta_0 - 2 * delta_1. On E, combines (B.11), Lemma 4, and Lemma 5 into a self-bounding inequality for ||U H||_{2->inf} whose right-hand-side factor 16 * kappa * phi(gamma) <= 1/2 (by A3) is absorbed into the left-hand side, proving (B.25) (using phi(gamma) <= phi(1)). Plugs (B.25), Lemma 3 (B.10), Lemma 4, and Lemma 5 into Lemma 1's approximation inequality (A.9), simplifying with 32 * kappa * max(gamma, phi(gamma)) <= 1, to prove (B.26). Transfers (B.25)-(B.26) from U H to U sgn(H) (and ||U||_{2->inf} = ||U sgn(H)||_{2->inf}) via ||U sgn(H) - U H||_{2->inf} <= C * gamma^2 * ||U H||_{2->inf} from Lemma 2. Finally, proves the third inequality with exact constant 1 via the triangle inequality, A U* (Lambda*)^{-1} - U* = (A - A*) U* (Lambda*)^{-1}, and Lemma 4's (B.18).",
+      "replaceable_local_techniques": [
+        "Exact numerical constant bookkeeping in (B.33) and the assembly of (B.25)-(B.26).",
+        "Transferring from U H to U sgn(H) before vs. after substituting into the second bound."
+      ]
+    }
+  ],
+  "legitimate_external_citations": [
+    {
+      "citation": "Davis and Kahan (1970), The rotation of eigenvectors by a perturbation. III, SIAM J. Numer. Anal. 7, 1-46 (Davis-Kahan sin(Theta) theorem)",
+      "role_in_proof": "Used in Appendix B.1 Proof of Lemma 2 (and via Lemma 2 in Proof of Lemma 3 for A vs. A^(m)) to bound sin(theta_bar_r) <= ||U* (U*)^T E||_2 / delta <= ||E U*||_2 / delta where delta = max(lambda_s - lambda*_{s+1}, 0) ^ max(lambda*_{s+r} - lambda_{s+r+1}, 0).",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Stewart and Sun (1990), Matrix Perturbation Theory, Ch. IV, Cor. 4.9 (Weyl's eigenvalue perturbation inequality)",
+      "role_in_proof": "Used in Appendix B.1 Proofs of Lemma 2, Lemma 1, and Lemma 3 to bound |lambda_i - lambda*_i| <= ||A - A*||_2 for all i in [n], ensuring eigenvalue separation delta >= Delta* - ||E||_2, ||Lambda - Lambda*||_2 <= ||E||_2, and min_{i in [r]} |lambda_{s+i}| >= (1 - gamma_bar) * Delta*.",
+      "depth": "standard_classical_tool"
+    },
+    {
+      "citation": "Stewart and Sun (1990), Matrix Perturbation Theory, Ch. I, Cor. 5.4 and Thm. 5.5 (Canonical angles between subspaces and orthogonal projector distance)",
+      "role_in_proof": "Used in Appendix B.1 Proof of Lemma 2 to identify the singular values of H = U^T U* with cos(theta_bar_1), ..., cos(theta_bar_r) (so ||sgn(H) - H||_2 = 1 - cos(theta_bar_r)) and to equate sin(theta_bar_r) = ||U U^T - U* (U*)^T||_2.",
+      "depth": "standard_classical_tool"
+    }
+  ],
+  "observed_paper_typos_or_gaps": [
+    "Implicit positivity Delta* > 0 (and gamma > 0): Section 2.1-2.2 does not explicitly state Delta* > 0, although kappa = ||Lambda*||_2 / Delta* and (Lambda*)^{-1} require Delta* > 0. Once Delta* > 0, A* != 0 so ||A*||_{2->inf} > 0, which together with A1 forces gamma > 0 (implicitly needed when dividing by gamma in Lemma 5 eq. (B.23)).",
+    "Domain of phi(x)/x and W = 0 edge case in Assumption A4 and Lemma 5: A4 states 'phi(x)/x is non-increasing in R_+' (where R_+ = [0, +inf)), though x = 0 must be excluded from the quotient. Similarly, ||W||_F / (sqrt(n) * ||W||_{2->inf}) in (2.3) and (B.23) is 0/0 when W = 0 (which can occur for V^(m) = U^(m) H^(m) - U* in Lemma 5) and must be handled by a trivial 0 <= 0 convention.",
+    "Measurable A^(m)-only selection of U^(m) and implicit conditioning/Fubini step in Lemma 5: Because eigenvalues of A^(m) may coincide (especially off the good event E_0), the projection U^(m) (U^(m))^T and matrix V^(m) = U^(m) H^(m) - U* must be selected measurably as a function of A^(m) alone so that V^(m) is genuinely independent of (A - A*)_{m.} under A2; moreover, Lemma 5 applies the fixed-W assumption A4 to the random independent matrix V^(m) without writing out the conditioning / Fubini disintegration step.",
+    "Boundary endpoint typos in Lemma 2 (Appendix B.1, p. 28): Lemma 2 assumes 'gamma_bar <= 1' for (B.1) and 'gamma_bar <= 1/2' for ||H^{-1}||_2 <= (1 - gamma_bar)^2 / (1 - 2 * gamma_bar) and (B.2), whereas denominators (1 - gamma_bar) and (1 - 2 * gamma_bar) vanish at gamma_bar = 1 and gamma_bar = 1/2 (and H need not be invertible at gamma_bar = 1/2); strict inequalities gamma_bar < 1 and gamma_bar < 1/2 are required.",
+    "Missing hypothesis in Lemma 3 statement (Appendix B.1, p. 30): Lemma 3 states only 'Let Assumption A1 hold. If ||A - A*||_2 <= gamma * Delta*...' while its proof explicitly requires 32 * kappa * gamma <= 1 (hence gamma <= 1/32 <= 1/10) from Assumption A3.",
+    "Unstated gap check in Lemma 3's application of Lemma 2 to A and A^(m) (Appendix B.1, p. 31): The bound ||U U^T - U^(m) (U^(m))^T||_2 <= 2 * ||(A - A^(m)) U||_2 / Delta omits the verification that ||A - A^(m)||_2 <= 4 * gamma * Delta* <= (1/2) * (1 - 2 * gamma) * Delta* <= Delta / 2 (valid since gamma <= 1/32), which yields Delta - ||A - A^(m)||_2 >= Delta / 2; it also applies Lemma 2 using Delta = (lambda_s - lambda_{s+1}) ^ (lambda_{s+r} - lambda_{s+r+1}) without the min_i |lambda_{s+i}| term in Lemma 2's definition of Delta* (harmless because Davis-Kahan only requires inter-block separation).",
+    "Wrong assumption citation in Proof of Theorem 2.1 (Appendix B.2, p. 34): Writes 'Since 16 * kappa * phi(gamma) <= 1/2 under Assumption A1' whereas this bound comes from Assumption A3 (32 * kappa * max(gamma, phi(gamma)) <= 1), not A1.",
+    "Minor notation typos in Appendices A and B: (i) Appendix A.1 (p. 25) writes 'probability 1 - delta_1 / r' instead of '1 - delta_1' (coinciding only because r = 1 in A.1; Lemma 4 states 1 - delta_1 correctly); (ii) Appendix A.2 (p. 28) informally writes ||U*||_max instead of ||U*||_{2->inf}; (iii) Proof of Lemma 3 eq. (B.17) (p. 32) writes subscript '[U (Lambda H - H Lambda)]_m' instead of '[U (Lambda H - H Lambda)]_{m.}'; (iv) Proof of Theorem 2.1 does not actually use A* = E[A] directly beyond Assumptions A1-A4."
+  ]
+}

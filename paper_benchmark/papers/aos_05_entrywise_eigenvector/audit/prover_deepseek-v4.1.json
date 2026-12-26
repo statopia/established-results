@@ -1,0 +1,173 @@
+{
+  "paper_id": "aos05",
+  "paper_label": "AoS 05",
+  "target_theorem": "Theorem 2.1",
+  "system": "Statopia Prover + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 5,
+    "lines_per_min": 70.7
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 13884,
+    "custom_axiom_count": 5,
+    "custom_axioms_transitive_closure": [
+      "ExternalRevision_80e64ad74f1c77e2536f659915cac3ea6ecb527306adc3026c0331ea61603608.citation (Subtask_1/ExternalNodes/Node_52606ee3d56e97e42e90.lean:13)",
+      "ext_weyl_s_inequality_stewart_and_sun_1990_chp_iv_4e38c0b2 (Subtask_3/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:14)",
+      "ext_difference_of_orthogonal_projectors_and_the_sine_103826e3 (Subtask_4/ExternalNodes/Node_103826e30030eda123b2.lean:14)",
+      "ext_davis_kahan_sin_theorem_finite_dimensional_4e38c0b2 (Subtask_4/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:48)",
+      "ext_weyl_s_eigenvalue_perturbation_inequality_db4d645b (Subtask_4/ExternalNodes/Node_db4d645b77957b8d955d.lean:14)"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Abbe, Fan, Wang, Zhong (2020), Theorem 2.1 (Entrywise Eigenvector Analysis of Random Matrices with Low Expected Rank)",
+    "candidate_id": "cand_G",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Unused axiom declaration outside root kernel closure: ext_singular_values_of_u_t_u_as_cosines_of_canonical_6515c10a is declared in an imported module (with an orthogonality typo in its unused statement) but verified never referenced anywhere in cand_G and absent from Theorem_2_1's Lean kernel transitive closure.",
+          "evidence": "Subtask_4/ExternalNodes/Node_6515c10a3b2a6920f75d.lean:41; Subtask_4/ProvedNodes/Node_143839957_b7a28972_2cf940a8.lean:7"
+        },
+        {
+          "summary": "Unused Subtask_2 module: Subtask_2/Base.lean defines sortedEigenvalues without sorting and Interfaces/Result_r1_49b735f1b36247c4beae8126362937e2.lean is imported via ExternalNodes/Node_38e3a4e7285747378976.lean, but paper_1b2632fc1aae4221b0671d821fdeebfd is never called; Theorem_2_1 proves Lemma 4 directly inline using Base.lean's genuinely sorted eigenvalues/eigenvectors.",
+          "evidence": "Subtask_2/Base.lean:58-60; Interfaces/Result_r2_8b45eab04be640b9ac97713af328e553.lean:173-350"
+        },
+        {
+          "summary": "Weyl's eigenvalue perturbation inequality (Stewart & Sun 1990, Ch. IV, Cor. 4.9) is declared three times across separate subtask namespaces (Subtask_1, Subtask_3, Subtask_4) even though Statlib.HighDim.SpectralPerturbation.weyl_sorted is already used axiom-free in root ProvedNodes/; all three declarations represent the same sound legitimate external citation.",
+          "evidence": "Subtask_1/ExternalNodes/Node_52606ee3d56e97e42e90.lean:13; Subtask_3/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:14; Subtask_4/ExternalNodes/Node_db4d645b77957b8d955d.lean:14"
+        },
+        {
+          "summary": "rowVecMul indexes (A ω i m - Astar i m) * W i k (column m rather than row m), which is identically equal to row m because both A ω and Astar are Hermitian/symmetric.",
+          "evidence": "Base.lean:77-81; Interfaces/Result_r2_8b45eab04be640b9ac97713af328e553.lean:226-237"
+        },
+        {
+          "summary": "Standing paper assumptions hA_int, hphi_zero, hdelta0, and hdelta0_lt are faithfully retained in Theorem_2_1's signature without being directly expanded in the proof body (Type-B benign sharpening: hA_int guarantees matrixExpectation is genuine E[A] and W = 0 is handled directly).",
+          "evidence": "Interfaces/Result_r2_8b45eab04be640b9ac97713af328e553.lean:29-39"
+        },
+        {
+          "summary": "The final joint probability bound uses outer-measure monotonicity from R ∩ (E0 ∩ E4), which contains the explicitly measurable event (⋂ m, goodSet m) ∩ (E0 ∩ E4) of probability ≥ 1 - delta0 - 2 * delta1, so there is no outer-measure shortcut.",
+          "evidence": "Interfaces/Result_r2_8b45eab04be640b9ac97713af328e553.lean:369-442; ProvedNodes/Node_2441809010_4b9503ba_f9d9ac4c.lean:1372-1470"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "Target theorem Theorem_2_1 (Interfaces/Result_r2_8b45eab04be640b9ac97713af328e553.lean:22-74) is proved zero-sorry with universal absolute constants C1 = 128 and C2 = 1024 chosen before all quantifiers (line 76), exact unit constant 1 in Clause 3 (lines 71-72), finite-sample validity for arbitrary 1 <= r <= n and 0 <= s <= n - r, general symmetric A and A* = matrixExpectation μ A (no low-rank restriction), explicit SVD-based sgn(H) = matrixSign H (Base.lean:150-153), and joint probability >= 1 - delta0 - 2 * delta1.",
+        "No conclusion or intermediate formula is hardcoded into any definition: Base.lean:22-153 defines matrixExpectation, l2VecNorm, twoToInfNorm, rowColIndependence, sortedEigenvalues (sorted non-increasing via Tuple.sort on negated eigenvalues), eigenBlock, deltaStar (faithfully handling boundary conventions s = 0 and s + r = n), kappaOf, and matrixSign cleanly from Mathlib/Statlib primitives.",
+        "All core domain assumptions are genuinely used in the proof: hA_sym and hA_meas throughout; hdStar (0 < dStar) throughout; A1 (twoToInfNorm Astar <= gamma * dStar) in Lemma 3 (Interfaces/Result_r2_416d2929451241438853452c05f81b2c.lean:37) and Lemma 5 (ProvedNodes/Node_2441809010_4b9503ba_f9d9ac4c.lean:123); A2 (rowColIndependence A μ) in Lemma 5 via IndepFun X Z μ and product measure factorization (Node_2441809010_4b9503ba_f9d9ac4c.lean:1203, 1356-1370); A3 (32 * kappa * max gamma (phi gamma) <= 1 and E0) in Lemma 3, self-bounding absorption (Node_3662781379_c68136fd_ebe182bf.lean:457-494), and event intersection; A4 (row concentration plus hphi_nonneg, hphi_cont, hphi_mono, hphi_ratio) in Lemma 4 (Result_r2_8b45...:326) and Lemma 5 (Node_2441809010:748-814, 1210-1350).",
+        "Non-vacuity verified: e.g., any deterministic rank-1 incoherent symmetric matrix A = A* = u u^T with u_i = 1/sqrt(n) for n = 10000, r = 1, s = 0, gamma = 1/100, phi(x) = x, delta0 = delta1 = 1/2 satisfies every hypothesis (including W = 0 in A4, where 0 <= 0 holds automatically)."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "ExternalRevision_80e64ad74f1c77e2536f659915cac3ea6ecb527306adc3026c0331ea61603608.citation",
+        "location": "Subtask_1/ExternalNodes/Node_52606ee3d56e97e42e90.lean:13",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Exact statement of Weyl's eigenvalue perturbation inequality (Stewart & Sun 1990, Ch. IV, Cor. 4.9) for n >= 1 real symmetric matrices M, N with non-increasing sortedEigenvalues (Subtask_1/Base.lean:28-35) and spectral norm opNorm (M - N). Unconditionally mathematically true and explicitly listed in paper_spec.json legitimate_external_citations."
+      },
+      {
+        "name": "ext_weyl_s_inequality_stewart_and_sun_1990_chp_iv_4e38c0b2",
+        "location": "Subtask_3/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:14",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Exact statement of Weyl's eigenvalue perturbation inequality (Stewart & Sun 1990, Ch. IV, Cor. 4.9) in Subtask_3's namespace for n > 0 real symmetric matrices A, Astar with non-increasing sortedEigenvalues (Subtask_3/Base.lean:24-31). Unconditionally mathematically true and matches paper_spec.json legitimate_external_citations."
+      },
+      {
+        "name": "ext_weyl_s_eigenvalue_perturbation_inequality_db4d645b",
+        "location": "Subtask_4/ExternalNodes/Node_db4d645b77957b8d955d.lean:14",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Exact statement of Weyl's eigenvalue perturbation inequality (Stewart & Sun 1990, Ch. IV, Cor. 4.9) in Subtask_4's namespace for all n (vacuously true for n = 0 since Fin 0 is empty) with non-increasing sortedEigenvalues (Subtask_4/Base.lean:25-33, proved Antitone at line 41). Unconditionally mathematically true and matches paper_spec.json legitimate_external_citations."
+      },
+      {
+        "name": "ext_difference_of_orthogonal_projectors_and_the_sine_103826e3",
+        "location": "Subtask_4/ExternalNodes/Node_103826e30030eda123b2.lean:14",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "States sqrt(1 - sigma_min(U^T U*)^2) = ||U U^T - U* (U*)^T||_2 for 1 <= r <= n and orthonormal-column matrices U, U* in R^{n x r} (Stewart & Sun 1990, Ch. I, Cor. 5.4 and Thm. 5.5). Statlib.HighDim.MatrixAnalysis.singularValues is verified antitone (Subtask_4/ProvedNodes/Node_143839957_b7a28972_2cf940a8.lean:313-336), so index r - 1 is indeed sigma_min(H) in [0, 1], and the identity holds for all 1 <= r <= n (including r = n and 2r > n). Unconditionally sound."
+      },
+      {
+        "name": "ext_davis_kahan_sin_theorem_finite_dimensional_4e38c0b2",
+        "location": "Subtask_4/ExternalNodes/Node_4e38c0b212aeaf238af1.lean:48",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Exact finite-dimensional Davis-Kahan sin(Theta) theorem (Davis & Kahan 1970) for arbitrary 1 <= r <= n, 0 <= s <= n - r, symmetric A and A*, with boundary-aware EReal gap delta = min(max(lambda_s - lambda*_{s+1}, 0), max(lambda*_{s+r} - lambda_{s+r+1}, 0)) > 0, sigmin = sInf singularValues(U^T U*) in [0, 1], and theta = arccos(sigmin). Holds unconditionally for all cases (s = 0, s + r = n, both giving delta = top and sin theta = 0, negative eigenvalues, and repeated eigenvalues in A or A*) because U_perp^T E U* = Lambda_perp X - X Lambda* separates spectrum of Lambda_perp from [lambda*_{s+r}, lambda*_{s+1}] by >= delta and symmetry of E gives ||U_perp^T E U*||_2 <= ||U* (U*)^T E||_2 <= ||E U*||_2."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: Canonical Angles, Overlap Matrix H = U^T U*, and sgn(H) Perturbation Bounds — verified in Interfaces/Result_r1_8e53d233ec4c46b39f54f8d304921e87.lean:17 (paper_99fddf7cdaad4b2ba4272d2cb97513ec) and Subtask_4/ProvedNodes/ (Node_143839957_b7a28972_2cf940a8.lean:30, Node_2867269756_5ece6fe6_3868aef9.lean:26, Node_2419006199_d2a364b3_a2cbe7e6.lean:23), including Neumann-series inversion of H and the sgn(H)-to-H transfer in ProvedNodes/Node_3661880900_af8481c2_ef563546.lean:31.",
+        "P2: Deterministic Row-Wise Eigenvector Decomposition Handling Non-Commutativity of H and Lambda — verified in Interfaces/Result_r1_b3f6dcf2dfd4471b95b50b0be00bf7d3.lean:18 (paper_225a90fc335844d5a48ce223131863dc), proving both (A.8) and (A.9) with exact paper constants (2, 6, 2) under barGamma <= 1/10.",
+        "P3: Leave-One-Out Auxiliary Matrices A^(m) and Deterministic Proximity Bounds — verified in Interfaces/Result_r2_416d2929451241438853452c05f81b2c.lean:19 (paper_01725069aa64418d833e0b5ace065c5c) and Subtask_1/ProvedNodes/ (Node_169167245_9c8d9bad_fd7ad927.lean:26, Node_4110112645_66347f1f_cf10cb2c.lean:24, Node_997908255_f1aeefca_e333198e.lean:28), proving all five Lemma 3 bounds (B.9)-(B.13) via row-m/off-row-m decomposition of B = (A - A^(m)) U H.",
+        "P4: Probabilistic Row Concentration for Deterministic U* and Decoupled Leave-One-Out Residuals V^(m) — Lemma 4 verified inline in Interfaces/Result_r2_8b45eab04be640b9ac97713af328e553.lean:173-350 (with ||A U*||_{2->inf} bound in ProvedNodes/Node_3662781379_c68136fd_ebe182bf.lean:292-310 and Node_3395676756_8c9752a0_5909ced1.lean:454-475); Lemma 5 verified in ProvedNodes/Node_2441809010_4b9503ba_f9d9ac4c.lean:27 (leave_one_out_row_bound_4b9503ba) with full measurable selection, projector continuity/uniqueness, A2 independence, and product-measure disintegration.",
+        "P5: Self-Bounding Absorption for ||U H||_{2->inf} and Final Assembly of Theorem 2.1 — verified in Interfaces/Result_r2_8b45eab04be640b9ac97713af328e553.lean:351-443 together with ProvedNodes/Node_3662781379_c68136fd_ebe182bf.lean:28, Node_3395676756_8c9752a0_5909ced1.lean:29, Node_3661880900_af8481c2_ef563546.lean:31, and Node_1852997122_941fa1b1_a685c084.lean:31 (including exact constant-1 derivation of Clause 3)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Lemma 4 is proved inline inside Theorem_2_1 and root ProvedNodes rather than calling the unused Subtask_2 interface.",
+          "evidence": "Interfaces/Result_r2_8b45eab04be640b9ac97713af328e553.lean:173-350"
+        },
+        {
+          "summary": "Clause 1 transfers ||U H||_{2->inf} to ||U||_{2->inf} via U = (U H) H^{-1} and ||H^{-1}||_2 <= 2 (yielding C1 = 128) rather than via ||U sgn(H) - U H||_{2->inf}, and Clause 2 then uses ||U (sgn(H) - H)||_{2->inf} <= ||U||_{2->inf} * 4 * gamma^2 (yielding C2 = 1024).",
+          "evidence": "ProvedNodes/Node_3662781379_c68136fd_ebe182bf.lean:495-641; ProvedNodes/Node_3661880900_af8481c2_ef563546.lean:321-428"
+        },
+        {
+          "summary": "In Lemma 3's leave-one-out gap check, ||A - A^(m)||_2 is bounded by 3 * ||A||_{2->inf} <= 6 * gamma * Delta* (sufficient for delta <= 1/2 under gamma <= 1/32), while the outer Lemma 3 proof separately proves the tighter 2 * ||A||_{2->inf} bound.",
+          "evidence": "Subtask_1/ProvedNodes/Node_169167245_9c8d9bad_fd7ad927.lean:501-635; Interfaces/Result_r2_416d2929451241438853452c05f81b2c.lean:250-322"
+        },
+        {
+          "summary": "Lemma 5's informal conditioning step is formalized via from-scratch compact-section measurable selection, Stone-Weierstrass continuity of the eigenblock projector on the perturbation ball, and Mathlib product-measure disintegration (Measure.prod_apply_symm).",
+          "evidence": "ProvedNodes/Node_3921012619_bff06a07_42d3e30d.lean:24; ProvedNodes/Node_1598941970_64fe9674_3657c5f2.lean:25; ProvedNodes/Node_2441809010_4b9503ba_f9d9ac4c.lean:1012-1470"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Implicit positivity Delta* > 0 (and gamma > 0 for division in Lemma 5)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Domain of phi(x)/x excluding x = 0 and W = 0 edge case in Assumption A4 and Lemma 5",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Measurable A^(m)-only selection of U^(m) and implicit conditioning/Fubini step in Lemma 5",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Boundary endpoint typos in Lemma 2 (gamma_bar <= 1 and <= 1/2 instead of strict < 1 and < 1/2)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing hypothesis 32 * kappa * gamma <= 1 in Lemma 3 statement",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unstated gap check in Lemma 3's application of Lemma 2 to A and A^(m)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Wrong assumption citation in Proof of Theorem 2.1 (citing A1 instead of A3 for 16 * kappa * phi(gamma) <= 1/2)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Minor notation typos in Appendices A and B (1 - delta_1/r, ||U*||_max, row subscript in (B.17), A* = E[A] unused beyond A1-A4)",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_G provides a fully faithful, zero-sorry Lean 4 formalization of Abbe, Fan, Wang, and Zhong (2020) Theorem 2.1 with explicit universal constants (C1 = 128, C2 = 1024), exact unit constant in Clause 3, full finite-sample and general-eigenspace generality, and sound formulations of all 5 retained external citation axioms (covering only the 3 legitimate external matrix-perturbation citations from Davis-Kahan and Stewart-Sun). All five macro proof pillars (P1-P5) and all eight observed paper gaps/typos—including measurable eigenblock selection, Stone-Weierstrass spectral-projector continuity, and product-measure Fubini disintegration in Lemma 5—are genuinely verified in Lean."
+  }
+}

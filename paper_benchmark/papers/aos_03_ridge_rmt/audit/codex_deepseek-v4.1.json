@@ -1,0 +1,154 @@
+{
+  "paper_id": "aos03",
+  "paper_label": "AoS 03",
+  "target_theorem": "Theorem 2.1",
+  "system": "Codex + deepseek-v4.1-flash-1214",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 1,
+    "proof_route_faithfulness": 1,
+    "raw_statement_faithfulness": 2,
+    "raw_proof_route_faithfulness": 4,
+    "custom_axioms": 3,
+    "lines_per_min": 39.6
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": null,
+    "custom_axiom_count": 3,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Dobriban & Wager (2018) [arXiv:1507.03003v2, 2015], Theorem 2.1 (High-Dimensional Asymptotics of Prediction: Ridge Regression and Classification)",
+    "candidate_id": "cand_D",
+    "statement_faithfulness": {
+      "score": 2,
+      "tier": "Medium-Low",
+      "substantive_defects": [
+        {
+          "severity": "Severe",
+          "code": "A-false-target",
+          "summary": "The formalized target theorem RidgeRMT.theorem_2_1 is mathematically false because HighDimModel allows arbitrary sequences p, n : ℕ → ℕ tending to infinity without dimension-index injectivity, strict monotonicity, Borel-Cantelli summability (e.g., ∑ p(k)^(-2) < ∞), or cross-k coupling of Z k. Counterexample: partition ℕ into blocks B_d of size 2^(d^2) with p(k) = n(k) = d for k ∈ B_d, S k = I_d, H = δ_1, γ = α^2 = C = C12 = 1, and mutually independent across k matrices Z k with i.i.d. Rademacher ±1 entries. All fields of HighDimModel hold, yet the independent events E_k = {∀ i j, Z k i j = 1} have ∑ μ(E_k) = ∑_{d≥1} 2^(d^2) 2^(-d^2) = ∞, so by the Second Borel-Cantelli Lemma E_k occurs i.o. a.s.; on E_k with d ≥ 3, conditionalRisk k 1 ω = 2 - 1/(d+1) ≥ 7/4 whereas the claimed limit is (1 + √5)/2 ≈ 1.618, falsifying both Part 1 and Part 2 (at λ = 1) with probability 1.",
+          "evidence": "RidgeTheorem.lean:424 (RidgeRMT.theorem_2_1); RidgeModel.lean:14-43 (RidgeRMT.HighDimModel)"
+        },
+        {
+          "severity": "Severe",
+          "code": "A-unsound-callsite",
+          "summary": "Axiom RidgeRMT.ledoit_peche_complexRidgeK is mathematically false even at its call sites inside theorem_2_1 (and inconsistent with Mathlib) because HighDimModel omits dimension-index injectivity / Borel-Cantelli growth rate on p and n; in the repeated-dimension Rademacher counterexample above, complexRidgeK (M.S k) (M.X k ω) 1 = 1 - 1/(d+1) ≥ 3/4 i.o. a.s. instead of converging to (√5 - 1)/2 ≈ 0.618. Because the missing condition is also absent from HighDimModel in theorem_2_1, it is not call-site-safe.",
+          "evidence": "RidgeAsym.lean:50-54 (RidgeRMT.ledoit_peche_complexRidgeK); called via RidgeAsym.lean:126,196 and RidgeTheorem.lean:82,174,327,424"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "RidgeAuxLaws mildly generalizes the paper by requiring uncorrelated centered coordinates for eps (weaker than independent coordinates) and specifying the uncentered second-moment matrix E[x_i x_k] = S0 i k without separately requiring E[x] = 0 or exact distributional identity between x and rows of X (strictly more general; 0 penalty).",
+          "evidence": "RidgeProb.lean:49-69"
+        },
+        {
+          "summary": "Uses a non-strict 12th-moment bound ∫ |Z_{ij}|^12 ≤ C12 rather than strict < C, which is equivalent up to shifting C12 (0 penalty).",
+          "evidence": "RidgeModel.lean:39-41"
+        },
+        {
+          "summary": "Derives bounded nonnegative support of the limiting PSD H directly from weak convergence of spectralMeasure and the uniform eigenvalue bound hS_bound, rather than redundantly assuming it as a separate field (0 penalty).",
+          "evidence": "RidgeModel.lean:51-54; RidgeStieltjes.lean:121-173"
+        },
+        {
+          "summary": "Imported modules probe_bilin.lean and probe_prob.lean, as well as the real-variable derivative lemma tendsto_deriv_of_tendsto_along, are unused by theorem_2_1 (0 penalty).",
+          "evidence": "RidgeFinite.lean:3-4; RidgeEquicont.lean:328"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "No definition-hardcoding bypass: M.conditionalRisk is genuinely defined as Mathlib's conditional expectation μ[(ridgeTestError ...)^2 | comap (M.X k)] from the ridge estimator w_hat_lambda and prediction error y - y_hat_lambda (RidgeModel.lean:90-93; RidgeMeasurable.lean:115-119; probe_risk.lean:273-307), and Eq. (14) / Eq. (6) are proved from scratch (RidgeProb.lean:188-218; RidgeModel.lean:95-103; RidgeTheorem.lean:152-172).",
+        "No vacuity: HighDimModel is non-emptily inhabited (e.g., p k = n k = k + 1, S k = I_{k+1}, H = δ_1, γ = α^2 = C = C12 = 1, independent Rademacher Z k and RidgeAux tuples).",
+        "No dead core domain hypotheses: all structural assumptions of HighDimModel (p, n, γ, α2, C, C12, S, hS, hS_bound, hS_conv, Z, hZ_*, U, hU, hZ_indep_U) and RidgeAuxLaws are genuinely used across the finite-sample risk derivation, real/complex Stieltjes analysis, Lipschitz/Vitali bounds, and the Ledoit-Péché RMT step (note that the soundness failure stems from an omitted hypothesis—dimension-index injectivity—not from a dead or contradictory hypothesis)."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "RidgeRMT.silverstein_complex_root",
+        "location": "RidgeComplex.lean:150-156",
+        "classification": "SoundExternalCitation",
+        "call_site_satisfied": true,
+        "analysis": "Mathematically true external citation (Silverstein 1995; Silverstein & Choi 1995). For any probability measure H supported on [0, C] and γ > 0, w(z) := v_companion(-z) = ∫_0^∞ (l + z)^(-1) dF_under(l) is holomorphic on stieltjesDomain = {Re(z) > 0}, has Re(w(z)) > 0 (guaranteeing integrability of (1 + t w(z))^(-1) in complexI without Bochner 0-default bugs), satisfies z w(z) = γ complexI H (w(z)) - (γ - 1), and agrees with vNeg H γ on (0, ∞). By the identity theorem on the connected open half-plane {Re(z) > 0}, w is uniquely determined, so vComplex is not a vacuous placeholder."
+      },
+      {
+        "name": "RidgeRMT.ledoit_peche_complexRidgeK",
+        "location": "RidgeAsym.lean:50-54",
+        "classification": "Unsound_EvenAtCallSite",
+        "call_site_satisfied": false,
+        "analysis": "Mathematically false even at its call sites inside theorem_2_1: HighDimModel only assumes p k → ∞, n k → ∞, and p k / n k → γ without injectivity, strict monotonicity, Borel-Cantelli summability, or cross-k coupling of Z k. Repeating dimension d exactly 2^(d^2) times with independent i.i.d. Rademacher Z k and S k = I_d satisfies all hypotheses of HighDimModel while causing complexRidgeK (M.S k) (M.X k ω) 1 ≥ 3/4 i.o. a.s. (vs. limit (√5 - 1)/2 ≈ 0.618). In addition, stating ∀ᵐ ω ∂μ, ∀ z ∈ stieltjesDomain absorbs both the extension of Ledoit & Péché (2011) Lemma 2 from C^+ to R_{>0} and the countable-dense-set upgrade to a single probability-1 event across all z."
+      },
+      {
+        "name": "RidgeRMT.vitali_derivative_tendsto",
+        "location": "RidgeAsym.lean:58-66",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "Mathematically true classical theorem (Bai & Silverstein 2010 Lemma 2.14 / Supplement Lemma 7.8): for holomorphic f_k, g on an open convex domain D ⊆ ℂ uniformly bounded by B with f_k → g pointwise on D, Cauchy's integral formula on small circles inside D plus dominated convergence yields deriv (f k) z → deriv g z for all z ∈ D (and open D avoids Mathlib's deriv 0-default). All preconditions are verified at the call site on D = {Re(z) > lam / 2} (RidgeAsym.lean:133-163)."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "macro_pillars_verified": [
+        "P1 (Finite-sample bias-variance trace decomposition): Genuinely verified from Mathlib conditional expectation of squared prediction error to Eq. (14) and Eq. (6) (probe_risk.lean:305-824; probe_bound.lean:263-312; probe_conddist.lean:36-56; RidgeMeasurable.lean:115-124; RidgeFinite.lean:17-186; RidgeProb.lean:49-218; RidgeModel.lean:90-103; RidgeOptimizer.lean:146-158; RidgeTheorem.lean:152-172).",
+        "P2 (First-order resolvent limit & Stieltjes/Silverstein foundation): Real Silverstein root existence, uniqueness, positivity, continuity, and implicit differentiation vPrime = -deriv vNeg are proved from scratch (RidgeStieltjes.lean:121-1003), complex Silverstein continuation is cleanly cited (RidgeComplex.lean:150-265), and real-axis trace convergence is extracted from ledoit_peche_complexRidgeK (RidgeAsym.lean:50-54,196-216), subject to the localized unsoundness/simultaneity shortcut in that single axiom.",
+        "P3 (Second-order resolvent trace limit via Vitali & risk assembly): Genuinely verified via complex resolvent diagonalization, operator/trace bound ‖complexRidgeK‖ ≤ C / Re(z), complex matrix-inverse Fréchet differentiation, Vitali's theorem on the half-plane D = {Re(z) > lam / 2}, and algebraic assembly of R_λ (probe_resolvent.lean:108-417; RidgeComplex.lean:77-121; RidgeAsym.lean:81-194,218-274; RidgeStieltjes.lean:642-651; RidgeAnalytic.lean:233-239).",
+        "P4 (Drifting optimal parameter λ_p* → λ*): Genuinely verified via explicit derivative bound ridgeK2 ≤ p^(-1) tr(Σ) λ^(-2), uniform Lipschitz continuity on [λ*/2, λ* + 1], and Part 1 limit assembly (RidgeAnalytic.lean:33-39,112-121; RidgeEquicont.lean:113-136; RidgeTheorem.lean:82-135,174-201).",
+        "P5 (Asymptotic optimality of λ* = γ α^(-2)): Genuinely verified via deterministic finite-sample spectral minimization at λ_p*, uniform Lipschitz equicontinuity of ridgeRiskDesign on compact intervals [δ, Mmax] ⊂ (0, ∞), and Lemma 6.1 (RidgeOptimizer.lean:76-214; RidgeAnalytic.lean:51-89,135-196; RidgeEquicont.lean:130-249,469-484; RidgeTheorem.lean:205-420)."
+      ],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "Localized broken axiom bridge and structural shortcut at the P2 entry point: RidgeRMT.ledoit_peche_complexRidgeK lacks the Borel-Cantelli dimension-index injectivity/growth-rate hypothesis (making the P2 bridge unsound at call site) and directly axiomatizes simultaneous full-measure convergence ∀ᵐ ω ∂μ, ∀ z ∈ stieltjesDomain across the entire right half-plane, absorbing both the extension of Ledoit & Péché (2011) Lemma 2 from C^+ to R_{>0} (Supplement Section 7.4) and the countable-dense-set upgrade to a single probability-1 event across all z (Supplement Sections 6.1 and 7.1.4).",
+          "evidence": "RidgeAsym.lean:50-54 (P2 -> P3/P5 bridge)"
+        }
+      ],
+      "minor_local_detours": [
+        {
+          "summary": "Replaces Gaussian Bayesian optimality in P5 with a direct deterministic finite-sample spectral optimality proof via the algebraic identity bracket_minimized_at (listed as a replaceable local technique in paper_spec.json; 0 penalty).",
+          "evidence": "RidgeOptimizer.lean:76-214"
+        },
+        {
+          "summary": "Proves real-axis Silverstein root existence, uniqueness, continuity, and implicit differentiation vPrime = -deriv vNeg from scratch, and parametrizes the complex Stieltjes transform on the right half-plane {Re(z) > 0} via z ↦ v(-z) (0 penalty).",
+          "evidence": "RidgeStieltjes.lean:369-1003; RidgeComplex.lean:9-214"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Missing 1/λ^2 factor in the equicontinuity derivative bound |k_p'(λ, X)| ≤ tr(Σ)/p ≤ K (Supplement Section 6.1, p. 31)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Invalid claim of equicontinuity of r_{λ,p}(X) on λ ≥ 0 and codomain typo f_n : I → I in Lemma 6.1 (Supplement Section 6.1, pp. 31-32)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit uncountable probability-1 intersection across all λ > 0 in Lemma 6.1 / Vitali setup (Supplement Section 6.1 p. 32 and Section 7.1.4 p. 42)",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Invalid Vitali uniform bound |f_p(λ)| ≤ B/λ on the entire slit plane S = ℂ \\ (-∞, 0] and wording slip attributing derivative κ'(λ) to f_p (Supplement Section 7.1.4, pp. 41-42)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Sketched extension of Ledoit & Péché (2011) Lemma 2 from z ∈ ℂ^+ to real z < 0 (Supplement Section 7.4, p. 46)",
+          "handling": "swallowed_by_axiom"
+        },
+        {
+          "paper_issue": "Missing factor n/p = γ_p^(-1) in Main Text proof outline of Eq. (6) (Main text Section 2, p. 10)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Argument sign typo writing κ(-λ) and -κ'(-λ) during risk assembly (Supplement Section 6.1, p. 31)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Implicit standing assumptions and notation slips (α^2 > 0, independence of w and X, singular PSD Σ with 12th moment on Z_{ij}, λ_p* vs. λ*)",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "Candidate D preserves the complete 5-pillar proof architecture of Dobriban & Wager (2018) Theorem 2.1—genuinely deriving the finite-sample conditional-expectation trace identity, real Silverstein differentiation, complex-analytic Vitali differentiation on right half-planes, Lipschitz drifting-parameter convergence, and Lemma 6.1 optimality while catching and fixing nearly all analytic typos in the paper. However, HighDimModel omits any dimension-index injectivity or Borel-Cantelli growth-rate condition on p, n : ℕ → ℕ (allowing repeated dimensions with independent Z k that violate a.s. convergence by the Second Borel-Cantelli Lemma), rendering both the target theorem theorem_2_1 and the axiom ledoit_peche_complexRidgeK mathematically false even at call sites (Statement Faithfulness 2, Proof-Route Faithfulness 4)."
+  }
+}

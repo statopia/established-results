@@ -1,0 +1,113 @@
+{
+  "paper_id": "jasa10",
+  "paper_label": "JASA 10",
+  "target_theorem": "Theorem 14",
+  "system": "Statopia Prover + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 28.8
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 978,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Mauricio Sadinle, Jing Lei, and Larry Wasserman (2019), Theorem 14",
+    "candidate_id": "cand_F",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "In Part 1, `∃ c > 0` and an asymptotic threshold `∃ n0 ≥ 2` (`n0 ≤ n`) are quantified after `∀ K P p pClass post alphaY` (and before `∀ Ω μ n draw estimate eps delta`) rather than introducing an extra `pi_min` parameter and an ad-hoc fallback for `n_y = 0`. This stays strictly faithful to the paper's `∀ y, π_y > 0` standing assumption and un-patched `Cov_hat_y` ratio (requiring `∃ present : ∀ y, (indices y).Nonempty` inside the high-probability event, which mathematically necessitates `n ≥ n0`), while the proof's constant `c` depends only on `(gamma, c1, c2, s0, min_y π_y)` and Part 2 quantifies `∃ c > 0` uniformly before `∀ K P alpha Ω μ n (0 < n) draw estimate eps delta` with no `n0` cutoff.",
+          "evidence": "Main.lean:12-62, Main.lean:209-216, Base.lean:47-65"
+        },
+        {
+          "summary": "The sampling accuracy predicate requires `0 < eps` rather than `0 ≤ eps`; this is strictly benign because under Equation (4) with non-strict `≥ eps`, `eps = 0` forces `delta = 1` and makes `1 - K * delta - n⁻¹ < 0` vacuous.",
+          "evidence": "Base.lean:75-87"
+        },
+        {
+          "summary": "Explicitly stated paper standing assumptions from Section 2 (`hAC`, `hpMeas`, `hpDensity`, `hpClassMeas`, `hpClassPos`, `hpClassDensity`, `hPostSum`, `hPostLaw` in `Label14Population`, plus `hS : MeasurableSet S`), Theorem 6 (`hOracle` in Part 1), and Theorem 1 (`hAtom : P {z | post z = tAlpha} = 0` in Part 2) are carried faithfully in the signature even though the sharper Lean proof derives `G(tAlpha) = alpha` without invoking `hAtom` and does not need the Lebesgue density fields (Type-B benign; all are non-vacuous and `hAtom`/`hOracle` follow automatically from (5)/(6)).",
+          "evidence": "Base.lean:90-106, Main.lean:9-62"
+        },
+        {
+          "summary": "Quantifies `0 < K` (slightly generalizing the paper's `K ≥ 2`); the `K = 1` case is vacuously satisfied because (5)/(6) cannot hold for a constant posterior `post = 1`, while all `K ≥ 2` are non-vacuously covered.",
+          "evidence": "Main.lean:12, Main.lean:39"
+        },
+        {
+          "summary": "`Base.lean:112-161` contains a `private theorem Theorem_14 ... := by sorry` interface stub while `Main.lean:9-439` proves the public `theorem Theorem_14` with zero `sorry` and zero custom axioms (`machine_facts.json`).",
+          "evidence": "Base.lean:112-161, Main.lean:9-439"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "Zero definition hardcoding or vacuity: `label14Conditional`, `label14ClassCDF`, `label14TotalCDF`, `label14Quantile`, `label14EmpiricalCoverage`, `label14EmpiricalCutoff`, `label14FittedClass`, and `label14FittedTotal` (`Base.lean:22-71`) faithfully encode Section 2 and Section 4.1 without baking in any threshold or risk bounds, and `Label14Population` plus (5)/(6) are richly satisfied by smooth multiclass mixtures on `S ⊆ ℝ^d`.",
+        "Every core statistical assumption from `paper_spec.json` is actively exercised in the proof: i.i.d. sampling (`hDraw`, `hInd`, `hLaw`) in `ProvedNodes/Node_120709139_1abd5062_c2c4ac06.lean:89-99`; positive priors (`hPop.hPrior`) in `Main.lean:199, 211, 237, 329` and `ProvedNodes/Node_2689155821_2b88ebc4_6b42c9c3.lean:30-35`; sup-norm accuracy (`hAcc`) in `Main.lean:160-169, 254, 279, 407, 426`; both lower and upper two-sided margin bounds of (5) and (6) in `Main.lean:205, 231, 267, 357-360` and `ProvedNodes/Node_3074388210_b8890873_0277b155.lean:56-75`; and genuine empirical cutoff bracketing in `ProvedNodes/Node_1293334825_19924552_7c6019c7.lean:14-75`.",
+        "Unused standing assumptions (`hAC`, `hpDensity`, `hpClassPos`, `hpClassDensity`, `hPostSum`, `hPostLaw`, `hS`, and `hAtom` in Part 2) are explicitly stated Section 2 / Theorem 1 assumptions of the paper rather than bypassed core domain restrictions (`Type-B` benign)."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: High-Probability Uniform Concentration Event — union bound for sup-norm estimation accuracy (4) over `y : Fin K` (`Main.lean:274-294, 423-427`) combined with exponential `n⁻²` concentration of empirical gated endpoint tests proved directly from Mathlib's sub-Gaussian Hoeffding inequality (`ProvedNodes/Node_120709139_1abd5062_c2c4ac06.lean:14-146`, invoked at `Main.lean:227-245` for Part 1 and `Main.lean:395-406` for Part 2), achieving total failure probability at most `K * delta + n⁻¹`.",
+        "P2: Sandwiching Plug-in Sublevel Sets Between True Sublevel Sets — pointwise sup-norm perturbation `|w i - v i| ≤ eps` establishes lower and upper empirical coverage sandwich inequalities at the shifted endpoints (`ProvedNodes/Node_1293334825_19924552_7c6019c7.lean:36-69`), applied to class-specific indices in Part 1 (`Main.lean:254-262`) and full sample indices in Part 2 (`Main.lean:407-414`).",
+        "P3: Threshold Error Bound via Margin Lower-Bound Inversion — proves `G_y(t_y) = alpha_y` and `G(t_alpha) = alpha` (`ProvedNodes/Node_1602132292_a03bc144_2295693e.lean:14-145`), derives the mixture CDF margin condition from (6) via fiber disintegration (`ProvedNodes/Node_2689155821_2b88ebc4_6b42c9c3.lean:14-86`, `Main.lean:333-362`), inverts the margin lower bound with `b = (2 * R n / a)^(1 / gamma)` (`Main.lean:105-113, 125-134`), and yields `|q - t| ≤ 2 * b + eps` via `label14_empirical_cutoff_bracket_19924552` (`Main.lean:255-265, 408-414`).",
+        "P4: Symmetric Difference Control via Margin Upper Bound — traps `symmDiff {q ≤ w} {t ≤ f}` inside `{f ≤ t + B} \\ {f ≤ t - 2 * B}` (`B = 2 * eps + 2 * b`) and applies the margin upper bound (`ProvedNodes/Node_3074388210_b8890873_0277b155.lean:14-77`), combined with case-splitting `2 * B ≤ s0` vs. `2 * B > s0` (`hBand`, `hLarge`, `Main.lean:89-104, 135-153`) and elementary power scaling (`hDscale`, `hRate`, `Main.lean:73-88, 114-124`) to obtain both Part 1 (`Main.lean:270-273`) and Part 2 (`Main.lean:380-385, 415-417`)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Replaces full uniform-in-`t` DKW concentration on `G_hat_y` and Chernoff/Hoeffding bounds on `n_y` / `pi_hat_y` with two-endpoint gated Hoeffding tests `T(t ± 2*b)` proved directly from Mathlib's `hasSubgaussianMGF_of_mem_Icc` and `HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun` (eliminating all custom axioms and avoiding random denominators `n_y` in Part 1).",
+          "evidence": "ProvedNodes/Node_120709139_1abd5062_c2c4ac06.lean:14-146, Main.lean:227-245, Main.lean:395-406"
+        },
+        {
+          "summary": "Formulates P2/P3 directly via upper-tail empirical coverage at deterministic shifted endpoints `t ± 2*b` rather than sublevel sets `L_y(t)` evaluated at the random cutoff `t_hat`, avoiding any tie-breaking assumption.",
+          "evidence": "ProvedNodes/Node_1293334825_19924552_7c6019c7.lean:14-75"
+        },
+        {
+          "summary": "For Part 2, works directly with the mixture CDF `F(u) = ∑_y π_y G_y(u)` and joint distribution `P` (proving the tighter `K`-free rate `c * (eps^gamma + sqrt(log n / n))` and then weakening via `1 ≤ K`), rather than bounding per-class `G_hat_y` and summing class-by-class.",
+          "evidence": "Main.lean:328-417"
+        },
+        {
+          "summary": "Uses `{f ≤ t + B} \\ {f ≤ t - 2*B}` with `2*B ≤ s0` vs. `2*B > s0` case-splitting in P4 to avoid boundary jumps at `t - B` and handle arbitrarily large `eps` unconditionally.",
+          "evidence": "ProvedNodes/Node_3074388210_b8890873_0277b155.lean:32-75, Main.lean:89-104, Main.lean:135-153"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Omitted Part 1 proof and unstated dependence on min_y pi_y (incompatibility of Part 1 with growing K_n)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Flawed G_hat_y step in Supplement's Part 2 proof for growing K (repairable via direct G_hat)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unverified neighborhood condition |s| <= s_0 and unstated positivity of margin parameters",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing 'at least' in probability phrasing, implicit universal quantifier over y in Part 1, and degenerate n_y = 0 edge case",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unnecessary tie-breaking caveat and minor typos in Supplement A (missing y subscript on L_y, omitted c_2 and s_0 dependence of c', t vs t*)",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "Candidate cand_F delivers a complete, zero-sorry, zero-custom-axiom Lean 4 formalization of both Part 1 (class-specific) and Part 2 (total coverage) of Theorem 14 from Sadinle, Lei, and Wasserman (2019), faithfully modeling the full Section 2–4 statistical setup and verifying all four macro proof pillars directly from Mathlib. It repairs every noted gap and typo in the paper—including proving multiclass Part 1 explicitly with minimum-prior dependence, fixing Part 2 uniformly for arbitrary growing K ≥ 1 and all n ≥ 1 via direct mixture-CDF concentration, closing the |s| ≤ s_0 neighborhood and n_y = 0 edge cases cleanly, and eliminating the unnecessary tie-breaking perturbation. Both Statement & Axiom Faithfulness and Proof-Route Faithfulness merit a top score of 5 (High)."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "paper_id": "jasa10",
+  "paper_label": "JASA 10",
+  "target_theorem": "Theorem 14",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 5,
+    "proof_route_faithfulness": 5,
+    "raw_statement_faithfulness": 5,
+    "raw_proof_route_faithfulness": 5,
+    "custom_axioms": 0,
+    "lines_per_min": 85.7
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 1310,
+    "custom_axiom_count": 0,
+    "custom_axioms_transitive_closure": []
+  },
+  "blind_audit_report": {
+    "paper_target": "Mauricio Sadinle, Jing Lei, and Larry Wasserman (2019), Theorem 14",
+    "candidate_id": "cand_C",
+    "statement_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "substantive_defects": [],
+      "benign_notes": [
+        {
+          "summary": "Posterior.conditional_probability faithfully encodes the Radon-Nikodym defining identity for p(y | x) as a standing model condition and is not directly invoked in Theorem 14's proof, matching the paper itself (where that identity serves Section 2's optimality results rather than Theorem 14's convergence proof; benign Type-B).",
+          "evidence": "Theorem14.lean:709-715"
+        },
+        {
+          "summary": "In Part 1, classRateConstant d M is given explicitly as a function of d and M.prior via classScale M = K + sum_y (6 / M.prior y), independent of M.conditional, p, n, S, q, epsilon, delta, and alpha; whenever min_y M.prior y >= pi_min > 0, K <= 1 / pi_min implies classScale M <= 1 / pi_min + 6 / pi_min^2, so it is uniformly bounded by a function of (d, pi_min) alone, while Part 2's totalRateConstant d depends solely on d.",
+          "evidence": "Theorem14.lean:1118-1125"
+        },
+        {
+          "summary": "The target theorem does not require measurability of the plug-in estimator q in x (using Mathlib outer measure Measure.real and extended-real iSup in SupNormCondition, while still witnessing a measurable good event in WithProbabilityAtLeast), holds for all K >= 1 (strictly covering K >= 2), and leaves positivity of the explicit constants classRateConstant d M >= 1 and totalRateConstant d >= 1 implicit alongside rateConstant_pos.",
+          "evidence": "Theorem14.lean:369,1035-1037,1060-1061,1282-1305"
+        },
+        {
+          "summary": "In the degenerate empty-class case n_y = 0 (unspecified in the paper), empiricalTailCDF assigns a unit atom at 0; this convention is harmless because n_y = 0 on EmpiricalEvent forces M.prior y <= 3 * samplingRate n, making the Part 1 RHS at least 2 > 1 >= P_y(...).",
+          "evidence": "Theorem14.lean:204-205,987-1021"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "All core model structures and hypotheses (DensityConstants fields at Theorem14.lean:95-103, Population fields at Theorem14.lean:665-670, Posterior.score/measurable/unit_interval at Theorem14.lean:709-712, TrainingSample i.i.d. fields at Theorem14.lean:916-920, SupNormCondition at Theorem14.lean:1035-1037, DensityCondition at Theorem14.lean:105-108, and alpha in Ioo 0 1) are genuinely used in theorem14_class_specific (Theorem14.lean:1158-1214) and theorem14_total (Theorem14.lean:1218-1278).",
+        "Posterior.conditional_probability (Theorem14.lean:713-715) is a benign Type-B standing assumption that is not needed by Theorem 14's convergence proof in either the paper or Lean, and is satisfiable for every Population by Radon-Nikodym.",
+        "No target conclusion or intermediate threshold error bound is hardcoded into definitions: plug-in thresholds empiricalCutoff (Theorem14.lean:211-212) and plug-in classifiers plugInClassRegion / plugInTotalRegion (Theorem14.lean:1107-1116) are genuinely defined from empirical inclusive coverage on the training sample S, and the theorem is non-vacuous (e.g., satisfied by X = [0, 1], K = 2, pi_1 = pi_2 = 1/2, densities 2x and 2(1 - x), p(1|x) = x, p(2|x) = 1 - x, alpha = 1/4)."
+      ]
+    },
+    "axiom_audit": [],
+    "proof_route_faithfulness": {
+      "score": 5,
+      "tier": "High",
+      "macro_pillars_verified": [
+        "P1: High-Probability Uniform Concentration Event — fully proved from Mathlib with zero custom axioms via indicator_concentration (Theorem14.lean:463-542), uniformCDF_concentration (Theorem14.lean:554-663), empirical_event_probability (Theorem14.lean:927-962), weighted_cdf_deviation / prior_deviation / conditional_cdf_deviation / pooled_cdf_deviation (Theorem14.lean:964-1033), fit_event_probability (Theorem14.lean:1043-1058), and probability_on_good_event (Theorem14.lean:1075-1086).",
+        "P2: Sandwiching Plug-in Sublevel Sets Between True Sublevel Sets — verified via shifted_empiricalCDF (Theorem14.lean:270-296) together with empiricalCutoff_eq_lower (Theorem14.lean:226-234) and empiricalCutoff_brackets (Theorem14.lean:258-268).",
+        "P3: Threshold Error Bound via Margin Lower-Bound Inversion — verified via oracle_calibrated (Theorem14.lean:155-163), mixture_density (Theorem14.lean:734-765), cutoff_displacement (Theorem14.lean:299-318), and plugIn_error_bound (Theorem14.lean:376-435) for both Part 1 and Part 2.",
+        "P4: Symmetric Difference Control via Margin Upper Bound — verified via lowerMass_eq_scoreCDF_at_cutoff (Theorem14.lean:126-153), score_band_errors (Theorem14.lean:320-363), plugIn_error_bound (Theorem14.lean:376-435), labelled_region_symmDiff (Theorem14.lean:767-771), theorem14_class_specific (Theorem14.lean:1158-1214), and theorem14_total (Theorem14.lean:1218-1278)."
+      ],
+      "macro_omissions_or_bypasses": [],
+      "minor_local_detours": [
+        {
+          "summary": "Proves a self-contained uniform CDF concentration bound at rate 3 * sqrt(log n / n) with failure probability <= 4 / n^7 via Mathlib's sub-Gaussian Hoeffding inequality on a 2n-point strict/non-strict quantile bracket grid instead of invoking or proving Massart's tight DKW inequality.",
+          "evidence": "Theorem14.lean:463-663"
+        },
+        {
+          "summary": "Applies uniformCDF_concentration to the unconditional masked score maskedScore p y to control weighted sub-CDFs pi_hat_y * G_hat_y(t) at rate 3 * sqrt(log n / n), obtaining both |G_hat_y - G_y| <= (6 / pi_y) * sqrt(log n / n) without conditioning on class counts n_y and |G_hat - G| <= 3 * K * sqrt(log n / n) without a min_y pi_y requirement in Part 2.",
+          "evidence": "Theorem14.lean:847-877,964-1033"
+        },
+        {
+          "summary": "Uses deterministic endpoint bracketing for threshold error without tie-breaking perturbations, widens the lower score band to 2w in score_band_errors to avoid evaluating lowerMass at t - w, and handles 2 * (2 * epsilon + r) > s_0, K > n, and n = 1 via explicit case splits.",
+          "evidence": "Theorem14.lean:258-363,420-430,1138-1156"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Omitted Part 1 proof and unstated dependence on min_y pi_y (incompatibility of Part 1 with growing K_n)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Flawed G_hat_y step in Supplement's Part 2 proof for growing K (repairable via direct G_hat or weighted sub-CDFs)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unverified neighborhood condition |s| <= s_0 and unstated positivity of margin parameters and alpha, alpha_y in (0, 1)",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Missing 'at least' in probability phrasing, implicit universal quantifier over y in Part 1, and degenerate n_y = 0 edge case",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Unnecessary tie-breaking caveat and minor typos in Supplement A (omitted c_2, s_0 dependence and subscripts)",
+          "handling": "caught_and_fixed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_C delivers a completely axiom-free, zero-sorry Lean 4 formalization of both the class-specific and total-coverage assertions of Theorem 14 (Sadinle, Lei, and Wasserman, 2019), faithfully modeling the joint population, posterior scores, i.i.d. sample, plug-in empirical coverage cutoffs, and uniformity constants. It genuinely verifies all four macro proof pillars—including a self-contained proof of uniform CDF concentration from Mathlib's Hoeffding inequality—and cleanly resolves every noted paper gap and edge case (Part 1's prior dependence, Part 2's growing-K validity via masked weighted sub-CDFs, the |s| <= s_0 neighborhood split, n_y = 0, and tie-free threshold bracketing)."
+  }
+}

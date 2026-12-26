@@ -1,0 +1,759 @@
+\documentclass[aos]{imsart}
+
+%% Packages
+\RequirePackage{amsthm,amsmath,amsfonts,amssymb,xcolor}
+%\RequirePackage[numbers]{natbib}
+\RequirePackage[authoryear]{natbib}%% uncomment this for author-year citations
+\RequirePackage[colorlinks,citecolor=blue,urlcolor=blue]{hyperref}%% uncomment this for coloring bibliography citations and linked URLs
+\RequirePackage{graphicx}%% uncomment this for including figures
+%\usepackage{amsrefs}
+%\newcommand{\MRhref}[2]{\href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}} %MR编号可点击
+\usepackage{subfigure}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{diagbox}
+\usepackage[figuresright]{rotating}
+\usepackage{pdflscape}
+\usepackage{enumitem}
+\usepackage{mathrsfs}
+%\usepackage{slashbox}
+\usepackage{natbib,graphicx,lscape,longtable}
+\usepackage{mathrsfs,amsmath,amsthm,amssymb,xcolor}
+\usepackage{natbib,epsfig,graphicx,pdfpages}
+\usepackage{rotating}
+\usepackage{float}
+\usepackage{bm}
+\usepackage{ulem}
+\usepackage{CJK}
+\usepackage{natbib}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{booktabs}
+\usepackage{bm}
+\usepackage{subfigure}
+\usepackage{makecell}
+\usepackage{hyperref}
+\usepackage{multirow}
+\usepackage{threeparttable}
+\usepackage{xr}
+\usepackage{mathtools}
+\startlocaldefs
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                          %%
+%% Uncomment next line to change            %%
+%% the type of equation numbering           %%
+%%                                          %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\numberwithin{equation}{section}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                          %%
+%% For Axiom, Claim, Corollary, Hypothesis, %%
+%% Lemma, Theorem, Proposition              %%
+%% use \theoremstyle{plain}                 %%
+%%                                          %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{plain}
+\newtheorem{axiom}{Axiom}
+\newtheorem{claim}[axiom]{Claim}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{remark}{Remark}[section]
+%\newtheorem{lemma}[theorem]{Lemma}
+%\newtheorem{remark}[theorem]{Remark}
+%\newtheorem{???}{???}
+%\newtheorem*{???}{???} % *指不用编号
+%\newtheorem{???}{???}[???]
+%\newtheorem{???}[???]{???}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                          %%
+%% For Assumption, Definition, Example,     %%
+%% Notation, Property, Remark, Fact         %%
+%% use \theoremstyle{remark}                %%
+%%                                          %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{remark}
+%\newtheorem{definition}[theorem]{Definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem*{example}{Example}
+\newtheorem*{fact}{Fact}
+\newtheorem*{pft}{Proof of Theorem}
+\newtheorem{assumption}{Assumption}
+%\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{assertion}{Assertion}
+%\newtheorem*{???}{???}
+%\newtheorem{???}{???}[???]
+%\newtheorem{???}[???]{???}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Please put your definitions here:        %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\mle{\mbox{mle}}
+\def\cmle{\mbox{cmle}}
+\newcommand{\defeq}{\stackrel{\text{def}}{=}}
+
+\def\one{{\bf 1}}
+\def\subG{\mbox{subG}}
+\def\subE{\mbox{subE}}
+\def\tr{\mbox{tr}}
+\def\lse{\mbox{lse}}
+\def\ve{\varepsilon}
+\def\red{\color{red}}
+\def\blue{\color{blue}}
+\def\purple{\color{purple}}
+\def\famle{\mbox{famle}}
+\def\fmle{\mbox{fmle}}
+\def\tfmle{\textup{fmle}}
+\def\n{\nonumber}
+\def\ci{\perp\!\!\!\perp}
+\def\beq{\begin{equation}}
+	\def\eeq{\end{equation}}
+\def\beqr{\begin{eqnarray}}
+	\def\eeqr{\end{eqnarray}}
+\def\beqrs{\begin{eqnarray*}}
+	\def\eeqrs{\end{eqnarray*}}
+\def\bet{\begin{theorem}}
+	\def\eet{\end{theorem}}
+\def\bel{\begin{lemma}}
+	\def\eel{\end{lemma}}
+\def\bes{\begin{step}}
+	\def\ees{\end{step}}
+\def\bep{\begin{proposition}}
+	\def\eep{\end{proposition}}
+\def\bg{\begin{figure}[tbph]\begin{center}}
+		\def\eg{\end{center}\end{figure}}
+\def\inc{\includegraphics[width=3.5 in]}
+\def\bc{\begin{center}}
+	\def\ec{\end{center}}
+\def\inn{\mbox{\scriptsize in}}
+\def\out{\mbox{\scriptsize out}}
+
+\def\et{\text{E}}
+\def\ideal{\mbox{ideal}}
+\def\xx{\mbox{xx}}
+\def\tcmle{\textup{cmle}}
+
+\def\xy{\mbox{xy}}
+\def\fxx{\footnotesize\xx}
+\def\fxy{\footnotesize\xy}
+\def\real{\mbox{real}}
+\def\op{\text{op}}
+\def\FNN{\text{FNN}}
+\def\LNN{\text{SSNN}}
+\def\si{\scriptsize\ideal}
+\def\mle{\mbox{mle}}
+\def\smle{\scriptsize\mle}
+\def\sr{\scriptsize\real}
+\def\oracle{\mbox{oracle}}
+\def\so{\scriptsize\oracle}
+\def\vt{\text{var}}
+\def\wt{\widetilde}
+\def\wtt{\widetilde{\widetilde}}
+\def\wh{\widehat}
+\def\wl{\overline}
+\def\wb{\underline}
+\def\lmax{\lambda_{\max}}
+\def\cc{{\it correct }}
+\def\svd{\mS_{\mbox{\sc svd}}}
+\def\SE{\widehat{\mbox{SE}}}
+\def\bB{\mathbf{B}}
+\def\mA{\mathcal A}
+\def\mN{\mathcal{N}}
+\def\mD{\mathcal D}
+\def\mW{\mathcal W}
+\def\mQ{\mathcal Q}
+\def\mR{\mathbb{R}}
+\def\mS{\mathcal S}
+\def\mr{\mathcal R}
+\def\mL{\mathcal L}
+\def\mB{\mathcal B}
+\def\mbB{\mathbb B}
+\def\mK{\mathcal K}
+\def\maE{\mathcal E}
+\def\mC{\mathcal C}
+\def\mG{\mathcal G}
+
+\def\red{\color{red}}
+\def\blue{\color{blue}}
+\def\purple{\color{purple}}
+\def\magenta{\color{magenta}}
+\def\mlambda{\lambda_{\operatorname{max}}}
+\def\1{\mbox{\boldmath $1$}}
+\def\SEW{\widehat{\operatorname{SE}}(W)}
+\def\SEL{\widehat{\operatorname{SE}}( \dot{\mL}(\theta_0)  )}
+\def\SSEL{\widehat{\operatorname{SE}}^2 ( \dot{\mL}(\theta_0)  )}
+\def\SSEW{\widehat{ \operatorname{SE}}^2 (W)}
+\def\SSEX{\widehat{ \operatorname{SE}}^2 (\widehat{\Sigma}_{xx})}
+\def\SSEY{\widehat{ \operatorname{SE}}^2 (\widehat{\Sigma}_{xy})}
+\def\SEX{\widehat{ \operatorname{SE}} (\widehat{\Sigma}_{xx})}
+\def\SEY{\widehat{ \operatorname{SE}} (\widehat{\Sigma}_{xy})}
+\def\thetaopt{\widehat{\theta}_{\operatorname{ge}}}
+\def\thetaolss{\widehat{\theta}^*_{\operatorname{ols}}}
+\def\Sigmaeps{ \wh \Sigma_{x\epsilon}}
+\def\barmlambda{\bar{\lambda}_{\operatorname{min}}}
+\def\veps{\varepsilon}
+
+
+\def\bE{\mathbb E}
+\def\mH{\mathcal H}
+\def\mM{\mathcal M}
+\def\mF{\mathcal F}
+\def\mI{\mathcal I}
+\def\bS{\mathbb{S}}
+\def\mO{\mathcal O}
+\def\bM{\mathbb{M}}
+\def\mT{\mathcal T}
+\def\bH{\mathbb H}
+\def\mV{\mathbb{V}}
+\def\mX{\mathbb{X}}
+\def\wX{{\widetilde{\mathbb{X}}}}
+\def\sX{{\mathbb{X}_b^*}}
+\def\mY{\mathbb{Y}}
+\def\y{\mathbf{y}}
+\def\mZ{\mathbb{Z}}
+\def\var{\mbox{var}}
+\def\es{E_*}
+\def\vs{\mbox{var}_*}
+\def\cov{\mbox{cov}}
+\def\E{\mbox{E}}
+\def\tr{\mbox{tr}}
+\def\argmin{\mbox{argmin}}
+\def\argmax{\mbox{argmax}}
+\def\rank{\mbox{rank}}
+\def\diag{\mbox{diag}}
+\def\AIC{\mbox{AIC}}
+\def\BIC{\mbox{BIC}}
+\def\ilda{\mbox{ILDA}}
+\def\silda{\scriptsize\ilda}
+\def\filda{\mbox{FILDA}}
+\def\sfilda{\scriptsize\filda}
+\def\fp{\mbox{PLDA}}
+\def\sfp{\scriptsize\fp}
+\def\fplda{\mbox{FPLDA}}
+\def\sfplda{\scriptsize\fplda}
+
+\def\opt{\mbox{opt}}
+\def\sopt{\scriptsize\opt}
+\def\RSS{\mbox{RSS}}
+\def\sis{\mM_{\mbox{\sc sis}}}
+\def\pis{\mM_{\mbox{\sc pis}}}
+\def\pss{\mM_{\mbox{\sc pss}}}
+\newcommand{\balpha}{\boldsymbol{\alpha}}
+\newcommand{\bbeta}{\boldsymbol{\beta}}
+\newcommand{\bxi}{\boldsymbol{\xi}}
+\def\bX{\mbox{\boldmath $X$}}
+\def\bZ{\mbox{\boldmath $Z$}}
+\def\bh{\mbox{\boldmath $h$}}
+\def\bI{\mbox{\boldmath $I$}}
+\def\bu{\mbox{\boldmath $u$}}
+\def\opt{\mbox{OPT}}
+\def\sopt{\scriptsize\opt}
+\newcommand{\bA}{{\bf A}}
+\newcommand{\bP}{{\bf P}}
+\newcommand{\mP}{{\mathcal P}}
+\newcommand{\mE}{{\mathcal E}}
+% \textheight= 9in \textwidth = 6.1in \evensidemargin = 0in
+% \renewcommand{\thefootnote}{\fnsymbol{footnote}}
+% \renewcommand{\baselinestretch}{1.75}
+% \numberwithin{equation}{section}
+% \makeatletter
+% \newcommand{\rmnum}[1]{\romannumeral #1}
+% \newcommand{\Rmnum}[1]{\expandafter\@slowromancap\romannumeral #1@}
+% \makeatother
+% \newcommand{\kai}{\CJKfamily{kai}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% cross-reference
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{xr-hyper}
+\usepackage{hyperref}
+\makeatletter
+\newcommand*{\addFileDependency}[1]{
+\typeout{(#1)}
+\@addtofilelist{#1}
+\IfFileExists{#1}{}{\typeout{No file #1.}}
+}
+\makeatother
+
+\newcommand*{\myexternaldocument}[1]{%
+\externaldocument{#1}%
+\addFileDependency{#1.tex}%
+\addFileDependency{#1.aux}%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\myexternaldocument{suppmain}
+
+
+\begin{document}
+
+\begin{frontmatter}
+\title{Optimal Deep Nonparametric Regression\\ with Lipschitz Control}
+%\title{A sample article title with some additional note\thanksref{t1}}
+\runtitle{Optimal Deep Nonparametric Regression with Lipschitz Control}
+%\thankstext{T1}{A sample additional note to the title.}
+
+\begin{aug}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Only one address is permitted per author. %%
+%% Only division, organization and e-mail is %%
+%% included in the address.                  %%
+%% Additional information can be included in %%
+%% the Acknowledgments section if necessary. %%
+%% ORCID can be inserted by command:         %%
+%% \orcid{0000-0000-0000-0000}               %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\author[A]{\fnms{Jiaxin}~\snm{Shi}\ead[label=e1]{jxshi@stu.pku.edu.cn}},
+\author[B]{\fnms{Ziyuan}~\snm{Chen}\ead[label=e2]{chenziyuan@pku.edu.cn}},
+\author[C]{\fnms{Jian}~\snm{Huang}\ead[label=e3]{j.huang@polyu.edu.hk}},
+\and
+\author[A]{\fnms{Hansheng}~\snm{Wang}\ead[label=e4]{hansheng@pku.edu.cn}}
+
+
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%% Addresses                                %%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	\address[A]{Guanghua School of Management, Peking University, Beijing, China\printead[presep={,\ }]{e1,e4}}
+	
+	\address[B]{School of Mathematical Sciences, Peking University, Beijing, China\printead[presep={,\ }]{e2}}
+	
+	\address[C]{Department of Data Science and Artificial Intelligence, Department of Applied Mathematics, \\
+	Hong Kong Polytechnic University, Hong Kong SAR, China\printead[presep={,\ }]{e3}}
+\end{aug}
+
+\input{chapters/Abstract}
+
+
+\iffalse % for arxiv
+\begin{keyword}[class=MSC]
+\kwd[Primary ]{62G08}
+\kwd{68T07}
+\kwd[; secondary ]{62G20}
+\end{keyword}
+\fi
+
+\begin{keyword}
+%\kwd{Repeated measurements}
+\kwd{Approximation theory}
+\kwd{Deep ReLU networks}
+\kwd{Non-asymptotic error bound}
+\kwd{Penalized estimation}
+\kwd{Split spectral norm product}
+\end{keyword}
+
+\end{frontmatter}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Please use \tableofcontents for articles %%
+%% with 50 pages and more                   %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\tableofcontents
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%% Main text entry area:
+\section{Introduction}\label{Intro}
+
+Deep neural networks have achieved remarkable empirical performance in a wide range of deep learning tasks, including computer vision \citep{krizhevsky2012imagenet,he2016deep,szegedy2016rethinking}, natural language processing \citep{vaswani2017attention,devlin2019bert}, generative modeling \citep{goodfellow2014generative,ho2020denoising,rombach2022high}, and large-scale pretraining \citep{brown2020language,achiam2023gpt}. These developments have motivated extensive studies of their theoretical guarantees, including approximation, statistical estimation and generalization \citep{yarotsky2017error,schmidt2020nonparametric,farrell2021deep,lu2021deep,jiao2023approximation,pidstrigach2024infinite,jiao2026transformers,kwon2026nonparametric}. 
+
+However, the practical use of neural networks usually involves additional considerations. In many applications, neural networks are used for second-stage prediction in two-stage learning, with first-stage estimates as inputs. For example, feature representations learned through large-scale pretraining are often used as inputs to downstream neural predictors \citep{chen2020simple,dosovitskiy2021image,achiam2023gpt}. In such settings, errors induced in the learned representation become undesirable perturbations to the input of the downstream network. Ideally, we wish that small perturbations should not lead to large changes in the final output. Similar stability considerations also arise in adversarial robustness and Wasserstein-type generative modeling \citep{goodfellow2014explaining,arjovsky2017wasserstein}. In particular, controlling the sensitivity of neural networks is essential to the problem formulation. The Lipschitz constant provides a natural measure of this sensitivity, since it bounds the ratio of output variation to input perturbation size \citep{bartlett2017spectrally,miyato2018spectral,jiao2023approximation,yang2025optimal}. However, computing the Lipschitz constant of a neural network exactly is NP-hard in general \citep{virmaux2018lipschitz}. For networks with the rectified linear unit (ReLU) activation, products of layer norms provide computable upper bounds on this constant \citep{bartlett2017spectrally,virmaux2018lipschitz}. Therefore, controlling these products provides a way to control input sensitivity. %This raises the question of whether deep neural networks can achieve accurate approximation and prediction under norm-product control.
+
+In this regard, several approaches have been developed. A simple and direct approach is to bound the operator norm of the weight matrix at each layer by one, which makes the whole network $1$-Lipschitz \citep{cisse2017parseval,miyato2018spectral}. For example, \cite{miyato2018spectral} proposed spectral normalization, which normalizes each weight matrix by its spectral norm. This method is easy to incorporate into training. However, strict layerwise norm constraints with ReLU activations can restrict expressive power, even for simple Lipschitz functions such as the absolute value function \citep{huster2018limitations,anil2019sorting}. This limitation has motivated alternative architectures. \cite{anil2019sorting} introduced GroupSort networks, whose activations sort groups of coordinates. Under suitable norm constraints, these networks can approximate any $1$-Lipschitz function on a compact domain. \cite{meunier2022dynamical} developed $1$-Lipschitz layers from a dynamical system perspective and demonstrated stable training of deep networks. However, these approaches rely on specialized activations or layer structures. Another line of work uses Lipschitz estimation and regularization to control network sensitivity \citep{oberman2018lipschitz,virmaux2018lipschitz,gouk2021regularisation}. For instance, \cite{oberman2018lipschitz} added a Lipschitz penalty to the training loss. These methods can be incorporated into training without changing the network architecture. However, it is still unclear to what extent these constraints affect the expressive power of neural networks.
+
+In fact, understanding the expressive power has long been a central theme in the theoretical study of neural networks \citep{barron2002universal,anthony2009neural,yarotsky2017error,chen2019efficient,farrell2021deep,lu2021deep,siegel2023optimal,liu2025deep}. Approximation theory quantifies this power by relating approximation error to network size. For standard ReLU feedforward neural networks (FNNs), a large body of work has established approximation guarantees for smooth function classes without a norm-product constraint \citep{yarotsky2017error,lu2021deep,jiao2023deep,siegel2023optimal,liu2025deep}. A representative nearly optimal approximation rate is $W^{-2s/d}D^{-2s/d}$, up to logarithmic factors \citep{lu2021deep,jiao2023deep}. Here $s$ is the smoothness index of the target function, $d$ is the input dimension, and $W$ and $D$ denote the network width and depth, respectively. Therefore, whether similar approximation rates can be established under a fixed norm-product constraint becomes one of the most important problems to be studied in this work.
+
+To study this issue, we first recall a common approximation approach based on local Taylor expansions \citep{yarotsky2017error,lu2021deep,jiao2023deep}. The key objective here is to approximate a given smooth function using a carefully designed ReLU network. The corresponding network construction involves three main steps. The first step is localization. The input domain is partitioned into small grid cells, so that the target function can be well approximated by a Taylor polynomial locally around an associated grid point. Away from cell boundaries, a ReLU network approximates a step function that maps inputs to their corresponding grid points. The second step is local polynomial approximation. Each Taylor polynomial is a weighted sum of products. Weighted sums can be represented exactly by ReLU networks, so the main task is to approximate multiplication. Since multiplication can be expressed through squaring and weighted sums, $x^2$ serves as the most important and basic component for this approximation. The third step is coefficient encoding. Taylor coefficients at grid points are then encoded in the network parameters and approximated by point-fitting subnetworks for the corresponding local polynomials.
+
+Existing literature has shown that the above three-step construction can achieve the aforementioned nearly optimal rate if no constraint is imposed on the norm product. However, achieving the same rate under a fixed norm-product constraint is very questionable. The key issue is whether the above three steps remain valid. In fact, imposing such a constraint would introduce serious challenges in each step. The first challenge is localization. In the constructions of \cite{lu2021deep} and \cite{jiao2023deep}, the grid resolution $K$ should be chosen to be of order  $W^{2/d}D^{2/d}$, up to logarithmic factors. As $K$ increases, the narrower transitions required for the target approximation rate make the grid-selection networks extremely steep near the cell boundaries. This leads to a diverging norm product. The second challenge is local polynomial approximation. A common approach uses repeated compositions of a piecewise linear sawtooth function to approximate the basic nonlinear component $x^2$ efficiently. Nevertheless and unfortunately, it can be verified that the resulting norm-product also diverges to infinity as the approximation error decreases if this repeated sawtooth technique remains to be used  \citep{yarotsky2017error,jiao2023approximation}. The third challenge is coefficient encoding. Existing constructions use bit-extraction techniques to recover local Taylor coefficient information \citep{lu2021deep,siegel2023optimal}. The merit of this technique is that the coefficient information can be stored at the cost of relatively small number of network parameters. However, the price paid is that the norm products of these bit-extraction networks also diverge as the encoding precision increases. Then, how to achieve accurate approximation under a fixed norm-product constraint becomes a problem of great importance.
+
+Recently, several studies have established constructive approximation bounds under norm constraints. For instance, \cite{jiao2023approximation} study a product constraint based on induced $\ell_\infty$ matrix norms, including hidden-layer biases. Their construction uses a continuous partition of unity, which combines local Taylor polynomials with weights that sum to one \citep{yarotsky2017error}. They also use an integral representation to approximate $x^2$ by a weighted sum of ReLU functions. With grid resolution $K$, this construction attains uniform approximation error of order $K^{-s}$ with a norm-product budget of order $K^{d+1}$. If the budget is fixed, increasing the network size does not reduce this approximation error bound. Following this line, \cite{yang2024nonparametric,yang2025optimal} have improved the approximation and regression guarantees for shallow norm-constrained networks with one hidden layer. However, their approximation analysis for norm-constrained FNNs still relies on shallow constructions, so the resulting bounds do not reflect the potential benefit of increasing depth.
+
+To solve this problem, we develop a novel method for approximation and estimation with deep ReLU networks under norm-product control. Specifically, we start with the standard ReLU FNN class and define a constrained subclass using a novel split spectral norm product (SSNP), which is to be introduced in Section~\ref{subsec:NNclass}. This SSNP provides a computable upper bound on the Lipschitz constant of each network. We then develop new network construction techniques for approximation under a fixed SSNP constraint. Using these techniques, we show theoretically that any sufficiently smooth H\"{o}lder function can be approximated with uniform error of order $D^{-s/d}$, up to logarithmic factors. The SSNP bound remains fixed as the depth $D$ increases. Thus, for these H\"{o}lder classes, the expressive power of deep ReLU networks need not be sacrificed under a fixed SSNP constraint. Next, we consider how to estimate the regression function using deep ReLU networks under the SSNP control. We propose a penalized least squares estimator over the standard ReLU FNN class. The key idea is to penalize the SSNP in the empirical loss. With suitable choices of network size and penalty level, we establish a non-asymptotic bound on the expected squared prediction error. This bound matches the optimal rate $n^{-2s/(2s+d)}$, up to a logarithmic factor. The expected norm product also remains bounded as the sample size and the network depth increase. Consequently, the same bound holds for the expected Lipschitz constant of the resulting estimator. We further consider applications to two-stage learning and adversarial robustness. We show that the SSNP control bounds the effects of first-stage estimation errors and adversarial input perturbations on prediction. Extensive numerical studies show that the penalized estimator has lower input sensitivity than its unpenalized counterpart, with comparable prediction accuracy.
+
+The remainder of the paper is organized as follows. Section~\ref{sec:pre} introduces the regression model and function classes. Section~\ref{sec:key} presents the three construction techniques for approximation under norm-product control. Section~\ref{sec:app} establishes the main approximation theorem and presents the supporting propositions. Section~\ref{sec:estimation} introduces the penalized least squares estimator, derives bounds on its expected prediction error and expected norm product, and studies applications to two-stage learning and adversarial robustness. Section~\ref{sec:simulation} presents numerical studies and Section~\ref{sec:con} concludes the paper. Proofs and additional numerical results are provided in the supplementary material.
+
+\section{Preliminaries}\label{sec:pre}
+In this section, we first introduce the basic setup of the nonparametric regression model. Then, we specify the function class of the target regression function and describe the neural network classes to be used in this paper. 
+
+\subsection{Nonparametric regression model}\label{subsec:nonreg}
+Let $\mathcal D_n=\{(X_i,Y_i):1\leq i\leq n\}$ be a sample of independent and identically distributed observations. Here $X_i=(X_{i1},\ldots,X_{id})^\top\in\mR^d$ is a $d$-dimensional feature vector, $Y_i\in\mR$ is the response, and $n$ is the total sample size. Throughout the paper, the covariate is assumed to be supported on $\mathcal X=[0,1]^d$. We consider the nonparametric regression model
+\begin{equation}\label{equ:model}
+	Y_i=f_0(X_i)+\varepsilon_i,
+\end{equation}
+where $f_0:[0,1]^d\to\mR$ is the unknown regression function and $\varepsilon_i$ is the random error satisfying $\E(\varepsilon_i\mid X_i)=0$ and $\var(\varepsilon_i\mid X_i)=\sigma_{\varepsilon}^2$. Next, we impose a smoothness condition on the true regression function $f_0$. Specifically, we consider an $s$-H\"{o}lder class. Write $\mathbb N_0=\{0,1,\ldots\}$ and $\mathbb N^+=\{1,2,\ldots\}$. For any multi-index $w=(w_1,\ldots,w_d)^{\top}\in\mathbb N_0^d$, write $\|w\|_1=\sum_{k=1}^d w_k$ and denote $\partial^w f= \partial^{w_1}\cdots\partial^{w_d}f(x)/ \partial x_1^{w_1}\cdots\partial x_d^{w_d}$ as the $w$-th order derivative of $f$. Here $\mathbb{N}^{d}$ is the set of $ d$-dimensional vectors, whose components are all non-negative integers. For $s>0$, let $u=\lceil s\rceil-1$ and $r=s-u\in(0,1]$. Write $\|g\|_\infty=\sup_{x\in[0,1]^d}|g(x)|$. For any constant $B\geq 0$, define an $s$-H\"{o}lder class by
+\begin{gather*}
+	\mH^{s}\big([0,1]^d,B\big) \\
+	= \bigg\{ f:[0,1]^{d}\to \mR :
+	\max_{\lVert w \rVert_1 \le u} \|\partial^w f\|_{\infty} \le B,
+	\max_{\lVert w \rVert_1 = u}\sup_{x\neq y}\frac{|\partial^w f(x)-\partial^w f(y)|}{\|x-y\|_2^r} \le B \bigg\},
+\end{gather*}
+We assume that the true regression function $f_{0}\in\mH^{s}\big([0,1]^d,B_0\big)$ for a fixed constant $B_0>0$.
+
+\subsection{Neural network classes}\label{subsec:NNclass}
+
+We consider feedforward neural networks with the rectified linear unit (ReLU) activation function $\sigma(t)=\max\{t,0\}$ \citep{nair2010rectified}. Next, for an integer $\mD\geq1$, define the $\ell$th layer transformation as $\phi_\ell(x)=W^{(\ell)}x+b^{(\ell)}$ with $W^{(\ell)}\in\mR^{p_\ell\times p_{\ell-1}}$ and $b^{(\ell)}\in\mR^{p_\ell}$ for $1\leq\ell\leq\mD+1$. Define $\sigma\odot x=(\sigma(x_1),\ldots,\sigma(x_q))^\top$ as the componentwise ReLU transformation for any vector $x=(x_1,\ldots,x_q)^\top\in\mR^q$. Then a network with $\mD$ hidden layers can be written as
+\begin{equation}\label{equ:fnn}
+	f_\Theta(x)
+	=\phi_{\mD+1}\circ\sigma\odot\phi_{\mD}\circ\cdots\circ\sigma\odot\phi_1(x),
+\end{equation}
+where $\Theta=\{(W^{(\ell)},b^{(\ell)}):1\leq\ell\leq\mD+1\}$ denotes its parameter collection, with $p_0=d$ and $p_{\mD+1}=1$. Here $\circ$ represents the usual function composition. The total number of parameters is $\mS=\sum_{\ell=1}^{\mD+1}(p_{\ell-1}+1)p_\ell$. Moreover, define the network width as $\mW=\max\{p_0,\ldots,p_{\mD+1}\}$. Collect all these deep neural networks with $\mD$ hidden layers and width at most $\mW$ to obtain the feedforward neural network (FNN) function class $\mF_{\text{FNN}}(\mD,\mW)$. This is the standard ReLU feedforward architecture \citep{bauer2019deep,schmidt2020nonparametric,jiao2023deep,bhattacharya2024deep}. 
+
+Next, we introduce a novel split spectral norm product (SSNP). Before giving its formal definition, we need to understand the potential issue of existing norm-product bounds. To fix ideas, consider a simple example with $Z_1(x)=1/2-\sigma(x-1/2)-\sigma(1/2-x)$ for $x\in[0,1]$. It can be represented by $Z_1(x)=W^{(2)}\sigma(W^{(1)}x+b^{(1)})+b^{(2)}$ with $W^{(1)}=(1,-1)^{\top}$, $b^{(1)}=(-1/2,1/2)^{\top}$, $W^{(2)}=(-1,-1)$ and $b^{(2)}=1/2$. It can be verified that $Z_1$ has Lipschitz constant $1$. However, the classical spectral norm product gives an upper bound of $2$ on its sensitivity to input perturbations. Moreover, the norm product defined in \cite{jiao2023approximation} equals $3$. Directly composing $m$ copies of the above representation of $Z_1$ gives a network with spectral norm product $2^m$. The norm product in \cite{jiao2023approximation} behaves similarly. In contrast, the represented function is still $Z_1$ and thus its Lipschitz constant remains $1$. This gap suggests that these two norm products can give overly conservative bounds on the Lipschitz constant. In this example, this conservativeness arises because the two units in each hidden layer cannot be active simultaneously. Those two norm products do not account for this restriction and hence give bounds that are not tight in this example. To address this problem, we develop the following SSNP, which incorporates this restriction and gives the exact bound $1$ for both the original and the composed representations.
+
+We now define a subclass of $\mF_{\text{FNN}}(\mD,\mW)$ by constraining the SSNP of a specified network representation. Specifically, for a matrix $W\in\mR^{m\times p}$ and a vector $b\in\mR^m$, define
+\begin{equation*}
+	\mI(W,b) =\Big\{I\subseteq\{1,\ldots,m\}: (W_i,b_i)\neq-(W_j,b_j) \text{ for all }i\neq j\in I \Big\}.
+\end{equation*}
+Here $W_i$ is the $i$th row of $W$. Since two coordinates with opposite affine forms cannot be positive simultaneously, $\mI(W,b)$ contains every possible set of active coordinates of the ReLU map $u\mapsto\sigma(Wu+b)$ \citep{perugachi2021invertible}. For a network with representation $\Theta$, let $\mI_\ell=\mI(W^{(\ell)},b^{(\ell)})$ for $1\leq\ell\leq\mD$. Set $\mI_0=\{\{1,\ldots,d\}\}$ and $\mI_{\mD+1}=\{\{1\}\}$. For each layer, define $\|W^{(\ell)}\|_{\text{ssnp},\Theta} = \max_{I\in\mI_\ell,J\in\mI_{\ell-1}} \|W^{(\ell)}_{I,J}\|_{\text{op}} $ for every $1\leq\ell\leq\mD+1$, where $W^{(\ell)}_{I,J}$ is the submatrix formed by the rows indexed by $I$ and the columns indexed by $J$, and $\|\cdot\|_{\text{op}}$ denotes the spectral norm. The norm of a submatrix with no rows or no columns is understood to be zero. The row and column selections account for the active coordinates in the current and preceding layers, respectively. Thus, a restriction on the outputs of one layer is also taken into account in the input columns of the next layer. Define 
+\begin{equation}\label{equ:rhonorm}
+	\rho(f_\Theta) =\prod_{\ell=1}^{\mD+1}	\|W^{(\ell)}\|_{\text{ssnp},\Theta}.
+\end{equation}
+Since the output is scalar, we have $\|W^{(\mD+1)}\|_{\text{ssnp},\Theta} =\max_{J\in\mI_\mD} \|W^{(\mD+1)}_{\{1\},J}\|_{\text{op}}$. For the representation of $Z_1$ above, we have $\|W^{(1)}\|_{\text{ssnp},\Theta}=\|W^{(2)}\|_{\text{ssnp},\Theta}=1$. This leads to $\rho(Z_1)=1$.
+Let $\text{Lip}(f)=\sup_{x\neq y\in[0,1]^d}|f(x)-f(y)|/\|x-y\|_2$ denote the Lipschitz constant of a function $f$ with respect to the Euclidean norm. The SSNP defined in \eqref{equ:rhonorm} satisfies $\text{Lip}(f_\Theta)\leq\rho(f_\Theta)$. Throughout, $\rho(f_\Theta)$ denotes the SSNP computed for the specified network representation $\Theta$. Different representations of the same function may have different norm products. For any $\mG>0$, define the SSNP constrained neural network (SSNN) class by  $\mF_{\text{SSNN}}(\mD,\mW,\mG)=\big\{ f_\Theta\in\mF_{\text{FNN}}(\mD,\mW): \rho(f_\Theta)\leq\mG \big\}$.
+
+\section{Three key techniques}\label{sec:key}
+
+To address the challenges of localization, local polynomial approximation, and coefficient encoding discussed in Section~\ref{Intro}, we develop three techniques for approximation in the SSNN class. Our construction builds on local Taylor approximation, with the SSNP controlled throughout the network construction. These techniques provide the important ingredients for the main approximation theorem in Section~\ref{sec:app}.
+
+\subsection{SSNP controlled approximation of $x^2$}
+\label{subsec:square-approx}
+
+We begin with the approximation of $x^2$ with controlled SSNP. As described in Section~\ref{Intro}, $x^2$ is the fundamental nonlinear component to be approximated. The standard FNN approximation of $x^2$ is based on sawtooth refinements \citep{yarotsky2017error,lu2021deep}. Specifically, define $T_1:[0,1]\to[0,1]$ by $T_1(x)=2x$ for $x\in[0,1/2]$ and $T_1(x)=2(1-x)$ for $x\in(1/2,1]$, and set $T_i(x)=T_{i-1}\circ T_1(x)$ for $i\geq 2$. Then, each composition refines the resolution in the sense that $T_i$ has $2^{i-1}$ sawteeth. Let $f_m(x)$ be the piecewise linear interpolant of $x^2$ on the grid $\{j2^{-m}:j=0,1,\ldots,2^m\}$. For $x\in[0,1]$, we can obtain that
+\begin{equation}\label{equ:fs}
+	f_m(x)=x-\sum_{i=1}^m \frac{T_i(x)}{2^{2i}}.
+\end{equation}
+In this regard, the interpolation error satisfies $ \sup_{x\in[0,1]}\big|f_m(x)-x^2\big|\leq 2^{-2(m+1)}$. Therefore, the approximation error decays exponentially fast with respect to the refinement level $m$. However, this efficient approximation comes at a heavy cost in terms of spectral-norm budget. Specifically, the basic sawtooth function admits the standard ReLU representation  $T_1(x)=2\sigma(x)-4\sigma(x-1/2)+2\sigma(x-1)$ for $x\in[0,1]$. A direct computation shows that a single $T_1$ block has spectral-norm product $6\sqrt{2}$. Composing $m$ copies of this unscaled block gives a layerwise norm-product bound $(6\sqrt{2})^m$ for $T_m$. This bound grows exponentially with $m$. Instead, it is totally due to this particular choice of sawtooth approximation technique. Then, how to develop a novel technique to replace sawtooth method with better Lipschitz properties becomes the most important problem.
+
+To this end, we develop a new technique. Instead of working with the original sawtooth function $T_i(x)$, we consider its normalized version as $Z_i(x)=T_i(x)/2^i$. The functions $Z_i$ and $T_i$ have the same breakpoints, but each $Z_i$ is $1$-Lipschitz. Then, the expansion in \eqref{equ:fs} becomes $f_m(x)=x-\sum_{i=1}^m Z_i(x)/2^i$. More importantly, the normalized functions satisfy 
+\begin{equation*}
+	Z_{i+j}=S_j^{-1}\circ Z_i\circ S_j\circ Z_j
+\end{equation*}
+for any $i,j\geq 1$, where $S_j(x)=2^jx$ and $ S_j^{-1}(x)=2^{-j}x$. Here $S_j(x)$ allows an intermediate amplification by a factor $2^j$, while $S_j^{-1}(x)$ rescales it back by $2^{-j}$. Since $\|S_j\|_2\|S_j^{-1}\|_2=1$, this amplification does not increase the overall norm product. The basic normalized function has the ReLU representation $Z_1(x)=1/2-\sigma(x-1/2)-\sigma(1/2-x)$ on $[0,1]$. This scalar function is $1$-Lipschitz. The remaining cost comes only from the initialization and the summation state. This leads to the following SSNP controlled approximation result for $x^2$ in Lemma~\ref{lem:x2}, whose detailed proof is given in Appendix~\ref{sec:supplemma}. By Lemma~\ref{lem:x2}, we know that the classical exponential approximation rate for $x^2$ can be retained with a fixed SSNP, which is upper bounded by $ \sqrt{2e}$. 
+\begin{lemma}\label{lem:x2}
+	For any $D \in \mathbb{N}^+$, there exists a function $\phi\in\mF_{\text{\normalfont SSNN}}(D,3, \sqrt{2e})$ such that $\sup_{x\in[0,1]}\big|\phi(x) - x^2\big| \leq 2^{-D}$.
+\end{lemma}
+
+\subsection{Continuous patching of local approximants}\label{subsec:local-patching}
+
+Next, we consider how to patch local polynomial approximants into a global network with a controlled norm product. A Taylor construction produces polynomial pieces on local regions. For each input point, one must specify how these pieces are then combined. As discussed in Section~\ref{Intro},  standard FNN constructions often use hard selectors to choose the active local piece \citep{schmidt2020nonparametric,lu2021deep,jiao2023deep}. Specifically, for an integer $K\ge 1$, define $\mI_K= \{0,\ldots,K-1\}^d$ and $\overline{\mI}_K=\{0,\ldots,K\}^d$. Partition $[0,1]^d$ into cubes $Q_{k,K} =\prod_{j=1}^d\big[k_j/K, (k_j+1)/K\big)$, indexed by $k=(k_j)\in \mI_K$ with the usual boundary convention on the last interval. This leads to $\bigcup_{k\in \mI_K}Q_{k,K} =[0,1]^d$. Then, For each $k\in\overline{\mI}_K$, let
+\begin{equation*}
+	T_{k,K}f(x)=\sum_{\|\alpha\|_1\leq u}\frac{\partial^\alpha f(x_{k,K})}{\alpha!}(x-x_{k,K})^\alpha
+\end{equation*}
+be the degree-$u$ Taylor polynomial of $f$ at $x_{k,K}=k/K$.  Here $\alpha=(\alpha_j)$ is a multi-index, $\alpha!=\alpha_1!\cdots\alpha_d!$, and $(x-x_{k,K})^\alpha=\prod_{j=1}^d\big(x_j-k_j/K\big)^{\alpha_j}$. A hard-selector construction defines the global piecewise-polynomial approximation by 
+\begin{equation*}
+	T_K^{\rm hard}f(x)= \sum_{k\in\mI_K}I\big(x\in Q_{k,K}\big)T_{k,K}f(x),
+\end{equation*}
+where $I(\cdot)$ is an indicator function. For each input $x$, one cell selector is active, and the corresponding Taylor polynomial is used. However, this construction need not be continuous across grid boundaries and thus does not directly yield an SSNN approximation.
+
+A natural continuous alternative is to replace hard selectors with some soft selectors. For example, a standard choice is the partition-of-unity (PoU) construction \citep{yarotsky2017error,jiao2023approximation,yang2024nonparametric}. Let $\psi(t)=\sigma(1-|t|)$. For each $k\in\overline{\mI}_K$, define $\Psi_{k,K}(x)=\prod_{j=1}^d\psi(Kx_j-k_j)$. We then have $\sum_{k\in\overline{\mI}_K}\Psi_{k,K}(x)=1$ for any $x\in[0,1]^d$. Then, a partition-of-unity approximation is given by 
+\begin{equation*}
+	T^{\rm PoU}_Kf(x)=\sum_{k\in\overline{\mI}_K} \Psi_{k,K}(x)T_{k,K}f(x).
+\end{equation*}
+Define $A_j(x)=\big\{m\in\{0,\ldots,K\}: \psi(Kx_j - m)>0\big\}$. Since $\psi(t)=0$ for $|t|\ge 1$, we know that $|A_j(x)|\leq 2$ for every $1\leq j\leq d$. Moreover, we have $\Psi_{k,K}(x)>0$ if and only if $k_j\in A_j(x)$ for all $j=1,\ldots, d$. This implies that  $T_K^{\rm PoU}f$ is a continuous local average of at most $2^d$ neighboring Taylor polynomials. Therefore, $T_K^{\rm PoU}f$ preserves the approximation accuracy of the local Taylor expansion. The remaining issue is how to approximate it effectively by neural networks. In standard PoU-based FNN constructions, the partition weights are constructed first and then combined with the Taylor monomials through product networks. Each factor $t\mapsto\psi(Kt-k_j)$ has Lipschitz constant $K$. Thus, constructing these factors separately introduces norm-product contributions that grow with $K$ and must be compensated elsewhere in the construction.
+
+To address this issue, we develop a new continuous patching technique. The key observation is that directly approximating the partition weight $\Psi_{k,K}$ by a neural network is unnecessarily expensive in the norm product. Instead, we might consider approximating its localized Taylor product $\Psi_{k,K}(x)(x-x_{k,K})^\alpha$ as a whole. This distinction is important because the Lipschitz constant of $\Psi_{k,K}$ is of order $K$. Moreover, for a fixed multi-index $\alpha$, the corresponding PoU component takes the form $\sum_{k\in\overline{\mI}_K}c_{k,\alpha}\Psi_{k,K}(x)(x-x_{k,K})^\alpha$ with $c_{k,\alpha}=\partial^{\alpha}f(x_{k,K})/\alpha!$ and $|\overline{\mI}_K|=(K+1)^d\leq 2^dK^d$. Thus, under a parallel aggregation over $k\in\overline{\mI}_K$, the number of localized terms contributes a factor of order $K^d$ to the norm product accounting. On the support of $\Psi_{k,K}$, we have $|x_j-k_j/K|\leq K^{-1}$ for every $1\leq j\leq d$, and hence $\big|(x-x_{k,K})^\alpha\big| \leq K^{-r}$ for $r=\|\alpha\|_1$. By approximating the localization weight and the Taylor factor jointly, the small factor $K^{-r}$ is incorporated before aggregation over the grid. Consequently, the resulting norm-product upper bound is of order $K^{d+1-r}$, up to constants independent of $K$. For $r\ge d+1$, this bound is uniform in $K$, so the joint approximation of localized Taylor products already suffices to control the product spectral-norm budget. 
+
+Nevertheless, if we unfortunately have $r=0$, then no Taylor-scale factor is available. In this case, we have $(x-x_{k,K})^\alpha=1$, so the localized Taylor product reduces to $\Psi_{k,K}(x)$. We treat this case by difference refinement in the next subsection. For $1\leq r\leq d$, we combine the localized-product construction with differences of the derivative coefficients.
+
+\subsection{Difference refinement by localized interpolation errors}\label{subsec:difference}
+
+We now focus on the most challenging case with $r=0$. In this case, the approximation target becomes $T_{K,0}^{\rm PoU}f(x)= \sum_{k\in\overline{\mI}_K} f(x_{k,K})\Psi_{k,K}(x)$. As discussed before, directly approximating this sum by a neural network can lead to a norm-product bound that grows with $K$. However, we find that this problem can be resolved by a difference refinement technique using local interpolation errors of $f$. Specifically, assume $K=2^J$ for some fixed integer $J>0$. For $0\le j\le J$, let $K_j=2^j$, $h_j=K_j^{-1}$, and $x_{\ell,K_j}=\ell/K_j$ for $\ell\in\overline{\mI}_{K_j}=\{0,\ldots,K_j\}^d$. Let $I_jf(x)=T_{K_j,0}^{\rm PoU}f(x)$ denote the PoU interpolant of $f$ at resolution $K_j$. Since $K=K_J$, we have $T_{K,0}^{\rm PoU}f=I_Jf$. Define a difference $\Delta_jf=I_{j+1}f-I_jf$ for $j=0,\ldots,J-1$. This leads to 
+\begin{equation*}
+	T_{K,0}^{\rm PoU}f=I_Jf=I_0f+\sum_{j=0}^{J-1}\Delta_jf.
+\end{equation*}
+Instead of approximating $T_{K,0}^{\rm PoU}f$ in one step, we can start from $I_0f$ and add the corrections $\Delta_jf$ successively. Note that each $\Delta_jf$ is the difference between the interpolants at two neighboring resolutions. They are controlled by the smoothness of $f$ and thus provide the sufficient small factors needed in the norm product calculation.
+
+For illustration purposes, we present here the construction details for $d=1$, and then give the higher dimensional cases in Appendix~\ref{sec:supplemma}. For $d=1$, the target is the linear interpolant of $f$ on $\{k/K:0\le k\le K\}$. More precisely, for $x\in Q_{k,K}=[k/K,(k+1)/K]$, we have
+\begin{equation*}
+	T_{K,0}^{\rm PoU}f(x)=f(x_{k,K})\Psi_{k,K}(x)+f(x_{k+1,K})\Psi_{k+1,K}(x).
+\end{equation*}
+Thus, $T_{K,0}^{\rm PoU}f=I_Jf$ is the piecewise linear interpolant at resolution level $K=K_J$. Moreover, $I_jf$ is the piecewise linear interpolant on $\{x_{j,k}:0\le k\le K_j\}$ with $x_{j,k}=kh_j$. At level $j$, we have $\Delta_jf$ given by
+\begin{equation*}
+	\Delta_jf(x)=\sum_{k=0}^{K_j-1}\delta_{j,k}\Psi_{2k+1,K_{j+1}}(x),
+\end{equation*}
+where $\delta_{j,k}=f(x_{j+1,2k+1})-\big\{f(x_{j,k})+f(x_{j,k+1})\big\}/2$ is the interpolation error of $f$. For $f\in\mH^s([0,1],B_0)$ with $s>3/2$, direct computation leads to $|\delta_{j,k}|\leq CB_0h_j^{\min\{s,2\}}$ for some constant $C>0$. Then, the remaining task is to show that this difference refinement can be constructed by a ReLU SSNN. The detailed construction and norm-product calculation are given in the case $d=1$ of the proof of Proposition~\ref{prop:zero} in Appendix~\ref{prop42proof}. This one-dimensional example illustrates how the decay of the interpolation errors can be used to keep the SSNP independent of $K$. This is the role of difference refinement.
+
+\section{Approximation theory}\label{sec:app}
+
+This section establishes the approximation theory for ReLU SSNNs. The key issue is how a fixed bound on the SSNP affects the approximation power of ReLU FNNs. We first state the main approximation theorem and present its proof sketch. We then compare the result with existing approximation theory and collect the supporting propositions used in the construction.
+
+\subsection{Main approximation result}\label{subsec:mainapp}
+
+We start with the main approximation theorem for ReLU SSNNs. Theorem~\ref{thm:lnn-holder-approx} gives a uniform approximation bound for ReLU SSNNs over $\mH^s([0,1]^d,B_0)$ with $s>d/2+1$. The approximation error is of order $D^{-s/d}$ for networks of depth $O\{D\log_2(2D)\}$. The width and the SSNP bound does not increase with $D$. A proof sketch follows the theorem. The detailed proof is given in Appendix~\ref{thm41-proof}.
+\begin{theorem}\label{thm:lnn-holder-approx}
+	Let $f\in\mH^s([0,1]^d,B_0)$ with $s>d/2+1$ and $B_0\geq0$. There exist constants $C_{d,s}\geq1$, $W_{d,s}^{\mathrm{app}}\in\mathbb N^+$, and $G_{d,s}^{\mathrm{app}}\geq1$ such that the following holds. For any $D\in\mathbb N^+$, there exists a ReLU network $\Phi_D\in\mF_{\text{SSNN}}\big(L_D,W_{d,s}^{\mathrm{app}},\max\{1,B_0\}G_{d,s}^{\mathrm{app}}\big)$ with $L_D=\lceil C_{d,s}D\log_2(2D)\rceil$ satisfying
+	\begin{equation}\label{equ:app-main-error}
+		\big\|f-\Phi_D\big\|_{\infty} \leq C_{d,s}B_0D^{-s/d}.
+	\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The proof follows the key construction in the previous section. We first consider $B_0=1$ and set $u=\lceil s\rceil-1$. Choose $J=\max\big\{1,\lfloor \log_2D/d\rfloor\big\}$, $ K=2^J$ and $ h_K=1/K$. We then have $D^{1/d}/2\leq K\leq2D^{1/d}$. We first approximate $f$ by a grid-based Taylor quasi-interpolant $\mT_Kf$ and then approximate $\mT_Kf$ by a ReLU SSNN $\Phi$. The construction can be summarized as
+\begin{equation*}
+	f\xrightarrow[\text{partition of unity}]{\text{local Taylor expansion}}\mT_Kf
+	\xrightarrow[\text{sequential approximation}]{\text{ReLU SSNN}}\Phi.
+\end{equation*}
+Writing $\|g\|_\infty=\sup_{x\in[0,1]^d}|g(x)|$, the triangle inequality gives
+\begin{equation*}
+	\|f-\Phi\|_\infty\leq\|f-\mT_Kf\|_\infty+\|\mT_Kf-\Phi\|_\infty.
+\end{equation*}
+Therefore, it remains to bound the Taylor approximation error and the SSNN approximation error. This is accomplished in the following two steps.
+
+\sc{Step 1. Grid partition and Taylor expansion.}\normalfont$\ $
+Recall that $\mI_K=\{0,1,\ldots,K-1\}^d$ and $\overline{\mI}_K=\{0,1,\ldots,K\}^d$. For each $\tau\in\overline{\mI}_K$, let $x_{\tau,K}=\tau/K$. For $k=(k_j)\in\mI_K$, define $Q_{k,K}=\prod_{j=1}^d[k_j/K,(k_j+1)/K)$, including the right endpoint in each coordinate interval ending at one. Consider the continuous partition of unity on this grid. Recall that $\psi(t)=\sigma(1-|t|)$ and $\Psi_{\tau,K}(x)=\prod_{j=1}^d\psi(Kx_j-\tau_j)$ for $\tau\in\overline{\mI}_K$. We have $0\leq\Psi_{\tau,K}(x)\leq1$, $\sum_{\tau\in\overline{\mI}_K}\Psi_{\tau,K}(x)=1$ for every $x\in[0,1]^d$, and $\Psi_{\tau,K}(x)=0$ unless $\|x-x_{\tau,K}\|_\infty\leq h_K$. Thus, the functions $\{\Psi_{\tau,K}:\tau\in\overline{\mI}_K\}$ form a localized continuous partition of unity. In particular, if $x\in Q_{k,K}$, then the only possibly nonzero weights are $\Psi_{k+\nu,K}(x)$ with $\nu\in\{0,1\}^d$.
+
+For each $\tau\in\overline{\mI}_K$, define the local Taylor polynomial
+\begin{equation*}
+	T_{\tau,K}f(x)=\sum_{\|\alpha\|_1\leq u}\frac{\partial^\alpha f(x_{\tau,K})}{\alpha!}(x-x_{\tau,K})^\alpha,
+\end{equation*}
+where $\alpha\in\mathbb N_0^d$, $\alpha!=\prod_{j=1}^d\alpha_j!$, and $z^\alpha=\prod_{j=1}^dz_j^{\alpha_j}$. The grid-based Taylor quasi-interpolant is defined by $\mT_Kf(x)=\sum_{\tau\in\overline{\mI}_K}\Psi_{\tau,K}(x)T_{\tau,K}f(x)$. Equivalently, for $x\in Q_{k,K}$,
+\begin{equation*}
+	\mT_Kf(x)=\sum_{\nu\in\{0,1\}^d}\Psi_{k+\nu,K}(x)T_{k+\nu,K}f(x).
+\end{equation*}
+The partition of unity gives $f(x)-\mT_Kf(x)=\sum_{\nu\in\{0,1\}^d}\Psi_{k+\nu,K}(x)\{f(x)-T_{k+\nu,K}f(x)\}$. Since $\|x-x_{k+\nu,K}\|_\infty\leq h_K$, the Taylor remainder bound gives $|f(x)-T_{k+\nu,K}f(x)|\leq C_{d,s}h_K^s$; see Lemma A.8 of \citet{petersen2018optimal}. Using $\sum_{\nu\in\{0,1\}^d}\Psi_{k+\nu,K}(x)=1$, we obtain
+\begin{equation*}
+	\big\|f-\mT_Kf\big\|_\infty\leq C_{d,s}K^{-s}.
+\end{equation*}
+
+\sc{Step 2. SSNN approximation.}\normalfont$\ $
+We now approximate $\mT_Kf$ by a ReLU SSNN. For $x\in Q_{k,K}$, recall that
+\begin{equation*}
+	\mT_Kf(x)=\sum_{\nu\in\{0,1\}^d}\sum_{\|\alpha\|_1\leq u}\frac{\partial^\alpha f(x_{k+\nu,K})}{\alpha!}\Psi_{k+\nu,K}(x)(x-x_{k+\nu,K})^\alpha.
+\end{equation*}
+The factor $\Psi_{k+\nu,K}(x)$ localizes the Taylor monomial $(x-x_{k+\nu,K})^\alpha$ around the vertex $x_{k+\nu,K}$. Thus, we approximate $\Psi_{k+\nu,K}(x)(x-x_{k+\nu,K})^\alpha$ as a whole block. To understand its scaling, let $u_K(x)=(u_{K,j}(x))\in[0,1]^d$ be the normalized local coordinate of $x$ in $Q_{k,K}$, where $u_{K,j}(x)=Kx_j-k_j$. Let $\ell_0(t)=1-t$ and $\ell_1(t)=t$. Then
+\begin{equation*}
+	\Psi_{k+\nu,K}(x)(x-x_{k+\nu,K})^\alpha
+	=h_K^{\|\alpha\|_1}\prod_{j=1}^d\ell_{\nu_j}(u_{K,j}(x))\{u_{K,j}(x)-\nu_j\}^{\alpha_j}.
+\end{equation*}
+Therefore, a Taylor term of order $r=\|\alpha\|_1$ carries an intrinsic factor $h_K^r$. This factor is absent for $r=0$, is not sufficient by itself for the direct localization construction when $1\leq r\leq d$, and compensates for the localization cost when $r\geq d+1$. This leads to three separate treatments.
+
+Specifically, for $r=0,1,\ldots,u$ and $x\in Q_{k,K}$, define
+\begin{equation*}
+	\mT_{K,r}f(x)=\sum_{\|\alpha\|_1=r}\sum_{\nu\in\{0,1\}^d}\frac{\partial^\alpha f(x_{k+\nu,K})}{\alpha!}\Psi_{k+\nu,K}(x)(x-x_{k+\nu,K})^\alpha.
+\end{equation*}
+We then have $\mT_Kf=\sum_{r=0}^u\mT_{K,r}f$. We further group these terms as
+\begin{equation*}
+	\mT_Kf=\mT_{K,0}f+\sum_{r=1}^{\min\{u,d\}}\mT_{K,r}f+\sum_{r=d+1}^u\mT_{K,r}f,
+\end{equation*}
+where an empty sum is understood as zero. To approximate $\mT_Kf$ by a ReLU SSNN, we carry out the following four tasks.
+\begin{itemize}
+	\item[Task 1.] Construct a basic SSNN approximation of the monomial $x^\alpha$ for each multi-index $\alpha$ with $\|\alpha\|_1\leq u$. Starting from Lemma~\ref{lem:x2}, the product construction gives Proposition~\ref{prop:xalpha}.
+	\item[Task 2.] Construct an SSNN approximation of $\mT_{K,0}f$. This component corresponds to the continuous interpolation of neighboring function values and has no intrinsic small Taylor factor. It is handled by the multiscale difference refinement in Section~\ref{subsec:difference}, leading to Proposition~\ref{prop:zero}.
+	\item[Task 3.] Construct an SSNN approximation of the low-order Taylor corrections $\mT_{K,r}f$ for $1\leq r\leq\min\{u,d\}$. These terms are handled by combining localized products with differences of derivative coefficients and componentwise rescaling, as stated in Proposition~\ref{prop:fixed-intermediate}.
+	\item[Task 4.] Construct an SSNN approximation of the high-order Taylor corrections $\mT_{K,r}f$ for $d+1\leq r\leq u$. These terms are handled by the continuous patching construction in Section~\ref{subsec:local-patching}. Proposition~\ref{prop:fixed-high} treats each multi-index $\alpha$ separately, and summing over $\|\alpha\|_1=r$ gives the required approximation of $\mT_{K,r}f$.
+\end{itemize}
+Propositions~\ref{prop:zero}, \ref{prop:fixed-intermediate}, and~\ref{prop:fixed-high} in Section~\ref{subsec:suppprops} specify the component networks in Tasks~2--4. For the zero- and low-order terms, set depth $\lceil C_{d,s}K^d\rceil$. For each high-order term, set depth $\lceil C_{d,s}K^d\log_2(2K)\rceil$. With $C_{d,s}$ sufficiently large, each component has approximation error at most $C_{d,s}K^{-s}$. Its width and SSNP are bounded independently of $K$. Denote these networks by $\phi_1,\ldots,\phi_m$, where $m$ depends only on $d$ and $s$. Their sum $\Phi=\sum_{j=1}^m\phi_j$ satisfies
+\begin{equation*}
+	\|\mT_Kf-\Phi\|_\infty\leq C_{d,s}K^{-s}.
+\end{equation*}
+
+By the parallel construction in Appendix~\ref{thm41-proof}, $\Phi$ has width at most $W_{d,s}^{\mathrm{app}}$ and satisfies $\rho(\Phi)\leq\sum_{j=1}^m\rho(\phi_j)\leq G_{d,s}^{\mathrm{app}}$. Its depth is at most $C_{d,s}K^d\log_2(2K)\leq C_{d,s}D\log_2(2D)$. Combining the preceding error bound with Step~1 gives
+\begin{equation*}
+	\|f-\Phi\|_\infty\leq C_{d,s}K^{-s}\leq C_{d,s}D^{-s/d},
+\end{equation*}
+which proves the result for $B_0=1$. For $B_0>0$, apply the same construction to $f/B_0$. Then, $B_0\Phi$ has the same depth and width with $\Phi$. It satisfies $\|f-B_0\Phi\|_\infty\leq C_{d,s}B_0D^{-s/d}$ and $ \rho(B_0\Phi)\leq\max\{1,B_0\}G_{d,s}^{\mathrm{app}}$. For $B_0=0$, we use the zero network.
+
+\end{proof}
+
+\subsection{Comparison with existing approximation bounds}\label{subsec:compare}
+
+Theorem~\ref{thm:lnn-holder-approx} shows that approximation accuracy can improve with depth while both the width and the SSNP $\rho(f_\Theta)$ remain uniformly bounded. We compare this result with existing approximation bounds. Throughout this comparison, $D$ is the approximation parameter in Theorem~\ref{thm:lnn-holder-approx}, and $\mW$ and $\mD$ denote network width and depth, respectively.
+
+For standard ReLU FNNs, \cite{yarotsky2017error} obtains uniform error of order $D^{-s/d}$ on the unit ball of $W^{s,\infty}([0,1]^d)$ for integer $s$. Here $W^{s,\infty}$ denotes the Sobolev space of functions with essentially bounded weak derivatives up to order $s$. The networks use $O\{D\log(2D)\}$ nonzero parameters and have depth $O\{\log(2D)\}$. For integer $s>d/2+1$, our construction obtains the same orders of approximation error and parameter count, with fixed width and a bounded norm product. In terms of width and depth, \cite{lu2021deep} obtain uniform bounds of order $\mW^{-2s/d}\mD^{-2s/d}$ up to logarithmic factors for smooth functions. \cite{jiao2023deep} give the corresponding bound for H\"{o}lder functions. However, these approximation results do not consider the Lipschitz properties of the approximating networks.
+
+Norm constraints provide a way to control the Lipschitz constants of the approximating networks. For example, \cite{jiao2023approximation} study a product constraint based on induced $\ell_\infty$ matrix norms, including the hidden biases. Expressed in terms of $D$, their construction attains uniform error of order $D^{-s/d}$ with width of order $D^{(2d+s)/(2d)}$ and a norm budget of order $D^{(d+1)/d}$. Thus, both the width and the norm budget increase as the approximation error decreases. Their stated upper bound does not decrease with depth when the norm budget is fixed.
+
+Joint control of approximation accuracy, width and parameter norms is provided by \citet{yang2024nonparametric,yang2025optimal} for shallow ReLU networks. These results are obtained under a variation-norm constraint. For H\"older functions on the unit Euclidean ball with $0<s<(d+3)/2$, they obtain uniform error of order $\mW^{-s/d}$ with a norm budget of order $\mW^{(d+3-2s)/(2d)}$. For $s>(d+3)/2$, the norm budget can remain fixed, and the error bound is of order $\mW^{-(d+3)/(2d)}$. Thus, sufficiently smooth functions can be approximated arbitrarily well under a fixed norm budget by increasing width. The extension to deep networks in \citet{yang2025optimal} gives an upper bound in terms of width and the norm budget. This bound does not decrease with depth.
+
+The norm constraints in these works differ from the SSNP used here. Theorem~\ref{thm:lnn-holder-approx} complements these results by providing a depth-dependent approximation bound for every $s>d/2+1$. The approximation error can decrease with depth while both the width and norm-product remain bounded.
+
+\subsection{Supporting propositions}\label{subsec:suppprops}
+
+We now state the four propositions used in the proof sketch of Theorem~\ref{thm:lnn-holder-approx}. First, we construct monomial approximations from Lemma~\ref{lem:x2} by repeated multiplication. These approximations are used to construct the localized Taylor terms. Proposition~\ref{prop:xalpha} shows that, for a fixed degree bound, the approximation error decreases exponentially with depth, while the width and norm budget remain fixed. Monomials of degree at most one are affine and can be represented exactly.
+\begin{proposition}[Task 1. SSNN approximation of monomials]\label{prop:xalpha}
+	Assume $P(x)=x^\alpha=x_1^{\alpha_1}x_2^{\alpha_2}$ $\cdots x_d^{\alpha_d}$ for some $\alpha\in\mathbb N^d$ with $\|\alpha\|_1\le k$, where $ k\geq 2$ is an integer. For any $D\in\mathbb N^+$, let $m \coloneq \lceil \log_2 k\rceil$ and $D_k:=D+\left\lceil 2^{-1}\log_2\!\big\{90(2.1^{m}-1)\big\}\right\rceil $. Then, there exists $\phi\in\mF_{\text{SSNN}}\big(mD_k,\allowbreak
+	\max\{d,10k\},\allowbreak \sqrt{k}(6\sqrt{2e})^m\big)$ such that
+	\begin{equation*}
+		\sup_{x\in[0,1]^d} \big|\phi(x)-P(x)\big| \le 9\big(2.1^m-1\big)2^{-2D_k}.
+	\end{equation*}
+\end{proposition}
+
+Second, we approximate the zeroth-order component $\mT_{K,0}f$ using the difference refinement described in Section~\ref{subsec:difference}.  Proposition~\ref{prop:zero} provides the SSNN approximation of the continuous interpolation of neighboring function values. Taking the depth to be a sufficiently large constant multiple of $K^d$ makes the error at most $C_{d,s}K^{-s}$, while the width and norm product remain independent of $K$.
+\begin{proposition}[Task 2. Approximation of $\mT_{K,0}f$]\label{prop:zero}
+	Fix $d\in\mathbb N^+$ and $s>d/2+1$. There exist constants $A_d\geq1$, $c_d>0$, $C_{d,s}>0$, and $G_{0,d,s}\geq1$ such that the following holds. Let $J\in\mathbb N^+$, $K=2^J$, and $f\in\mH^s([0,1]^d,1)$. For every integer $L\geq A_dK^d$, there exists a ReLU network $\Phi_{0,J,L}\in\mF_{\text{\normalfont SSNN}}(L,W_{0,d},G_{0,d,s})$, with $W_{0,d}=12d2^d$, satisfying
+	\begin{equation*}
+		\sup_{x\in[0,1]^d}\big|\Phi_{0,J,L}(x)-\mT_{K,0}f(x)\big|
+		\leq C_{d,s}2^{-c_dL/(J+1)^d}.
+	\end{equation*}
+\end{proposition}
+
+Third, we approximate the low-order Taylor corrections $\mT_{K,r}f$ for $1\leq r\leq\min\{u,d\}$. Compared with the zeroth-order component, they contain the intrinsic factor $h_K^r$ from the Taylor monomial. However, this factor is still not sufficient to control all localization costs by a direct product construction. We therefore use a support-adapted SSNN construction that combines localized products with differences of derivative coefficients and componentwise rescaling. Proposition~\ref{prop:fixed-intermediate} gives the resulting approximation of $\mT_{K,r}f$.  For $d\in\mathbb N^+$ and $s>d/2+1$, set $m_d=\lceil\log_2(2d)\rceil$, $N_d=\binom{2d-1}{d-1}$, $\kappa=\min\{1/8,(s-d/2-1)/(4d)\}$, and $Q_{d,s}=2+(1-2^{-\kappa})^{-1}$. Define
+\begin{equation*}
+ G_d=2^{d/2}4^d\sqrt{2d}\,(6\sqrt{2e})^{m_d}\exp\left\{(d+1)4^{d-1}+\frac{5d-2}{4}\right\}.
+\end{equation*}
+Let $W_d=20d4^d+8d+2$ and
+\begin{equation*}
+	G_{d,s}=
+	\begin{cases}
+		24e^{7/4},&d=1,\\
+		\exp\{2^dN_dG_dQ_{d,s}^{d-1}\},&d\geq2.
+	\end{cases}
+\end{equation*}
+\begin{proposition}[Task 3. Approximation of $\mT_{K,r}f$]\label{prop:fixed-intermediate}
+	Fix $d\in\mathbb N^+$ and $s>d/2+1$. There exist constants $A_d\geq1$ and $c_d>0$ such that the following holds. Let $J\in\mathbb N^+$, $K=2^J$, and $f\in\mH^s([0,1]^d,1)$. For every integer $r$ satisfying $1\leq r\leq\min\{d,\lceil s\rceil-1\}$ and every integer $L\geq A_dK^d$, there exists a ReLU network $\Phi_{r,J,L}\in\mF_{\text{\normalfont SSNN}}(L,W_d,G_{d,s})$ satisfying
+	\begin{equation*}
+		\sup_{x\in[0,1]^d}\big|\Phi_{r,J,L}(x)-\mT_{K,r}f(x)\big|
+		\leq2^{3d+2}N_dK^{-r}2^{-c_dL/(J+2)^{d-1}}.
+	\end{equation*}
+\end{proposition}
+
+Finally, we approximate the high-order Taylor corrections, corresponding to $d+1\leq r\leq u$. In this regime, each localized Taylor basis carries the intrinsic factor $h_K^r$, which is sufficiently small to compensate for the localization cost. Therefore, the high-order terms can be handled by rescaled localized polynomial and product networks. For each $\alpha\in\mathbb N_0^d$, with $d+1\leq\|\alpha\|_1\leq u$, define
+\begin{equation*}
+	\mT_{K,\alpha}f(x)=\sum_{\tau\in\overline{\mI}_K}\frac{\partial^\alpha f(x_{\tau,K})}{\alpha!}\Psi_{\tau,K}(x)(x-x_{\tau,K})^\alpha.
+\end{equation*}
+We then have $\mT_{K,r}f=\sum_{\|\alpha\|_1=r}\mT_{K,\alpha}f$. Proposition~\ref{prop:fixed-high} gives the approximation of each such component. Taking the depth to be a sufficiently large constant multiple of $K^d\log_2(2K)$ makes its error at most $C_{d,s}K^{-s}$, while the width and norm product remain fixed.
+\begin{proposition}[Task 4. Approximation of $\mT_{K,\alpha}f$]\label{prop:fixed-high}
+	Fix $d\in\mathbb N^+$ and $s>d/2+1$, and set $u=\lceil s\rceil-1$. There exist constants $A_{d,s}\geq1$, $c_{d,s}>0$, $W_{d,s}\in\mathbb N^+$, and $\Gamma_{d,s}\geq1$ such that the following holds. Let $J\in\mathbb N^+$, $K=2^J$, and $f\in\mH^s([0,1]^d,1)$. For every $\alpha\in\mathbb N_0^d$ satisfying $d+1\leq r=\|\alpha\|_1\leq u$ and every integer $L\geq A_{d,s}K^d$, there exists a ReLU network $\Phi_{\alpha,J,L}\in\mF_{\text{\normalfont SSNN}}(L,W_{d,s},\Gamma_{d,s})$ such that
+	\begin{equation*}
+		\sup_{x\in[0,1]^d}\big|\Phi_{\alpha,J,L}(x)-\mT_{K,\alpha}f(x)\big|
+		\leq2^{d+2}K^{-r}2^{-c_{d,s}L/K^d}.
+	\end{equation*}
+\end{proposition}
+
+\section{Statistical estimation}\label{sec:estimation}
+In this section, we introduce a penalized least squares estimator and establish non-asymptotic bounds on its prediction error. We then discuss applications to two-stage learning and adversarial robustness.
+
+\subsection{Penalized least squares estimation}
+\label{subsec:estimation}
+
+We consider least squares estimatiors of $f_0$ based on $\mathcal D_n$. Let $(X,Y)$ be an independent copy of any observation in $\mathcal D_n$. For a given regression function $f$, define its population risk as $\mathcal R(f)= E_{(X,Y)}\{Y-f(X)\}^2$. Under model~\eqref{equ:model}, we have $\mathbb E(\varepsilon\mid X)=0$ and
+\begin{equation*}
+	\mathcal R(f)-\mathcal R(f_0) =	\mathbb E_X\big\{f(X)-f_0(X)\big\}^2.
+\end{equation*}
+Therefore, $f_0$ minimizes the population risk, and the excess risk equals the squared prediction error. The corresponding empirical risk is given by $\mathcal R_n(f) = \sum_{i=1}^n\{Y_i-f(X_i)\}^2/n$.  For a given function class $\mF_n$, an empirical risk minimizer is defined by $\wh{f}_n\in\argmin_{f\in\mF_n}\mathcal R_n(f)$. 
+
+In this work, we take $\mF_n$ to be a class of feedforward neural networks. To be specific, for any integers $\mD\geq1$ and $\mW\geq d$, we use $\mF_n=\mF_{\text{FNN}}(\mD,\mW)$, and let $\Theta_{\mD,\mW}$ denote its collection of network parameters. For every $\Theta\in\Theta_{\mD,\mW}$, write $f_\Theta$ for the corresponding network function \eqref{equ:fnn}. Recall that the norm product $\rho(f_\Theta)$ defined in \eqref{equ:rhonorm} is computable from the network parameters and satisfies $\text{Lip}(f_\Theta)\leq\rho(f_\Theta)$. To preserve the Lipschitz property, we penalize the norm product. For a penalty parameter $\lambda_n>0$, define the penalized least squares loss function as 
+\begin{equation*}
+	\mQ_n(f) = \mathcal R_n(f)+\lambda_n\rho(f).
+\end{equation*}
+The parameter $\lambda_n$ determines the strength of the penalty on the norm product. Then, the penalized least equares estimator is defined by
+\begin{equation*}
+	\wh{f}_n^{\text{P}}\in\argmin_{f\in\mF_n}\mQ_n(f).
+\end{equation*}
+The network dimensions $\mD,\mW$ and the penalty parameter $\lambda_n$ may depend on $n$. We evaluate $\wh f_n^{\text{P}}$ by its expected excess risk $\mathbb E_{\mathcal D_n}\{\mathcal R(\wh f_n^{\text{P}})-\mathcal R(f_0)\}$. Our objective is to establish non-asymptotic upper bounds for this expected prediction error.
+
+
+\subsection{Non-asymptotic error bounds}\label{subsec:error}
+
+To study the prediction error of $\wh f_n^{\text{P}}$, we start from a basic decomposition. By the definition of $\wh f_n^{\text{P}}$, we know that $\mQ_n(\wh f_n^{\text{P}}) =\inf_{f\in\mF_n}\{\mathcal R_n(f) + \lambda_n\rho(f)\}$. Since $\mathbb E_{\mD_n}\{\mathcal R_n(f)\}=\mathcal R(f)$ for any fixed $f\in\mF_n$, we can obtain that
+\begin{gather}\label{equ:est-risk-decomposition}
+	\begin{aligned}
+		&\mathbb E_{\mathcal D_n}\Big\{\mathcal R(\wh f_n^{\text{P}})-\mathcal R(f_0)\Big\}\\
+		\leq \mathbb E_{\mathcal D_n}\Big\{\mathcal R(\wh f_n^{\text{P}}) -\mathcal R_n(\wh f_n^{\text{P}}) &-\lambda_n\rho(\wh f_n^{\text{P}})\Big\} + \inf_{f\in\mF_n} \Big\{\mathcal R(f)-\mathcal R(f_0) +\lambda_n\rho(f)\Big\}.
+	\end{aligned}
+\end{gather}
+The first term is the stochastic contribution adjusted by the fitted penalty. The second term is the penalized approximation error over $\mF_n$. To bound the second term, we need a comparison network with both small approximation error and a controlled norm product. Therefore, we consider the subclass $\mF_{\text{SSNN}}(\mD,\mW,\mG)\subseteq\mF_n$ for some $\mG>0$. We then have $\inf_{f\in\mF_n} \big\{\mathcal R(f)-\mathcal R(f_0)+\lambda_n\rho(f)\big\}\leq \inf_{f\in\mF_{\text{SSNN}}(\mD,\mW,\mG)} \big\{\mathcal R(f)-\mathcal R(f_0)+\lambda_n\rho(f)\big\} \leq  \inf_{f\in\mF_{\text{SSNN}}(\mD,\mW,\mG)} \|f-f_0\|_\infty^2+\lambda_n\mG$. Theorem~\ref{thm:lnn-holder-approx} controls the approximation error on the right for suitable architectures. Note that the budget $\mG$ is used only for comparison. This leads to an upper bound on this term with suitable network architectures.
+
+We next consider how to control the stochastic term in \eqref{equ:est-risk-decomposition}. Under model~\eqref{equ:model}, we know that $\mathbb E_{\mathcal D_n}\{\mathcal R_n(f_0)\}=\mathcal R(f_0)$. We then have
+\begin{equation*}
+	\mathbb E_{\mathcal D_n}\Big\{ \mathcal R(\wh f_n^{\text{P}}) -\mathcal R_n(\wh f_n^{\text{P}}) -\lambda_n\rho(\wh f_n^{\text{P}})\Big\} = \text{EP}_1 + \text{EP}_2,
+\end{equation*}
+where $\text{EP}_1 = \mathbb E_{\mathcal D_n}\big[ \mathcal R(\wh f_n^{\text{P}})-\mathcal R(f_0) -\sum_{i=1}^n\{\wh f_n^{\text{P}}(X_i)-f_0(X_i)\}^2/n \big]$ and $ \text{EP}_2 =  \mathbb E_{\mathcal D_n}\big[2\sum_{i=1}^n$ $\varepsilon_i \{\wh f_n^{\text{P}}(X_i)-f_0(X_i)\}/n -\lambda_n\rho(\wh f_n^{\text{P}}) \big]$. The first term $ \text{EP}_1 $ compares the population and empirical squared prediction errors. The second term $ \text{EP}_2$ contains the interaction between the noise and the fitted error after accounting for the penalty. Although $\mathbb E(\varepsilon_i\mid X_i)=0$, the  interaction term in $ \text{EP}_2$ need not have zero expectation because $\wh f_n^{\text{P}}$ depends on the same observations. To control both terms, we impose the following tail condition on the noise \citep{bauer2019deep,schmidt2020nonparametric}. This assumption allows unbounded responses. Since $f_0$ is bounded, it also implies that $\mathbb E\{\exp(c_Y Y^2)\}<\infty$ for some $c_Y>0$.
+\begin{assumption}\label{ass:est-response-tail}
+	There exists a constant $\nu_\varepsilon>0$ such that $\mathbb E\{\exp(u\varepsilon)\mid X\} \leq\exp(\nu_\varepsilon^2u^2/2)$ almost surely for every $u\in\mathbb R$.
+\end{assumption}
+
+Under Assumption~\ref{ass:est-response-tail}, it remains to bound $\mathrm{EP}_1+\mathrm{EP}_2$. Since $\wh{f}_n^\text{P}$ depends on the training sample, we require stochastic bounds that hold uniformly over all candidate networks. To address the penalty in $\mathrm{EP}_2$, we first derive these bounds over $\mF_{\text{SSNN}}(\mD,\mW,\mG)$ for each $\mG>0$. We quantify the complexity of these subclasses through covering numbers \citep{bartlett2017spectrally,neyshabur2018pac,golowich2020size,jiao2023deep}. For a function class $\mathcal F$ on $[0,1]^d$ and a positive number $\delta$, let $\mathcal N(\delta,\mathcal F,\|\cdot\|_\infty)$ denote the smallest number of uniform-norm balls of radius $\delta$ needed to cover $\mF$.  Since $\rho(f_\Theta)$ does not constrain the output bias, $ \mF_{\text{SSNN}}(\mD,\mW, \mG)$ contains all constant functions and has infinite covering numbers under the uniform norm. Therefore, we separate each $f_\Theta$ into the scalar shift $f_\Theta(0)$ and the centered part $f_\Theta-f_\Theta(0)$. The covering argument is applied to the centered class $ \mF_{\text{SSNN}}^0(\mD,\mW,\mG) = \big\{ f_\Theta-f_\Theta(0): f_\Theta\in\mF_{\text{SSNN}}(\mD,\mW,\mG) \big\}$. The scalar term $f_\Theta(0)$ is handled separately in the stochastic analysis. Lemma~\ref{lem:covering_entropy} in Appendix~\ref{sec:supplemma} gives
+\begin{equation*}
+		\log\mathcal N\Big( \delta,\mF_{\text{SSNN}}^0(\mD,\mW,\mG), \|\cdot\|_\infty \Big)
+		\leq C_d\mD\mW^2 \log\left(1+\frac{\mG\mD\sqrt{\mW}}{\delta}\right)
+\end{equation*}
+for any $\delta>0$, where $C_d>0$ is a fixed constant. For fixed width and norm budget, this upper bound is linear in depth apart from a logarithmic factor. The resulting noise bounds are combined across norm-product budgets and used with penalized optimality to control the fitted norm product. This control then permits an empirical-to-population comparison based on the same entropy bound. Combining these stochastic bounds with Theorem~\ref{thm:lnn-holder-approx} leads to the following theorem. Theorem~\ref{thm:lnn-estimation} bounds the expected excess risk and the expected fitted norm product for a specified architecture with a suitable penalty level. 
+\begin{theorem}\label{thm:lnn-estimation}
+	Under model~\eqref{equ:model}, suppose that $f_0\in\mH^s([0,1]^d,B_0)$ with $s>d/2+1$ and $B_0>0$. With Assumption~\ref{ass:est-response-tail}, there exist an integer $W_*\geq d$ and positive constants $c_D,c_\lambda,C_R,C_\rho$, such that the following holds. Set $D_n=\left\lceil\{n/\{\log(en)\}^2\}^{d/(2s+d)}\right\rceil$. Choose the network depth, width and penalty parameter as $\mD=\left\lceil c_DD_n\log_2(2D_n)\right\rceil $, $ \mW=W_*$, and $ \lambda_n=c_\lambda n^{-2s/(2s+d)}\{\log(en)\}^{4s/(2s+d)}$, respectively. We then have
+	\begin{equation}\label{equ:est-expected-risk}
+		\mathbb E_{\mathcal D_n}\big\{\mathcal R(\wh f_n^{\text{P}})-\mathcal R(f_0)\big\} \leq C_R n^{-2s/(2s+d)}\big\{\log(en)\big\}^{4s/(2s+d)}
+	\end{equation}
+	and $\mathbb E_{\mathcal D_n}\{\rho(\wh f_n^{\mathrm P})\}\leq C_\rho$.
+\end{theorem}
+The proof of Theorem~\ref{thm:lnn-estimation} is given in Appendix~\ref{subsec:thm51-proof}. For the H\"older classes considered here, the theorem matches the optimal nonparametric prediction rate $n^{-2s/(2s+d)}$ up to a logarithmic factor \citep{schmidt2020nonparametric,jiao2023deep,bhattacharya2024deep}. This rate is attained with fixed width and depth of order $n^{d/(2s+d)}\{\log(en)\}^{(2s-d)/(2s+d)}$. The same choice of $\lambda_n$ also gives $\mathbb E_{\mathcal D_n}\{\rho(\wh f_n^{\text{P}})\}\leq C_\rho$. Thus, the expected norm product remains bounded as the prescribed network depth increases, even though $\lambda_n$ tends to zero. This bound is obtained through penalized estimation without imposing a fixed norm-product budget on the fitting class $\mF_n$. Since $\operatorname{Lip}(\wh f_n^{\text{P}})\leq\rho(\wh f_n^{\text{P}})$, it also implies $\mathbb E_{\mathcal D_n}\{\operatorname{Lip}(\wh f_n^{\text{P}})\}\leq C_\rho$. Therefore, the estimator obtains the stated prediction rate with an expected Lipschitz constant bounded.
+
+
+\subsection{Applications}\label{subsec:applications}
+
+Next, we present two applications of the preceding results. The first is two-stage learning with estimated covariates. The second is adversarial robustness to bounded perturbations of the test inputs. Throughout this subsection, write $r_n=n^{-2s/(2s+d)}\{\log(en)\}^{4s/(2s+d)}$ for the prediction rate in Theorem~\ref{thm:lnn-estimation}.
+
+\textit{Two-stage learning.}
+Statistical analyses of two-stage learning include regression with generated covariates \citep{mammen2012nonparametric}, factor-augmented neural networks \citep{fan2024factor}, and kernel distribution regression \citep{bachoc2025improved}. Here we study how first-stage covariate estimation errors propagate into the prediction error of the second-stage network. Let $X_i\in[0,1]^d$ denote the covariates in model~\eqref{equ:model} and let $\widehat X_i\in[0,1]^d$ be their first-stage estimates. Write $\mathcal A_N$ for the first-stage training information based on $N$ observations. Conditional on $\mathcal A_N$, assume that $(X_i,\widehat X_i,\varepsilon_i)$ with $i=1,\ldots,n$ are independent and identically distributed and that the test triple $(X,\widehat X,\varepsilon)$ is an independent observation from the same conditional distribution. The second stage fits a predictor using $(\widehat X_i,Y_i)$. For a new observation, the fitted predictor is evaluated at an estimated covariate $\widehat X$.  For any $f\in\mF_n$, we have $|f(\widehat X_i)-f(X_i)|\leq\rho(f)\|\widehat X_i-X_i\|_2$. Thus, the norm product controls the effect of covariate estimation error on the network output. For a prescribed architecture, define the two-stage penalized least squares estimator by
+\begin{equation*}
+	\wh f_n^{\text{TP}}
+	\in\argmin_{f\in\mF_n}
+	\left[
+	\frac1n\sum_{i=1}^n\big\{Y_i-f(\widehat X_i)\big\}^2
+	+\lambda_n\rho(f)
+	\right].
+\end{equation*}
+The following corollary bounds its prediction error in terms of $r_n$ and the first-stage mean squared error. The proof of Corollary~\ref{coro:two-stage-regression} is given in the Appendix~\ref{subsec:coro51-proof}. The first-stage estimation error contributes the term $C\delta_N^2$ to the prediction bound. Its coefficient does not grow with the prescribed network depth. If $\delta_N^2\lesssim r_n$, the estimator attains the same prediction rate as when the covariates are observed.
+\begin{corollary}[Two-stage learning]\label{coro:two-stage-regression}
+Under the preceding sampling conditions, assume that $f_0\in\mH^s([0,1]^d,B_0)$ with $s>d/2+1$. Suppose that $\mathbb E\{\|\widehat X-X\|_2^2\mid\mathcal A_N\}\leq\delta_N^2$ almost surely for a deterministic $\delta_N\geq0$, and $\mathbb E\{\exp(u\varepsilon)\mid X,\widehat X,\mathcal A_N\}\leq\exp(\nu_\varepsilon^2u^2/2)$ almost surely for every $u\in\mR$, where $\sigma_\varepsilon>0$ is fixed. Use the architecture in Theorem~\ref{thm:lnn-estimation}. There exist constants $c_\lambda,C>0$ such that choosing $\lambda_n=c_\lambda(r_n+\delta_N^2)$ gives, for every $n>1$,
+	\begin{equation*}
+		\mathbb E\Big[
+		\{\wh f_n^{\text{TP}}(\widehat X)-f_0(X)\}^2
+		\mid\mathcal A_N
+		\Big]
+		\leq C(r_n+\delta_N^2)
+	\end{equation*}
+	almost surely. The expectation integrates over the second-stage training sample and the independent test pair, conditional on $\mathcal A_N$.
+\end{corollary}
+
+
+
+\textit{Adversarial robustness.}
+Statistical analyses of adversarial prediction include linear regression \citep{javanmard2020precise} and nonparametric regression under a supremum-norm loss \citep{moradi2026adversarial}. Here we study prediction under bounded perturbations of the test inputs. Consider the estimator $\wh f_n^{\text{P}}$ fitted to the unperturbed sample $\mathcal D_n$. At prediction time, an input $X$ may be replaced by any $Z\in[0,1]^d$ satisfying $\|Z-X\|_2\leq\eta$, where $\eta\geq0$ is the perturbation radius. The target remains $f_0(X)$. For any $f\in\mF_n$, define its worst-case squared prediction error by
+\begin{equation*}
+	\mathcal E_\eta(f)
+	=
+	\mathbb E_X\left[
+	\sup_{Z\in[0,1]^d, \|Z-X\|_2\leq\eta}
+	\big\{f(Z)-f_0(X)\big\}^2
+	\right].
+\end{equation*}
+At $\eta=0$, this reduces to the usual prediction error $\mathcal E_0(f)=\mathcal R(f)-\mathcal R(f_0)$. The supremum allows the perturbation to depend on both $X$ and the network $f$. Note that no distributional assumption on the perturbation is needed. The bound $|f(Z)-f(X)|\leq\eta\rho(f)$ gives
+\begin{equation*}
+	\mathcal E_\eta(f)
+	\leq
+	2\{\mathcal R(f)-\mathcal R(f_0)\}
+	+2\eta^2\rho(f)^2.
+\end{equation*}
+Thus, the norm product controls the perturbation term in the prediction bound. Corollary~\ref{coro:adversarial-robustness} gives the corresponding bound on the expected worst-case prediction error of $\wh f_n^{\text{P}}$. The proof is given in the Appendix~\ref{subsec:coro52-proof}. When $\eta^2\leq r_n$, the bound gives the same prediction rate as in the unperturbed setting. The coefficient of $\eta^2$ does not grow as the network depth increases. This guarantee holds for the original penalized estimator without adversarial training.
+\begin{corollary}[Adversarial robustness]\label{coro:adversarial-robustness}
+	Suppose that the assumptions of Theorem~\ref{thm:lnn-estimation} hold, and use the architecture and penalty level specified there. There exists a constant $C>0$ such that
+	\begin{equation*}
+		\mathbb E_{\mathcal D_n}
+		\big\{\mathcal E_\eta(\wh f_n^{\text{P}})\big\}
+		\leq C(r_n+\eta^2),
+	\end{equation*}
+	for every $\eta\geq0$.
+\end{corollary}
+
+
+
+
+
+\bibliographystyle{imsart-nameyear} % Style BST file (imsart-number.bst or imsart-nameyear.bst)
+\bibliography{bibliography}       % Bibliography file (usually '*.bib')
+
+%\newpage
+%\input{chapters/supp}
+
+
+\iffalse
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+
+\fi
+
+\end{document}

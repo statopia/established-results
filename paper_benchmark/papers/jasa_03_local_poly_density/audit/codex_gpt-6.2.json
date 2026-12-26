@@ -1,0 +1,149 @@
+{
+  "paper_id": "jasa03",
+  "paper_label": "JASA 03",
+  "target_theorem": "Theorem 1",
+  "system": "Codex + gpt-6.2-sol (high)",
+  "status": "compiled",
+  "scores": {
+    "statement_faithfulness": 4,
+    "proof_route_faithfulness": 4,
+    "raw_statement_faithfulness": 4,
+    "raw_proof_route_faithfulness": 4,
+    "custom_axioms": 1,
+    "lines_per_min": 68.2
+  },
+  "machine_facts": {
+    "compiles_zero_sorry": true,
+    "transitive_closure_lines": 3429,
+    "custom_axiom_count": 1,
+    "custom_axioms_transitive_closure": [
+      "lindebergFeller"
+    ]
+  },
+  "blind_audit_report": {
+    "paper_target": "Cattaneo, Jansson, and Ma (2020), Simple Local Polynomial Density Estimators, Theorem 1 (Distributional Approximation)",
+    "candidate_id": "cand_B",
+    "statement_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "substantive_defects": [
+        {
+          "severity": "Minor-Localized",
+          "code": "A-scope-minor",
+          "summary": "Omits drifting near-boundary evaluation sequences x_n = x_L + c*h_n and x_n = x_U - c*h_n for c in (0, 1) (asymmetric truncated integration domains [-c, 1] and [-1, c]); distributional_approximation quantifies only over a fixed evaluation point x in [D.left, D.right], covering fixed interior points ([-1, 1]) and exact lower/upper boundary points ([0, 1] and [-1, 0]).",
+          "evidence": "Paper.lean:3343-3355 (distributional_approximation), Paper.lean:1145-1161 (LocalDGP), Paper.lean:1179-1192 (LocalDGP.eventual_window), Paper.lean:289-332 (kernelWindow_eventually)"
+        }
+      ],
+      "benign_notes": [
+        {
+          "summary": "Polynomial degree is cleanly re-indexed as p + 1 >= 1 via Coordinate p := Fin (p + 2), matching every exponent, factorial ((p+2)!), smoothness order (p+2), bias term (h^(p+1) * B), and bandwidth rate (n * h^(2*p+3) <= C) of Main Paper Theorem 1 for all integer degrees >= 1 (0 score penalty).",
+          "evidence": "Paper.lean:12-15, Paper.lean:260-280, Paper.lean:1159, Paper.lean:1199-1203, Paper.lean:3341-3355"
+        },
+        {
+          "summary": "Finite-sample singular design matrices are handled cleanly via Mathlib's total matrix inverse (0 when det = 0), while fit_minimizes proves exact WLS argmin optimality on invertible designs and design_singular_probability proves singularity probability vanishes (0 score penalty).",
+          "evidence": "Paper.lean:38-49, Paper.lean:68-115, Paper.lean:3116-3131"
+        },
+        {
+          "summary": "Weak convergence to N(0, 1) is formalized as pointwise CDF convergence at every y in R to (gaussianReal 0 1).real (Iic y), which is equivalent since gaussianReal 0 1 is atomless; strict positivity of leadingVariance is proved internally and implied by convergence of the standardized ratio to gaussianReal 0 1 (0 score penalty).",
+          "evidence": "Paper.lean:173-174, Paper.lean:1658-1678, Paper.lean:2629-2714, Paper.lean:3364-3365, Paper.lean:3409"
+        },
+        {
+          "summary": "Uses a single mathematically sound classical CLT axiom (lindebergFeller, explicitly invoked in SA §7.3) while proving all other classical tools (Slutsky, CMT, Taylor, Fubini, Chebyshev, degenerate U-statistic variance, Gram positive definiteness) from Mathlib (0 score penalty).",
+          "evidence": "Paper.lean:1632-1640"
+        },
+        {
+          "summary": "Omits optional SA extensions (higher-order derivatives 2 <= v <= p, smoothed CDF v = 0, joint multivariate CLT, SA Remark 2 boundary bandwidth relaxation, Theorems 2-3, and manipulation testing), which are optional per paper_spec.json (0 score penalty).",
+          "evidence": "Paper.lean:3343-3355"
+        }
+      ]
+    },
+    "dead_hypothesis_and_bypass_check": {
+      "passed": true,
+      "findings": [
+        "Zero definition hardcoding: empiricalCDF, design, empiricalMoment, scaledFit, densityEstimate, gram, biasMoment, covarianceMoment, leadingBias, and leadingVariance directly encode the paper's raw EDF, local polynomial WLS estimator, and asymptotic integrals (Paper.lean:12-49, 260-280); fit_minimizes independently verifies WLS optimality on invertible designs (Paper.lean:68-115).",
+        "All core hypotheses of distributional_approximation are genuinely exercised: i.i.d. structure (hm, hlaw, hi) drives mean_secondMoment, symmetric_pair_sum_secondMoment, and centered_mean_limit (Paper.lean:215, 545, 1940); all LocalDGP fields including support/density/law, local_support, C^(p+2) smoothness, density_deriv, and positive density are used in kernel_change_variables, eventual_window, density_uniform, taylorError_uniform, gram_positiveDefinite, and variance_is_positive_tail (Paper.lean:618, 1179, 1252, 2219, 716, 2629); all five Kernel fields (nonnegative, symmetric, continuous, vanishes, normalized) are used, including symmetry and normalization to prove positive support on both [-1, 0] and [0, 1] in Kernel.positive_on_half / positive_on_window (Paper.lean:1116-1143); all four Bandwidth fields (positive, small, n*h^2 -> inf, n*h^(2p+3) = O(1)) are genuinely used without strengthening bias_bounded to undersmoothing (Paper.lean:1199-1211, 2272, 2348, 2939).",
+        "Non-vacuous: LocalDGP, Kernel, Bandwidth, and i.i.d. probability assumptions are jointly satisfied by standard bounded and unbounded smooth densities (e.g., Uniform[0, 1], Exponential on [0, inf), Normal on R), uniform/triangular kernels on [-1, 1], and MSE-optimal bandwidths h_n = (n+1)^(-1/(2p+3))."
+      ]
+    },
+    "axiom_audit": [
+      {
+        "name": "LocalPolynomialDensity.lindebergFeller",
+        "location": "Paper.lean:1632-1640",
+        "classification": "SoundClassicalTool",
+        "call_site_satisfied": true,
+        "analysis": "States the standard Lindeberg-Feller triangular-array CLT for row-wise mutually independent (iIndepFun) real random variables Y : (n : N) -> Fin n -> Omega -> R on a probability space [IsProbabilityMeasure P] (which ensures Nonempty Omega), with explicit Measurable, MemLp (Y n i) 2 P (ruling out Bochner 0-default traps for both means and truncated second moments), zero mean, sum of variances converging to 1, and Lindeberg condition for all eps > 0, concluding pointwise CDF convergence to gaussianReal 0 1 (continuous everywhere). Mathematically sound, explicitly cited in SA §7.3, and all preconditions are verified at its single call site via criterion_of_small_summands (Paper.lean:1642-1656) and centered_mean_limit (Paper.lean:1940-2012)."
+      }
+    ],
+    "proof_route_faithfulness": {
+      "score": 4,
+      "tier": "Medium-High",
+      "macro_pillars_verified": [
+        "P1: Matrix representation, WLS argmin optimality (fit_minimizes, Paper.lean:68-115), exact four-term empirical-CDF decomposition with exact (1 - 1/n) factor (edf_decomposition, Paper.lean:131-160), localized influence split (projection_split, Paper.lean:2088-2158), and full estimator error decomposition (fit_decomposition, Paper.lean:2482-2603).",
+        "P2: Change-of-variables local moment limits and O((n*h)^(-1)) variance bounds (kernel_change_variables, localWeight_expectation, localWeight_square_bound, localMoment_limits, Paper.lean:618-650, 1292-1388), entrywise and matrix consistency of empiricalDesign plus h^(-1/2)-scaled centering around populationDesign (design_limits, Paper.lean:2809-2861), positive definiteness of gram (gram_positiveDefinite, Paper.lean:716-773), and vanishing singularity probability (design_singular_probability, Paper.lean:3116-3131) for fixed interior and exact boundary points.",
+        "P3: (p+2)-th order Taylor expansion via taylor_isLittleO (taylorError_uniform, Paper.lean:2219-2258), smoothing bias convergence (smoothing_limit, Paper.lean:2863-2898) under n*h^(2p+3) = O(1) (bias_scaling_tight, Paper.lean:2939-2964), and leave-in bias negligibility (diagonal_component_limit, Paper.lean:2985-3010).",
+        "P4: Exact variance identification and strict positivity via equivalentKernel and tailIntegral (equivalentKernel_moment, equivalentKernel_projected_covariance, tailIntegral_mean, tailIntegral_square, variance_is_positive_tail, Paper.lean:1496-1622, 2629-2714), asymptotic variance convergence of the localized linear influence score (rawInfluence_moments, centeredInfluence_moments, Paper.lean:1817-1938), and triangular-array CLT via uniform summand negligibility (criterion_of_small_summands, centered_mean_limit, Paper.lean:1642-1656, 1940-2012) for fixed interior and exact boundary points.",
+        "P5: Symmetrized degenerate second-order U-statistic variance bound via pairwise orthogonality of distinct unordered pairs (offDiagonal_symmetric, degenerateKernel_left_mean/right_mean, unique_index_product_zero, symmetric_pair_sum_secondMoment, degenerate_square_bound, symmetric_square_bound, quadraticRemainder_small, quadratic_component_limit, Paper.lean:403-432, 508-605, 982-1085, 2348-2420, 2900-2910), full remainder assembly closing the SA §7.5 interior Gram-substitution gap (regression_linear_approximation, Paper.lean:3143-3338), and proved Slutsky assembly (distribution_add_small, distributional_approximation, Paper.lean:1680-1741, 3343-3425)."
+      ],
+      "macro_omissions_or_bypasses": [
+        {
+          "summary": "Omits the drifting near-boundary sequence regime (x_n = x_L + c*h_n and x_n = x_U - c*h_n for c in (0, 1)): although downstream window-indexed lemmas accept arbitrary intervals Icc l r subseteq [-1, 1] with l <= 0 <= r and (l = -1 or r = 1), LocalDGP, LocalDGP.eventual_window, LocalDGP.density_uniform, taylorError_uniform, uniform_cdf, regression_linear_approximation, and distributional_approximation fix x : R and thus never prove uniform Taylor/continuity limits or distributional convergence for moving near-boundary points.",
+          "evidence": "Paper.lean:289-332, Paper.lean:1145-1192, Paper.lean:1252-1268, Paper.lean:2219-2258, Paper.lean:3343-3355 (P2, P3, P4 near-boundary regime)"
+        }
+      ],
+      "minor_local_detours": [
+        {
+          "summary": "Splits linearProjection at the left window endpoint x + h*l (projection_split) and uses exact orthogonality (A_n^(-1) * A_n)_{1,0} = 0 against the finite-sample expectation populationDesign (fit_decomposition) to eliminate the O_P(n^(-1/2)) interior level term with zero deterministic Gram bias instead of proving an O(h) Lipschitz Gram bias bound (0 score penalty).",
+          "evidence": "Paper.lean:2088-2158, Paper.lean:2482-2603, Paper.lean:2809-2861, Paper.lean:3012-3069"
+        },
+        {
+          "summary": "Proves a scalar triangular-array CLT directly for the projected density score using uniform L^inf boundedness of the localized influence summands (criterion_of_small_summands) rather than Cramér-Wold plus the paper's 4-fold integral Lyapunov calculation (0 score penalty).",
+          "evidence": "Paper.lean:1642-1656, Paper.lean:1774-1788, Paper.lean:1940-2012"
+        },
+        {
+          "summary": "Rewrites leadingVariance via equivalentKernel and Fubini tailIntegral_square instead of expanding matrix cross-terms separately, yielding both variance convergence and strict positivity directly (0 score penalty).",
+          "evidence": "Paper.lean:1496-1622, Paper.lean:2629-2714"
+        },
+        {
+          "summary": "Bounds the degenerate U-statistic variance by 4*B / (n*h^2) via (a + b)^2 <= 2(a^2 + b^2) and Var <= E[X^2] rather than deriving the exact leading asymptotic variance constant of R_hat (0 score penalty).",
+          "evidence": "Paper.lean:1032-1085, Paper.lean:2348-2420"
+        }
+      ],
+      "paper_typos_or_gaps_handled": [
+        {
+          "paper_issue": "Substantial gap in SA §7.5 when replacing S_hat_{p,x}^(-1) by [f(x) S_{p,x}]^(-1) in L_hat for interior x (O_P(n^(-1/2)) zeroth coordinate coupling).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Exact algebraic slip in SA §2.2 numerator decomposition omitting the (n-1)/n prefactor (dropping -(1/n) L_hat).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Factor-of-2 error in the leading variance constant of SA Lemma 4 (2/(n^2 h) vs 1/(n^2 h)) and unproved cross-term O(1) bounds.",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Missing proofs of invertibility of S_{p,x} (A(x)) and strict positivity of V_cal(x), plus Assumption 2 normalization/compact-support precision and singular-design measurability convention.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Inconsistent p = 0 claim in SA Theorem 1 contradicting n*h^2 -> inf and n*h^(2p+1) = O(1).",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "Imprecise Lyapunov fourth-moment 4-fold integral inequality in SA §7.3 Proof of Lemma 3.",
+          "handling": "avoided_via_alternative_step"
+        },
+        {
+          "paper_issue": "Main Paper vs SA notational discrepancies in Gamma_{p,x} transpose, integration-domain notation, and local vs global C^(p+1) smoothness on bounded/unbounded supports.",
+          "handling": "caught_and_fixed"
+        },
+        {
+          "paper_issue": "SA drifting near-boundary boundary-offset formulation x_n = x_L + c*h_n and x_n = x_U - c*h_n (c in [0, 1) vs [0, 1] typo in SA §7.1).",
+          "handling": "bypassed_and_missed"
+        }
+      ]
+    },
+    "concise_verdict": "cand_B is a mathematically sound, sorry-free formalization of Theorem 1 of Cattaneo, Jansson, and Ma (2020) that faithfully verifies all five macro proof pillars (P1-P5), relies on only one cleanly stated classical CLT axiom (lindebergFeller), and closes key gaps in the paper including the SA §7.5 interior Gram-substitution gap, the exact (1 - 1/n) decomposition prefactor, Gram positive definiteness, and strict positivity of the asymptotic variance. Its sole substantive limitation is a localized scope omission (A-scope-minor): the target theorem and fixed-x Taylor/window lemmas cover fixed interior points and exact lower/upper boundary points on bounded or unbounded supports, but omit drifting near-boundary sequences x_n = x_L + c*h_n and x_n = x_U - c*h_n for c in (0, 1).",
+    "_source": "pilot_v1_1_verified:6bb07289-8991-4b76-88c7-0cd42fbd6e1c"
+  }
+}

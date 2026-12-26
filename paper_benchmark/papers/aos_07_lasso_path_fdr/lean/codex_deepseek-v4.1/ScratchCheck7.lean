@@ -1,0 +1,12 @@
+import Mathlib
+#check StronglyMeasurable.measurable
+#check Measurable.stronglyMeasurable
+#check stronglyMeasurable_iff_measurable
+#check StronglyMeasurable.limUnder
+#check MeasureTheory.StronglyMeasurable.limUnder
+#check IsCompact.tendsto_nhds_of_unique_mapClusterPt
+#check MapClusterPt
+#check IsCompact.exists_isMinOn
+#check ProperSpace.isCompact_closedBall
+#check Metric.isClosed_closedBall
+#check IsClosed.isCompact
