@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "key": "papers/pvalue-averaging",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_82f50b39_f552_4c55_9de4_7a37fb704426.Base",
+        "ProverJobs.job_82f50b39_f552_4c55_9de4_7a37fb704426.ExternalNodes.Node_c4bffab613f5b3f074dc",
+        "ProverJobs.job_82f50b39_f552_4c55_9de4_7a37fb704426.PaperProofInterfaces.Result_r1_ebcfbe18f5f54c1aaa444fee7957078c",
+        "ProverJobs.job_82f50b39_f552_4c55_9de4_7a37fb704426.ProvedNodes",
+        "ProverJobs.job_82f50b39_f552_4c55_9de4_7a37fb704426.ProvedNodes.Node_1014779002_629d1b30_01b88079",
+        "ProverJobs.job_82f50b39_f552_4c55_9de4_7a37fb704426.ProvedNodes.Node_1633532271_61823000_4b0f7b01",
+        "ProverJobs.job_82f50b39_f552_4c55_9de4_7a37fb704426.ProvedNodes.Node_1652564063_1ed9d8d5_295a7f6f",
+        "ProverJobs.job_82f50b39_f552_4c55_9de4_7a37fb704426.ProvedNodes.Node_3981937927_62706ae4_da82aa64",
+        "ProverJobs.job_82f50b39_f552_4c55_9de4_7a37fb704426.ProvedNodes.Node_487993136_fdc6280a_4708f24b",
+        "ProverJobs.job_82f50b39_f552_4c55_9de4_7a37fb704426.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_82f50b39_f552_4c55_9de4_7a37fb704426.PaperProofInterfaces.Result_r1_ebcfbe18f5f54c1aaa444fee7957078c",
+          "declaration": "PaperProofTasks.job_82f50b39_f552_4c55_9de4_7a37fb704426.Statlib.Imported.Theorem_2",
+          "allowedAxioms": [
+            "PaperProofTasks.job_82f50b39_f552_4c55_9de4_7a37fb704426.ExternalRevision_127e04825133495da6295b0634f09e428fa3bf07e31062902147f5869c941875.citation"
+          ]
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "modules": []
+  },
+  "leanVersion": "Lean (version 4.28.0-rc1, x86_64-unknown-linux-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+  "mathlibRevision": "5352afccd6866369be9de43f5b7ec47203555f44"
+}

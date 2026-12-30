@@ -1,0 +1,188 @@
+{
+  "cases": [
+    {
+      "key": "papers/davis-kahan",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_f6f86ad3_60c3_493c_8c07_7dcb3a8646ea.Base",
+        "ProverJobs.job_f6f86ad3_60c3_493c_8c07_7dcb3a8646ea.ExternalNodes.Node_2c101ce75cbe40dab092",
+        "ProverJobs.job_f6f86ad3_60c3_493c_8c07_7dcb3a8646ea.PaperProofInterfaces.Result_r1_3dea24cc0b1a4ad9b595e9b1fd5d219d",
+        "ProverJobs.job_f6f86ad3_60c3_493c_8c07_7dcb3a8646ea.PaperProofInterfaces.Result_r1_67616ce2ebb143c4b02ad1c8249668eb",
+        "ProverJobs.job_f6f86ad3_60c3_493c_8c07_7dcb3a8646ea.ProvedNodes",
+        "ProverJobs.job_f6f86ad3_60c3_493c_8c07_7dcb3a8646ea.ProvedNodes.Node_1825984943_3d85b6da_794551c0",
+        "ProverJobs.job_f6f86ad3_60c3_493c_8c07_7dcb3a8646ea.ProvedNodes.Node_2292895883_f6c62f25_4a0436e9",
+        "ProverJobs.job_f6f86ad3_60c3_493c_8c07_7dcb3a8646ea.ProvedNodes.Node_2574872043_5f47cf95_7bb91b1d",
+        "ProverJobs.job_f6f86ad3_60c3_493c_8c07_7dcb3a8646ea.ProvedNodes.Node_2674409393_63ee6e12_dd528f34",
+        "ProverJobs.job_f6f86ad3_60c3_493c_8c07_7dcb3a8646ea.ProvedNodes.Node_3741808677_4f73b988_6ac9c664",
+        "ProverJobs.job_f6f86ad3_60c3_493c_8c07_7dcb3a8646ea.ProvedNodes.Node_832635365_02c22227_9de1e6ff",
+        "ProverJobs.job_f6f86ad3_60c3_493c_8c07_7dcb3a8646ea.ProvedNodes.Node_992632281_318c8343_dcc7a89a",
+        "ProverJobs.job_f6f86ad3_60c3_493c_8c07_7dcb3a8646ea.Vocabulary",
+        "ProverJobs.job_paper_f960fd04eb7242c796c2f83f798bf670.Base",
+        "ProverJobs.job_paper_f960fd04eb7242c796c2f83f798bf670.ProvedNodes",
+        "ProverJobs.job_paper_f960fd04eb7242c796c2f83f798bf670.ProvedNodes.Node_2407029126_ae88c62c_bb61a1dc",
+        "ProverJobs.job_paper_f960fd04eb7242c796c2f83f798bf670.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_f6f86ad3_60c3_493c_8c07_7dcb3a8646ea.PaperProofInterfaces.Result_r1_3dea24cc0b1a4ad9b595e9b1fd5d219d",
+          "declaration": "PaperProofTasks.job_f6f86ad3_60c3_493c_8c07_7dcb3a8646ea.Statlib.Imported.Theorem_2",
+          "allowedAxioms": []
+        },
+        {
+          "module": "ProverJobs.job_f6f86ad3_60c3_493c_8c07_7dcb3a8646ea.PaperProofInterfaces.Result_r1_67616ce2ebb143c4b02ad1c8249668eb",
+          "declaration": "PaperProofTasks.job_paper_f960fd04eb7242c796c2f83f798bf670.Statlib.Imported.paper_f960fd04eb7242c796c2f83f798bf670",
+          "allowedAxioms": []
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "modules": [
+      {
+        "module": "Statlib.HighDim.MatrixAnalysis.FrobeniusNormSvdRelation",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.HighDim.Vocabulary.SVD",
+          "Statlib.HighDim.MatrixAnalysis.SingularValueProperties"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/MatrixAnalysis/FrobeniusNormSvdRelation.olean",
+            "sha256": "c0daeee7db5272e89ebd0b76b157a3610622c74545fdd9d7dfbbb1da5588ce98",
+            "bytes": 382208
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.MatrixAnalysis.KyFan",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.HighDim.Vocabulary.SVD",
+          "Statlib.HighDim.MatrixAnalysis.SVDFoundation",
+          "Statlib.HighDim.MatrixAnalysis.SingularValueProperties"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/MatrixAnalysis/KyFan.olean",
+            "sha256": "8c10765f1b14c50a7e1e0e1ce1ce0c48d8ecffc22e7ac7d3e6347b43d38b699a",
+            "bytes": 1240312
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.MatrixAnalysis.NuclearNormProperties",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.HighDim.Vocabulary.SVD",
+          "Statlib.HighDim.Vocabulary.Norms",
+          "Statlib.HighDim.MatrixAnalysis.SingularValueProperties",
+          "Statlib.HighDim.MatrixAnalysis.SVDFoundation"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/MatrixAnalysis/NuclearNormProperties.olean",
+            "sha256": "fd97b070d1ee4437bc39fe12716335b5834101ceb792b7696acf5cdcf89f52c4",
+            "bytes": 3245656
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.MatrixAnalysis.SVDFoundation",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.HighDim.Vocabulary.SVD"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/MatrixAnalysis/SVDFoundation.olean",
+            "sha256": "73a2e3311b0dbc3040bddc2f84ef85970992f18eea01c760de5bb6da5f735ea1",
+            "bytes": 1281296
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.MatrixAnalysis.SingularValueProperties",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.HighDim.Vocabulary.SVD"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/MatrixAnalysis/SingularValueProperties.olean",
+            "sha256": "d5a08ae7b8226f3657a9320fda1ba7348dadd697e35d0397797c3f52f5504bea",
+            "bytes": 340328
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.MatrixAnalysis.SvSoftThreshold",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.HighDim.Vocabulary.SVD",
+          "Statlib.HighDim.MatrixAnalysis.NuclearNormProperties",
+          "Statlib.HighDim.MatrixAnalysis.FrobeniusNormSvdRelation",
+          "Statlib.HighDim.MatrixAnalysis.SVDFoundation"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/MatrixAnalysis/SvSoftThreshold.olean",
+            "sha256": "7f4bb4d1b2f96a46a113ba6da2b28259108e7447177a5498c577d714a758f50d",
+            "bytes": 1951984
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.MatrixAnalysis.SvdSortedExists",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.HighDim.Vocabulary.SVD",
+          "Statlib.HighDim.MatrixAnalysis.SVDFoundation"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/MatrixAnalysis/SvdSortedExists.olean",
+            "sha256": "b232ff4140b5afdbbfe78137603d53906f968a8cc8ff8d87792a828bedcfc60e",
+            "bytes": 911096
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.Vocabulary.Norms",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/Vocabulary/Norms.olean",
+            "sha256": "7061a9167f36dca984d6686f51303e53ed1ba6a1c1772f26c77490b5c275c8e3",
+            "bytes": 159432
+          }
+        ]
+      },
+      {
+        "module": "Statlib.HighDim.Vocabulary.SVD",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/HighDim/Vocabulary/SVD.olean",
+            "sha256": "abd4c84486def13ce23cb8869b9c95bcb2f93ac7ac99befb3cf79723e47a4290",
+            "bytes": 315784
+          }
+        ]
+      }
+    ]
+  },
+  "leanVersion": "Lean (version 4.28.0-rc1, x86_64-unknown-linux-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+  "mathlibRevision": "5352afccd6866369be9de43f5b7ec47203555f44"
+}

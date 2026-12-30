@@ -7,7 +7,7 @@ Technical report: Ziyuan Chen, Tong Gan, Wei Zhang, Ruofei Fang, Boyue Tang, Zhe
 - [Statopia Prover](https://prover.statopia.ai/)
 - [Statlib](https://statlib.statopia.ai/)
 
-The collection contains 83 statistics problems, six guided IMO results, 38 papers (41 main developments and 106 supporting tasks), a 21-paper comparative formalization benchmark, and a neural-network approximation component.
+The collection contains 83 statistics problems, six guided IMO results, 45 papers (52 main developments and 130 supporting tasks), a 21-paper comparative formalization benchmark, and a neural-network approximation component.
 
 - [Paper results](papers/README.md)
 - [Paper formalization benchmark](paper_benchmark/README.md)
@@ -59,6 +59,13 @@ The archived proofs depend on our internal Statlib library. The dependency cache
 | [Variance-sensitivity tradeoffs via Hellinger-Kantorovich geometry — Theorem 3.13](papers/hellinger-kantorovich-cr/README.md) | 46 | 9,472 | 0 | 2 | 3/3 (1+2) |
 | [Stochastic gradient descent: a nonlinear time series perspective — Theorem 1](papers/sgd-nonlinear-ts/README.md) | 16 | 3,058 | 0 | 2 | 1/1 (1+0) |
 | [Statistical-computational gaps in graph combinatorial testing — Theorem 1](papers/graph-combinatorial-testing/README.md) | 16 | 3,886 | 4 | 2 | 1/1 (1+0) |
+| [A useful variant of the Davis-Kahan theorem for statisticians — Theorem 2](papers/davis-kahan/README.md) | 17 | 1,565 | 9 | 0 | 2/2 (1+1) |
+| [Combining p-values via averaging — Theorem 2](papers/pvalue-averaging/README.md) | 10 | 1,450 | 0 | 1 | 1/1 (1+0) |
+| [Localized conformal prediction — Theorem 2.1](papers/localized-conformal/README.md) | 14 | 984 | 0 | 0 | 2/2 (1+1) |
+| [Gaussian Differential Privacy — Theorem 3.5](papers/gaussian-dp/README.md) | 50 | 13,433 | 146 | 1 | 4/4 (1+3) |
+| [Multiscale Change Point Inference — Theorem 2.1](papers/multiscale-changepoint/README.md) | 30 | 10,587 | 125 | 1 | 1/1 (1+0) |
+| [Exact asymptotic efficiency under differential privacy — Theorem 4.1](papers/dp-asymptotic-efficiency/README.md) | 171 | 26,077 | 126 | 1 | 17/17 (1+16) |
+| [Quantum potential outcomes: identification and inference — Theorems 3, 5, S1, Corollary 1, and Proposition S1](papers/quantum-potential-outcomes/README.md) | 72 | 11,489 | 125 | 2 | 8/8 (5+3) |
 
 Used external references count distinct citation axioms in the actual recursive proof dependencies of the selected main theorem(s), counted once per paper. Citations used only by independent supporting tasks, unused declarations, library imports and explicit theorem hypotheses are excluded. Passed/tasks gives the total with its main/supporting split.
 
@@ -109,6 +116,13 @@ Used external references count distinct citation axioms in the actual recursive 
 - **Variance-sensitivity tradeoffs via Hellinger-Kantorovich geometry** — Adam Quinn Jaffe, Congwei Yang, Nicolas Garcia Trillos, and Bodhisattva Sen (2026). [*Optimal tradeoffs between variance and sensitivity, via Hellinger-Kantorovich geometry*](https://arxiv.org/abs/2610.35858v1). arXiv:2610.35858v1. [Archived result](papers/hellinger-kantorovich-cr/README.md).
 - **Stochastic gradient descent: a nonlinear time series perspective** — Jiaqi Li, Zhipeng Lou, Stefan Richter, and Wei Biao Wu (2026). [*Stochastic Gradient Descent: A Nonlinear Time Series Perspective*](https://arxiv.org/abs/2610.20894v1). arXiv:2610.20894v1. [Archived result](papers/sgd-nonlinear-ts/README.md).
 - **Statistical-computational gaps in graph combinatorial testing** — Ikjun Choi, Pratik Patil, and Alessandro Rinaldo (2026). [*On Statistical-Computational Gaps in Graph Combinatorial Testing Problems*](https://arxiv.org/abs/2610.41995v1). arXiv:2610.41995v1. [Archived result](papers/graph-combinatorial-testing/README.md).
+- **A useful variant of the Davis-Kahan theorem for statisticians** — Yi Yu, Tengyao Wang, and Richard J. Samworth (2015). [*A useful variant of the Davis-Kahan theorem for statisticians*](https://doi.org/10.1093/biomet/asv008). *Biometrika, 102(2), 315–323*. Archived preprint: [arXiv:1405.0680v1](https://arxiv.org/abs/1405.0680v1). [Archived result](papers/davis-kahan/README.md).
+- **Combining p-values via averaging** — Vladimir Vovk and Ruodu Wang (2020). [*Combining p-values via averaging*](https://doi.org/10.1093/biomet/asaa027). *Biometrika, 107(4), 791–808*. Archived preprint: [arXiv:1212.4966v5](https://arxiv.org/abs/1212.4966v5). [Archived result](papers/pvalue-averaging/README.md).
+- **Localized conformal prediction** — Leying Guan (2023). [*Localized conformal prediction: a generalized inference framework for conformal prediction*](https://doi.org/10.1093/biomet/asac040). *Biometrika, 110(1), 33–50*. Archived preprint: [arXiv:2106.08460v2](https://arxiv.org/abs/2106.08460v2). [Archived result](papers/localized-conformal/README.md).
+- **Gaussian Differential Privacy** — Jinshuo Dong, Aaron Roth, and Weijie J. Su (2022). [*Gaussian Differential Privacy*](https://doi.org/10.1111/rssb.12454). *Journal of the Royal Statistical Society: Series B (Statistical Methodology), 84(1), 3–37*. Archived preprint: [arXiv:1905.02383v3](https://arxiv.org/abs/1905.02383v3). [Archived result](papers/gaussian-dp/README.md).
+- **Multiscale Change Point Inference** — Klaus Frick, Axel Munk, and Hannes Sieling (2014). [*Multiscale Change Point Inference*](https://doi.org/10.1111/rssb.12047). *Journal of the Royal Statistical Society: Series B (Statistical Methodology), 76(3), 495–580*. Archived preprint: [arXiv:1301.7212v3](https://arxiv.org/abs/1301.7212v3). [Archived result](papers/multiscale-changepoint/README.md).
+- **Exact asymptotic efficiency under differential privacy** — T. Tony Cai and Yicheng Li (2026). [*Exact Asymptotic Efficiency under Differential Privacy*](https://arxiv.org/abs/2612.34285v1). arXiv:2612.34285v1. [Archived result](papers/dp-asymptotic-efficiency/README.md).
+- **Quantum potential outcomes: identification and inference** — Guoyu Zhang, Zhenhua Lin, and Fang Yao (2026). [*Quantum Potential Outcomes: Identification and Inference*](https://arxiv.org/abs/2612.44935v1). arXiv:2612.44935v1. [Archived result](papers/quantum-potential-outcomes/README.md).
 
 ## License and permitted use
 

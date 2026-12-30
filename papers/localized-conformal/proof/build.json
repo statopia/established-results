@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "key": "papers/localized-conformal",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_e15ec255_7752_4c5f_a4bd_5d4db7874b27.Base",
+        "ProverJobs.job_e15ec255_7752_4c5f_a4bd_5d4db7874b27.ExternalNodes.Node_ec3bc625b32a49bbbc6b",
+        "ProverJobs.job_e15ec255_7752_4c5f_a4bd_5d4db7874b27.PaperProofInterfaces.Result_r1_20bd081e844e47338103fa0b06d499a0",
+        "ProverJobs.job_e15ec255_7752_4c5f_a4bd_5d4db7874b27.PaperProofInterfaces.Result_r1_744d28b3f80c4a20b9bc2e6a2190cedd",
+        "ProverJobs.job_e15ec255_7752_4c5f_a4bd_5d4db7874b27.ProvedNodes",
+        "ProverJobs.job_e15ec255_7752_4c5f_a4bd_5d4db7874b27.ProvedNodes.Node_3062445076_9f33f212_32896fa1",
+        "ProverJobs.job_e15ec255_7752_4c5f_a4bd_5d4db7874b27.ProvedNodes.Node_31482633_8c38b8f1_7b4d58a2",
+        "ProverJobs.job_e15ec255_7752_4c5f_a4bd_5d4db7874b27.ProvedNodes.Node_3996381661_457f3812_8e5f668b",
+        "ProverJobs.job_e15ec255_7752_4c5f_a4bd_5d4db7874b27.Vocabulary",
+        "ProverJobs.job_paper_32b118b64eef422e8d4461aec6a4f567.Base",
+        "ProverJobs.job_paper_32b118b64eef422e8d4461aec6a4f567.ProvedNodes",
+        "ProverJobs.job_paper_32b118b64eef422e8d4461aec6a4f567.ProvedNodes.Node_1316805960_8794e381_fe66c76a",
+        "ProverJobs.job_paper_32b118b64eef422e8d4461aec6a4f567.ProvedNodes.Node_2067900397_20f4319c_bf86445e",
+        "ProverJobs.job_paper_32b118b64eef422e8d4461aec6a4f567.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_e15ec255_7752_4c5f_a4bd_5d4db7874b27.PaperProofInterfaces.Result_r1_744d28b3f80c4a20b9bc2e6a2190cedd",
+          "declaration": "PaperProofTasks.job_e15ec255_7752_4c5f_a4bd_5d4db7874b27.Statlib.Imported.Theorem_2_1",
+          "allowedAxioms": []
+        },
+        {
+          "module": "ProverJobs.job_e15ec255_7752_4c5f_a4bd_5d4db7874b27.PaperProofInterfaces.Result_r1_20bd081e844e47338103fa0b06d499a0",
+          "declaration": "PaperProofTasks.job_paper_32b118b64eef422e8d4461aec6a4f567.Statlib.Imported.paper_32b118b64eef422e8d4461aec6a4f567",
+          "allowedAxioms": []
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "modules": []
+  },
+  "leanVersion": "Lean (version 4.28.0-rc1, x86_64-unknown-linux-gnu, commit 3b0f2862196c6a8af9eb0025ee650252694013dd, Release)",
+  "mathlibRevision": "5352afccd6866369be9de43f5b7ec47203555f44"
+}
