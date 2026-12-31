@@ -7,7 +7,7 @@ Technical report: Ziyuan Chen, Tong Gan, Wei Zhang, Ruofei Fang, Boyue Tang, Zhe
 - [Statopia Prover](https://prover.statopia.ai/)
 - [Statlib](https://statlib.statopia.ai/)
 
-The collection contains 83 statistics problems, six guided IMO results, 45 papers (52 main developments and 130 supporting tasks), a 21-paper comparative formalization benchmark, and a neural-network approximation component.
+The collection contains 83 statistics problems, six guided IMO results, 45 papers (56 main developments and 137 supporting tasks), a 21-paper comparative formalization benchmark, and a neural-network approximation component.
 
 - [Paper results](papers/README.md)
 - [Paper formalization benchmark](paper_benchmark/README.md)
@@ -65,7 +65,7 @@ The archived proofs depend on our internal Statlib library. The dependency cache
 | [Gaussian Differential Privacy — Theorem 3.5](papers/gaussian-dp/README.md) | 50 | 13,433 | 146 | 1 | 4/4 (1+3) |
 | [Multiscale Change Point Inference — Theorem 2.1](papers/multiscale-changepoint/README.md) | 30 | 10,587 | 125 | 1 | 1/1 (1+0) |
 | [Exact asymptotic efficiency under differential privacy — Theorem 4.1](papers/dp-asymptotic-efficiency/README.md) | 171 | 26,077 | 126 | 1 | 17/17 (1+16) |
-| [Quantum potential outcomes: identification and inference — Theorems 3, 5, S1, Corollary 1, and Proposition S1](papers/quantum-potential-outcomes/README.md) | 72 | 11,489 | 125 | 2 | 8/8 (5+3) |
+| [Quantum potential outcomes: identification and inference — Proposition 1, Theorems 3–6, S1, Corollary 1, and Propositions S1, S4](papers/quantum-potential-outcomes/README.md) | 159 | 23,842 | 135 | 3 | 19/19 (9+10) |
 
 Used external references count distinct citation axioms in the actual recursive proof dependencies of the selected main theorem(s), counted once per paper. Citations used only by independent supporting tasks, unused declarations, library imports and explicit theorem hypotheses are excluded. Passed/tasks gives the total with its main/supporting split.
 

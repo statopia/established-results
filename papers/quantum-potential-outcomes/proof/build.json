@@ -1,54 +1,19 @@
 {
   "cases": [
     {
-      "key": "papers/quantum-potential-outcomes/theorem-5",
+      "key": "papers/quantum-potential-outcomes/proposition-1",
       "source": "src",
       "modules": [
-        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.Base",
-        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.ExternalNodes.Node_49281c5e3e9f4116b5b9",
-        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.PaperProofInterfaces.Result_r1_f8dd20cbf8dc429f85bfd19dc4325476",
-        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.PaperProofInterfaces.Result_r2_d1864c717193404e844d08f16ec465f9",
-        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.ProvedNodes",
-        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.ProvedNodes.Node_1373817861_164c3515_3a27701d",
-        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.ProvedNodes.Node_1507858989_c86c9c84_ddd84eba",
-        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.ProvedNodes.Node_2523873166_640ab7c1_a3174944",
-        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.ProvedNodes.Node_3003408243_360f693c_6705d380",
-        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.ProvedNodes.Node_846368664_08f37efb_2a02a978",
-        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.Vocabulary",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.Base",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ExternalNodes.Node_6515c10a3b2a6920f75d",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_1086127612_13858130_2bbe507f",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_1138241013_a95ead7d_0bdb8832",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_1195964916_8d649ce6_a2c6565e",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_1702702632_11601c46_bca5c1fd",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_2054177126_57d082e7_0b8bf344",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_2213528921_9e46ac2d_9bb3acfd",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_2807175178_0280ed67_cc35f65e",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_3083098832_c5c11145_4f75a905",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_3238277811_24de7e9f_a3e1dbb1",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_336890878_0a586c8c_d5926fbe",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_3428965259_39bf3c1a_82cdb55d",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_3559175933_ee403bc3_d9d34ecb",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_445053525_cefde677_b8b35c93",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_649042886_3a78d8eb_80b97526",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_896609582_44654b8e_a1568bb9",
-        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.Vocabulary"
+        "ProverJobs.job_bbdf8dd9_002d_4924_b193_a0f8b33ecdf0.Base",
+        "ProverJobs.job_bbdf8dd9_002d_4924_b193_a0f8b33ecdf0.PaperProofInterfaces.Result_r1_86deb4a0f835426abc07c26d33c90a35",
+        "ProverJobs.job_bbdf8dd9_002d_4924_b193_a0f8b33ecdf0.ProvedNodes",
+        "ProverJobs.job_bbdf8dd9_002d_4924_b193_a0f8b33ecdf0.Vocabulary"
       ],
       "targets": [
         {
-          "module": "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.PaperProofInterfaces.Result_r1_f8dd20cbf8dc429f85bfd19dc4325476",
-          "declaration": "PaperProofTasks.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.Statlib.Imported.Asymptotic_normality_of_the_ATE_estimator",
-          "allowedAxioms": [
-            "PaperProofTasks.job_paper_6ad28b33e2714e509841429aaca21660.ext_complete_randomization_central_limit_theorem_li_6515c10a"
-          ]
-        },
-        {
-          "module": "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.PaperProofInterfaces.Result_r2_d1864c717193404e844d08f16ec465f9",
-          "declaration": "PaperProofTasks.job_paper_6ad28b33e2714e509841429aaca21660.Statlib.Imported.paper_6ad28b33e2714e509841429aaca21660",
-          "allowedAxioms": [
-            "PaperProofTasks.job_paper_6ad28b33e2714e509841429aaca21660.ext_complete_randomization_central_limit_theorem_li_6515c10a"
-          ]
+          "module": "ProverJobs.job_bbdf8dd9_002d_4924_b193_a0f8b33ecdf0.PaperProofInterfaces.Result_r1_86deb4a0f835426abc07c26d33c90a35",
+          "declaration": "PaperProofTasks.job_bbdf8dd9_002d_4924_b193_a0f8b33ecdf0.Statlib.Imported.CHSH_bound_under_simultaneous_potential_outcomes_and_locality",
+          "allowedAxioms": []
         }
       ]
     },
@@ -115,6 +80,145 @@
       ]
     },
     {
+      "key": "papers/quantum-potential-outcomes/theorem-4",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_fc8ffc53_e4b8_4c27_8492_36c0fda11861.Base",
+        "ProverJobs.job_fc8ffc53_e4b8_4c27_8492_36c0fda11861.ExternalNodes.Node_58355e9055cb404da0aa",
+        "ProverJobs.job_fc8ffc53_e4b8_4c27_8492_36c0fda11861.ExternalNodes.Node_f05c2795ba974d72a4d4",
+        "ProverJobs.job_fc8ffc53_e4b8_4c27_8492_36c0fda11861.ExternalNodes.Node_fabe307d7f3646dcbecb",
+        "ProverJobs.job_fc8ffc53_e4b8_4c27_8492_36c0fda11861.PaperProofInterfaces.Result_r1_1fd3701ab6744e70b10e6682b9011b5b",
+        "ProverJobs.job_fc8ffc53_e4b8_4c27_8492_36c0fda11861.PaperProofInterfaces.Result_r1_7dcf3c5cbd094a3aba2193441ad785bd",
+        "ProverJobs.job_fc8ffc53_e4b8_4c27_8492_36c0fda11861.PaperProofInterfaces.Result_r1_ced18bf9a3364ad79e10ebdc493ab8e1",
+        "ProverJobs.job_fc8ffc53_e4b8_4c27_8492_36c0fda11861.PaperProofInterfaces.Result_r1_db9d5b6fc9234e439ac014944dda5cf6",
+        "ProverJobs.job_fc8ffc53_e4b8_4c27_8492_36c0fda11861.ProvedNodes",
+        "ProverJobs.job_fc8ffc53_e4b8_4c27_8492_36c0fda11861.Vocabulary",
+        "ProverJobs.job_paper_05ea1362cdbd42718ac73b0f540aa8e0.Base",
+        "ProverJobs.job_paper_05ea1362cdbd42718ac73b0f540aa8e0.ProvedNodes",
+        "ProverJobs.job_paper_05ea1362cdbd42718ac73b0f540aa8e0.ProvedNodes.Node_4081106326_c04fb5ca_fbaf071d",
+        "ProverJobs.job_paper_05ea1362cdbd42718ac73b0f540aa8e0.Vocabulary",
+        "ProverJobs.job_paper_a86c91bf9e9545858ac01f1b80db5a74.Base",
+        "ProverJobs.job_paper_a86c91bf9e9545858ac01f1b80db5a74.ExternalNodes.Node_bfc6b15ca11e47ea84db",
+        "ProverJobs.job_paper_a86c91bf9e9545858ac01f1b80db5a74.ProvedNodes",
+        "ProverJobs.job_paper_a86c91bf9e9545858ac01f1b80db5a74.ProvedNodes.Node_1579692497_f1220c89_c5604b03",
+        "ProverJobs.job_paper_a86c91bf9e9545858ac01f1b80db5a74.ProvedNodes.Node_2865948918_d3d90738_7918948a",
+        "ProverJobs.job_paper_a86c91bf9e9545858ac01f1b80db5a74.ProvedNodes.Node_927157652_b6d91ac0_2f47f2f6",
+        "ProverJobs.job_paper_a86c91bf9e9545858ac01f1b80db5a74.Vocabulary",
+        "ProverJobs.job_paper_f30625881c024928a08967f7f974f404.Base",
+        "ProverJobs.job_paper_f30625881c024928a08967f7f974f404.ProvedNodes",
+        "ProverJobs.job_paper_f30625881c024928a08967f7f974f404.ProvedNodes.Node_2074621093_581fce32_6cd0228d",
+        "ProverJobs.job_paper_f30625881c024928a08967f7f974f404.ProvedNodes.Node_2101060929_41f22a5a_4010becd",
+        "ProverJobs.job_paper_f30625881c024928a08967f7f974f404.ProvedNodes.Node_2219935029_ab0c2ada_b28cd750",
+        "ProverJobs.job_paper_f30625881c024928a08967f7f974f404.ProvedNodes.Node_2225465101_ae833a7c_157b1892",
+        "ProverJobs.job_paper_f30625881c024928a08967f7f974f404.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_fc8ffc53_e4b8_4c27_8492_36c0fda11861.PaperProofInterfaces.Result_r1_ced18bf9a3364ad79e10ebdc493ab8e1",
+          "declaration": "PaperProofTasks.job_fc8ffc53_e4b8_4c27_8492_36c0fda11861.Statlib.Imported.Unbiased_estimation_and_exact_variance_of_the_ATE",
+          "allowedAxioms": []
+        },
+        {
+          "module": "ProverJobs.job_fc8ffc53_e4b8_4c27_8492_36c0fda11861.PaperProofInterfaces.Result_r1_1fd3701ab6744e70b10e6682b9011b5b",
+          "declaration": "PaperProofTasks.job_paper_f30625881c024928a08967f7f974f404.Statlib.Imported.paper_f30625881c024928a08967f7f974f404",
+          "allowedAxioms": []
+        },
+        {
+          "module": "ProverJobs.job_fc8ffc53_e4b8_4c27_8492_36c0fda11861.PaperProofInterfaces.Result_r1_7dcf3c5cbd094a3aba2193441ad785bd",
+          "declaration": "PaperProofTasks.job_paper_a86c91bf9e9545858ac01f1b80db5a74.Statlib.Imported.paper_a86c91bf9e9545858ac01f1b80db5a74",
+          "allowedAxioms": []
+        },
+        {
+          "module": "ProverJobs.job_fc8ffc53_e4b8_4c27_8492_36c0fda11861.PaperProofInterfaces.Result_r1_db9d5b6fc9234e439ac014944dda5cf6",
+          "declaration": "PaperProofTasks.job_paper_05ea1362cdbd42718ac73b0f540aa8e0.Statlib.Imported.paper_05ea1362cdbd42718ac73b0f540aa8e0",
+          "allowedAxioms": []
+        }
+      ]
+    },
+    {
+      "key": "papers/quantum-potential-outcomes/theorem-5",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.Base",
+        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.ExternalNodes.Node_49281c5e3e9f4116b5b9",
+        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.PaperProofInterfaces.Result_r1_f8dd20cbf8dc429f85bfd19dc4325476",
+        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.PaperProofInterfaces.Result_r2_d1864c717193404e844d08f16ec465f9",
+        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.ProvedNodes",
+        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.ProvedNodes.Node_1373817861_164c3515_3a27701d",
+        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.ProvedNodes.Node_1507858989_c86c9c84_ddd84eba",
+        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.ProvedNodes.Node_2523873166_640ab7c1_a3174944",
+        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.ProvedNodes.Node_3003408243_360f693c_6705d380",
+        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.ProvedNodes.Node_846368664_08f37efb_2a02a978",
+        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.Vocabulary",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.Base",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ExternalNodes.Node_6515c10a3b2a6920f75d",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_1086127612_13858130_2bbe507f",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_1138241013_a95ead7d_0bdb8832",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_1195964916_8d649ce6_a2c6565e",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_1702702632_11601c46_bca5c1fd",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_2054177126_57d082e7_0b8bf344",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_2213528921_9e46ac2d_9bb3acfd",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_2807175178_0280ed67_cc35f65e",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_3083098832_c5c11145_4f75a905",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_3238277811_24de7e9f_a3e1dbb1",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_336890878_0a586c8c_d5926fbe",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_3428965259_39bf3c1a_82cdb55d",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_3559175933_ee403bc3_d9d34ecb",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_445053525_cefde677_b8b35c93",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_649042886_3a78d8eb_80b97526",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.ProvedNodes.Node_896609582_44654b8e_a1568bb9",
+        "ProverJobs.job_paper_6ad28b33e2714e509841429aaca21660.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.PaperProofInterfaces.Result_r1_f8dd20cbf8dc429f85bfd19dc4325476",
+          "declaration": "PaperProofTasks.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.Statlib.Imported.Asymptotic_normality_of_the_ATE_estimator",
+          "allowedAxioms": [
+            "PaperProofTasks.job_paper_6ad28b33e2714e509841429aaca21660.ext_complete_randomization_central_limit_theorem_li_6515c10a"
+          ]
+        },
+        {
+          "module": "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.PaperProofInterfaces.Result_r2_d1864c717193404e844d08f16ec465f9",
+          "declaration": "PaperProofTasks.job_paper_6ad28b33e2714e509841429aaca21660.Statlib.Imported.paper_6ad28b33e2714e509841429aaca21660",
+          "allowedAxioms": [
+            "PaperProofTasks.job_paper_6ad28b33e2714e509841429aaca21660.ext_complete_randomization_central_limit_theorem_li_6515c10a"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "papers/quantum-potential-outcomes/theorem-6",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_73f43576_6839_4265_8acd_27595866d8c8.Base",
+        "ProverJobs.job_73f43576_6839_4265_8acd_27595866d8c8.ExternalNodes.Node_4227d19aa2724dbc953f",
+        "ProverJobs.job_73f43576_6839_4265_8acd_27595866d8c8.PaperProofInterfaces.Result_r1_d0cee54a2cfc4c5f8064d3384dd09a50",
+        "ProverJobs.job_73f43576_6839_4265_8acd_27595866d8c8.PaperProofInterfaces.Result_r1_dfbba4ff563345e2a7469b4a1387afd4",
+        "ProverJobs.job_73f43576_6839_4265_8acd_27595866d8c8.ProvedNodes",
+        "ProverJobs.job_73f43576_6839_4265_8acd_27595866d8c8.ProvedNodes.Node_2021794491_39e15532_1a03a938",
+        "ProverJobs.job_73f43576_6839_4265_8acd_27595866d8c8.Vocabulary",
+        "ProverJobs.job_paper_2644e03e3d494fbd91d13f36e229fc49.Base",
+        "ProverJobs.job_paper_2644e03e3d494fbd91d13f36e229fc49.ProvedNodes",
+        "ProverJobs.job_paper_2644e03e3d494fbd91d13f36e229fc49.ProvedNodes.Node_1476139709_149d5387_b4a1eed8",
+        "ProverJobs.job_paper_2644e03e3d494fbd91d13f36e229fc49.ProvedNodes.Node_625249767_63e1c19f_0f27006a",
+        "ProverJobs.job_paper_2644e03e3d494fbd91d13f36e229fc49.ProvedNodes.Node_922630501_5df71086_9e3d53d4",
+        "ProverJobs.job_paper_2644e03e3d494fbd91d13f36e229fc49.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_73f43576_6839_4265_8acd_27595866d8c8.PaperProofInterfaces.Result_r1_dfbba4ff563345e2a7469b4a1387afd4",
+          "declaration": "PaperProofTasks.job_73f43576_6839_4265_8acd_27595866d8c8.Statlib.Imported.Simultaneous_confidence_region_inversion_for_the_ATE",
+          "allowedAxioms": []
+        },
+        {
+          "module": "ProverJobs.job_73f43576_6839_4265_8acd_27595866d8c8.PaperProofInterfaces.Result_r1_d0cee54a2cfc4c5f8064d3384dd09a50",
+          "declaration": "PaperProofTasks.job_paper_2644e03e3d494fbd91d13f36e229fc49.Statlib.Imported.paper_2644e03e3d494fbd91d13f36e229fc49",
+          "allowedAxioms": []
+        }
+      ]
+    },
+    {
       "key": "papers/quantum-potential-outcomes/theorem-s1",
       "source": "src",
       "modules": [
@@ -157,10 +261,243 @@
           ]
         }
       ]
+    },
+    {
+      "key": "papers/quantum-potential-outcomes/proposition-s4",
+      "source": "src",
+      "modules": [
+        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.Base",
+        "ProverJobs.job_37b44542_f9ca_474d_9e69_46bf1ff752ba.Vocabulary",
+        "ProverJobs.job_89d1a393_c089_421e_8620_5dd57d2c3fe0.Base",
+        "ProverJobs.job_89d1a393_c089_421e_8620_5dd57d2c3fe0.ExternalNodes.Node_46661f79f5294123aeaa",
+        "ProverJobs.job_89d1a393_c089_421e_8620_5dd57d2c3fe0.ExternalNodes.Node_88dca4dc971e44b08241",
+        "ProverJobs.job_89d1a393_c089_421e_8620_5dd57d2c3fe0.ExternalNodes.Node_9bb8ab9adc6041928396",
+        "ProverJobs.job_89d1a393_c089_421e_8620_5dd57d2c3fe0.PaperProofInterfaces.Result_r1_11107132dfd947cbadfd8a62cc3ef97d",
+        "ProverJobs.job_89d1a393_c089_421e_8620_5dd57d2c3fe0.PaperProofInterfaces.Result_r1_298785b5ca7f4ad9b5b84a430f93204d",
+        "ProverJobs.job_89d1a393_c089_421e_8620_5dd57d2c3fe0.PaperProofInterfaces.Result_r1_56af5c82664e4105836192f09cfab43a",
+        "ProverJobs.job_89d1a393_c089_421e_8620_5dd57d2c3fe0.PaperProofInterfaces.Result_r2_5f1a36bb636d4e088cfaba56b687fc23",
+        "ProverJobs.job_89d1a393_c089_421e_8620_5dd57d2c3fe0.ProvedNodes",
+        "ProverJobs.job_89d1a393_c089_421e_8620_5dd57d2c3fe0.ProvedNodes.Node_710603669_45b44914_024e27b7",
+        "ProverJobs.job_89d1a393_c089_421e_8620_5dd57d2c3fe0.Vocabulary",
+        "ProverJobs.job_paper_595886d3665f44b1b2a9beba071ca29f.Base",
+        "ProverJobs.job_paper_595886d3665f44b1b2a9beba071ca29f.ExternalNodes.Node_6515c10a3b2a6920f75d",
+        "ProverJobs.job_paper_595886d3665f44b1b2a9beba071ca29f.ProvedNodes",
+        "ProverJobs.job_paper_595886d3665f44b1b2a9beba071ca29f.ProvedNodes.Node_1009234554_6700a28a_b940de3c",
+        "ProverJobs.job_paper_595886d3665f44b1b2a9beba071ca29f.ProvedNodes.Node_1013360576_8a736a71_d1117de4",
+        "ProverJobs.job_paper_595886d3665f44b1b2a9beba071ca29f.ProvedNodes.Node_158328316_636b629f_0321d4da",
+        "ProverJobs.job_paper_595886d3665f44b1b2a9beba071ca29f.ProvedNodes.Node_1976828130_dc979086_5bc3f0cc",
+        "ProverJobs.job_paper_595886d3665f44b1b2a9beba071ca29f.ProvedNodes.Node_2415924878_59c6bc29_fcd0b254",
+        "ProverJobs.job_paper_595886d3665f44b1b2a9beba071ca29f.ProvedNodes.Node_3116797891_11daab62_fe64ede3",
+        "ProverJobs.job_paper_595886d3665f44b1b2a9beba071ca29f.ProvedNodes.Node_3369883055_3356a3fa_117cbf55",
+        "ProverJobs.job_paper_595886d3665f44b1b2a9beba071ca29f.ProvedNodes.Node_350263499_44fc25e0_f2b02d96",
+        "ProverJobs.job_paper_595886d3665f44b1b2a9beba071ca29f.ProvedNodes.Node_3535924877_2185d297_07c5b084",
+        "ProverJobs.job_paper_595886d3665f44b1b2a9beba071ca29f.ProvedNodes.Node_3895808333_83c4dc10_de22ac52",
+        "ProverJobs.job_paper_595886d3665f44b1b2a9beba071ca29f.ProvedNodes.Node_4009973971_6c7b4b69_96a2d6ad",
+        "ProverJobs.job_paper_595886d3665f44b1b2a9beba071ca29f.ProvedNodes.Node_57289756_a1d67dca_2675d294",
+        "ProverJobs.job_paper_595886d3665f44b1b2a9beba071ca29f.ProvedNodes.Node_767783515_330d8cec_6addf438",
+        "ProverJobs.job_paper_595886d3665f44b1b2a9beba071ca29f.Vocabulary",
+        "ProverJobs.job_paper_8134fe64ce9945b48037b4910070d116.Base",
+        "ProverJobs.job_paper_8134fe64ce9945b48037b4910070d116.ExternalNodes.Node_471190b09785404694d8",
+        "ProverJobs.job_paper_8134fe64ce9945b48037b4910070d116.ProvedNodes",
+        "ProverJobs.job_paper_8134fe64ce9945b48037b4910070d116.ProvedNodes.Node_1190299499_50c17259_dddbeb01",
+        "ProverJobs.job_paper_8134fe64ce9945b48037b4910070d116.ProvedNodes.Node_2570816027_89964b00_1b4ffdff",
+        "ProverJobs.job_paper_8134fe64ce9945b48037b4910070d116.ProvedNodes.Node_458033904_c4e1449a_22d27eae",
+        "ProverJobs.job_paper_8134fe64ce9945b48037b4910070d116.Vocabulary",
+        "ProverJobs.job_paper_b4cb5f86864541ea9f6f90c14f79621e.Base",
+        "ProverJobs.job_paper_b4cb5f86864541ea9f6f90c14f79621e.ProvedNodes",
+        "ProverJobs.job_paper_b4cb5f86864541ea9f6f90c14f79621e.ProvedNodes.Node_1682602299_571ae36e_67ef8191",
+        "ProverJobs.job_paper_b4cb5f86864541ea9f6f90c14f79621e.ProvedNodes.Node_3120087250_b4b2ea65_55ff9272",
+        "ProverJobs.job_paper_b4cb5f86864541ea9f6f90c14f79621e.ProvedNodes.Node_3313503326_dd568cc4_e5164fc6",
+        "ProverJobs.job_paper_b4cb5f86864541ea9f6f90c14f79621e.ProvedNodes.Node_371758971_1042a3c0_910a1345",
+        "ProverJobs.job_paper_b4cb5f86864541ea9f6f90c14f79621e.Vocabulary"
+      ],
+      "targets": [
+        {
+          "module": "ProverJobs.job_89d1a393_c089_421e_8620_5dd57d2c3fe0.PaperProofInterfaces.Result_r2_5f1a36bb636d4e088cfaba56b687fc23",
+          "declaration": "PaperProofTasks.job_89d1a393_c089_421e_8620_5dd57d2c3fe0.Statlib.Imported.Bonferroni_simultaneous_confidence_region_2",
+          "allowedAxioms": [
+            "PaperProofTasks.job_paper_595886d3665f44b1b2a9beba071ca29f.ext_complete_randomization_central_limit_theorem_li_6515c10a"
+          ]
+        },
+        {
+          "module": "ProverJobs.job_89d1a393_c089_421e_8620_5dd57d2c3fe0.PaperProofInterfaces.Result_r1_11107132dfd947cbadfd8a62cc3ef97d",
+          "declaration": "PaperProofTasks.job_paper_b4cb5f86864541ea9f6f90c14f79621e.Statlib.Imported.paper_b4cb5f86864541ea9f6f90c14f79621e",
+          "allowedAxioms": []
+        },
+        {
+          "module": "ProverJobs.job_89d1a393_c089_421e_8620_5dd57d2c3fe0.PaperProofInterfaces.Result_r1_298785b5ca7f4ad9b5b84a430f93204d",
+          "declaration": "PaperProofTasks.job_paper_595886d3665f44b1b2a9beba071ca29f.Statlib.Imported.paper_595886d3665f44b1b2a9beba071ca29f",
+          "allowedAxioms": [
+            "PaperProofTasks.job_paper_595886d3665f44b1b2a9beba071ca29f.ext_complete_randomization_central_limit_theorem_li_6515c10a"
+          ]
+        },
+        {
+          "module": "ProverJobs.job_89d1a393_c089_421e_8620_5dd57d2c3fe0.PaperProofInterfaces.Result_r1_56af5c82664e4105836192f09cfab43a",
+          "declaration": "PaperProofTasks.job_paper_8134fe64ce9945b48037b4910070d116.Statlib.Imported.paper_8134fe64ce9945b48037b4910070d116",
+          "allowedAxioms": []
+        }
+      ]
     }
   ],
   "cache": {
     "modules": [
+      {
+        "module": "Statlib.Causal.SCM.Backdoor",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/Causal/SCM/Backdoor.olean",
+            "sha256": "128b3daeeb9e157bc975d045ee033cfbd27c88d0920c53ea6d7660b3a068b781",
+            "bytes": 55952
+          }
+        ]
+      },
+      {
+        "module": "Statlib.Causal.SCM.DoConditionalLaws",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.Causal.SCM.Vocabulary",
+          "Statlib.Causal.SCM.MoralizedGraph",
+          "Statlib.Causal.SCM.GraphSurgery",
+          "Statlib.Causal.SCM.Theorems"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/Causal/SCM/DoConditionalLaws.olean",
+            "sha256": "ac89ddc1195cb685a29fadfe5650ff1a8301d5b359fa98ad8c6bc599620294c2",
+            "bytes": 913232
+          }
+        ]
+      },
+      {
+        "module": "Statlib.Causal.SCM.Frontdoor",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/Causal/SCM/Frontdoor.olean",
+            "sha256": "ae8ee1b7f953087ca9e53ce21f47008b4a8289d625626a560d2b552abf4800b6",
+            "bytes": 58632
+          }
+        ]
+      },
+      {
+        "module": "Statlib.Causal.SCM.FrontdoorCriterion",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/Causal/SCM/FrontdoorCriterion.olean",
+            "sha256": "87783e272b218f3f17e746a4be22e3d93e158a1896180b3bb7c89b00b78a79ea",
+            "bytes": 244480
+          }
+        ]
+      },
+      {
+        "module": "Statlib.Causal.SCM.GFormula",
+        "imports": [
+          "Init",
+          "Mathlib.Probability.Kernel.IonescuTulcea.PartialTraj",
+          "Statlib.Causal.SCM.Vocabulary"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/Causal/SCM/GFormula.olean",
+            "sha256": "17981580885b97886bed07ea3c60c6f8f82e0d6afa16d51e13c0628a3106b48e",
+            "bytes": 65824
+          }
+        ]
+      },
+      {
+        "module": "Statlib.Causal.SCM.GFormulaGraph",
+        "imports": [
+          "Init",
+          "Mathlib.Probability.Kernel.IonescuTulcea.PartialTraj",
+          "Statlib.Causal.SCM.GFormula",
+          "Statlib.Causal.SCM.Vocabulary"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/Causal/SCM/GFormulaGraph.olean",
+            "sha256": "cf88bc7b631b1cd1f9e6577ccc9a6afdfe541fff240e3e2374142152f40a4998",
+            "bytes": 211264
+          }
+        ]
+      },
+      {
+        "module": "Statlib.Causal.SCM.GraphSurgery",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.Causal.SCM.MoralizedGraph",
+          "Statlib.Causal.SCM.GFormulaGraph"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/Causal/SCM/GraphSurgery.olean",
+            "sha256": "76e46d084569398f69be87082a0b1fdd539edc94c150736ccadc2a32b25720aa",
+            "bytes": 106376
+          }
+        ]
+      },
+      {
+        "module": "Statlib.Causal.SCM.MoralizedGraph",
+        "imports": [
+          "Init",
+          "Mathlib",
+          "Statlib.Causal.SCM.Vocabulary"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/Causal/SCM/MoralizedGraph.olean",
+            "sha256": "74d205e0e997ab04d2256b2de3351ed91bc427553ea4d9d8f11cce1441e0605f",
+            "bytes": 104048
+          }
+        ]
+      },
+      {
+        "module": "Statlib.Causal.SCM.Theorems",
+        "imports": [
+          "Init",
+          "Statlib.Causal.SCM.Vocabulary",
+          "Statlib.Causal.SCM.GFormula",
+          "Statlib.Causal.SCM.GFormulaGraph",
+          "Statlib.Causal.SCM.MoralizedGraph",
+          "Statlib.Causal.SCM.GraphSurgery",
+          "Statlib.Causal.SCM.Backdoor",
+          "Statlib.Causal.SCM.Frontdoor",
+          "Statlib.Causal.SCM.FrontdoorCriterion"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/Causal/SCM/Theorems.olean",
+            "sha256": "80676ed436d1eeca0578e80d1c5c50417e252cde2c6013da3cec43e7329d39ac",
+            "bytes": 5099016
+          }
+        ]
+      },
+      {
+        "module": "Statlib.Causal.SCM.Vocabulary",
+        "imports": [
+          "Init",
+          "Mathlib"
+        ],
+        "files": [
+          {
+            "path": "lib/lean/Statlib/Causal/SCM/Vocabulary.olean",
+            "sha256": "e9b1ec93f01c0313848011bdd4f5568812d55c0d34c1cd058a1544d169389fe5",
+            "bytes": 134752
+          }
+        ]
+      },
       {
         "module": "Statlib.HighDim.Basic",
         "imports": [
